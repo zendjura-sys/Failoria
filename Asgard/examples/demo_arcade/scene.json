@@ -1,0 +1,92 @@
+{
+  "clear": "151937",
+  "entities": [
+    {
+      "id": "floor",
+      "x": 0,
+      "y": 572,
+      "sprite": {
+        "w": 1280,
+        "h": 148,
+        "color": "111934"
+      }
+    },
+    {
+      "id": "ledge",
+      "x": 0,
+      "y": 572,
+      "sprite": {
+        "w": 1280,
+        "h": 4,
+        "color": "f9cd88"
+      }
+    },
+    {
+      "id": "runner",
+      "x": 156,
+      "y": 516,
+      "sprite": {
+        "w": 56,
+        "h": 56,
+        "color": "ffda87"
+      }
+    },
+    {
+      "id": "gate",
+      "x": 1050,
+      "y": 480,
+      "sprite": {
+        "w": 39,
+        "h": 92,
+        "color": "f17586"
+      }
+    },
+    {
+      "id": "eye",
+      "x": 190,
+      "y": 528,
+      "sprite": {
+        "w": 10,
+        "h": 14,
+        "color": "10152e"
+      }
+    },
+    {
+      "id": "scarf",
+      "x": 139,
+      "y": 549,
+      "sprite": {
+        "w": 73,
+        "h": 10,
+        "color": "ed5468"
+      }
+    },
+    {
+      "id": "cap",
+      "x": 1045,
+      "y": 480,
+      "sprite": {
+        "w": 49,
+        "h": 11,
+        "color": "792947"
+      }
+    },
+    {
+      "id": "band",
+      "x": 1050,
+      "y": 497,
+      "sprite": {
+        "w": 39,
+        "h": 7,
+        "color": "ffd598"
+      }
+    }
+  ],
+  "images": {
+    "meadow": "art/meadow.jpg"
+  },
+  "backgrounds": {
+    "sky": "meadow"
+  },
+  "background": "sky"
+}

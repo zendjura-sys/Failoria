@@ -7,6 +7,7 @@
 
 - [ ] в роботі: Codex. Незалежний від Ren’Py рушій, Android, Windows, Linux. Перевірити міграцію на початку прологу, локальні збереження, моди й оновлення.
   Локальний прототип: native/README.md. План та межі перенесення: native/ROADMAP.md. Потрібні перевірка Android, Windows, перенесення решти гри та рев’ю.
+  Asgard: C++20, EnTT, Lua 5.4, команди CLI, схема та два приклади. Linux CTest 5/5. Далі перевірити Android, Windows та перенесення з native. Див. Asgard/docs/AI_GUIDE.md.
 
 ## Етап 1. Проба бою
 

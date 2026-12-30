@@ -1,0 +1,75 @@
+{
+  "start": "hall",
+  "nodes": {
+    "hall": {
+      "op": "scene",
+      "name": "hall",
+      "next": "appear"
+    },
+    "appear": {
+      "op": "show",
+      "id": "crest",
+      "x": 345,
+      "y": 90,
+      "emotion": "logo",
+      "next": "welcome"
+    },
+    "welcome": {
+      "op": "say",
+      "speaker": "Елія",
+      "text": "Брама відчиниться лише раз. Ти хочеш побачити світ за нею?",
+      "next": "choose"
+    },
+    "choose": {
+      "op": "choice",
+      "options": [
+        {
+          "text": "Ступити за браму",
+          "to": "accept"
+        },
+        {
+          "text": "Залишитися",
+          "to": "decline"
+        }
+      ]
+    },
+    "accept": {
+      "op": "set",
+      "flag": "go",
+      "value": true,
+      "next": "branch"
+    },
+    "decline": {
+      "op": "set",
+      "flag": "go",
+      "value": false,
+      "next": "branch"
+    },
+    "branch": {
+      "op": "if",
+      "flag": "go",
+      "yes": "hide",
+      "no": "stay"
+    },
+    "hide": {
+      "op": "hide",
+      "id": "crest",
+      "next": "travel"
+    },
+    "travel": {
+      "op": "lua",
+      "call": "travel",
+      "next": "away"
+    },
+    "away": {
+      "op": "say",
+      "speaker": "Елія",
+      "text": "Ласкаво просимо до Фейлорії!"
+    },
+    "stay": {
+      "op": "say",
+      "speaker": "Елія",
+      "text": "Тоді залишайся. У нас ще є час для розмови."
+    }
+  }
+}

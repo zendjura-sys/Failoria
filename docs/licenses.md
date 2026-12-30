@@ -44,3 +44,6 @@
 
 ## G50 · Failoria Lab
 Ті самі ресурси з novel/game: cover.jpg, bg hall.jpg, elia.webp, gui/title/failoria.png, ShoreText і ShoreTitle (OFL). Джерела й права лишаються як у новелі. Нових зовнішніх ілюстрацій і звуків немає. Кристал генерує код проєкту. SDL3 (zlib), stb (public domain), nlohmann/json (MIT) і посилання наведені в native/THIRD-PARTY.txt.
+
+## Asgard · G50
+Повторне використання обкладинки, зали, лугу, логотипа та ShoreText новели. Перелік залежностей та ресурсів у Asgard/LICENSES.md.

@@ -1,0 +1,39 @@
+"""Generate a debug Gradle shell from the SDL source fetched by desktop CMake."""
+import argparse
+import json
+from pathlib import Path
+import shutil
+from xml.etree import ElementTree as ET
+
+root = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser()
+parser.add_argument("demo", choices=["demo_vn","demo_arcade"])
+parser.add_argument("--sdl", type=Path, default=root/"build/_deps/sdl3-src")
+args = parser.parse_args()
+out = root / ("build-android-" + args.demo)
+app = out / "app"
+main = app / "src/main"
+shutil.copytree(args.sdl/"android-project", out, dirs_exist_ok=True)
+gradle = app/"build.gradle"
+gradle.write_text(gradle.read_text().replace("defaultConfig {", 'defaultConfig {\n        applicationId "studio.gcdev.asgard.' + args.demo + '"').replace('minSdkVersion 21','minSdkVersion 26').replace('android-21','android-26'))
+ns = "{http://schemas.android.com/apk/res/android}"
+ET.register_namespace("android", ns[1:-1])
+m = main/"AndroidManifest.xml"
+tree = ET.parse(m)
+manifest = tree.getroot()
+for perm in list(manifest):
+    if perm.tag == "uses-permission" or perm.get(ns+"name")=="android.hardware.camera":
+        manifest.remove(perm)
+activity = manifest.find("application/activity")
+activity.set(ns+"name","org.libsdl.app.SDLActivity")
+activity.set(ns+"screenOrientation","sensorLandscape")
+tree.write(m,encoding="utf-8",xml_declaration=True)
+(app/"jni/CMakeLists.txt").write_text("""cmake_minimum_required(VERSION 3.24)
+project(AsgardAndroid LANGUAGES C CXX)
+add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../../.." Asgard)
+""")
+project = root/"examples"/args.demo
+assets = main/"assets"
+shutil.copytree(project,assets/"game",dirs_exist_ok=True)
+(assets/"index.json").write_text(json.dumps(sorted(p.relative_to(project).as_posix() for p in project.rglob("*") if p.is_file())))
+print(out)

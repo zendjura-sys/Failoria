@@ -1,0 +1,78 @@
+#include "app.hpp"
+#include <SDL3/SDL_main.h>
+using namespace asgard;
+int main(int argc, char **argv) {
+    try {
+#ifdef __ANDROID__
+        string location = string(SDL_GetAndroidInternalStoragePath()) + "/game";
+        fs::create_directories(location);
+        size_t length = 0;
+        std::unique_ptr<char, decltype(&SDL_free)> list((char *)SDL_LoadFile("index.json", &length),
+                                                        SDL_free);
+        check(bool(list), "Missing Android project index");
+        auto paths = Json::parse(list.get(), list.get() + length);
+        for (auto &item : paths) {
+            string key = item;
+            auto dest = fs::path(location) / key;
+            fs::create_directories(dest.parent_path());
+            std::unique_ptr<void, decltype(&SDL_free)> data(
+                SDL_LoadFile(("game/" + key).c_str(), &length), SDL_free);
+            check(data && SDL_SaveFile(dest.string().c_str(), data.get(), length),
+                  "Cannot stage " + key);
+        }
+        Application app(location);
+        return app.play();
+#else
+        CLIParser args(argc, argv);
+        Application app(args.path);
+        if (args.mode == "--project")
+            return app.play();
+        std::map<int, Input> input;
+        if (!args.replay.empty()) {
+            auto events = app.files.json(args.replay);
+            check(events.is_array(), "Expected replay array");
+            for (auto &event : events) {
+                fields(event, {"frame", "press", "choice", "left", "right", "x", "y"}, "replay");
+                int i = event.at("frame");
+                check(i >= 0 && i < args.frames && !input.count(i), "Invalid replay frame");
+                input[i] = {event.value("press", false),
+                            event.value("x", 0.f),
+                            event.value("y", 0.f),
+                            event.value("choice", 0),
+                            event.value("left", false),
+                            event.value("right", false),
+                            event.contains("x") && event.contains("y") &&
+                                event.value("press", false)};
+            }
+        }
+        for (int i = 0; i < args.frames; i++) {
+            app.input = input.count(i) ? input.at(i) : Input{};
+            app.step();
+        }
+        if (args.mode == "--capture") {
+            std::unique_ptr<SDL_Surface, decltype(&SDL_DestroySurface)> surface(
+                SDL_CreateSurface(1280, 720, SDL_PIXELFORMAT_RGBA32), SDL_DestroySurface);
+            check(bool(surface), "Cannot create capture");
+            std::unique_ptr<SDL_Renderer, decltype(&SDL_DestroyRenderer)> renderer(
+                SDL_CreateSoftwareRenderer(surface.get()), SDL_DestroyRenderer);
+            check(bool(renderer), SDL_GetError());
+            SDL3Renderer display(renderer.get(), app.files, app.config, app.world);
+            display.draw(app.world, "");
+            check(SDL_SaveBMP(surface.get(), "asgard.bmp"), "Cannot save capture");
+        }
+        std::cout << Json{{"project", app.name},
+                          {"frames", args.frames},
+                          {"score", app.world.score},
+                          {"node", app.story ? app.story->at : ""},
+                          {"background", app.world.background},
+                          {"ok", true}}
+                         .dump()
+                  << "\n";
+        return 0;
+#endif
+    } catch (const std::exception &e) {
+        std::cerr << Json{{"error", e.what()}}.dump(-1, ' ', false, Json::error_handler_t::replace)
+                  << "\n";
+        return 1;
+    }
+}

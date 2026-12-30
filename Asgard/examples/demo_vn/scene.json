@@ -1,0 +1,1 @@
+{"images":{"hall":"art/hall.jpg","sky":"art/sky.jpg","logo":"art/logo.png"},"backgrounds":{"hall":"hall","sky":"sky"},"background":"hall","entities":[{"id":"crest","x":345,"y":130,"sprite":{"asset":"logo","w":590,"h":198}}]}
