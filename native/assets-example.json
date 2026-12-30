@@ -1,0 +1,11 @@
+{
+  "format":1,"game":"arena","revision":1,"start":"chest","skills":{},
+  "scenes":{"boss":[{"asset":"crystal","from":[640,200,0.2,1,-90],"to":[640,257,1,1,0],"ms":550}]},
+  "nodes":{
+    "chest":{"text":["У скрині зілля. Взяти його?","В сундуке зелье. Взять его?","Take the potion from the chest?"],"choices":[{"text":["Взяти","Взять","Take"],"to":"take"},{"text":["Залишити","Оставить","Leave"],"to":"duel"}]},
+    "take":{"action":"loot","item":"potion","text":["Зілля додано до сумки.","Зелье добавлено в сумку.","Potion added to your bag."],"next":"duel"},
+    "duel":{"scene":"boss","action":"battle","hp":150,"text":["Тренувальний бій","Тренировочный бой","Training fight"],"defeat":"lost","next":"won"},
+    "lost":{"text":["Поразка","Поражение","Defeat"]},
+    "won":{"text":["Перемога!","Победа!","Victory!"]}
+  }
+}

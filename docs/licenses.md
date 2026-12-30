@@ -41,3 +41,6 @@
 | `novel/game/fonts/ShoreTitle.ttf` | Forum (@fontsource/forum), складено й перейменовано | Denis Masharov | SIL OFL 1.1 |
 | `novel/game/fonts/ShoreText*.ttf` | Geologica (@fontsource/geologica), складено й перейменовано | The Geologisk Project Authors | SIL OFL 1.1 |
 | рушій Ren'Py 8.6.2 | renpy.org | Tom Rothamel та інші | MIT, частини LGPL |
+
+## G50 · Failoria Lab
+Ті самі ресурси з novel/game: cover.jpg, bg hall.jpg, elia.webp, gui/title/failoria.png, ShoreText і ShoreTitle (OFL). Джерела й права лишаються як у новелі. Нових зовнішніх ілюстрацій і звуків немає. Кристал генерує код проєкту. SDL3 (zlib), stb (public domain), nlohmann/json (MIT) і посилання наведені в native/THIRD-PARTY.txt.

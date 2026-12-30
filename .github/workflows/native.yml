@@ -1,0 +1,62 @@
+name: Native Lab
+on:
+  workflow_dispatch:
+  push:
+    branches: [game, game-g50]
+    paths: ['native/**', '.github/workflows/native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, platform: Linux}
+          - {os: windows-latest, platform: Windows}
+          - {os: ubuntu-latest, platform: Android}
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: native
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y imagemagick libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxfixes-dev libxkbcommon-dev libgl-dev libcurl4-openssl-dev libssl-dev
+      - if: runner.os == 'Windows'
+        run: command -v magick || choco install imagemagick -y
+      - run: python tools/deps.py && python tools/prepare.py
+      - if: matrix.platform != 'Android'
+        run: |
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DTEST_PACKS=${{ matrix.platform == 'Linux' && 'ON' || 'OFF' }}
+          cmake --build build --config Release --parallel 3
+          ctest --test-dir build -C Release --output-on-failure
+          mkdir dist
+          cp -r assets dist/
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            cp build/Release/{failoria,story_check}.exe dist/
+          else
+            cp build/{failoria,story_check} dist/
+          fi
+          tar czf native-${{ matrix.platform }}.tar.gz -C dist .
+      - uses: actions/setup-java@v4
+        if: matrix.platform == 'Android'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - if: matrix.platform == 'Android'
+        run: |
+          python tools/android.py
+          cd build-android
+          bash gradlew -PBUILD_WITH_CMAKE assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Failoria-Lab-${{ matrix.platform }}
+          if-no-files-found: error
+          path: |
+            native/native-*.tar.gz
+            native/build-android/app/build/outputs/apk/debug/*.apk
