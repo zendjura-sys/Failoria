@@ -279,7 +279,7 @@ for label, commands in story.labels.items():
 for link in links:
     link[1]=labels['lantern_'+link[1]]
 
-config={'name':'Failoria','version':1,'canvas':'failoria','menuFont':'fonts/NotoSerif-Bold.ttf','font':'fonts/ShoreText.ttf','titleFont':'fonts/ShoreTitle.ttf',
+config={'name':'Failoria','version':1,'canvas':'failoria','menuFont':'fonts/ElMessiri-Bold.ttf','font':'fonts/ShoreText.ttf','titleFont':'fonts/ShoreTitle.ttf',
         'scene':'scene.json','script':'game.lua','sounds':{s:'audio/'+s+'.ogg' for s in sorted(sounds)}}
 (out/'asgard.json').write_text(json.dumps(config,indent=2))
 (out/'scene.json').write_text('{"entities":[]}')

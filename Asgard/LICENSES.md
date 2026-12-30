@@ -20,5 +20,6 @@
 - Ресурси Failoria, зокрема ShoreTitle, ShoreText, графіка та аудіо,
   описані у ../docs/licenses.md. Ліцензії шрифтів копіюються з novel/game/fonts.
 
-Noto Serif Bold (Google), SIL OFL 1.1, файл failoria/fonts/NotoSerif-Bold.ttf
-з пакета fonts-noto-core без змін, ліцензія у failoria/fonts/Noto-LICENSE.txt.
+El Messiri Bold, The El Messiri Project Authors, SIL OFL 1.1,
+failoria/fonts/ElMessiri-Bold.ttf і failoria/fonts/El-OFL.txt.
+Джерело https://github.com/google/fonts/tree/main/ofl/elmessiri

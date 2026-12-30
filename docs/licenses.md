@@ -53,10 +53,15 @@
 
 ### Меню Asgard
 
-Asgard/failoria/title/*.svg та *.png — власні векторні значки та орнамент
-за макетом власника гри, PNG є їх растровими копіями. Asgard/docs/screens/title.jpg
-є кадром гри. Порт використовує оригінальні матеріали novel/game і мод
-novel/mods/lantern.zip на умовах вихідного проєкту.
+У Asgard/failoria/title шість піктограм continue, new, load, mods, settings,
+quit створено для Failoria за наданим власником макетом за допомогою OpenAI
+ImageGen. Використання за умовами OpenAI і правами власника на вихідний матеріал.
+Орнамент filigree, відблиск glint та панель account — власна графіка проєкту
+(SVG і растрові PNG). failoria.png — зменшена копія логотипа novel/game/gui/title.
+Права на логотип і ресурси гри без змін. Asgard/docs/screens/title.jpg є кадром гри.
+Порт також використовує матеріали novel/mods/lantern.zip на умовах першоджерела.
 
-Шрифт меню Noto Serif Bold у Asgard/failoria/fonts, Google, SIL OFL 1.1.
-Оригінал з fonts-noto-core, авторство та ліцензія у Noto-LICENSE.txt.
+Шрифт меню El Messiri Bold — The El Messiri Project Authors, SIL OFL 1.1,
+https://github.com/google/fonts/tree/main/ofl/elmessiri. Статичне накреслення
+отримане через fontTools varLib.instancer з параметром wght=700.
+Текст ліцензії в Asgard/failoria/fonts/El-OFL.txt.

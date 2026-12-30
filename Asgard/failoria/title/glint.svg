@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 32 32">
+ <radialGradient id="light">
+  <stop stop-color="#fffef2"/>
+  <stop offset=".28" stop-color="#ffdd85" stop-opacity=".65"/>
+  <stop offset="1" stop-color="#ffbf64" stop-opacity="0"/>
+ </radialGradient>
+ <circle cx="16" cy="16" r="16" fill="url(#light)"/>
+ <path fill="#fff4ca" d="M16 0Q17 15 20 15L30 16Q18 17 17 19L16 32Q15 18 13 17L2 16Q14 15 15 13Z"/>
+</svg>

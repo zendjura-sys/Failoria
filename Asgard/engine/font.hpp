@@ -46,9 +46,9 @@ struct Font {
                 pixels[4 * i + 3] = bmp[i];
                 if (gradient) {
                     float t = float(i / w) / h;
-                    pixels[4 * i] = Uint8(255 - 25 * t);
-                    pixels[4 * i + 1] = Uint8(239 - 67 * t);
-                    pixels[4 * i + 2] = Uint8(193 - 91 * t);
+                    pixels[4 * i] = Uint8(255 - 20 * t);
+                    pixels[4 * i + 1] = Uint8(240 - 48 * t);
+                    pixels[4 * i + 2] = Uint8(196 - 70 * t);
                 }
             }
             stbtt_FreeBitmap(bmp, nullptr);

@@ -86,23 +86,28 @@ local function lobby()
   {'settings',tr('НАЛАШТУВАННЯ','НАСТРОЙКИ','SETTINGS')},
   {'quit',tr('ВИХІД','ВЫХОД','QUIT')}
  }
+ local widths={{281,189,296,118,333,120},{280,236,241,145,247,148},{227,239,260,128,217,104}}
+ -- Align the optical centre of each painted icon to the row.
+ local icons={{76,-2,-1},{75,0,0},{76,3,-1},{70,-2,3},{72,3,3},{70,2,3}}
  for i,row in ipairs(rows) do
   local y=306+(i-1)*68.5
   local enabled=i~=1 or resume
   local active=enabled and focus==i
   local x=active and 106 or 100
   if enabled then hot(row[1],55,y-34,443,68) end
-  local alpha=active and 255 or enabled and 173 or 107
-  for _,dy in ipairs({-24,24}) do img('gui/title/filigree.png',x+4,y+dy-7,329,15,alpha) end
+  img('gui/title/filigree.png',x,y-32,370,64,active and 245 or 172)
   local icon='gui/title/'..row[1]..'.png'
-  draw('image',icon,x-33,y-30,68,68,0x130b29ab)
-  img(icon,x-34,y-34,68,68,enabled and 255 or 155)
-  local widths={{281,189,296,118,333,120},{280,236,241,145,247,148},{227,239,260,128,217,104}}
+  local d=icons[i][1]
+  local cx=x+icons[i][2]
+  local cy=y+icons[i][3]
+  draw('image',icon,cx-d/2+1,cy-d/2+3,d,d,0x1208259a)
+  img(icon,cx-d/2,cy-d/2,d,d,enabled and 255 or 207)
+  if i==3 then img('gui/title/glint.png',cx-16,cy-32,24,24,255) end
   local function label(dx,dy,c)
-   draw('inscription',row[2],x+43+dx,y-15+dy,widths[options.lang][i],29,c,55)
+   draw('inscription',row[2],x+43+dx,y-15+dy,widths[options.lang][i],29,c,62)
   end
-  label(3,5,0x11092299);label(2,3,0x23122dee);label(-1,1,0x482525ff)
-  label(0,2,0x936346ff)
+  label(2,5,0x1109223a);label(1,4,0x140c2555);label(0,3,0x24112a77)
+  label(0,1,0x936346cc)
   local ink=active and 0xffffffff or enabled and 0xfffbf6ff or 0xede2dfca
   label(1,0,ink);label(0,0,ink)
  end
