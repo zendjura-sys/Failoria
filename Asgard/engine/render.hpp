@@ -1,6 +1,7 @@
 #pragma once
 #include "world.hpp"
 #include "font.hpp"
+#include "canvas.hpp"
 namespace asgard {
 inline SDL_FRect choiceBox(size_t i, size_t total) {
     return {184, 440.f - 72.f * float(total - 1 - i), 912, 60};
@@ -13,9 +14,10 @@ struct IRenderer {
 struct SDL3Renderer final : IRenderer {
     SDL_Renderer *r;
     Font font;
+    Canvas canvas;
     std::map<string, Texture> textures;
     SDL3Renderer(SDL_Renderer *renderer, const Files &f, const Json &config, World &w)
-        : r(renderer), font(r, f.read(config.at("font"), 8 << 20)) {
+        : r(renderer), font(r, f.read(config.at("font"), 8 << 20)), canvas(r, f, config) {
         for (auto &[id, i] : w.images)
             textures.emplace(id, makeTexture(r, i.w, i.h, i.pixels.get()));
         SDL_SetRenderLogicalPresentation(r, 1280, 720, SDL_LOGICAL_PRESENTATION_LETTERBOX);
@@ -74,6 +76,7 @@ struct SDL3Renderer final : IRenderer {
             font.print("Зберегти", {850, 16, 205, 56}, 26, gold);
             font.print("Завантажити", {1055, 16, 205, 56}, 26, white);
         }
+        canvas.draw(font, w.layers);
         if (!error.empty()) {
             panel({0, 0, 1280, 110}, "5b1831");
             font.print(error, {20, 4, 1240, 100}, 26, white, false);

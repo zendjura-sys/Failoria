@@ -79,3 +79,22 @@ stdout — JSON зі станом, помилки в stderr, код виходу
   фон і кінцеві пози спрайтів. Не зберігаються замикання Lua, стан фізики та
   створені під час гри сутності. Для replay поле slot може бути save або load,
   воно працює лише в пам’яті одного тесту.
+
+## Полотно Lua
+
+У asgard.json поле canvas задає ідентифікатор локального сховища,
+titleFont задає другий TTF. У кожному update(dt) створи до 512 шарів
+для 1280×720 через Asgard.draw{тип,дані,x,y,w,h,rgba,розмір}.
+Колір 0xRRGGBBAA, розмір 8–96. image приймає відносний шлях PNG/JPG/WebP,
+actor прив’язаний серединою нижнього краю зі збереженням пропорцій.
+frame і plate масштабують дев’ять частин. box та line малюють прямокутники.
+text, textLeft, dialogueLeft, title, titleLeft виводять рядки.
+
+Asgard.event() повертає touch, press, choice, x, y, text, key.
+Asgard.mode(status, typing) керує станом і введенням тексту.
+Asgard.tracks(music, ambience) приймає імена без audio/ і .ogg або порожні рядки.
+Asgard.store(slot, data) та Asgard.restore(slot) зберігають дерево даних
+у слотах 0–9, у CLI поза --project тільки в пам’яті. У Failoria слот 0
+відповідає за продовження, 1–6 за ручні записи, 9 за параметри.
+Після зміни порядку сюжетних команд перевір сумісність формату.
+Зразок і тести в failoria/. Не редагуй згенерований build-failoria/game.lua.

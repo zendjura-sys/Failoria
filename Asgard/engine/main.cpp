@@ -24,18 +24,19 @@ int main(int argc, char **argv) {
         return app.play();
 #else
         CLIParser args(argc, argv);
-        Application app(args.path);
+        Application app(args.path, args.mode != "--project");
         if (args.mode == "--project")
             return app.play();
-        app.slot.testing = true;
         std::map<int, Input> input;
         std::map<int, string> actions;
         if (!args.replay.empty()) {
             auto events = app.files.json(args.replay);
             check(events.is_array(), "Expected replay array");
             for (auto &event : events) {
-                fields(event, {"frame", "press", "choice", "left", "right", "slot", "x", "y"},
-                       "replay");
+                fields(
+                    event,
+                    {"frame", "press", "choice", "left", "right", "slot", "text", "key", "x", "y"},
+                    "replay");
                 int i = event.at("frame");
                 check(i >= 0 && i < args.frames && !input.count(i), "Invalid replay frame");
                 if (event.contains("slot")) {
@@ -52,6 +53,8 @@ int main(int argc, char **argv) {
                             event.value("right", false),
                             event.contains("x") && event.contains("y") &&
                                 event.value("press", false)};
+                input[i].text = event.value("text", "");
+                input[i].key = event.value("key", "");
             }
         }
         for (int i = 0; i < args.frames; i++) {
@@ -77,6 +80,7 @@ int main(int argc, char **argv) {
         }
         std::cout << Json{{"project", app.name},
                           {"frames", args.frames},
+                          {"status", app.world.status},
                           {"score", app.world.score},
                           {"node", app.story ? app.story->at : ""},
                           {"background", app.world.background},

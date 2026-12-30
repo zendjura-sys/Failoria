@@ -39,7 +39,18 @@ inline string color(string c) {
           "Invalid RGB " + c);
     return c;
 }
+struct Layer {
+    string type, data;
+    SDL_FRect box;
+    SDL_Color color;
+    int size;
+};
 struct World {
+    std::vector<Layer> layers;
+    string music, ambience;
+    string app, status;
+    bool typing = false, testing = false;
+    std::map<int, string> slots;
     Physics physics;
     Audio audio;
     entt::registry registry;
@@ -93,6 +104,12 @@ struct World {
     World(const Files &files, const Json &config) {
         auto path = config.at("scene").get<string>();
         auto doc = files.json(path);
+        app = config.value("canvas", "");
+        if (config.contains("canvas"))
+            check(!app.empty() && app.size() < 48 &&
+                      app.find_first_not_of("abcdefghijklmnopqrstuvwxyz0123456789_-") ==
+                          string::npos,
+                  "Invalid canvas id");
         audio.load(files, config);
         auto modules = config.value("modules", Json::array());
         check(modules.is_array() && modules.size() <= 32, "Invalid modules");
@@ -171,5 +188,6 @@ struct Input {
     float x = 0, y = 0;
     int choice = 0;
     bool left = false, right = false, touch = false;
+    string text{}, key{};
 };
 } // namespace asgard

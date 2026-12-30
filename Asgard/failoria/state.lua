@@ -1,0 +1,132 @@
+local A=Asgard
+local S,history,logbook,overlay,page,ticks,timeout,mode={}, {}, {},nil,1,0,0,nil
+local options=A.restore(9) or {lang=1,sound=true,motion=true,speed=1}
+local auto,skip,seen=false,false,{}
+local message,expiry='',0
+local function tr(uk,ru,en) return ({uk,ru,en})[options.lang] end
+local function lang(t)
+ if not t then return '' end
+ if not t:find('¦',1,true) then return t end
+ local a,b,c=t:match('^(.-)¦(.-)¦(.*)$')
+ return a and tr(a,b,c) or t
+end
+local function format(n)
+ local s=tostring(math.floor(n))
+ return s:reverse():gsub('(%d%d%d)','%1 '):reverse():gsub('^ ','')
+end
+local function text(t)
+ local vars={oil=S.oil,hero=S.hero,chance=S.chance,['level()']=1+S.xp//60,['len(awakened)']=#S.awakened,
+ ['thousands(coins)']=format(S.coins),['party!t']=lang(S.party),['panta_name!t']=lang(S.panta_name)}
+ return (lang(t):gsub('%[(.-)%]',vars):gsub('{.-}',''))
+end
+local function alert(t) message=t;expiry=ticks+120 end
+local function sound(key) if options.sound then A.sound(key) end end
+local function clone(x)
+ if type(x)~='table' then return x end
+ local y={} for k,v in pairs(x) do y[k]=clone(v) end return y
+end
+local function index(t,v)
+ for i,x in ipairs(t) do if v==x then return i end end
+end
+local function own(key) return index(S.skills,key) or index(S.awakened,key) end
+local function near(key,n) return (S.trust[key] or 0)>=(n or 46) end
+local function beloved(n)
+ for _,who in ipairs(D.LOVES) do if near(who,n or 71) then return true end end
+ return false
+end
+local function bond(who,n)
+ if own('magnet') and index(D.LOVES,who) then n=n*3 end
+ S.trust[who]=math.min(100,(S.trust[who] or 0)+n)
+ alert(lang(D.FRIENDS[who])..'   +'..n)
+end
+local function give(key,n) S.bag[key]=math.max(0,(S.bag[key] or 0)+n) end
+local function drink()
+ if (S.bag.potion or 0)>0 then give('potion',-1);S.health=math.min(100,S.health+(own('chef') and 60 or 40));sound('splash') end
+end
+local function test(c)
+ if type(c)=='table' then
+  local value=S[c[1]]
+  if c[2]=='<' then return value<c[3] end
+  if c[2]=='>=' then return value>=c[3] end
+  error('Invalid operator '..c[2])
+ end
+ if not c or c=='' then return true end
+ if c=='not _return and tries < 2' then return not S._return and S.tries<2 end
+ if c:sub(1,4)=='not ' then return not test(c:sub(5)) end
+ if c:find(' or ') then return test(c:match('^(.-) or ')) or test(c:match(' or (.*)$')) end
+ local k=c:match('"([^"]+)"')
+ if c:find('^owns') then return own(k) end
+ if c:find('^near') then return near(k,tonumber(c:match('%d+'))) end
+ if c:find('^loadout') then
+   local ranks={}
+   for _,key in ipairs(S.skills) do ranks[D.SKILLS[key][1]]=true end
+   return (ranks.ex and ranks.sss and 'both' or ranks.ex and 'ex' or 'sss')==k
+ end
+ if c:find('^goblin_way in') then return S.goblin_way=='talk' or S.goblin_way=='bucket' end
+ if k then return S[c:match('^%w[%w_]*')]==k end
+ if c=='beloved()' then return beloved() end
+ if c=='bonds()' then return next(S.trust)~=nil end
+ if c=='awakened' then return #S.awakened>0 end
+ return S[c] and S[c]~=''
+end
+local function deal()
+ local hand={}
+ repeat
+  hand={}
+  local available=clone(skillOrder)
+  table.remove(available,index(available,'oath'))
+  for i=1,12 do hand[i]=table.remove(available,math.random(#available)) end
+  table.sort(hand,function(a,b)return index(skillOrder,a)<index(skillOrder,b) end)
+ until D.SKILLS[hand[1]][1]~=D.SKILLS[hand[12]][1]
+ S.offer=hand
+end
+local function set(line)
+ local key,v=line:match('^(%w[%w_]*) = (.*)$')
+ local add,n=line:match('^(%w+) %+%= (%d+)')
+ local fn,item,count=line:match('^(%w+)%("([^"]+)"[,]?%s*(%d*)')
+ if add then S[add]=(S[add] or 0)+tonumber(n)
+ elseif fn=='bond' then bond(item,tonumber(count) or 5)
+ elseif fn=='take' then give(item,tonumber(count) or 1)
+ elseif fn=='drop' then give(item,-1)
+ elseif fn=='wear' then S.worn[item]=true
+ elseif line:find('^pay') then S.coins=math.max(0,S.coins-tonumber(line:match('%d+')))
+ elseif key=='chance' then S.chance=10+(own('dragon') and 10 or 0)+(own('language') and 5 or 0)+(own('charm') and 5 or 0)+(S.dragon_spark and 10 or 0)+(v:find('15') and 15 or 0)
+ elseif key=='tamed' then S.tamed=math.random(100)<=S.chance
+ elseif key=='offer' then deal()
+ elseif key=='skills' then S.skills={}
+ elseif v=='True' or v=='False' then S[key]=v=='True'
+ elseif v=='_return' then S[key]=S._return
+ elseif v=='MAX_HEALTH' then S.health=100
+ elseif key then S[key]=tonumber(v) or v:match('"(.-)"')
+ elseif line=='renpy.block_rollback()' then history={}
+ else error(line) end
+end
+local function show(op)
+ local k=op[4]
+ if k=='sparks' then S.sparks=true;return end
+ local actor=S.actors[k] or {x=.5,y=1,h=1}
+ local place=op[6]
+ if not S.actors[k] then table.insert(S.order,index(S.order,op[5]) or #S.order+1,k) end
+ actor.key=op[2]
+ if op[3]~='' then actor.mood=op[3] end
+ if place=='left' or place=='right' or place=='center' then actor.x=({left=.24,right=.76,center=.5})[place]
+ elseif place=='beast' then actor.x=op[7][1];actor.y=.715;actor.h=op[7][2]
+ elseif place=='floating' then actor.x=op[7][1];actor.h=.45;actor.y=op[7][2]+.22
+ elseif place=='short' then actor.h=.68
+ elseif place=='overhead' then actor.h=.35;actor.y=.38 end
+ S.actors[k]=actor
+end
+local function finish(i)
+ local q=D.QUESTS[i+1]
+ local xp=q[4]*(q[6] and own('double') and 2 or 1)
+ local coins=q[5]
+ if own('charm') and coins<1000000 then coins=coins*13//10 end
+ S.xp=S.xp+xp;S.coins=S.coins+coins;S.reward={xp,coins}
+ for _,drop in ipairs(q[3]) do if (S.bag[drop[1]] or 0)==0 then give(drop[1],1) end end
+ S.quest=nil;sound('name_glow');history={}
+end
+local function start()
+ S={version=1,pc=labels.start,hero='',stack={},actors={},order={},bg='black',health=100,xp=0,coins=0,bag={},worn={},trust={},skills={},awakened={},quick_menu=true,party='Блукаюча бригада¦Блуждающая бригада¦The Wandering Brigade',panta_name='Панта¦Панта¦Panta'}
+ history={};logbook={};overlay=nil;mode=nil;auto=false;skip=false
+end
+start();S.screen='title'

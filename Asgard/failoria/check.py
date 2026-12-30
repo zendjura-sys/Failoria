@@ -1,0 +1,60 @@
+"""Run against a temporary copy. The shipping project never contains the test driver."""
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+here = Path(__file__).resolve().parent
+src = here.parent / "build-failoria"
+binary = Path(sys.argv[1]).resolve()
+with tempfile.TemporaryDirectory(dir=src.parent / 'build') as temp:
+    project = Path(temp)/"game"
+    shutil.copytree(src, project)
+    def run(frames, *args):
+        output = subprocess.run([binary, "--headless", project, "--frames", str(frames), *args],
+                                capture_output=True, text=True, encoding="utf8")
+        if output.returncode:
+            raise RuntimeError(output.stderr[-500:])
+        return json.loads(output.stdout)["status"]
+
+    def replay(events, status):
+        inputs = [dict(frame=i, x=x, y=y, press=True) if x else dict(frame=i,key="back") for i,(x,y) in enumerate(events,1)]
+        (project/"check.json").write_text(json.dumps(inputs))
+        actual = run(len(events)+1, "--replay", "check.json")
+        assert actual==status, (events,actual,status)
+
+    replay([(201,443)], "load:0")
+    replay([(201,512),(641,561)], "chapter:2359")
+    replay([(201,306)], "title:0")
+    replay([(201,376),(0,0),(627,569),(201,306)], "say:2")
+    replay([(201,580),(650,501)], "updates:0")
+    game = (src/"game.lua").read_text(encoding="utf8")
+    for collect in ('true','false'):
+        mod_test = """
+local tick=update
+local frames=0
+function update(dt)
+ frames=frames+1
+ if frames==1 then action('lantern')
+ elseif S.screen=='title' then A.mode('done',false);return
+ elseif S.screen=='menu' then action(collect and 'choice1' or 'choice2')
+ elseif S.screen=='name' then S.edit='Марко';action('next')
+ else action('next') end
+ if S.screen=='say' and S.oil and S.pc>labels.lantern_light then
+  assert((S.bg=='pier_bright')==collect)
+ end
+ tick(dt)
+end
+"""
+        (project/'game.lua').write_text(game+'\nlocal collect='+collect+'\n'+mod_test, encoding='utf8')
+        assert run(80)=='done'
+    driver = (here/"test.lua").read_text(encoding="utf8")
+    for route in range(1,7):
+        lang = route%3+1
+        config = f"\nlocal seed,route,language={20+route},{route},{lang}\n"
+        (project/"game.lua").write_text(game+config+driver,encoding="utf8")
+        status = run(2600)
+        print(route,lang,status,flush=True)
+        assert status=="complete"

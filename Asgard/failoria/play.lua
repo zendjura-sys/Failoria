@@ -1,0 +1,130 @@
+local function proceed()
+ if S.screen=='say' or S.screen=='menu' then
+  if S.screen=='say' then seen[S.last]=true end
+  history[#history+1]=clone(S)
+  if #history>64 then table.remove(history,1) end
+ end
+ step()
+end
+local function save(n)
+ local ok=A.store(n,S)
+ if ok and (n==0 or A.store(0,S)) then resume=true end
+ alert(ok and tr('Збережено','Сохранено','Saved') or tr('Помилка запису','Ошибка записи','Write error'))
+end
+local function restore(n)
+ local p=A.restore(n)
+ if validSave(p) then
+  S=p;history={};logbook={};S.start=ticks;timeout=ticks+160;overlay=nil;skip=false;auto=false
+ else alert(tr('Немає збереження','Нет сохранения','No saved game')) end
+end
+local function action(id)
+ local k=S.screen
+ local n=tonumber(id:match('%d+$'))
+ if id=='continue' then restore(0)
+ elseif id=='lantern' then start();S.pc=labels.lantern_start;step()
+ elseif id=='new' then start();step()
+ elseif id=='quit' then S.screen='quit'
+ elseif id=='home' then if S.current then save(0) end;start();S.screen='title'
+ elseif id=='close' then
+  if overlay=='about' or overlay=='updates' or overlay=='help' then overlay='settings' else overlay=nil end
+ elseif id=='prev' then page=page-1
+ elseif id=='more' then page=page+1
+ elseif id=='settings' or id=='history' or id=='load' or id=='save' or id=='updates' or id=='help' or id=='about' or id=='mods' or id=='bag' then
+  overlay=id;auto=false;skip=false;page=1
+  if id=='load' or id=='save' then
+   for i=1,6 do
+    local p=A.restore(i)
+    slotLabels[i]=validSave(p) and (p.hero..'  ·  '..(p.xp//60+1)..' LV') or '—'
+   end
+  end
+ elseif id=='speed' or id=='motion' or id=='sound' or id:find('^lang') then
+  if id=='speed' then options.speed=options.speed==2 and .5 or options.speed*2
+  elseif n then options.lang=n
+  else options[id]=not options[id] end
+  A.store(9,options)
+ elseif id:find('^slot') then
+  if overlay=='save' then save(n);overlay=nil else restore(n) end
+ elseif id=='qs' then save(1)
+ elseif id=='ql' then restore(1)
+ elseif id=='back' then
+  if #history>0 then S=table.remove(history);S.start=ticks;auto=false;skip=false;if #logbook>0 then table.remove(logbook) end end
+ elseif id=='auto' then auto=not auto;skip=false;timeout=ticks+100
+ elseif id=='skip' then skip=not skip;auto=false
+ elseif id=='leave' then if overlay then overlay=nil else proceed() end
+ elseif id:find('^item:') then
+  local key=id:sub(6)
+  if S.item==key then
+    if key=='potion' and S.health<100 then drink()
+    elseif key=='sword' or key=='amulet' then S.worn[key]=true;sound('chisel') end
+  end
+  S.item=key
+ elseif overlay then return
+ elseif k=='battle' then
+  if id:find('^aim') then if S.fight.pack[n][2]>0 then S.fight.target=n end
+  elseif id~='wait' and move(id) then proceed() end
+ elseif k=='menu' and n and S.options[n] then
+  local nextPC=S.options[n][2]
+  history[#history+1]=clone(S);S.pc=nextPC;step()
+ elseif k=='name' and id=='next' then
+  local key=P[S.current][2]
+  if S.edit~='' then S[key]=S.edit end
+  proceed()
+ elseif k=='skill_select' then
+  if id=='confirm' and #S.skills==6 then proceed()
+  elseif id:find('^pick') then
+   local key=S.offer[n];S.highlight=key
+   local i=index(S.skills,key)
+   if i then table.remove(S.skills,i) elseif #S.skills<6 then table.insert(S.skills,key) end
+  end
+ elseif k=='search' and id:find('^find:') then
+  local key=id:sub(6);table.insert(S.found,key);give(key,1);sound('chime');if #S.found==3 then proceed() end
+ elseif k=='chase_goblin' then
+  if D.TRACKS[S.track][2]==(id=='left' and 0 or 1) then S.track=S.track+1;sound('chime') else sound('wood') end
+  if S.track>3 then proceed() end
+ elseif k=='grab' then S._return=math.abs(S.marker-.5)<=S.width;proceed()
+ elseif id=='next' then proceed() end
+end
+function update(dt)
+ ticks=ticks+1
+ local touch,press,choice,x,y,entry,key=A.event()
+ if S.screen=='quit' then A.mode('quit',false);return end
+ local k=S.screen
+ local id
+ if k=='title' and not overlay then
+  if x~=mx or y~=my then
+   mx,my=x,y
+   focus=x>=55 and x<498 and math.floor((y-272)/68.5)+1 or nil
+   if focus and (focus<1 or focus>6 or (focus==1 and not resume)) then focus=nil end
+  end
+  if key=='up' or key=='down' then
+   local first=resume and 1 or 2
+   focus=first+((focus or first)-first+(key=='up' and -1 or 1))%(7-first)
+  elseif press and not touch then id=({'continue','new','load','mods','settings','quit'})[focus or (resume and 1 or 2)] end
+ end
+ if key=='back' then
+  if overlay then action('close') else action('settings') end
+ elseif k=='name' and not overlay then
+  if key=='delete' then S.edit=S.edit:sub(1,(utf8.offset(S.edit,-1) or 1)-1) end
+  for _,v in utf8.codes(entry) do
+   if utf8.len(S.edit)<16 and (v>=65 and v<=90 or v>=97 and v<=122 or v>=1024 and v<=1327 or v==32 or v==39 or v==45 or v==8217) then S.edit=S.edit..utf8.char(v) end
+  end
+ end
+ if touch then
+  for _,b in ipairs(controls) do
+   if x>=b[2] and x<b[2]+b[4] and y>=b[3] and y<b[3]+b[5] then id=b[1];break end
+  end
+ end
+ if not overlay and not id and key~='back' then
+  if choice>0 and k=='menu' and S.options[choice] then id='choice'..choice
+  elseif press then
+   if k=='say' or k=='chapter' or k=='pause' or k=='chapter_card' or k=='inspect' or k=='conflict' or k=='quest_close' or k=='alien_note' or k=='awaken' or (k=='name' and not touch) then id='next'
+   elseif not touch then id=({title='new',battle='strike',skill_select='confirm',sys_menu='leave',grab='catch'})[k] end
+  elseif k=='say' and (auto and ticks>=timeout or skip and seen[S.last] and ticks%4==0) then id='next'
+  elseif k=='chapter' and ticks-S.start>240 or k=='pause' and ticks-S.start>60*P[S.current][2] then id='next' end
+ end
+ if id then action(id) end
+ if S.screen=='chapter' and k~='chapter' and A.store(0,S) then resume=true end
+ if S.screen~='quit' then render() end
+ A.mode((overlay or S.screen)..':'..(S.current or 0),S.screen=='name' and not overlay)
+ A.tracks(options.sound and (S.screen=='title' and 'menu_theme' or S.music or '') or '',options.sound and (S.ambience or '') or '')
+end

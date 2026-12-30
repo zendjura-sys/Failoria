@@ -54,7 +54,7 @@ struct Font {
             total += glyph(SDL_StepUTF8(&p, nullptr), size).advance;
         return total;
     }
-    void print(const string &str, SDL_FRect box, int size, SDL_Color color, bool center = true) {
+    void print(const string &str, SDL_FRect box, int size, SDL_Color color, bool center = true, bool top = false) {
         std::vector<string> lines(1);
         int x = 0;
         for (size_t i = 0; i < str.size();) {
@@ -78,10 +78,10 @@ struct Font {
         if (size > 15 && (size * 1.14f * lines.size() > box.h ||
                           std::any_of(lines.begin(), lines.end(),
                                       [&](auto &l) { return width(l, size) > box.w; }))) {
-            print(str, box, size - 2, color, center);
+            print(str, box, size - 2, color, center, top);
             return;
         }
-        float y = box.y + size * .79f + (box.h - size * 1.14f * lines.size()) * .5f;
+        float y = box.y + size * .79f + (top ? 4.f : (box.h - size * 1.14f * lines.size()) * .5f);
         for (auto &line : lines) {
             float left = box.x + (center ? (box.w - width(line, size)) * .5f : 0.f);
             auto p = line.c_str();

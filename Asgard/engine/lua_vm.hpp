@@ -3,6 +3,7 @@
 #include <sol/sol.hpp>
 #include "world.hpp"
 #include <cmath>
+#include "lua_canvas.hpp"
 namespace asgard {
 class LuaVM {
     World &w;
@@ -13,7 +14,9 @@ class LuaVM {
     static void timeout(lua_State *L, lua_Debug *) {
         luaL_error(L, "Lua instruction budget exceeded");
     }
-    void budget() { lua_sethook(lua.lua_state(), timeout, LUA_MASKCOUNT, 100000); }
+    void budget() {
+        lua_sethook(lua.lua_state(), timeout, LUA_MASKCOUNT, w.app.empty() ? 100000 : 500000);
+    }
     void writable() { check(ready, "Use a callback to change the world"); }
     static void verify(sol::protected_function_result &r, const string &file) {
         if (!r.valid()) {
@@ -85,7 +88,9 @@ class LuaVM {
             w.score = score;
         });
         api.set_function("log", [](string line) { std::cerr << line << '\n'; });
-        auto code = files.read(path, 262144);
+        if (!w.app.empty())
+            addCanvas(lua, api, w, input, w.app);
+        auto code = files.read(path, w.app.empty() ? 262144 : 4194304);
         budget();
         auto r = lua.safe_script(code, sol::script_pass_on_error, path, sol::load_mode::text);
         verify(r, path);

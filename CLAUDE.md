@@ -17,50 +17,36 @@ Asgard/AGENTS.md і Asgard/docs/AI_GUIDE.md. Сайт живе окремо у m
 - Експорт Unity SpriteRenderer та Unreal Actor Bounds у прямокутники 2D —
   Asgard/integrations. Це не запуск .unitypackage, DLL, .uplugin або Blueprint.
   Потрібні редактори та реальні проєкти для перевірки експорту.
-- Імпорт Failoria дає по 42 вузли для uk, ru, en до першого введення імені.
-  Вузол 123 тимчасово завершує уривок. П’ять глав повністю НЕ перенесені.
-  Імпортер native/tools/prepare.py залежить від номерів рядків першоджерела.
-  Не змінюй оригінал до фіксації стабільної карти переходів.
+- Цільова гра тепер у Asgard/failoria. compile.py збирає пролог і п’ять глав
+  з novel/story та приклад lantern.zip. Старий tools/prologue.py залишено
+  для регресійних тестів уривка. Не продовжуй гру з вузла 123.
+- Головне меню за новим макетом власника. Сторонні кнопки сюди не додавати.
+  Мова, довідка, журнал змін і відомості про гру доступні в налаштуваннях.
+  Еталон поточної збірки — Asgard/docs/screens/title.jpg.
 
-## Як повторити перевірку
+## Перевірка гілки game-g50
 
-У корені гілки, CMake 3.24+, C++20, Python 3.12, jsonschema, ImageMagick з WebP.
-Для першого запуску потрібен доступ до джерел залежностей. Системні залежності
-SDL3 див. у документації SDL. Використовуй окремий каталог збірки.
-
-    cmake -S Asgard -B Asgard/build-review
-    cmake --build Asgard/build-review --parallel 3
-    ctest --test-dir Asgard/build-review --output-on-failure
-    python3 native/tools/prepare.py
     cd Asgard
-    for lang in uk ru en; do
-      python3 tools/prologue.py --lang "$lang"
-      build-review/asgard --validate "build-prologue/$lang"
-      python3 tests/prologue.py build-review/asgard "build-prologue/$lang"
-    done
-    build-review/asgard --project build-prologue/uk
+    cmake -S . -B build
+    cmake --build build --parallel 3
+    ctest --test-dir build --output-on-failure
+    python3 failoria/compile.py
+    build/asgard --validate build-failoria
+    python3 failoria/check.py build/asgard
+    build/asgard --project build-failoria
 
-Перевірено на Linux: 5/5 CTest, чотири маршрути × три мови та програмні
-кадри. Перевірити окремо на Windows і Android, на GPU, зі звуком через
-пристрій, з мишею, клавіатурою і дотиком. Android stage.py готує тестовий
-Gradle-проєкт для однієї демогри. Наявний workflow native.yml збирає
-попередню ціль native, не Asgard. Підписи та секрети не потрібні для рев’ю.
+Linux, CTest 5/5. Шість маршрутів з різними рішеннями на трьох мовах,
+дві кінцівки ліхтаря, перехід через меню та відновлення у пам’яті.
+Програмні кадри через --capture. Перевірено підготовку Gradle, без APK.
+Зміни коду завершено для рев’ю. Секрети й підписи не змінювати.
 
-## Розподіл на п’ятницю
+## Що може перевірити Claude
 
-Це пропозиція, а не вже взяті завдання. Залиш у docs/backlog.md запис із
-виконавцем, гілкою та файлами перед змінами. Відгалужуйся від оновленої
-game-g50. Не роби force push.
-
-1. Claude — незалежно перевірити переходи на всіх мовах. Підготувати в
-   docs/port-map.md карту наступних сцен з 123, умов та дій, окремі тести
-   у Asgard/tests/port/. Звірити емоції Елії та черговість реплік з novel.
-   Не перезаписувати engine/ або tools/prologue.py паралельно з Codex.
-2. Codex — ввід імені, підстановка [hero], роздача та вибір навичок, подальша
-   міграція стану. Основна зона Asgard/engine, schemas, tools/prologue.py.
-3. Після звірки — спільний перегляд тестів, порівняння з native та novel,
-   окремий дозвіл власника на злиття. Перевірити збереження на різних версіях,
-   заборону виходу за межі проєкту, хибні модулі та відсутність аудіопристрою.
-
-Після кожної сесії допиши тут гілку, останню перевірку, невирішені питання,
-що редагуєш і що вже можна брати іншому агенту.
+1. Порівняти бої, ефекти навичок, нагороди, інвентар і розгалуження з
+   novel/game та novel/story. Автопроходження не доводить тотожності балансу.
+2. Звірити пози й фони. Для частини локацій у репозиторії є тільки заміни.
+   Для двох вечірніх виборів постановку задано за макетом у screens.lua.
+3. Окремо перевірити Windows, Android, GPU, аудіопристрій та слоти на диску.
+   До зміни порядку команд потрібна міграція номерів pc у збереженнях.
+   Збереження Ren’Py, хмара та встановлення ZIP під час гри ще не підтримані.
+4. Не робити force push або злиття без погодження. Оновити цей документ після рев’ю.

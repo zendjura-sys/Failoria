@@ -1,4 +1,5 @@
 #pragma once
+#include "stream.hpp"
 #include "render.hpp"
 #include "checkpoint.hpp"
 namespace asgard {
@@ -13,13 +14,14 @@ struct Application {
     bool paused = false;
     std::unique_ptr<LuaVM> script;
     std::unique_ptr<NarrativeSystem> story;
-    explicit Application(fs::path root)
+    explicit Application(fs::path root, bool testing = false)
         : files(root), config(files.json("asgard.json")), world(files, config), slot(config) {
+        world.testing = slot.testing = testing;
         world.canSave = !slot.id.empty();
         check(!world.canSave || B2_IS_NULL(world.physics.id), "Story saves cannot include physics");
         fields(config,
                {"version", "name", "scene", "font", "script", "story", "modules", "sounds",
-                "saveId", "revision"},
+                "canvas", "titleFont", "saveId", "revision"},
                "asgard.json");
         check(config.at("version") == 1, "asgard.json: version must be 1");
         name = config.at("name");
@@ -33,7 +35,8 @@ struct Application {
         reload();
     }
     void step() {
-        if (input.touch) {
+        world.layers.clear();
+        if (input.touch && world.app.empty()) {
             SDL_FPoint point{input.x, input.y};
             for (size_t i = 0; i < world.choices.size(); i++) {
                 auto rect = choiceBox(i, world.choices.size());
@@ -48,6 +51,9 @@ struct Application {
             story->tick(input, script.get());
         if (script && script->has("update"))
             script->call("update");
+        input.text.clear();
+        input.key.clear();
+        input.touch = false;
         input.pressed = false;
         input.choice = 0;
     }
@@ -93,6 +99,7 @@ struct Application {
             else
                 SDL_Log("Audio unavailable: %s", SDL_GetError());
         }
+        LoopStream music, ambience;
         Uint64 noticeUntil = 0;
         auto checkpoint = [&](bool save) {
             try {
@@ -114,8 +121,19 @@ struct Application {
             while (SDL_PollEvent(&ev)) {
                 if (ev.type == SDL_EVENT_QUIT)
                     return 0;
+                if (ev.type == SDL_EVENT_TEXT_INPUT && world.typing)
+                    input.text += ev.text.text;
                 if (ev.type == SDL_EVENT_KEY_DOWN && !ev.key.repeat) {
                     auto key = ev.key.key;
+                    if (!world.app.empty() &&
+                        (key == SDLK_ESCAPE || key == SDLK_AC_BACK || key == SDLK_BACKSPACE)) {
+                        input.key = key == SDLK_BACKSPACE ? "delete" : "back";
+                        continue;
+                    }
+                    if (!world.app.empty() && (key == SDLK_UP || key == SDLK_DOWN)) {
+                        input.key = key == SDLK_UP ? "up" : "down";
+                        continue;
+                    }
                     if (key == SDLK_ESCAPE || key == SDLK_AC_BACK)
                         return 0;
                     if (world.canSave && !paused && (key == SDLK_F6 || key == SDLK_F9)) {
@@ -132,7 +150,7 @@ struct Application {
                             SDL_Log("%s", error.c_str());
                         }
                     }
-                    if (key == SDLK_SPACE || key == SDLK_RETURN || key == SDLK_UP)
+                    if ((key == SDLK_SPACE && !world.typing) || key == SDLK_RETURN || key == SDLK_UP)
                         input.pressed = true;
                     if (key >= SDLK_1 && key <= SDLK_3)
                         input.choice = int(key - SDLK_1) + 1;
@@ -171,6 +189,18 @@ struct Application {
                         error = ex.what();
                         SDL_Log("%s", error.c_str());
                     }
+            }
+            if (world.status == "quit")
+                return 0;
+            if (world.typing != SDL_TextInputActive(window.get())) {
+                if (world.typing)
+                    SDL_StartTextInput(window.get());
+                else
+                    SDL_StopTextInput(window.get());
+            }
+            if (stream) {
+                music.sync(files, world.music, 0.45f);
+                ambience.sync(files, world.ambience, 0.24f);
             }
             world.audio.flush(stream.get());
             if (!paused && noticeUntil && SDL_GetTicks() > noticeUntil) {

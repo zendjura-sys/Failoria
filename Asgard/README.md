@@ -34,3 +34,20 @@ NDK з C++20 та CMake 3.24+ (вказати cmake.dir у local.properties за
 Релізні підписи не використовуються.
 
 Перед спільною роботою читай [CLAUDE.md](../CLAUDE.md).
+
+## Failoria · перша дія
+
+![Меню у збірці з локальним збереженням](docs/screens/title.jpg)
+
+Після збірки asgard у build, з каталогу Asgard виконай
+
+    python3 failoria/compile.py
+    build/asgard --validate build-failoria
+    python3 failoria/check.py build/asgard
+    build/asgard --project build-failoria
+
+Потрібні каталоги ../novel/game, ../novel/story і ../novel/mods.
+Для Android після компіляції даних виконай python3 android/stage.py failoria
+з параметром --sdl для нестандартного розміщення вихідного коду SDL.
+Застосунок використовує мишу, сенсорний ввід або стрілки й Enter у меню.
+Esc відкриває налаштування. Перший слот спільний зі швидким збереженням.

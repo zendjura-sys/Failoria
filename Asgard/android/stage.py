@@ -7,7 +7,7 @@ from xml.etree import ElementTree as ET
 
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
-parser.add_argument("demo", choices=["demo_vn","demo_arcade"])
+parser.add_argument("demo", choices=["demo_vn","demo_arcade","failoria"])
 parser.add_argument("--sdl", type=Path, default=root/"build/_deps/sdl3-src")
 args = parser.parse_args()
 out = root / ("build-android-" + args.demo)
@@ -32,7 +32,7 @@ tree.write(m,encoding="utf-8",xml_declaration=True)
 project(AsgardAndroid LANGUAGES C CXX)
 add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../../.." Asgard)
 """)
-project = root/"examples"/args.demo
+project = root/"build-failoria" if args.demo == "failoria" else root/"examples"/args.demo
 assets = main/"assets"
 shutil.copytree(project,assets/"game",dirs_exist_ok=True)
 (assets/"index.json").write_text(json.dumps(sorted(p.relative_to(project).as_posix() for p in project.rglob("*") if p.is_file())))

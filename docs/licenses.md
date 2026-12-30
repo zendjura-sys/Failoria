@@ -50,3 +50,10 @@
 
 ## Asgard · G50 · ефекти й імпорт
 Повторно використано novel/game/audio/chime.ogg та novel/game/images/elia.webp з новели. Джерела залежностей наведені в Asgard/LICENSES.md.
+
+### Меню Asgard
+
+Asgard/failoria/title/*.svg та *.png — власні векторні значки та орнамент
+за макетом власника гри, PNG є їх растровими копіями. Asgard/docs/screens/title.jpg
+є кадром гри. Порт використовує оригінальні матеріали novel/game і мод
+novel/mods/lantern.zip на умовах вихідного проєкту.

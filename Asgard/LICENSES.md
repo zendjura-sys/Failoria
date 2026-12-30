@@ -14,3 +14,8 @@
 - Box2D 3.1.1, MIT, https://github.com/erincatto/box2d
 - stb_vorbis, public domain, https://github.com/nothings/stb
 - Ефект chime.ogg та спрайт Елії з novel/game, відомості в docs/licenses.md.
+
+- libwebp 1.5.0, BSD-3-Clause, https://github.com/webmproject/libwebp/tree/v1.5.0
+  Для дистрибуції включити COPYING і PATENTS з вихідного коду.
+- Ресурси Failoria, зокрема ShoreTitle, ShoreText, графіка та аудіо,
+  описані у ../docs/licenses.md. Ліцензії шрифтів копіюються з novel/game/fonts.
