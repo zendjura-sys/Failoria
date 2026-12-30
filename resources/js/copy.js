@@ -4,6 +4,17 @@ export const sections = ['home', 'characters', 'news', 'mods'];
 
 export const copy = {
     nav: ['Головна|Персонажі|Новини|Моди', 'Главная|Персонажи|Новости|Моды', 'Home|Characters|News|Mods'],
+    gallery: ['Галерея', 'Галерея', 'Gallery'],
+    locations: [
+        'Призов|Лунтатта|Гірський перевал',
+        'Призыв|Лунтатта|Горный перевал',
+        'The summoning|Luntatta|Mountain pass',
+    ],
+    hook: [
+        'Богиня переплутала душі. Тепер у тебе шість навичок на вибір і цілий світ, щоб знайти дорогу додому.',
+        'Богиня перепутала души. Теперь у тебя шесть навыков на выбор и целый мир, чтобы найти дорогу домой.',
+        'A goddess mixed up two souls. Pick six skills and explore a whole new world to find your way home.',
+    ],
     genre: ['Візуальна новела', 'Визуальная новелла', 'Visual novel'],
     tagline: ['Не той призов, не та Система', 'Не тот призыв, не та Система', 'Wrong Summon, Wrong System'],
     play: ['Грати в пролог', 'Играть в пролог', 'Play prologue'],

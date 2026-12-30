@@ -10,7 +10,7 @@ class ExampleTest extends TestCase
     /**
      * A basic test example.
      */
-    public function test_the_application_returns_a_successful_response(): void
+    public function test_the_portal_returns_a_successful_response(): void
     {
         $response = $this->withoutVite()->get('/');
 
@@ -18,5 +18,17 @@ class ExampleTest extends TestCase
             ->assertViewIs('welcome')
             ->assertSee('https://failoria.sbs/')
             ->assertSee('id="app"', false);
+    }
+
+    public function test_public_pages_can_be_opened_directly(): void
+    {
+        foreach (['mods', 'community', 'wiki', 'docs', 'developers', 'rules', 'privacy', 'account'] as $page) {
+            $this->withoutVite()->get('/'.$page)
+                ->assertOk()
+                ->assertViewHas('page', $page)
+                ->assertSee('https://failoria.sbs/'.$page);
+        }
+
+        $this->get('/unknown')->assertNotFound();
     }
 }

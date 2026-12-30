@@ -1,7 +1,13 @@
 <?php
 
 return [
-
+    'firebase' => [
+        'apiKey' => env('FIREBASE_WEB_API_KEY'),
+        'authDomain' => env('FIREBASE_AUTH_DOMAIN'),
+        'projectId' => env('FIREBASE_PROJECT_ID'),
+        'appId' => env('FIREBASE_WEB_APP_ID'),
+    ],
+    'firebase_admin_uids' => explode(',', env('FIREBASE_ADMIN_UIDS', '')),
     /*
     |--------------------------------------------------------------------------
     | Third Party Services

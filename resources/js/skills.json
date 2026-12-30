@@ -1,0 +1,268 @@
+[
+  {
+    "id": "truck",
+    "rank": "EX",
+    "name": [
+      "Анти-Вантажівка: Абсолютне Ухилення",
+      "Анти-Грузовик: Абсолютное Уклонение",
+      "Anti-Truck: Absolute Evasion"
+    ],
+    "info": [
+      "Раз за бій скасовує смертельний удар і зі смішним звуком відкидає тебе в безпечне місце.",
+      "Раз за бой отменяет смертельный удар и с комичным звуком отбрасывает тебя в безопасное место.",
+      "Once per battle, cancels a lethal blow and flings you to safety with a silly noise."
+    ]
+  },
+  {
+    "id": "magnet",
+    "rank": "EX",
+    "name": [
+      "Магніт Гарему",
+      "Магнит Гарема",
+      "Harem Magnet"
+    ],
+    "info": [
+      "Довіра й симпатія дорослих супутниць ростуть утричі швидше. Ніякових сцен теж утричі більше.",
+      "Доверие и симпатия взрослых спутниц растут втрое быстрее. Неловких сцен тоже втрое больше.",
+      "Trust and affection of adult companions grow three times faster. So do the awkward scenes."
+    ]
+  },
+  {
+    "id": "luck",
+    "rank": "EX",
+    "name": [
+      "Перезапис Удачі",
+      "Перезапись Удачи",
+      "Luck Rewrite"
+    ],
+    "info": [
+      "Перетворює провал на абсурдну удачу: ворог спотикається, а пастка б’є по господарю.",
+      "Превращает провал в абсурдную удачу: враг спотыкается, а ловушка бьёт по хозяину.",
+      "Turns a failure into absurd luck: foes trip and traps hit their owners."
+    ]
+  },
+  {
+    "id": "blade",
+    "rank": "EX",
+    "name": [
+      "Клинок Небесної Помилки",
+      "Клинок Небесной Ошибки",
+      "Blade of Heaven's Error"
+    ],
+    "info": [
+      "Прикликає сяйний клинок. Проти хвальків і погрозників б’є вдвічі сильніше.",
+      "Призывает сияющий клинок. Против хвастунов и угрожающих бьёт вдвое сильнее.",
+      "Summons a shining blade. Hits braggarts and bullies twice as hard."
+    ]
+  },
+  {
+    "id": "storage",
+    "rank": "EX",
+    "name": [
+      "Бездонна Комора Богині",
+      "Бездонная Кладовая Богини",
+      "Goddess's Bottomless Pantry"
+    ],
+    "info": [
+      "Безмежна сумка, де стоїть час. Суп не холоне, а туша дракона влазить.",
+      "Бесконечная сумка, где стоит время. Суп не остывает, а туша дракона помещается.",
+      "An endless bag where time stands still. Soup stays hot, and a whole dragon fits."
+    ]
+  },
+  {
+    "id": "sync",
+    "rank": "EX",
+    "name": [
+      "Синхронізація Загону",
+      "Синхронизация Отряда",
+      "Party Sync"
+    ],
+    "info": [
+      "Ділиться твоєю силою із союзниками поруч і підсилює спільні атаки.",
+      "Делится твоей силой с союзниками рядом и усиливает совместные атаки.",
+      "Shares your power with nearby allies and boosts joint attacks."
+    ]
+  },
+  {
+    "id": "dash",
+    "rank": "SSS",
+    "name": [
+      "Блискавичний Ривок",
+      "Молниеносный Рывок",
+      "Lightning Dash"
+    ],
+    "info": [
+      "Мить — і ти за спиною цілі. Критичний удар гарантовано.",
+      "Миг — и ты за спиной цели. Критический удар гарантирован.",
+      "A blink, and you are behind the target. A critical hit is guaranteed."
+    ]
+  },
+  {
+    "id": "language",
+    "rank": "SSS",
+    "name": [
+      "Мова Всіх Рас",
+      "Язык Всех Рас",
+      "Tongue of All Races"
+    ],
+    "info": [
+      "Розумієш людей, звіролюдей, демонів і навіть бурчання чудовиськ.",
+      "Понимаешь людей, зверолюдей, демонов и даже ворчание монстров.",
+      "You understand humans, beastfolk, demons and even monster grumbling."
+    ]
+  },
+  {
+    "id": "shield",
+    "rank": "SSS",
+    "name": [
+      "Щит «Я Не Винен!»",
+      "Щит «Я Не Виноват!»",
+      "“It Wasn't Me!” Shield"
+    ],
+    "info": [
+      "Повертає 80% чарів тому, хто їх кинув. Зі спалахом.",
+      "Возвращает 80% магии тому, кто её бросил. Со вспышкой.",
+      "Sends 80% of a spell back to its caster. With a flash."
+    ]
+  },
+  {
+    "id": "chef",
+    "rank": "SSS",
+    "name": [
+      "Польовий Шеф-Кухар",
+      "Полевой Шеф-Повар",
+      "Field Chef"
+    ],
+    "info": [
+      "Страви з чудовиськ дають довгу силу, а загін дружнішає за столом.",
+      "Блюда из монстров дают долгую силу, а отряд становится дружнее за столом.",
+      "Monster dishes give lasting power, and the party bonds over dinner."
+    ]
+  },
+  {
+    "id": "hidden",
+    "rank": "SSS",
+    "name": [
+      "Прихований Профіль",
+      "Скрытый Профиль",
+      "Hidden Profile"
+    ],
+    "info": [
+      "Підробляє твій рівень, клас і навички для чужої Оцінки.",
+      "Подделывает твой уровень, класс и навыки для чужой Оценки.",
+      "Fakes your level, class and skills for anyone using Appraisal."
+    ]
+  },
+  {
+    "id": "flurry",
+    "rank": "SSS",
+    "name": [
+      "Шквал Клинків",
+      "Шквал Клинков",
+      "Blade Flurry"
+    ],
+    "info": [
+      "П’ять стрімких ударів по всіх ворогах одразу.",
+      "Пять стремительных ударов по всем врагам сразу.",
+      "Five rapid strikes at every enemy at once."
+    ]
+  },
+  {
+    "id": "tea",
+    "rank": "SSS",
+    "name": [
+      "Цілющий Чай Елії",
+      "Исцеляющий Чай Элии",
+      "Elia's Healing Tea"
+    ],
+    "info": [
+      "Миттєво заварює чай, що лікує рани, втому й отруту, а хворобі додає сорому.",
+      "Мгновенно заваривает чай, что лечит раны, усталость и яд, а болезнь заставляет стыдиться.",
+      "Instantly brews tea that heals wounds, fatigue and poison, and shames any illness."
+    ]
+  },
+  {
+    "id": "detector",
+    "rank": "SSS",
+    "name": [
+      "Детектор Брехні й Пасток",
+      "Детектор Лжи и Ловушек",
+      "Lie and Trap Detector"
+    ],
+    "info": [
+      "Підсвічує нещирі слова, пастки й таємні двері.",
+      "Подсвечивает неискренние слова, ловушки и тайные двери.",
+      "Highlights insincere words, traps and secret doors."
+    ]
+  },
+  {
+    "id": "double",
+    "rank": "SSS",
+    "name": [
+      "Подвійний Досвід Авантюриста",
+      "Двойной Опыт Авантюриста",
+      "Adventurer's Double Experience"
+    ],
+    "info": [
+      "Удвічі більше досвіду за побічні доручення й підземелля.",
+      "Вдвое больше опыта за побочные поручения и подземелья.",
+      "Twice the experience for side jobs and dungeons."
+    ]
+  },
+  {
+    "id": "spirit",
+    "rank": "SSS",
+    "name": [
+      "Кишеньковий Дух-Буркотун",
+      "Карманный Дух-Ворчун",
+      "Grumpy Pocket Spirit"
+    ],
+    "info": [
+      "Світить у темряві, шукає скрині й уїдливо коментує ворогів.",
+      "Светит в темноте, ищет сундуки и ехидно комментирует врагов.",
+      "Lights the dark, finds chests and mocks your enemies."
+    ]
+  },
+  {
+    "id": "charm",
+    "rank": "SSS",
+    "name": [
+      "Чарівність Скромняги",
+      "Обаяние Скромняги",
+      "Humble Charm"
+    ],
+    "info": [
+      "Знижка 30% у торговців і щедріші нагороди.",
+      "Скидка 30% у торговцев и более щедрые награды.",
+      "A 30% discount at every shop and more generous rewards."
+    ]
+  },
+  {
+    "id": "dragon",
+    "rank": "SSS",
+    "name": [
+      "Драконяча Витримка",
+      "Драконья Выдержка",
+      "Dragon's Composure"
+    ],
+    "info": [
+      "Вогонь, отруйний дим і страшна аура сильних чудовиськ тебе не беруть.",
+      "Огонь, ядовитый дым и давящая аура сильных монстров тебя не берут.",
+      "Fire, toxic fumes and the crushing aura of mighty monsters don't touch you."
+    ]
+  },
+  {
+    "id": "oath",
+    "rank": "EX",
+    "name": [
+      "Клятва Червоного дракона",
+      "Клятва Красного дракона",
+      "Red Dragon's Oath"
+    ],
+    "info": [
+      "Фламіра поруч у бою: удари по тобі вдвічі слабші, а через хід її вогонь дістає всіх ворогів.",
+      "Фламира рядом в бою: удары по тебе вдвое слабее, а через ход её огонь достаёт всех врагов.",
+      "Flamira stands with you in battle: blows against you are halved, and every other turn her fire hits every foe."
+    ]
+  }
+]

@@ -2,6 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { animate } from 'animejs';
 import {
+    UserRound,
+    ArrowDown,
+    ArrowUpRight,
+    Sparkles,
+    Maximize2,
     BookOpen,
     ChevronDown,
     ChevronLeft,
@@ -13,6 +18,7 @@ import {
     X,
 } from 'lucide-react';
 import { copy, languages, heroes, sections } from './copy';
+import { Admin, Portal, page, portalCopy, useAccount } from './portal';
 import script from './prologue.json';
 
 const root = document.getElementById('app');
@@ -29,9 +35,8 @@ function enter(element) {
 function Heading({ children }) {
     return (
         <h2>
-            <i />
+            <Sparkles aria-hidden="true" />
             {children}
-            <i />
         </h2>
     );
 }
@@ -147,9 +152,13 @@ function App() {
     const [active, highlight] = useState('home');
     const [slide, select] = useState(0);
     const intro = useRef(null);
+    const start = useRef(null);
+    const [scrolled, setScrolled] = useState(false);
     const t = Object.fromEntries(
         Object.entries(copy).map(([k, v]) => [k, v[lang].includes('|') ? v[lang].split('|') : v[lang]]),
     );
+    Object.assign(t, portalCopy(lang), { mods: t.nav[3] });
+    const account = useAccount(t);
     const play = (
         <button className="btn gold" onClick={() => open('play')}>
             <Play size={18} fill="currentColor" />
@@ -164,7 +173,7 @@ function App() {
     );
     useEffect(() => {
         document.documentElement.lang = languages[lang];
-        document.title = 'Failoria — ' + t.tagline;
+        document.title = 'Failoria — ' + (page === 'home' ? t.tagline : t[page]);
         try {
             localStorage.setItem('locale', languages[lang]);
         } catch {
@@ -172,7 +181,9 @@ function App() {
         }
     }, [lang]);
     useEffect(() => {
-        const update = () =>
+        const update = () => {
+            setScrolled(window.scrollY > 40);
+            if (page !== 'home') return;
             highlight(
                 window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
                     ? 'mods'
@@ -184,13 +195,14 @@ function App() {
                           )
                           .at(-1) || 'home',
             );
+        };
         const escape = (e) => {
             if (e.key === 'Escape') toggle(false);
         };
         update();
         addEventListener('scroll', update, { passive: true });
         addEventListener('keydown', escape);
-        const cancel = enter(intro.current);
+        const cancel = intro.current && enter(intro.current);
         return () => {
             cancel?.();
             removeEventListener('scroll', update);
@@ -198,25 +210,83 @@ function App() {
         };
     }, []);
     const move = (delta) => select((slide + delta + landscapes.length) % landscapes.length);
+    if (page === 'admin') return <Admin account={account} t={t} lang={lang} changeLang={changeLang} />;
+    const mod = (
+        <article className="mod">
+            <img loading="lazy" src="/art/lantern.jpg" alt="" />
+            <div>
+                <h3>{t.mod}</h3>
+                <p>{t.install}</p>
+                <a className="btn" href="/lantern.zip" download>
+                    <Download size={18} />
+                    {t.download} ZIP
+                </a>
+            </div>
+        </article>
+    );
+    const gallery = (
+        <div className="slider">
+            <button aria-label={t.back} onClick={() => move(-1)}>
+                <ChevronLeft />
+            </button>
+            {landscapes.map((file, i) => (
+                <button
+                    key={file}
+                    aria-label={t.locations[i]}
+                    aria-pressed={slide === i}
+                    onClick={() => select(i)}
+                >
+                    <img src={'/art/' + file} alt="" />
+                </button>
+            ))}
+            <button aria-label={t.next} onClick={() => move(1)}>
+                <ChevronRight />
+            </button>
+        </div>
+    );
+    const swipe = {
+        onTouchStart: (e) => {
+            start.current = e.touches.length === 1 ? e.touches[0] : null;
+        },
+        onTouchEnd: (e) => {
+            if (!start.current) return;
+            const dx = e.changedTouches[0].clientX - start.current.clientX;
+            const dy = e.changedTouches[0].clientY - start.current.clientY;
+            if (Math.abs(dx) > Math.max(55, Math.abs(dy) * 1.5)) move(dx < 0 ? 1 : -1);
+            start.current = null;
+        },
+    };
     return (
         <>
-            <header>
+            <header className={scrolled || menu || page !== 'home' ? 'solid' : ''}>
                 <div className="bar">
-                    <a href="#home" onClick={() => toggle(false)}>
-                        <img src="/art/logo.webp" alt="Failoria" />
+                    <a className="brand" href="/#home" onClick={() => toggle(false)}>
+                        <img src="/art/gcdev.webp" alt="GCDEV Studio" />
                     </a>
                     <nav className={menu ? 'open' : ''}>
-                        {sections.map((id, i) => (
+                        {[...sections, 'community', 'wiki'].map((id, i) => (
                             <a
                                 key={id}
-                                href={'#' + id}
-                                aria-current={active === id ? 'location' : undefined}
+                                href={i < 3 ? '/#' + id : '/' + id}
+                                aria-current={
+                                    (page === 'home' ? active : page) === id ? 'location' : undefined
+                                }
                                 onClick={() => toggle(false)}
                             >
-                                {t.nav[i]}
+                                {t.nav[i] || t[id]}
                             </a>
                         ))}
                     </nav>
+                    <button
+                        className="expand icon"
+                        aria-label={t.gallery}
+                        onClick={() => {
+                            toggle(false);
+                            open('gallery');
+                        }}
+                    >
+                        <Maximize2 size={18} />
+                    </button>
                     <label className="language">
                         <Globe size={18} />
                         {lang === 0 ? 'UA' : languages[lang].toUpperCase()}
@@ -233,6 +303,10 @@ function App() {
                             ))}
                         </select>
                     </label>
+                    <a className="login" aria-label={account.user ? t.account : t.login} href="/account">
+                        <UserRound size={18} />
+                        <span>{account.user ? t.account : t.login}</span>
+                    </a>
                     <button
                         className="hamburger"
                         aria-label={t.menu}
@@ -243,103 +317,120 @@ function App() {
                     </button>
                 </div>
             </header>
-            <main>
-                <section id="home">
-                    {landscapes.map((file, i) => (
-                        <img
-                            key={file}
-                            alt=""
-                            className={'landscape ' + (slide === i ? 'shown' : '')}
-                            src={'/art/' + file}
-                            fetchPriority={i ? 'low' : 'high'}
-                        />
-                    ))}
-                    <div className="stars" aria-hidden="true" />
-                    <div className="intro" ref={intro}>
-                        <span className="eyebrow">
-                            <i />
-                            {t.genre}
-                            <i />
-                        </span>
-                        <h1>
-                            <img src="/art/logo.webp" alt="Failoria" />
-                        </h1>
-                        <p>{t.tagline}</p>
-                        <div className="actions">
-                            {play}
-                            <button className="btn" onClick={() => open('about')}>
-                                <BookOpen size={20} />
-                                {t.about}
-                            </button>
-                        </div>
-                    </div>
-                    <div className="slider">
-                        <button aria-label={t.back} onClick={() => move(-1)}>
-                            <ChevronLeft />
-                        </button>
+            {page !== 'home' ? (
+                <Portal t={t} lang={lang} account={account.control} mod={mod} />
+            ) : (
+                <main>
+                    <section id="home" {...swipe}>
                         {landscapes.map((file, i) => (
-                            <button
+                            <img
                                 key={file}
-                                aria-label={String(i + 1)}
-                                aria-pressed={slide === i}
-                                onClick={() => select(i)}
-                            >
-                                <span />
-                            </button>
+                                alt=""
+                                className={'landscape ' + (slide === i ? 'shown' : '')}
+                                src={'/art/' + file}
+                                fetchPriority={i ? 'low' : 'high'}
+                            />
                         ))}
-                        <button aria-label={t.next} onClick={() => move(1)}>
-                            <ChevronRight />
-                        </button>
-                    </div>
-                </section>
-                <section id="characters" className="wrap">
-                    <Heading>{t.nav[1]}</Heading>
-                    <div className="cast">
-                        {heroes.map((id, i) => (
-                            <button key={id} onClick={() => open(i)}>
-                                <img src={'/art/' + id + '.webp'} alt="" />
-                                <span>{t.names[i]}</span>
-                            </button>
-                        ))}
-                    </div>
-                </section>
-                <section id="news" className="wrap">
-                    <Heading>{t.nav[2]}</Heading>
-                    <div className="news">
-                        {[t.newsTitle, t.act].map((title, i) => (
-                            <article key={i}>
-                                <img loading="lazy" src={'/art/' + landscapes[2 - i]} alt="" />
-                                <div>
-                                    <strong>v0.{22 - i}</strong>
-                                    <h3>{title}</h3>
-                                    <p>{i ? t.chapters : t.update}</p>
-                                </div>
-                            </article>
-                        ))}
-                    </div>
-                </section>
-                <section id="mods" className="wrap">
-                    <Heading>{t.nav[3]}</Heading>
-                    <article className="mod">
-                        <img loading="lazy" src="/art/lantern.jpg" alt="" />
-                        <div>
-                            <h3>{t.mod}</h3>
-                            <p>{t.install}</p>
-                            <a className="btn" href="/lantern.zip" download>
-                                <Download size={18} />
-                                {t.download} ZIP
-                            </a>
+                        <div className="stars" aria-hidden="true" />
+                        <div className="intro" ref={intro}>
+                            <span className="eyebrow">
+                                <span>v0.22</span> {t.genre}
+                            </span>
+                            <h1>
+                                <img src="/art/logo.webp" alt="Failoria" />
+                            </h1>
+                            <p>{t.tagline}</p>
+                            <div className="hook">{t.hook}</div>
+                            <div className="actions">
+                                {play}
+                                <button className="btn" onClick={() => open('about')}>
+                                    <BookOpen size={20} />
+                                    {t.about}
+                                </button>
+                            </div>
                         </div>
-                    </article>
-                </section>
-            </main>
+                        <div className="gallery-bar">
+                            <a href="#characters">
+                                <ArrowDown size={19} />
+                                {t.nav[1]}
+                            </a>
+                            {gallery}
+                        </div>
+                    </section>
+                    <section id="characters" className="wrap">
+                        <Heading>{t.nav[1]}</Heading>
+                        <div className="cast">
+                            {heroes.map((id, i) => (
+                                <button key={id} onClick={() => open(i)}>
+                                    <img src={'/art/' + id + '.webp'} alt="" />
+                                    <span>
+                                        {t.names[i]} <ArrowUpRight size={20} />
+                                    </span>
+                                </button>
+                            ))}
+                        </div>
+                    </section>
+                    <section id="news" className="wrap">
+                        <Heading>{t.nav[2]}</Heading>
+                        <div className="news">
+                            {[t.newsTitle, t.act].map((title, i) => (
+                                <article key={i}>
+                                    <img loading="lazy" src={'/art/' + landscapes[2 - i]} alt="" />
+                                    <div>
+                                        <strong>v0.{22 - i}</strong>
+                                        <h3>{title}</h3>
+                                        <p>{i ? t.chapters : t.update}</p>
+                                    </div>
+                                </article>
+                            ))}
+                        </div>
+                    </section>
+                    <section id="mods" className="wrap">
+                        <Heading>{t.nav[3]}</Heading>
+                        {mod}
+                        <a className="more" href="/mods">
+                            {t.mods}
+                            <ArrowUpRight size={18} />
+                        </a>
+                    </section>
+                </main>
+            )}
             <footer>
-                <img src="/art/gcdev.webp" alt="GCDEV Studio" loading="lazy" />© GCDEV Studio · Failoria{' '}
-                {android}
+                <div>
+                    <img src="/art/gcdev.webp" alt="GCDEV Studio" loading="lazy" />
+                    <small>© GCDEV Studio · Failoria</small>
+                    {android}
+                </div>
+                {[
+                    ['mods', 'community', 'account'],
+                    ['docs', 'wiki', 'developers'],
+                    ['rules', 'privacy'],
+                ].map((group) => (
+                    <div key={group[0]}>
+                        {group.map((id) => (
+                            <a key={id} href={'/' + id}>
+                                {t[id]}
+                            </a>
+                        ))}
+                    </div>
+                ))}
             </footer>
             {panel !== null && (
-                <Modal key={panel} wide={panel === 'play'} title={t.close} close={() => open(null)}>
-                    {panel === 'play' ? (
+                <Modal
+                    key={panel}
+                    wide={panel === 'play' || panel === 'gallery'}
+                    title={t.close}
+                    close={() => open(null)}
+                >
+                    {panel === 'gallery' ? (
+                        <div className="gallery" {...swipe}>
+                            <img src={'/art/' + landscapes[slide]} alt={t.locations[slide]} />
+                            <h3 id="panel-title" aria-live="polite">
+                                {t.locations[slide]}
+                            </h3>
+                            {gallery}
+                        </div>
+                    ) : panel === 'play' ? (
                         <Prologue lang={lang} t={t} />
                     ) : panel === 'about' ? (
                         <div className="details">
