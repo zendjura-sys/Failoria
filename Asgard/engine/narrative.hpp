@@ -4,7 +4,7 @@ namespace asgard {
 struct NarrativeSystem {
     World &w;
     Json nodes;
-    string at;
+    string at, line;
     std::map<string, bool> flags;
     bool waiting = false, done = false;
     NarrativeSystem(World &world, const Json &data) : w(world) {
@@ -56,10 +56,16 @@ struct NarrativeSystem {
                     check(n.at("call").is_string(), "Expected callback");
                 } else if (op == "show" || op == "hide") {
                     if (op == "show")
-                        fields(n, {"op", "id", "x", "y", "emotion", "next"}, id);
+                        fields(n, {"op", "id", "x", "y", "emotion", "next", "frames"}, id);
                     else
                         fields(n, {"op", "id", "next"}, id);
                     check(w.registry.all_of<Sprite>(w.find(n.at("id"))), "Missing sprite");
+                    check(!w.registry.all_of<Collider>(w.find(n.at("id"))),
+                          "Body cannot be animated");
+                    if (n.contains("frames"))
+                        check(n.at("frames").is_number_unsigned() && n.at("frames") > 0 &&
+                                  n.at("frames") <= 3600,
+                              "Invalid animation duration");
                     if (n.contains("emotion"))
                         check(w.images.count(n.at("emotion").get<string>()),
                               "Missing emotion image");
@@ -104,6 +110,7 @@ struct NarrativeSystem {
             auto &n = nodes.at(at);
             string op = n.at("op");
             if (op == "say") {
+                line = at;
                 w.speaker = n.at("speaker");
                 w.message = n.at("text");
                 waiting = true;
@@ -129,8 +136,13 @@ struct NarrativeSystem {
                 auto &s = w.registry.get<Sprite>(e);
                 s.visible = op == "show";
                 auto &t = w.registry.get<Transform>(e);
-                t.x = n.value("x", t.x);
-                t.y = n.value("y", t.y);
+                w.registry.remove<Motion>(e);
+                float x = n.value("x", t.x), y = n.value("y", t.y);
+                if (n.contains("frames"))
+                    w.registry.emplace<Motion>(e, t.x, t.y, x - t.x, y - t.y,
+                                               n.at("frames").get<int>(), 0);
+                else
+                    t = {x, y};
                 s.asset = n.value("emotion", s.asset);
             }
             at = n.at("next");

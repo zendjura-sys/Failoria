@@ -49,7 +49,20 @@ class LuaVM {
         ecs.set_function("move", [this](string id, float x, float y) {
             writable();
             check(std::isfinite(x) && std::isfinite(y), "Invalid coordinates");
-            w.registry.get<Transform>(w.find(id)) = {x, y};
+            auto e = w.find(id);
+            check(!w.registry.all_of<Collider>(e), "Use velocity for body");
+            w.registry.get<Transform>(e) = {x, y};
+        });
+        api.set_function("sound", [this](string key) {
+            writable();
+            w.audio.play(key);
+        });
+        ecs.set_function("velocity", [this](string id, float x, float y) {
+            writable();
+            auto c = w.registry.try_get<Collider>(w.find(id));
+            check(c && c->dynamic && std::abs(x) < 10000 && std::abs(y) < 10000,
+                  "Invalid velocity or body " + id);
+            b2Body_SetLinearVelocity(c->body, {x / Physics::units, y / Physics::units});
         });
         ecs.set_function("visible", [this](string id, bool visible) {
             writable();

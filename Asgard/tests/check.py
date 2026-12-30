@@ -60,3 +60,33 @@ else:
             if filename.exists():
                 schema = examples.parent/"schemas"/(kind+".json")
                 jsonschema.validate(json.loads(filename.read_text(encoding="utf8")),json.loads(schema.read_text(encoding="utf8")))
+
+with tempfile.TemporaryDirectory() as folder:
+    novel = Path(folder) / 'novel'
+    shutil.copytree(vn,novel)
+    events = [dict(frame=1,press=True),dict(frame=2,slot="save"),
+              dict(frame=3,choice=1),dict(frame=4,slot="load"),dict(frame=5,choice=2)]
+    (novel/'slot.json').write_text(json.dumps(events))
+    restored = run(novel,7,'slot.json')
+    assert restored['node']=='stay' and restored['background']=='hall'
+    (novel/'slot.json').write_text('[{"frame":1,"slot":"load"}]')
+    assert 'error' in run(novel,3,'slot.json',bad=True)
+    project = Path(folder)/'physics'
+    shutil.copytree(arcade,project)
+    mod=project/'details.json'
+    if 'jsonschema' in sys.modules:
+        jsonschema.validate(json.loads(mod.read_text()),json.loads((examples.parent/'schemas/module.json').read_text()))
+    mod.write_text('{"api":2,"entities":[]}')
+    assert 'Invalid module' in run(project,bad=True)['error']
+    mod.write_text('{"api":1,"entities":[{"id":"floor"}]}')
+    assert 'duplicate' in run(project,bad=True)['error']
+    mod.write_text('{"api":1,"entities":[{"id":"x","body":"static"}]}')
+    assert 'Body requires' in run(project,bad=True)['error']
+    import runpy
+    from types import SimpleNamespace as Target
+    convert = runpy.run_path(str(examples.parent/'integrations/unreal/export_asgard.py'))['convert']
+    actor=Target(get_actor_label=lambda:'tree',get_actor_bounds=lambda _: (Target(y=10,z=50),Target(y=8,z=20)))
+    data=convert([actor])
+    assert data['entities'][0]['x']==642 and data['entities'][0]['y']==290
+    mod.write_text(json.dumps(data))
+    assert run(project)['ok']

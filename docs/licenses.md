@@ -47,3 +47,6 @@
 
 ## Asgard · G50
 Повторне використання обкладинки, зали, лугу, логотипа та ShoreText новели. Перелік залежностей та ресурсів у Asgard/LICENSES.md.
+
+## Asgard · G50 · ефекти й імпорт
+Повторно використано novel/game/audio/chime.ogg та novel/game/images/elia.webp з новели. Джерела залежностей наведені в Asgard/LICENSES.md.

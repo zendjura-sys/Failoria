@@ -1,20 +1,26 @@
 #pragma once
 #include "render.hpp"
-#include "narrative.hpp"
+#include "checkpoint.hpp"
 namespace asgard {
 struct Application {
     Files files;
     Json config;
     string name;
     World world;
+    Checkpoint slot;
     Input input;
     string error;
     bool paused = false;
     std::unique_ptr<LuaVM> script;
     std::unique_ptr<NarrativeSystem> story;
     explicit Application(fs::path root)
-        : files(root), config(files.json("asgard.json")), world(files, config) {
-        fields(config, {"version", "name", "scene", "font", "script", "story"}, "asgard.json");
+        : files(root), config(files.json("asgard.json")), world(files, config), slot(config) {
+        world.canSave = !slot.id.empty();
+        check(!world.canSave || B2_IS_NULL(world.physics.id), "Story saves cannot include physics");
+        fields(config,
+               {"version", "name", "scene", "font", "script", "story", "modules", "sounds",
+                "saveId", "revision"},
+               "asgard.json");
         check(config.at("version") == 1, "asgard.json: version must be 1");
         name = config.at("name");
         check(!name.empty(), "asgard.json: empty name");
@@ -37,6 +43,7 @@ struct Application {
             input.touch = false;
         }
 
+        world.simulate();
         if (story)
             story->tick(input, script.get());
         if (script && script->has("update"))
@@ -74,6 +81,32 @@ struct Application {
         std::unique_ptr<SDL_Renderer, decltype(&SDL_DestroyRenderer)> renderer(r,
                                                                                SDL_DestroyRenderer);
         SDL3Renderer display(r, files, config, world);
+        SDL_AudioSpec spec{SDL_AUDIO_S16, 2, 48000};
+        std::unique_ptr<SDL_AudioStream, decltype(&SDL_DestroyAudioStream)> stream(
+            nullptr, SDL_DestroyAudioStream);
+        if (!world.audio.samples.empty()) {
+            if (SDL_InitSubSystem(SDL_INIT_AUDIO))
+                stream.reset(SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &spec,
+                                                       nullptr, nullptr));
+            if (stream)
+                SDL_ResumeAudioStreamDevice(stream.get());
+            else
+                SDL_Log("Audio unavailable: %s", SDL_GetError());
+        }
+        Uint64 noticeUntil = 0;
+        auto checkpoint = [&](bool save) {
+            try {
+                if (save)
+                    slot.save(*story);
+                else
+                    slot.load(*story);
+                error = save ? "Збережено" : "Завантажено";
+                input = {};
+            } catch (const std::exception &ex) {
+                error = ex.what();
+            }
+            noticeUntil = SDL_GetTicks() + 2000;
+        };
         auto last = SDL_GetTicksNS();
         double pending = 0;
         while (true) {
@@ -85,6 +118,10 @@ struct Application {
                     auto key = ev.key.key;
                     if (key == SDLK_ESCAPE || key == SDLK_AC_BACK)
                         return 0;
+                    if (world.canSave && !paused && (key == SDLK_F6 || key == SDLK_F9)) {
+                        checkpoint(key == SDLK_F6);
+                        continue;
+                    }
                     if (key == SDLK_F5) {
                         try {
                             reload();
@@ -105,6 +142,11 @@ struct Application {
                     if (ev.type == SDL_EVENT_MOUSE_MOTION) {
                         input.x = ev.motion.x;
                         input.y = ev.motion.y;
+                        continue;
+                    }
+                    if (world.canSave && !paused && ev.button.y >= 16 && ev.button.y < 72 &&
+                        ev.button.x >= 850 && ev.button.x < 1260) {
+                        checkpoint(ev.button.x < 1055);
                         continue;
                     }
                     input.x = ev.button.x;
@@ -129,6 +171,11 @@ struct Application {
                         error = ex.what();
                         SDL_Log("%s", error.c_str());
                     }
+            }
+            world.audio.flush(stream.get());
+            if (!paused && noticeUntil && SDL_GetTicks() > noticeUntil) {
+                error.clear();
+                noticeUntil = 0;
             }
             display.draw(world, error);
             SDL_Delay(8);

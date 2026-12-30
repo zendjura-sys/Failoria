@@ -1,1 +1,13 @@
-{"version":1,"name":"Skybound","scene":"scene.json","font":"art/text.ttf","script":"play.lua"}
+{
+  "version": 1,
+  "name": "Skybound",
+  "scene": "scene.json",
+  "font": "art/text.ttf",
+  "script": "play.lua",
+  "sounds": {
+    "chime": "art/chime.ogg"
+  },
+  "modules": [
+    "details.json"
+  ]
+}

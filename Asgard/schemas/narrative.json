@@ -116,6 +116,11 @@
               "next": {
                 "type": "string",
                 "minLength": 1
+              },
+              "frames": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3600
               }
             },
             "additionalProperties": false,

@@ -69,6 +69,11 @@ struct SDL3Renderer final : IRenderer {
             font.print("›", {1130, 578, 52, 55}, 40, gold);
         if (!w.hint.empty())
             font.print(w.hint, {310, 602, 660, 64}, 28, white);
+        if (w.canSave) {
+            panel({850, 16, 410, 56}, "10152e");
+            font.print("Зберегти", {850, 16, 205, 56}, 26, gold);
+            font.print("Завантажити", {1055, 16, 205, 56}, 26, white);
+        }
         if (!error.empty()) {
             panel({0, 0, 1280, 110}, "5b1831");
             font.print(error, {20, 4, 1240, 100}, 26, white, false);

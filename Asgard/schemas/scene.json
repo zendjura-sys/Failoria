@@ -83,12 +83,23 @@
               "w",
               "h"
             ]
+          },
+          "body": {
+            "enum": [
+              "static",
+              "dynamic"
+            ]
           }
         },
         "additionalProperties": false,
         "required": [
           "id"
-        ]
+        ],
+        "dependentRequired": {
+          "body": [
+            "sprite"
+          ]
+        }
       },
       "minItems": 0,
       "maxItems": 512

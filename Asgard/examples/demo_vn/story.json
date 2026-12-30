@@ -12,7 +12,8 @@
       "x": 345,
       "y": 90,
       "emotion": "logo",
-      "next": "welcome"
+      "next": "welcome",
+      "frames": 36
     },
     "welcome": {
       "op": "say",

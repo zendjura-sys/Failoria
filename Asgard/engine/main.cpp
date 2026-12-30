@@ -27,14 +27,23 @@ int main(int argc, char **argv) {
         Application app(args.path);
         if (args.mode == "--project")
             return app.play();
+        app.slot.testing = true;
         std::map<int, Input> input;
+        std::map<int, string> actions;
         if (!args.replay.empty()) {
             auto events = app.files.json(args.replay);
             check(events.is_array(), "Expected replay array");
             for (auto &event : events) {
-                fields(event, {"frame", "press", "choice", "left", "right", "x", "y"}, "replay");
+                fields(event, {"frame", "press", "choice", "left", "right", "slot", "x", "y"},
+                       "replay");
                 int i = event.at("frame");
                 check(i >= 0 && i < args.frames && !input.count(i), "Invalid replay frame");
+                if (event.contains("slot")) {
+                    string op = event.at("slot");
+                    check(app.world.canSave && (op == "save" || op == "load"),
+                          "Invalid checkpoint action");
+                    actions[i] = op;
+                }
                 input[i] = {event.value("press", false),
                             event.value("x", 0.f),
                             event.value("y", 0.f),
@@ -47,6 +56,12 @@ int main(int argc, char **argv) {
         }
         for (int i = 0; i < args.frames; i++) {
             app.input = input.count(i) ? input.at(i) : Input{};
+            if (actions.count(i)) {
+                if (actions[i] == "save")
+                    app.slot.save(*app.story);
+                else
+                    app.slot.load(*app.story);
+            }
             app.step();
         }
         if (args.mode == "--capture") {

@@ -11,3 +11,6 @@
 
 Залежності підтягуються під час конфігурації. Перед розповсюдженням
 двійкових збірок додати відповідні тексти ліцензій.
+- Box2D 3.1.1, MIT, https://github.com/erincatto/box2d
+- stb_vorbis, public domain, https://github.com/nothings/stb
+- Ефект chime.ogg та спрайт Елії з novel/game, відомості в docs/licenses.md.

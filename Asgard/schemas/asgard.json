@@ -24,6 +24,31 @@
     "font": {
       "type": "string",
       "minLength": 1
+    },
+    "saveId": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]{1,48}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4294967295
+    },
+    "sounds": {
+      "type": "object",
+      "maxProperties": 32,
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "modules": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
     }
   },
   "additionalProperties": false,
@@ -32,5 +57,11 @@
     "name",
     "scene",
     "font"
-  ]
+  ],
+  "dependentRequired": {
+    "saveId": [
+      "revision",
+      "story"
+    ]
+  }
 }

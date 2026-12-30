@@ -1,1 +1,13 @@
-{"version":1,"name":"Orbits","scene":"scene.json","font":"art/text.ttf","story":"story.json","script":"events.lua"}
+{
+  "version": 1,
+  "name": "Orbits",
+  "scene": "scene.json",
+  "font": "art/text.ttf",
+  "story": "story.json",
+  "script": "events.lua",
+  "sounds": {
+    "chime": "art/chime.ogg"
+  },
+  "saveId": "orbits",
+  "revision": 1
+}

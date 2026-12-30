@@ -1,5 +1,5 @@
 #pragma once
-#include "core.hpp"
+#include "systems.hpp"
 #include <entt/entity/registry.hpp>
 #include <map>
 #define STBI_MAX_DIMENSIONS 4096
@@ -40,12 +40,34 @@ inline string color(string c) {
     return c;
 }
 struct World {
+    Physics physics;
+    Audio audio;
     entt::registry registry;
+    void simulate() {
+        if (B2_IS_NON_NULL(physics.id)) {
+            b2World_Step(physics.id, 1.f / 60, 4);
+            for (auto e : registry.view<Collider>()) {
+                auto p = b2Body_GetPosition(registry.get<Collider>(e).body);
+                auto &s = registry.get<Sprite>(e);
+                registry.get<Transform>(e) = {p.x * Physics::units - s.w / 2,
+                                              p.y * Physics::units - s.h / 2};
+            }
+        }
+        for (auto e : registry.view<Motion>()) {
+            auto &a = registry.get<Motion>(e);
+            float t = float(++a.elapsed) / a.duration;
+            t = t * t * (3 - 2 * t);
+            registry.get<Transform>(e) = {a.x + a.dx * t, a.y + a.dy * t};
+            if (a.elapsed >= a.duration)
+                registry.remove<Motion>(e);
+        }
+    }
     std::map<string, entt::entity> ids;
     std::vector<entt::entity> order;
     std::map<string, Image> images;
     std::map<string, string> backgrounds;
     string background, clear, hint;
+    bool canSave = false;
     int score = 0;
     string message, speaker;
     std::vector<string> choices;
@@ -71,6 +93,24 @@ struct World {
     World(const Files &files, const Json &config) {
         auto path = config.at("scene").get<string>();
         auto doc = files.json(path);
+        audio.load(files, config);
+        auto modules = config.value("modules", Json::array());
+        check(modules.is_array() && modules.size() <= 32, "Invalid modules");
+        for (auto &filename : modules) {
+            auto m = files.json(filename);
+            fields(m, {"api", "entities", "images"}, filename.get<string>());
+            check(m.at("api") == 1 && m.at("entities").is_array(),
+                  "Invalid module " + filename.get<string>());
+            if (m.contains("images")) {
+                check(m["images"].is_object(), "Invalid module images");
+                for (auto &[key, file] : m["images"].items()) {
+                    check(!doc["images"].contains(key), "Duplicate image " + key);
+                    doc["images"][key] = file;
+                }
+            }
+            for (auto &item : m.at("entities"))
+                doc.at("entities").push_back(item);
+        }
         fields(doc, {"hint", "clear", "images", "backgrounds", "background", "entities"}, path);
         hint = doc.value("hint", "");
         clear = color(doc.value("clear", "142143"));
@@ -92,13 +132,15 @@ struct World {
         check(list.is_array(), "entities must be array");
         bool camera = false;
         for (auto &obj : list) {
-            fields(obj, {"id", "x", "y", "sprite", "camera"}, path);
+            fields(obj, {"id", "x", "y", "sprite", "camera", "body"}, path);
             auto e = create(obj.at("id"), obj.value("x", 0.f), obj.value("y", 0.f));
             if (obj.value("camera", false)) {
                 check(!camera, "Duplicate camera");
                 camera = true;
                 registry.emplace<Camera>(e);
             }
+            if (obj.contains("body"))
+                check(obj.contains("sprite"), "Body requires sprite");
             if (obj.contains("sprite")) {
                 auto &s = obj.at("sprite");
                 fields(s, {"w", "h", "color", "asset", "visible"}, path);
@@ -108,6 +150,13 @@ struct World {
                                              s.value("asset", ""), s.value("visible", true));
                 check(sprite.w > 0 && sprite.h > 0 && sprite.w <= 8192 && sprite.h <= 8192,
                       "Invalid sprite size");
+                if (obj.contains("body")) {
+                    string kind = obj.at("body");
+                    check(kind == "static" || kind == "dynamic", "Invalid body");
+                    auto &t = registry.get<Transform>(e);
+                    registry.emplace<Collider>(
+                        e, physics.create(t.x, t.y, sprite.w, sprite.h, kind == "dynamic"));
+                }
                 check(sprite.asset.empty() || images.count(sprite.asset),
                       "Missing sprite " + sprite.asset);
             }
