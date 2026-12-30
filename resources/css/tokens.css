@@ -17,8 +17,8 @@
   --border-subtle: rgba(154, 155, 184, 0.16);
 
   /* Typography */
-  --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'ShoreTitle', Georgia, serif;
+  --font-sans: 'ShoreText', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Radii & Spacing */
   --radius-sm: 4px;

@@ -53,6 +53,7 @@ return [
     */
 
     'url' => env('APP_URL', 'http://localhost'),
+    'android_url' => env('FAILORIA_ANDROID_URL'),
 
     /*
     |--------------------------------------------------------------------------
