@@ -137,10 +137,6 @@ translate english strings:
     old "У дорогу"
     new "Set off"
 
-    # game/system.rpy:971
-    old "Закрити"
-    new "Close"
-
     # game/system.rpy:997
     old "Сумка новачка"
     new "Beginner's Bag"

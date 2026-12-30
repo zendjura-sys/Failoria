@@ -69,275 +69,279 @@ translate russian strings:
     old "Вийти"
     new "Выход"
 
-    # game/screens.rpy:491
+    # game/screens.rpy:445
     old "Повернутися"
     new "Вернуться"
 
-    # game/screens.rpy:576
+    # game/screens.rpy:530
+    old "Не той призов, не та Система"
+    new "Не тот призыв, не та Система"
+
+    # game/screens.rpy:531
     old "Версія [config.version!t]\n"
     new "Версия [config.version!t]\n"
 
-    # game/screens.rpy:582
+    # game/screens.rpy:537
     old "Зроблено з {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]"
     new "Создано с помощью {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]"
 
-    # game/screens.rpy:618
+    # game/screens.rpy:573
     old "Сторінка {}"
     new "{} страница"
 
-    # game/screens.rpy:618
+    # game/screens.rpy:573
     old "Автоматичні збереження"
     new "Автосохранения"
 
-    # game/screens.rpy:618
+    # game/screens.rpy:573
     old "Швидкі збереження"
     new "Быстрые сохранения"
 
-    # game/screens.rpy:660
+    # game/screens.rpy:615
     old "{#file_time}%A, %d %B %Y, %H:%M"
     new "{#file_time}%A, %d %B %Y, %H:%M"
 
-    # game/screens.rpy:660
+    # game/screens.rpy:615
     old "порожня комірка"
     new "Пустой слот"
 
-    # game/screens.rpy:680
+    # game/screens.rpy:635
     old "<"
     new "<"
 
-    # game/screens.rpy:684
+    # game/screens.rpy:639
     old "{#auto_page}А"
     new "{#auto_page}А"
 
-    # game/screens.rpy:687
+    # game/screens.rpy:642
     old "{#quick_page}Ш"
     new "{#quick_page}Б"
 
-    # game/screens.rpy:693
+    # game/screens.rpy:648
     old ">"
     new ">"
 
-    # game/screens.rpy:698
+    # game/screens.rpy:653
     old "Вивантажити синхронізацію"
     new "Загрузить в Sync"
 
-    # game/screens.rpy:702
+    # game/screens.rpy:657
     old "Завантажити синхронізацію"
     new "Скачать из Sync"
 
-    # game/screens.rpy:761
+    # game/screens.rpy:716
     old "Режим показу"
     new "Режим экрана"
 
-    # game/screens.rpy:762
+    # game/screens.rpy:717
     old "У вікні"
     new "Оконный"
 
-    # game/screens.rpy:763
+    # game/screens.rpy:718
     old "На весь екран"
     new "Полный"
 
-    # game/screens.rpy:768
+    # game/screens.rpy:723
     old "Непрочитаний текст"
     new "Непрочитанного"
 
-    # game/screens.rpy:769
+    # game/screens.rpy:724
     old "Після виборів"
     new "После выборов"
 
-    # game/screens.rpy:770
+    # game/screens.rpy:725
     old "Переходи"
     new "Переходов"
 
-    # game/screens.rpy:774
+    # game/screens.rpy:729
     old "Мова"
     new "Язык"
 
-    # game/screens.rpy:786
+    # game/screens.rpy:741
     old "Швидкість друку тексту"
     new "Скорость текста"
 
-    # game/screens.rpy:790
+    # game/screens.rpy:745
     old "Швидкість авто. переходу"
     new "Скорость авточтения"
 
-    # game/screens.rpy:797
+    # game/screens.rpy:752
     old "Гучність музики"
     new "Громкость музыки"
 
-    # game/screens.rpy:804
+    # game/screens.rpy:759
     old "Гучність звукових ефектів"
     new "Громкость звуков"
 
-    # game/screens.rpy:810
+    # game/screens.rpy:765
     old "Тест"
     new "Тест"
 
-    # game/screens.rpy:814
+    # game/screens.rpy:769
     old "Гучність озвучення"
     new "Громкость голоса"
 
-    # game/screens.rpy:825
+    # game/screens.rpy:780
     old "Без звуку"
     new "Заглушить всё"
 
-    # game/screens.rpy:945
+    # game/screens.rpy:900
     old "Історія діалогу порожня."
     new "История диалогов пуста."
 
-    # game/screens.rpy:1013
+    # game/screens.rpy:968
     old "Клавіатура"
     new "Клавиатура"
 
-    # game/screens.rpy:1014
+    # game/screens.rpy:969
     old "Миша"
     new "Мышь"
 
-    # game/screens.rpy:1017
+    # game/screens.rpy:972
     old "Ґеймпад"
     new "Геймпад"
 
-    # game/screens.rpy:1030
+    # game/screens.rpy:985
     old "Enter"
     new "Enter"
 
-    # game/screens.rpy:1031
+    # game/screens.rpy:986
     old "Просуває діалог і вмикає інтерфейс."
     new "Продвижение диалога, активация интерфейса."
 
-    # game/screens.rpy:1034
+    # game/screens.rpy:989
     old "Пробіл"
     new "Пробел"
 
-    # game/screens.rpy:1035
+    # game/screens.rpy:990
     old "Просуває діалог без вибору варіантів."
     new "Продвижение диалога, без выбора ответов."
 
-    # game/screens.rpy:1038
+    # game/screens.rpy:993
     old "Клавіші стрілок"
     new "Стрелки"
 
-    # game/screens.rpy:1039
+    # game/screens.rpy:994
     old "Навігація по інтерфейсу."
     new "Навигация по интерфейсу."
 
-    # game/screens.rpy:1042
+    # game/screens.rpy:997
     old "ESC"
     new "Esc"
 
-    # game/screens.rpy:1043
+    # game/screens.rpy:998
     old "Відкриває меню гри."
     new "Переход в игровое меню."
 
-    # game/screens.rpy:1046
+    # game/screens.rpy:1001
     old "Ctrl"
     new "Ctrl"
 
-    # game/screens.rpy:1047
+    # game/screens.rpy:1002
     old "Пропускає діалог при утриманні."
     new "Пропуск диалога при зажатии."
 
-    # game/screens.rpy:1050
+    # game/screens.rpy:1005
     old "Tab"
     new "Tab"
 
-    # game/screens.rpy:1051
+    # game/screens.rpy:1006
     old "Перемикає пропуск діалогу."
     new "Вкл/выкл пропуск диалога."
 
-    # game/screens.rpy:1054
+    # game/screens.rpy:1009
     old "Page Up"
     new "Page Up"
 
-    # game/screens.rpy:1055
+    # game/screens.rpy:1010
     old "Відкотує до попереднього діалогу."
     new "Вернуться назад по диалогу."
 
-    # game/screens.rpy:1058
+    # game/screens.rpy:1013
     old "Page Down"
     new "Page Down"
 
-    # game/screens.rpy:1059
+    # game/screens.rpy:1014
     old "Переносить до наступного діалогу."
     new "Вернуться вперёд по диалогу."
 
-    # game/screens.rpy:1063
+    # game/screens.rpy:1018
     old "Приховує інтерфейс."
     new "Скрыть пользовательский интерфейс."
 
-    # game/screens.rpy:1067
+    # game/screens.rpy:1022
     old "Робить знімок екрана."
     new "Сделать снимок экрана."
 
-    # game/screens.rpy:1071
+    # game/screens.rpy:1026
     old "Вмикає допоміжне {a=https://www.renpy.org/l/voicing}самоозвучення{/a}."
     new "Вкл/выкл {a=https://www.renpy.org/l/voicing}синтезатор речи{/a}."
 
-    # game/screens.rpy:1075
+    # game/screens.rpy:1030
     old "Відкриває меню доступності."
     new "Открыть меню специальных возможностей."
 
-    # game/screens.rpy:1081
+    # game/screens.rpy:1036
     old "Ліва кнопка миші"
     new "Левый клик"
 
-    # game/screens.rpy:1085
+    # game/screens.rpy:1040
     old "Середня кнопка миші"
     new "Клик колёсиком"
 
-    # game/screens.rpy:1089
+    # game/screens.rpy:1044
     old "Права кнопка миші"
     new "Правый клик"
 
-    # game/screens.rpy:1093
+    # game/screens.rpy:1048
     old "Коліщатко миші вгору"
     new "Колёсико вверх"
 
-    # game/screens.rpy:1097
+    # game/screens.rpy:1052
     old "Коліщатко миші вниз"
     new "Колёсико вниз"
 
-    # game/screens.rpy:1104
+    # game/screens.rpy:1059
     old "Правий тригер\nКнопка A/Униз"
     new "Правый триггер\nA/Нижняя кнопка"
 
-    # game/screens.rpy:1108
+    # game/screens.rpy:1063
     old "Лівий тригер\nЛівий бампер"
     new "Левый триггер\nЛевый бампер"
 
-    # game/screens.rpy:1112
+    # game/screens.rpy:1067
     old "Правий бампер"
     new "Правый бампер"
 
-    # game/screens.rpy:1116
+    # game/screens.rpy:1071
     old "Хрестовина, стики"
     new "Крестовина, стики"
 
-    # game/screens.rpy:1120
+    # game/screens.rpy:1075
     old "Start, Guide, Кнопка B/Управо"
     new "Start, Guide, B/Правая кнопка"
 
-    # game/screens.rpy:1124
+    # game/screens.rpy:1079
     old "Кнопка Y/Угору"
     new "Y/Верхняя кнопка"
 
-    # game/screens.rpy:1127
+    # game/screens.rpy:1082
     old "Відкалібрувати"
     new "Калибровка"
 
-    # game/screens.rpy:1192
+    # game/screens.rpy:1147
     old "Так"
     new "Да"
 
-    # game/screens.rpy:1193
+    # game/screens.rpy:1148
     old "Ні"
     new "Нет"
 
-    # game/screens.rpy:1238
+    # game/screens.rpy:1193
     old "Пропуск"
     new "Пропускаем"
 
-    # game/screens.rpy:1553
+    # game/screens.rpy:1508
     old "Меню"
     new "Меню"
 

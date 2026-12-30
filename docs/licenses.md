@@ -2,8 +2,11 @@
 
 | Файл | Звідки | Автор | Ліцензія |
 |---|---|---|---|
+| `novel/game/gui/title/failoria.png`, `gcdev.png` | створено для проєкту в ChatGPT, схвалено власником | GCDEV Studio за допомогою ШІ | для проєкту, за умовами сервісу |
+| `novel/game/gui/title/*.svg` | власні піктограми та оздоблення меню | проєкт | своє |
+| `novel/android-presplash.png` | кадр `studio(still=True)` із логотипом GCDEV Studio та обкладинкою гри | проєкт | як у складників вище та обкладинки нижче |
 | `novel/game/gui`, `shadow.png`, `magic_circle.png`, `spark.png`, `slash.png` | `novel/tools/system_art.cjs` і стандартна тема Ren'Py | проєкт | своє; тема Ren'Py — без обмежень |
-| `novel/game/images/skill`, `item`, `novel/android-icon_*`, `novel/game/gui/window_icon.png`, `novel/game/images/cover.jpg`, `novel/android-presplash.png`, `novel/game/images/*.webp`, `novel/game/images/face/`, `novel/game/images/pose/`, `novel/game/images/bg *.jpg` | ШІ за запитами `novel/art/`, 28.12.2026 | власник проєкту | своє, створено ШІ |
+| `novel/game/images/skill`, `item`, `novel/android-icon_*`, `novel/game/gui/window_icon.png`, `novel/game/images/cover.jpg`, `novel/game/images/*.webp`, `novel/game/images/face/`, `novel/game/images/pose/`, `novel/game/images/bg *.jpg` | ШІ за запитами `novel/art/`, 28.12.2026 | власник проєкту | своє, створено ШІ |
 | `novel/game/images/kaede_travel.webp`, `pose/kaede_travel/` (13) | `43_Kaede_Travel.zip`, обробка `novel/tools/cutout.py teen` | надав власник проєкту | для цієї гри, окрему ліцензію не вказано |
 | `novel/game/images/marianna_travel.webp`, `pose/marianna_travel/` (8) | `44_Marianna_Travel.zip`, обробка `novel/tools/cutout.py eyes` | надав власник проєкту | для цієї гри, окрему ліцензію не вказано |
 | `novel/game/images/item/` — amulet, antidote, candy, card, cloak, contract, egg, elixir, fan, letter, mask_ring, meat, medal | `items.zip`, обробка `novel/tools/cutout.py icon` | надав власник проєкту | для цієї гри, окрему ліцензію не вказано |

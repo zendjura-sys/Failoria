@@ -111,4 +111,31 @@ add додає лише число¦add прибавляет только чис
 герой з’являється так: show anna joy left¦герой появляется так: show anna joy left¦show a hero like this: show anna joy left
 сценарій ходить по колу.¦сценарий ходит по кругу.¦the script goes round in circles.
 рядок %d¦строка %d¦line %d
-представляє¦представляет¦presents
+Нова гра¦Новая игра¦New game
+Що нового¦Что нового¦What’s new
+Новий вигляд Failoria¦Новый облик Failoria¦A new look for Failoria
+У головному меню тепер можна змінити мову й переглянути оновлення.¦В главном меню теперь можно сменить язык и посмотреть обновления.¦Switch languages and read the latest updates from the main menu.
+Каеде й Маріанна отримали дорожнє вбрання та 21 новий образ для сцен подорожі.¦У Каэдэ и Марианны появились дорожные костюмы и 21 новый образ для сцен путешествия.¦Kaede and Marianna now have travel outfits with 21 new poses and expressions.
+Додано 16 значків. Тепер кожен предмет у сумці має власне зображення.¦Добавлено 16 значков. Теперь у каждого предмета в сумке есть своё изображение.¦Added 16 icons. Every item in your bag now has its own artwork.
+Перша дія¦Первый акт¦Act One
+Відкрито пролог і п’ять розділів із 24 завданнями трьома мовами.¦Доступны пролог и пять глав с 24 заданиями на трёх языках.¦Play the prologue and five chapters with 24 quests in three languages.
+У меню «Моди» можна додавати історії з ZIP-архівів.¦В меню «Моды» можно добавлять истории из ZIP-архивов.¦Import stories from ZIP files in the Mods menu.
+Хмарні збереження¦Облачные сохранения¦Cloud saves
+Одноразовий код із сайту¦Одноразовый код с сайта¦One-time code from the website
+Увійдіть через Google на сайті, натисніть «Під’єднати гру» й введіть код тут. Код діє три хвилини.¦Войдите через Google на сайте, нажмите «Під’єднати гру» и введите код здесь. Код действует три минуты.¦Sign in with Google on the website, select “Під’єднати гру” and enter the code here. It expires in three minutes.
+Зберігається початок останнього завдання. Локальні слоти не зміняться.¦Сохраняется начало последнего задания. Локальные слоты не изменятся.¦This saves the start of your latest quest. Local save slots stay untouched.
+Увійти через Google¦Войти через Google¦Sign in with Google
+Ввести код¦Ввести код¦Enter code
+Прогрес відрізняється. Оберіть, яку версію залишити.¦Прогресс отличается. Выберите, какую версию оставить.¦Progress differs. Choose which version to keep.
+На пристрої¦На устройстве¦On device
+У хмарі¦В облаке¦In the cloud
+Ще немає збереження¦Пока нет сохранения¦No save yet
+[player_name] · Завдання [task_number] · [experience] XP¦[player_name] · Задание [task_number] · [experience] XP¦[player_name] · Quest [task_number] · [experience] XP
+Несумісне збереження¦Несовместимое сохранение¦Incompatible save
+Записати в хмару¦Записать в облако¦Upload to cloud
+Продовжити з хмари¦Продолжить из облака¦Continue from cloud
+Від’єднати пристрій¦Отключить устройство¦Disconnect device
+Не вдалося під’єднатися. Перевірте мережу та отримайте новий код.¦Не удалось подключиться. Проверьте сеть и получите новый код.¦Connection failed. Check your network and request a new code.
+Немає зв’язку. Локальне збереження залишилося на пристрої.¦Нет связи. Локальное сохранение осталось на устройстве.¦Connection lost. Your local save is still on this device.
+На іншому пристрої змінився прогрес. Перевірте обидві версії.¦На другом устройстве изменился прогресс. Проверьте обе версии.¦Progress changed on another device. Review both versions.
+Збережено в хмарі.¦Сохранено в облаке.¦Saved to cloud.

@@ -47,7 +47,7 @@ jobs:
           L: ${{ matrix.lang }}
         run: |
           if [ "${{ matrix.part }}" = start ]; then
-            T=(routes.names routes.passive routes.defeat routes.hearts "routes.mods(lang=$L,way=0)" "routes.mods(lang=$L,way=1)")
+            T=(routes.title routes.names routes.passive routes.defeat routes.hearts "routes.mods(lang=$L,way=0)" "routes.mods(lang=$L,way=1)")
             for w in 0 1 2; do T+=("routes.route(lang=$L,way=$w)"); done
           else
             T=()
@@ -66,6 +66,8 @@ jobs:
           distribution: temurin
           java-version: 21
       - name: Ren'Py та збірка Android
+        env:
+          FAILORIA_PORTAL_URL: ${{ vars.FAILORIA_PORTAL_URL }}
         run: |
           cd "$RUNNER_TEMP"
           for f in "sdk.tar.bz2 $SDK_SHA" "rapt.zip $RAPT_SHA"; do
@@ -81,6 +83,9 @@ jobs:
             rapt/prototype/renpyandroid/src/main/java/org/renpy/android/PythonSDLActivity.java
           ! grep -q 'resultData\.toString()' rapt/prototype/renpyandroid/src/main/java/org/renpy/android/PythonSDLActivity.java
           cp -r "$GITHUB_WORKSPACE/novel" "$RUNNER_TEMP/build"
+          if [[ -n "$FAILORIA_PORTAL_URL" ]]; then
+            PYTHONPATH="$RUNNER_TEMP/build/game" python3 -c 'import cloudsave, os; print(cloudsave.origin(os.environ["FAILORIA_PORTAL_URL"]))' > "$RUNNER_TEMP/build/game/portal-url.txt"
+          fi
           # Пробний ключ живе лише в цьому запуску.
           keytool -genkeypair -keystore "$RUNNER_TEMP/build/android.keystore" -alias android -keyalg RSA -keysize 2048 \
             -keypass android -storepass android -dname "CN=GameCon probe" -validity 10000

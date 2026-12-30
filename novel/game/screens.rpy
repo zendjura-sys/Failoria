@@ -294,8 +294,8 @@ screen navigation():
     vbox:
         style_prefix "navigation"
 
-        xpos (120 if renpy.get_screen("main_menu") else gui.navigation_xpos)
-        yalign (0.7 if renpy.get_screen("main_menu") else 0.5)
+        xpos gui.navigation_xpos
+        yalign 0.5
 
         spacing gui.navigation_spacing
 
@@ -364,57 +364,11 @@ screen main_menu():
 
     add gui.main_menu_background at cover_drift
 
+    add "sparks" alpha 0.42
     add "menu_shade"
-    add "sparks"
+    add "gui/title/dusk.svg"
 
-    ## Оператор "use" включає інший екран усередині цього. Фактичний уміст
-    ## головного меню знаходиться на екрані навігації.
-    use navigation
-
-    vbox:
-        xpos 120
-        ypos 96
-        text __(config.name).replace(", ", ",\n") style "main_menu_title" line_spacing -6 textalign 0.0
-
-    use language_row
-
-
-## Мови — одразу на першому екрані: гравець не мусить шукати їх у налаштуваннях.
-screen language_row():
-
-    frame:
-        align (1.0, 1.0)
-        offset (-36, -32)
-        padding (12, 0)
-        background "#120d2ed9"
-        hbox:
-            style_prefix "language"
-            for code, name in LANGUAGES:
-                textbutton name action Language(code)
-
-
-style language_button:
-    padding (24, 18)
-
-style language_button_text:
-    font gui.interface_text_font
-    size gui.interface_text_size
-    color gui.idle_color
-    hover_color gui.hover_color
-    selected_color gui.accent_color
-
-
-style main_menu_text is gui_text
-style main_menu_title is main_menu_text
-
-style main_menu_text:
-    properties gui.text_properties("main_menu", accent=True)
-
-style main_menu_title:
-    font gui.name_text_font
-    size 96
-    color gui.accent_color
-    xalign 0.0
+    use title_controls
 
 
 ## Екран ігрового меню #########################################################
@@ -573,6 +527,7 @@ screen about():
         vbox:
 
             label "[config.name!t]"
+            text _("Не той призов, не та Система")
             text _("Версія [config.version!t]\n")
 
             ## Значення "gui.about" зазвичай задається у файлі options.rpy.

@@ -231,6 +231,34 @@ testsuite routes:
             run MainMenu(confirm=False, save=False)
         pause 0.3
 
+    testcase title:
+        pause until screen "main_menu" timeout 20
+        assert eval title_updates[0][0] == config.version
+        $ previous_language = _preferences.language
+        click id "language"
+        pause until screen "title_languages" timeout 5
+        click id "lang_russian"
+        pause 0.4
+        assert eval _preferences.language == "russian" and not renpy.get_screen("title_languages")
+        click id "news"
+        pause until screen "title_news" timeout 5
+        keysym "K_ESCAPE"
+        pause 0.4
+        assert eval not renpy.get_screen("title_news")
+        click id "language"
+        click id "lang_ukrainian"
+        pause 0.4
+        assert eval _preferences.language is None
+        click id "news"
+        click id "close_panel"
+        pause 0.4
+        assert eval not renpy.get_screen("title_news")
+        click id "language"
+        click id "lang_english"
+        pause 0.4
+        assert eval _preferences.language == "english"
+        run Language(previous_language)
+
     testcase names:
         pause until screen "main_menu" timeout 20
         assert eval clean_name("  Мар’яна-Ко 7 ") == "Мар’яна-Ко"

@@ -137,10 +137,6 @@ translate russian strings:
     old "У дорогу"
     new "В дорогу"
 
-    # game/system.rpy:971
-    old "Закрити"
-    new "Закрыть"
-
     # game/system.rpy:997
     old "Сумка новачка"
     new "Сумка новичка"

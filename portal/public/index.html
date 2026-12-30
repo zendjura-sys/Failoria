@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Failoria · GCDEV Studio</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header><a href="/">GCDEV <span>STUDIO</span></a><button id="login" disabled>Увійти через Google</button></header>
+<main>
+<section class="hero"><img src="/brand.png" alt="Failoria">
+<p>Один хибний призов. Шість навичок. Цілий світ пригод.</p>
+<button id="pair" hidden>Під’єднати гру</button>
+<div id="pairing" hidden><p>Введіть код у грі протягом трьох хвилин. Не передавайте його іншим.</p><output id="code"></output></div>
+</section>
+<p role="status" id="status">Завантаження…</p>
+<nav aria-label="Розділи гри"></nav>
+<section id="content"></section>
+<details id="account" hidden><summary>Обліковий запис</summary><p id="email"></p><button id="erase">Видалити хмарне збереження</button></details>
+</main>
+<footer>GCDEV Studio · Failoria</footer>
+</body></html>
