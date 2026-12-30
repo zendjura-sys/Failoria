@@ -1,0 +1,31 @@
+:root {
+  /* Colors */
+  --bg-base: #0E1022;
+  --bg-surface: #171933;
+  --bg-elevated: #212447;
+
+  --accent-gold: #D9B86C;
+  --accent-gold-hover: #E5C983;
+  --accent-cyan: #56CCF2;
+  --accent-danger: #E84A6F;
+
+  --text-primary: #F3F2EC;
+  --text-muted: #9A9BB8;
+
+  --border-gold: rgba(217, 184, 108, 0.28);
+  --border-gold-strong: rgba(217, 184, 108, 0.55);
+  --border-subtle: rgba(154, 155, 184, 0.16);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radii & Spacing */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+}
