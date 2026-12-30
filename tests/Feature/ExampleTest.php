@@ -22,7 +22,7 @@ class ExampleTest extends TestCase
 
     public function test_public_pages_can_be_opened_directly(): void
     {
-        foreach (['mods', 'community', 'wiki', 'docs', 'developers', 'rules', 'privacy', 'account'] as $page) {
+        foreach (['mods', 'community', 'wiki', 'docs', 'developers', 'rules', 'privacy', 'terms', 'account'] as $page) {
             $this->withoutVite()->get('/'.$page)
                 ->assertOk()
                 ->assertViewHas('page', $page)
@@ -30,5 +30,16 @@ class ExampleTest extends TestCase
         }
 
         $this->get('/unknown')->assertNotFound();
+    }
+
+    public function test_legal_documents_are_readable_without_javascript(): void
+    {
+        foreach (['terms' => 'Авторські права та моди', 'privacy' => 'Ваші права та видалення даних'] as $page => $heading) {
+            $this->withoutVite()->get('/'.$page)
+                ->assertOk()
+                ->assertSeeText($heading)
+                ->assertSeeText(config('legal.operator'))
+                ->assertSee('mailto:'.config('legal.email'));
+        }
     }
 }

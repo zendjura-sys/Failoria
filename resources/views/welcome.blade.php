@@ -1,3 +1,16 @@
+@php
+    $legal = match ($page) {
+        'privacy' => require resource_path('legal/privacy.php'),
+        'terms' => require resource_path('legal/terms.php'),
+        default => null,
+    };
+    $title = match ($page) {
+        'app' => 'Завантажити гру',
+        'privacy' => 'Політика конфіденційності',
+        'terms' => 'Умови використання',
+        default => 'Не той призов, не та Система',
+    };
+@endphp
 <!doctype html>
 <html lang="uk">
 <head>
@@ -5,10 +18,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0E1022">
     @if ($page === 'admin')
+        <meta name="csrf-token" content="{{ csrf_token() }}">
         <meta name="robots" content="noindex,nofollow">
     @endif
-    <title>Failoria — Не той призов, не та Система</title>
-    <meta name="description" content="Фентезійна візуальна новела від GCDEV Studio. Знайомтеся з героями Failoria та зіграйте у фрагмент прологу.">
+    <title>Failoria — {{ $title }}</title>
+    @if ($legal)
+        <meta name="description" content="{{ $title }} · Failoria · {{ config('legal.operator') }}">
+    @else
+    <meta name="description" content="Фентезійна візуальна новела від GCDEV Studio. Знайомтеся з героями, обирайте навички та завантажуйте Failoria.">
+    @endif
     <link rel="canonical" href="https://failoria.sbs/{{ $page === 'home' ? '' : $page }}">
     <meta property="og:image" content="https://failoria.sbs/art/cover.jpg">
     @if ($page === 'home')
@@ -18,8 +36,22 @@
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
 </head>
 <body>
-    <div id="app" data-page="{{ $page }}" data-firebase="{{ json_encode(config('services.firebase')) }}" data-download="{{ config('app.android_url') }}">
-        <noscript>Failoria · Для інтерактивного прологу увімкніть JavaScript.</noscript>
+    <div id="app" data-page="{{ $page }}" data-firebase="{{ json_encode(config('services.firebase')) }}" data-release="{{ json_encode($release ?? null) }}">
+        @if ($legal)
+            <article id="legal" class="wrap subpage legal" data-sections="{{ json_encode($legal, JSON_UNESCAPED_UNICODE) }}"
+                     data-operator="{{ config('legal.operator') }}" data-email="{{ config('legal.email') }}">
+                <a href="/">Failoria</a>
+                <h1>{{ $title }}</h1>
+                @foreach ($legal as [$heading, $body])
+                    <h3>{{ $heading[0] }}</h3>
+                    <p>{{ $body[0] }}</p>
+                @endforeach
+                <p>{{ config('legal.operator') }} · <a href="mailto:{{ config('legal.email') }}">{{ config('legal.email') }}</a></p>
+                <a href="/privacy">Політика конфіденційності</a> · <a href="/terms">Умови використання</a>
+            </article>
+        @else
+        <noscript>Failoria · Щоб відкрити портал, увімкніть JavaScript.</noscript>
+        @endif
     </div>
 </body>
 </html>

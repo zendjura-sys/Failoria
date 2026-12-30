@@ -1,5 +1,18 @@
+import { DownloadPage, ReleaseEditor } from './releases';
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, BookOpen, Check, Code2, Copy, Library, Search, Users, UserRound } from 'lucide-react';
+import {
+    ArrowUpRight,
+    BookOpen,
+    Check,
+    Code2,
+    Copy,
+    FileText,
+    ShieldCheck,
+    Library,
+    Search,
+    Users,
+    UserRound,
+} from 'lucide-react';
 import skills from './skills.json';
 
 export const page = document.getElementById('app').dataset.page;
@@ -20,15 +33,18 @@ const strings = {
     docs: ['Документація', 'Документация', 'Documentation'],
     developers: ['Портал розробників', 'Портал разработчиков', 'Developer portal'],
     rules: ['Правила спільноти', 'Правила сообщества', 'Community rules'],
-    privacy: ['Приватність', 'Конфиденциальность', 'Privacy'],
+    privacy: ['Політика конфіденційності', 'Политика конфиденциальности', 'Privacy Policy'],
+    terms: ['Умови використання', 'Условия использования', 'Terms of Use'],
+    operator: ['Оператор і володілець даних', 'Оператор и владелец данных', 'Operator and data controller'],
+    app: ['Завантажити гру', 'Скачать игру', 'Download game'],
     account: ['Акаунт', 'Аккаунт', 'Account'],
     login: ['Увійти', 'Войти', 'Sign in'],
     logout: ['Вийти', 'Выйти', 'Sign out'],
     guest: ['Гостьовий режим', 'Гостевой режим', 'Guest mode'],
     offline: [
-        'Вхід через Google ще не підключено. Пролог, моди та Вікі доступні без акаунта.',
-        'Вход через Google пока не подключён. Пролог, моды и Вики доступны без аккаунта.',
-        'Google sign-in is not yet connected. Play the preview, explore mods and read the Wiki as a guest.',
+        'Вхід через Google ще не підключено. Завантаження, моди та Вікі доступні без акаунта.',
+        'Вход через Google пока не подключён. Загрузки, моды и Вики доступны без аккаунта.',
+        'Google sign-in is not yet connected. Downloads, mods and the Wiki are open to guests.',
     ],
     error: [
         'Не вдалося під’єднатися. Спробуй ще раз.',
@@ -48,9 +64,9 @@ const strings = {
     copied: ['Скопійовано', 'Скопировано', 'Copied'],
     intro: ['Початок гри', 'Начало игры', 'Getting started'],
     guide: [
-        'На головній натисни «Грати в пролог». Стрілка повертає до попередньої репліки. Вибери відповідь Елії та переграй сцену, щоб побачити іншу реакцію. Прогрес демо не зберігається.',
-        'На главной нажми «Играть в пролог». Стрелка возвращает к предыдущей реплике. Выбери ответ Элии и переиграй сцену, чтобы увидеть другую реакцию. Прогресс демо не сохраняется.',
-        'Choose Play prologue on the home page. Use the arrow to go back one line. Choose a reply to Elia and replay the scene to see her other reaction. The preview does not save progress.',
+        'Натисни «Завантажити гру» й обери магазин або файл для свого пристрою. Для прямого завантаження звір розмір і SHA-256 файлу перед установленням.',
+        'Нажми «Скачать игру» и выбери магазин или файл для своего устройства. При прямой загрузке сверь размер и SHA-256 файла перед установкой.',
+        'Select “Download game” and choose a store or file for your device. For direct downloads, check the file size and SHA-256 before installing.',
     ],
     create: ['Створення мода', 'Создание мода', 'Create a mod'],
     steps: [
@@ -63,18 +79,36 @@ const strings = {
         'Отмечай спойлеры. Уважай других игроков и не публикуй чужие личные данные. Распространяй только моды, на которые имеешь права. Не добавляй в архивы исполняемые файлы.',
         'Mark spoilers. Respect other players and keep private information private. Only share mods you have rights to distribute. Do not include executables.',
     ],
-    data: [
-        'Мова зберігається в браузері. Посилання на комбінацію містить ідентифікатори навичок після #. Кожен, хто має посилання, може їх побачити.',
-        'Язык хранится в браузере. Ссылка на комбинацию содержит идентификаторы навыков после #. Их видят все, у кого есть ссылка.',
-        'Your browser stores the language. Shared links contain skill IDs after #. Anyone with the link can see them.',
-    ],
-    auth: [
-        'Вхід через Google обробляє Firebase Authentication. Щоб завершити сеанс, відкрий «Акаунт» і натисни «Вийти».',
-        'Вход через Google обрабатывает Firebase Authentication. Чтобы завершить сеанс, открой «Аккаунт» и нажми «Выйти».',
-        'Firebase Authentication handles Google sign-in. To end your session open Account and select Sign out.',
-    ],
 };
 export const portalCopy = (lang) => Object.fromEntries(Object.entries(strings).map(([k, v]) => [k, v[lang]]));
+
+const legal = document.getElementById('legal')?.dataset;
+const sections = legal ? JSON.parse(legal.sections) : [];
+
+function LegalDocument({ lang, t }) {
+    return (
+        <article className="legal">
+            {sections.map(([heading, body], index) => (
+                <section key={index}>
+                    <h2>{heading[lang]}</h2>
+                    <p>{body[lang]}</p>
+                </section>
+            ))}
+            <h2>{t.operator}</h2>
+            <p>
+                {legal.operator} · <a href={'mailto:' + legal.email}>{legal.email}</a>
+            </p>
+            <div className="directory">
+                {[page === 'privacy' ? 'terms' : 'privacy', 'rules'].map((id) => (
+                    <a href={'/' + id} key={id}>
+                        {t[id]}
+                        <ArrowUpRight />
+                    </a>
+                ))}
+            </div>
+        </article>
+    );
+}
 
 export function useAccount(t) {
     const [session, set] = useState({});
@@ -133,7 +167,11 @@ export function useAccount(t) {
                     </button>
                 )}
                 {error && <p role="alert">{t.error}</p>}
-                <a href={page === 'admin' ? 'https://failoria.sbs/privacy' : '/privacy'}>{t.privacy}</a>
+                {['privacy', 'terms'].map((id) => (
+                    <a key={id} href={(page === 'admin' ? 'https://failoria.sbs' : '') + '/' + id}>
+                        {t[id]}
+                    </a>
+                ))}
             </div>
         ),
     };
@@ -230,6 +268,7 @@ export function Portal({ t, lang, account, mod }) {
         <main className="wrap subpage">
             <a href="/">{t.nav[0]}</a> / {t[page]}
             <h1>{t[page]}</h1>
+            {page === 'app' && <DownloadPage t={t} lang={lang} />}
             {page === 'account' && account}
             {page === 'mods' && (
                 <>
@@ -260,11 +299,20 @@ export function Portal({ t, lang, account, mod }) {
                 <>
                     <h3>{t.intro}</h3>
                     <p>{t.guide}</p>
+                    <a className="btn gold" href="/app">
+                        {t.app}
+                    </a>
                     <h3>{t.mods}</h3>
                     <p>{t.install}</p>
                     <div className="directory">
-                        {[Library, BookOpen, Users, Code2].map((Icon, i) => {
-                            const id = ['wiki', 'mods', 'community', 'developers'][i];
+                        {Object.entries({
+                            wiki: Library,
+                            mods: BookOpen,
+                            community: Users,
+                            developers: Code2,
+                            privacy: ShieldCheck,
+                            terms: FileText,
+                        }).map(([id, Icon]) => {
                             return (
                                 <a key={id} href={'/' + id}>
                                     <Icon />
@@ -277,12 +325,7 @@ export function Portal({ t, lang, account, mod }) {
                 </>
             )}
             {page === 'rules' && <p>{t.conduct}</p>}
-            {page === 'privacy' && (
-                <>
-                    <p>{t.data}</p>
-                    {enabled && <p>{t.auth}</p>}
-                </>
-            )}
+            {legal && <LegalDocument lang={lang} t={t} />}
             {['wiki', 'community'].includes(page) && <Skills lang={lang} t={t} />}
         </main>
     );
@@ -339,7 +382,7 @@ export function Admin({ account, t, lang, changeLang }) {
                     {[
                         [t.mods, '/mods', data.mod ? t.ready : t.pending],
                         [t.wiki, '/wiki', data.wiki],
-                        ['Android', '/account', data.android ? t.ready : t.pending],
+
                         [t.docs, '/docs', t.ready],
                     ].map(([name, url, value]) => (
                         <a key={url} href={data.site + url}>
@@ -350,6 +393,7 @@ export function Admin({ account, t, lang, changeLang }) {
                     ))}
                 </div>
             )}
+            {data && <ReleaseEditor initial={data.release} user={user} lang={lang} t={t} />}
             {account.control}
         </main>
     );

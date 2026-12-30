@@ -17,7 +17,6 @@ export const copy = {
     ],
     genre: ['Візуальна новела', 'Визуальная новелла', 'Visual novel'],
     tagline: ['Не той призов, не та Система', 'Не тот призыв, не та Система', 'Wrong Summon, Wrong System'],
-    play: ['Грати в пролог', 'Играть в пролог', 'Play prologue'],
     about: ['Про гру', 'Об игре', 'About the game'],
     aboutText: [
         'Елія помилилася на один крок і забрала до іншого світу саме тебе. Як компенсацію богиня пропонує шість навичок на вибір. Збери загін, потоваришуй із драконом і дізнайся, на що здатна твоя Система.',
@@ -57,8 +56,5 @@ export const copy = {
         'Короткая история с двумя финалами. В меню игры открой «Моды» и выбери скачанный ZIP без распаковки.',
         'A short story with two endings. Open Mods in the game and select the downloaded ZIP without unpacking it.',
     ],
-    sample: ['Фрагмент прологу', 'Фрагмент пролога', 'Prologue preview'],
-    end: ['Кінець фрагмента', 'Конец фрагмента', 'End of preview'],
-    restart: ['Зіграти ще раз', 'Сыграть ещё раз', 'Play again'],
     menu: ['Меню', 'Меню', 'Menu'],
 };

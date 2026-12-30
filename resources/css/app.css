@@ -555,43 +555,6 @@ dialog.wide {
     object-position: top;
     mask-image: linear-gradient(black 70%, transparent);
 }
-.scene {
-    background:
-        linear-gradient(#11132b99, transparent 40%),
-        url(/art/hall.webp) center/cover;
-    text-align: center;
-    padding-top: 18px;
-}
-.scene h3 {
-    font-size: 26px;
-    margin: 0 60px;
-    color: white;
-}
-.scene img {
-    width: min(100%, 480px);
-    height: min(40dvh, 310px);
-    object-position: center top;
-    object-fit: cover;
-    margin: auto;
-}
-.speech {
-    border-top: 1px solid var(--accent-gold);
-    background: var(--bg-surface);
-    padding: 24px;
-    text-align: left;
-}
-.speech p {
-    min-height: 76px;
-    margin: 0 0 16px;
-}
-.speech strong {
-    display: block;
-    min-height: 26px;
-    color: var(--accent-gold-hover);
-}
-.speech .actions {
-    justify-content: flex-end;
-}
 @media (max-width: 1100px) {
     :root {
         --gutter: 4vw;
@@ -759,23 +722,6 @@ dialog.wide {
     }
     .bio {
         padding-top: 8px;
-    }
-    .speech {
-        padding: 16px;
-    }
-    .speech .actions {
-        gap: 8px;
-    }
-    .speech .btn {
-        font-size: 14px;
-        padding: 10px 12px;
-    }
-    .scene img {
-        height: 29dvh;
-    }
-    .scene h3 {
-        font-size: 21px;
-        min-height: 48px;
     }
 }
 @media (max-width: 370px) {
@@ -1051,4 +997,104 @@ output {
 }
 .admin [role='alert'] {
     color: #ff93ac;
+}
+.legal {
+    max-width: 760px;
+}
+.legal h2 {
+    font-size: clamp(28px, 3vw, 36px);
+    margin: 32px 0 12px;
+}
+.legal h2::after {
+    display: none;
+}
+.legal p a {
+    display: inline;
+    color: var(--gold);
+    text-decoration: underline;
+}
+.subpage h1,
+.legal h2,
+.directory a,
+footer a,
+.account a {
+    overflow-wrap: anywhere;
+}
+.directory svg {
+    flex-shrink: 0;
+}
+.release {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5vw;
+    align-items: start;
+}
+.release h3,
+.editor button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.release .notice {
+    border-left: 2px solid var(--gold);
+    padding: 18px;
+    background: var(--bg-surface);
+}
+.release a:not(.btn) {
+    color: var(--gold);
+    gap: 8px;
+}
+.build {
+    margin: 16px 0 24px;
+}
+.build small {
+    display: inline-block;
+    margin: 12px;
+    color: var(--accent-cyan);
+}
+.build details {
+    font-size: 14px;
+    color: #ced0e4;
+    overflow-wrap: anywhere;
+    margin-top: 12px;
+}
+.build summary {
+    cursor: pointer;
+}
+.screens > img {
+    aspect-ratio: 16/9;
+    border-radius: 16px;
+    margin-bottom: 26px;
+}
+.editor fieldset {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+    gap: 18px;
+    border: 1px solid var(--border-gold);
+    border-radius: 18px;
+    padding: 20px;
+    align-items: end;
+    margin: 20px 0;
+    min-width: 0;
+}
+.editor input,
+.editor select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin-top: 6px;
+    border-radius: 8px;
+    color: inherit;
+}
+.editor input[type='file'] {
+    padding: 10px;
+}
+.editor output {
+    margin-top: 12px;
+}
+@media (max-width: 850px) {
+    .release {
+        grid-template-columns: 100%;
+        gap: 34px;
+    }
 }

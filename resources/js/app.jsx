@@ -14,15 +14,13 @@ import {
     Download,
     Globe,
     Menu,
-    Play,
     X,
 } from 'lucide-react';
 import { copy, languages, heroes, sections } from './copy';
 import { Admin, Portal, page, portalCopy, useAccount } from './portal';
-import script from './prologue.json';
 
 const root = document.getElementById('app');
-const download = root.dataset.download;
+
 const landscapes = ['cover.jpg', 'luntatta.webp', 'mountains.webp'];
 const languageNames = ['Українська', 'Русский', 'English'];
 
@@ -72,73 +70,6 @@ function Modal({ title, close, children, wide }) {
     );
 }
 
-function Prologue({ t, lang }) {
-    const [path, setPath] = useState([67]);
-    const line = path.at(-1);
-    const next = {
-        67: 69,
-        69: 70,
-        70: 72,
-        72: 73,
-        73: 74,
-        74: 75,
-        75: 77,
-        77: 80,
-        82: 83,
-        83: 87,
-        85: 87,
-        87: 88,
-        88: 89,
-        89: 90,
-        90: 91,
-        91: 92,
-        92: 0,
-    };
-    const speaker = [70, 73, 75, 83, 85, 88, 89, 91].includes(line)
-        ? t.names[1]
-        : [74, 82, 87, 90, 92].includes(line)
-          ? t.names[0]
-          : '';
-    return (
-        <div className="scene">
-            <h3 id="panel-title">{t.sample}</h3>
-            <img src="/art/elia.webp" alt="" />
-            <div className="speech">
-                <div aria-live="polite">
-                    <strong>{speaker}</strong>
-                    <p>{line ? script[line][lang] : t.end}</p>
-                </div>
-                <div className="actions">
-                    {path.length > 1 && (
-                        <button
-                            className="icon"
-                            aria-label={t.back}
-                            onClick={() => setPath(path.slice(0, -1))}
-                        >
-                            <ChevronLeft />
-                        </button>
-                    )}
-                    {line === 80 ? (
-                        [81, 84].map((id) => (
-                            <button key={id} className="btn" onClick={() => setPath([...path, id + 1])}>
-                                {script[id][lang]}
-                            </button>
-                        ))
-                    ) : (
-                        <button
-                            className="btn gold"
-                            onClick={() => setPath(line ? [...path, next[line]] : [67])}
-                        >
-                            {line ? t.next : t.restart}
-                            <ChevronRight />
-                        </button>
-                    )}
-                </div>
-            </div>
-        </div>
-    );
-}
-
 function App() {
     const [lang, changeLang] = useState(() => {
         try {
@@ -159,16 +90,10 @@ function App() {
     );
     Object.assign(t, portalCopy(lang), { mods: t.nav[3] });
     const account = useAccount(t);
-    const play = (
-        <button className="btn gold" onClick={() => open('play')}>
-            <Play size={18} fill="currentColor" />
-            {t.play}
-        </button>
-    );
-    const android = /^https:\/\//.test(download) && (
-        <a className="btn gold" href={download}>
+    const downloadLink = (
+        <a className="btn gold" href="/app">
             <Download size={19} />
-            {t.download} · Android
+            {t.app}
         </a>
     );
     useEffect(() => {
@@ -334,7 +259,7 @@ function App() {
                         <div className="stars" aria-hidden="true" />
                         <div className="intro" ref={intro}>
                             <span className="eyebrow">
-                                <span>v0.22</span> {t.genre}
+                                <span>RPG</span> {t.genre}
                             </span>
                             <h1>
                                 <img src="/art/logo.webp" alt="Failoria" />
@@ -342,7 +267,7 @@ function App() {
                             <p>{t.tagline}</p>
                             <div className="hook">{t.hook}</div>
                             <div className="actions">
-                                {play}
+                                {downloadLink}
                                 <button className="btn" onClick={() => open('about')}>
                                     <BookOpen size={20} />
                                     {t.about}
@@ -399,12 +324,11 @@ function App() {
                 <div>
                     <img src="/art/gcdev.webp" alt="GCDEV Studio" loading="lazy" />
                     <small>© GCDEV Studio · Failoria</small>
-                    {android}
                 </div>
                 {[
-                    ['mods', 'community', 'account'],
+                    ['app', 'mods', 'community', 'account'],
                     ['docs', 'wiki', 'developers'],
-                    ['rules', 'privacy'],
+                    ['rules', 'privacy', 'terms'],
                 ].map((group) => (
                     <div key={group[0]}>
                         {group.map((id) => (
@@ -416,12 +340,7 @@ function App() {
                 ))}
             </footer>
             {panel !== null && (
-                <Modal
-                    key={panel}
-                    wide={panel === 'play' || panel === 'gallery'}
-                    title={t.close}
-                    close={() => open(null)}
-                >
+                <Modal key={panel} wide={panel === 'gallery'} title={t.close} close={() => open(null)}>
                     {panel === 'gallery' ? (
                         <div className="gallery" {...swipe}>
                             <img src={'/art/' + landscapes[slide]} alt={t.locations[slide]} />
@@ -430,17 +349,12 @@ function App() {
                             </h3>
                             {gallery}
                         </div>
-                    ) : panel === 'play' ? (
-                        <Prologue lang={lang} t={t} />
                     ) : panel === 'about' ? (
                         <div className="details">
                             <h3 id="panel-title">{t.about}</h3>
                             <p>{t.aboutText}</p>
                             <p>{t.chapters}</p>
-                            <div className="actions">
-                                {play}
-                                {android}
-                            </div>
+                            <div className="actions">{downloadLink}</div>
                         </div>
                     ) : (
                         <div className="details bio">
