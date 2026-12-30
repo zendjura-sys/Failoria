@@ -7,12 +7,12 @@ local function proceed()
  step()
 end
 local function save(n)
- local ok=A.store(n,S)
- if ok and (n==0 or A.store(0,S)) then resume=true end
+ local ok=A.store(slot(n),S)
+ if ok and (n==0 or A.store(slot(0),S)) then resume=true end
  alert(ok and tr('Збережено','Сохранено','Saved') or tr('Помилка запису','Ошибка записи','Write error'))
 end
 local function restore(n)
- local p=A.restore(n)
+ local p=A.restore(slot(n))
  if validSave(p) then
   S=p;history={};logbook={};S.start=ticks;timeout=ticks+160;overlay=nil;skip=false;auto=false
  else alert(tr('Немає збереження','Нет сохранения','No saved game')) end
@@ -20,7 +20,29 @@ end
 local function action(id)
  local k=S.screen
  local n=tonumber(id:match('%d+$'))
- if id=='continue' then restore(0)
+ if id=='accounts' then overlay='accounts'
+ elseif id:find('^profile') then
+  local prev=options.active
+  local added=not options.profiles[n]
+  if added then options.profiles[n]=profile() end
+  options.active=n
+  if A.store(9,options) then
+   start();S.screen='title';focus=nil;seen={}
+   resume=validSave(A.restore(slot(0)))
+   if added then S.edit='';overlay='rename' end
+  else
+   options.active=prev
+   if added then options.profiles[n]=nil end
+   overlay=nil;alert(tr('Помилка запису','Ошибка записи','Write error'))
+  end
+ elseif id=='rename' then S.edit=options.profiles[options.active].name;overlay='rename'
+ elseif id=='apply' then
+  local p=options.profiles[options.active]
+  local old=p.name
+  p.name=S.edit:match('^%s*(.-)%s*$')
+  if A.store(9,options) then overlay='accounts'
+  else p.name=old;overlay=nil;alert(tr('Помилка запису','Ошибка записи','Write error')) end
+ elseif id=='continue' then restore(0)
  elseif id=='lantern' then start();S.pc=labels.lantern_start;step()
  elseif id=='new' then start();step()
  elseif id=='quit' then S.screen='quit'
@@ -33,7 +55,7 @@ local function action(id)
   overlay=id;auto=false;skip=false;page=1
   if id=='load' or id=='save' then
    for i=1,6 do
-    local p=A.restore(i)
+    local p=A.restore(slot(i))
     slotLabels[i]=validSave(p) and (p.hero..'  ·  '..(p.xp//60+1)..' LV') or '—'
    end
   end
@@ -94,16 +116,18 @@ function update(dt)
   if x~=mx or y~=my then
    mx,my=x,y
    focus=x>=55 and x<498 and math.floor((y-272)/68.5)+1 or nil
-   if focus and (focus<1 or focus>6 or (focus==1 and not resume)) then focus=nil end
+   if x>=822 and x<1262 and y>=615 and y<703 then focus=7 end
+   if focus and (focus<1 or focus>7 or (focus==1 and not resume)) then focus=nil end
   end
   if key=='up' or key=='down' then
    local first=resume and 1 or 2
-   focus=first+((focus or first)-first+(key=='up' and -1 or 1))%(7-first)
-  elseif press and not touch then id=({'continue','new','load','mods','settings','quit'})[focus or (resume and 1 or 2)] end
+   focus=first+((focus or first)-first+(key=='up' and -1 or 1))%(8-first)
+  elseif press and not touch then id=({'continue','new','load','mods','settings','quit','accounts'})[focus or (resume and 1 or 2)] end
  end
  if key=='back' then
   if overlay then action('close') else action('settings') end
- elseif k=='name' and not overlay then
+ elseif (k=='name' and not overlay) or overlay=='rename' then
+  if overlay=='rename' and press and not touch then id='apply' end
   if key=='delete' then S.edit=S.edit:sub(1,(utf8.offset(S.edit,-1) or 1)-1) end
   for _,v in utf8.codes(entry) do
    if utf8.len(S.edit)<16 and (v>=65 and v<=90 or v>=97 and v<=122 or v>=1024 and v<=1327 or v==32 or v==39 or v==45 or v==8217) then S.edit=S.edit..utf8.char(v) end
@@ -123,8 +147,8 @@ function update(dt)
   elseif k=='chapter' and ticks-S.start>240 or k=='pause' and ticks-S.start>60*P[S.current][2] then id='next' end
  end
  if id then action(id) end
- if S.screen=='chapter' and k~='chapter' and A.store(0,S) then resume=true end
+ if S.screen=='chapter' and k~='chapter' and A.store(slot(0),S) then resume=true end
  if S.screen~='quit' then render() end
- A.mode((overlay or S.screen)..':'..(S.current or 0),S.screen=='name' and not overlay)
+ A.mode((overlay or S.screen)..':'..(S.current or 0),(S.screen=='name' and not overlay) or overlay=='rename')
  A.tracks(options.sound and (S.screen=='title' and 'menu_theme' or S.music or '') or '',options.sound and (S.ambience or '') or '')
 end

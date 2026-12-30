@@ -21,7 +21,7 @@ struct Application {
         check(!world.canSave || B2_IS_NULL(world.physics.id), "Story saves cannot include physics");
         fields(config,
                {"version", "name", "scene", "font", "script", "story", "modules", "sounds",
-                "canvas", "titleFont", "saveId", "revision"},
+                "canvas", "menuFont", "titleFont", "saveId", "revision"},
                "asgard.json");
         check(config.at("version") == 1, "asgard.json: version must be 1");
         name = config.at("name");

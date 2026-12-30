@@ -23,7 +23,9 @@ struct Font {
     string bytes;
     stbtt_fontinfo info{};
     std::map<std::pair<int, int>, Glyph> glyphs;
-    Font(SDL_Renderer *renderer, string file) : r(renderer), bytes(std::move(file)) {
+    bool gradient;
+    Font(SDL_Renderer *renderer, string file, bool gold = false)
+        : r(renderer), bytes(std::move(file)), gradient(gold) {
         check(stbtt_InitFont(&info, reinterpret_cast<const unsigned char *>(bytes.data()), 0),
               "Invalid font");
     }
@@ -40,8 +42,15 @@ struct Font {
         auto bmp = stbtt_GetCodepointBitmap(&info, scale, scale, code, &w, &h, &g.x, &g.y);
         if (bmp) {
             std::vector<uint8_t> pixels(w * h * 4, 255);
-            for (int i = 0; i < w * h; ++i)
+            for (int i = 0; i < w * h; ++i) {
                 pixels[4 * i + 3] = bmp[i];
+                if (gradient) {
+                    float t = float(i / w) / h;
+                    pixels[4 * i] = Uint8(255 - 25 * t);
+                    pixels[4 * i + 1] = Uint8(239 - 67 * t);
+                    pixels[4 * i + 2] = Uint8(193 - 91 * t);
+                }
+            }
             stbtt_FreeBitmap(bmp, nullptr);
             g.ink = makeTexture(r, w, h, pixels.data());
         }
@@ -53,6 +62,23 @@ struct Font {
         while (*p)
             total += glyph(SDL_StepUTF8(&p, nullptr), size).advance;
         return total;
+    }
+    // Fit one line of lettering to the bounds supplied by the localized layout.
+    void inscription(const string &text, SDL_FRect box, int size, SDL_Color color) {
+        float scale = box.w / std::max(1, width(text, size));
+        float x = box.x;
+        auto p = text.c_str();
+        while (*p) {
+            auto &g = glyph(SDL_StepUTF8(&p, nullptr), size);
+            if (g.ink) {
+                SDL_SetTextureColorMod(g.ink.get(), color.r, color.g, color.b);
+                SDL_SetTextureAlphaMod(g.ink.get(), color.a);
+                SDL_FRect dest{x + scale * g.x, box.y + box.h + g.y,
+                               scale * g.ink->w, float(g.ink->h)};
+                SDL_RenderTexture(r, g.ink.get(), nullptr, &dest);
+            }
+            x += g.advance * scale;
+        }
     }
     void print(const string &str, SDL_FRect box, int size, SDL_Color color, bool center = true, bool top = false) {
         std::vector<string> lines(1);
@@ -89,6 +115,7 @@ struct Font {
                 auto &g = glyph(SDL_StepUTF8(&p, nullptr), size);
                 if (g.ink) {
                     SDL_SetTextureColorMod(g.ink.get(), color.r, color.g, color.b);
+                    SDL_SetTextureAlphaMod(g.ink.get(), color.a);
                     SDL_FRect dst{left + g.x, y + g.y, float(g.ink->w), float(g.ink->h)};
                     SDL_RenderTexture(r, g.ink.get(), nullptr, &dst);
                 }

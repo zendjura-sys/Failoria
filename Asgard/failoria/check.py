@@ -25,6 +25,13 @@ with tempfile.TemporaryDirectory(dir=src.parent / 'build') as temp:
         actual = run(len(events)+1, "--replay", "check.json")
         assert actual==status, (events,actual,status)
 
+    # Create a second local player, verify that it cannot resume the first
+    # player's game, then switch back and resume the original line.
+    original = [(201,376),(0,0),(627,569)]
+    secondary = original + [(1120,651),(631,322),(622,448),(1021,122),(201,306)]
+    replay(secondary, 'title:0')
+    replay(secondary+[(1120,651),(631,235),(201,306)], 'say:2')
+    replay([(1120,651),(631,522)], 'rename:0')
     replay([(201,443)], "load:0")
     replay([(201,512),(641,561)], "chapter:2359")
     replay([(201,306)], "title:0")

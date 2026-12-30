@@ -19,3 +19,6 @@
   Для дистрибуції включити COPYING і PATENTS з вихідного коду.
 - Ресурси Failoria, зокрема ShoreTitle, ShoreText, графіка та аудіо,
   описані у ../docs/licenses.md. Ліцензії шрифтів копіюються з novel/game/fonts.
+
+Noto Serif Bold (Google), SIL OFL 1.1, файл failoria/fonts/NotoSerif-Bold.ttf
+з пакета fonts-noto-core без змін, ліцензія у failoria/fonts/Noto-LICENSE.txt.

@@ -69,7 +69,7 @@ local function validSave(p)
  return type(p)=='table' and p.version==1 and p.screen and P[p.current] and p.pc
    and type(p.hero)=='string' and type(p.xp)=='number' and p.skills and p.actors and true
 end
-local resume=validSave(A.restore(0))
+local resume=validSave(A.restore(slot(0)))
 local slotLabels={}
 local focus,mx,my=nil,0,0
 local function lobby()
@@ -97,14 +97,23 @@ local function lobby()
   local icon='gui/title/'..row[1]..'.png'
   draw('image',icon,x-33,y-30,68,68,0x130b29ab)
   img(icon,x-34,y-34,68,68,enabled and 255 or 155)
+  local widths={{281,189,296,118,333,120},{280,236,241,145,247,148},{227,239,260,128,217,104}}
   local function label(dx,dy,c)
-   txt(row[2],x+43+dx,y-32+dy,383,64,47,c,'titleLeft')
+   draw('inscription',row[2],x+43+dx,y-15+dy,widths[options.lang][i],29,c,55)
   end
-  label(3,5,0x130d28dd);label(3,3,0x130d28dd);label(-1,2,0x361c24ff);label(2,2,0x361c24ff)
-  label(1,1,enabled and 0xc6894cff or 0x785547ff)
-  local ink=active and 0xfff7d6ff or enabled and 0xffdfa0ff or 0xe6cfa9be
-  label(0,0,ink);label(1,0,ink);label(2,0,ink);label(1,-1,ink)
+  label(3,5,0x11092299);label(2,3,0x23122dee);label(-1,1,0x482525ff)
+  label(0,2,0x936346ff)
+  local ink=active and 0xffffffff or enabled and 0xfffbf6ff or 0xede2dfca
+  label(1,0,ink);label(0,0,ink)
  end
+ local p=options.profiles[options.active]
+ if focus==7 then box(855,622,389,72,0xffda7888) end
+ img('gui/title/account.png',822,615,440,88)
+ hot('accounts',822,615,440,88)
+ txt(playerName(p),911,625,144,39,28,gold)
+ txt('ID: '..p.id,911,659,144,31,20,gold)
+ txt(tr('КЕРУВАННЯ','УПРАВЛЕНИЕ','MANAGE'),1118,634,115,24,20,gold)
+ txt(tr('АКАУНТОМ','АККАУНТОМ','ACCOUNT'),1118,655,115,24,20,gold)
 end
 local function dialogue()
  local o=P[S.last];if not o then return end
@@ -226,7 +235,24 @@ local function popup()
  if overlay=='bag' then bag();return end
  panel(155,60,970,605)
  button('close','×',981,90,102,56)
- if overlay=='history' then
+ if overlay=='accounts' then
+  txt(tr('Локальні профілі','Локальные профили','Local profiles'),225,125,827,70,45,gold,'title')
+  for i=1,3 do
+   local p=options.profiles[i]
+   if p then
+    button('profile'..i,playerName(p)..'   ·   ID: '..p.id,302,206+90*(i-1),676,76,i==options.active)
+   elseif i==#options.profiles+1 then
+    button('profile'..i,tr('+ Додати профіль','+ Добавить профиль','+ Add profile'),302,206+90*(i-1),676,76)
+   end
+  end
+  button('rename',tr('Змінити ім’я','Изменить имя','Rename'),390,485,500,68)
+  txt(tr('Збереження доступні лише на цьому пристрої.','Сохранения доступны только на этом устройстве.','Saves are only available on this device.'),225,560,830,46,21,muted)
+ elseif overlay=='rename' then
+  txt(tr('Ім’я гравця','Имя игрока','Player name'),225,193,827,70,42,gold,'title')
+  box(323,295,634,78,0x08071baa)
+  txt(S.edit..'|',327,295,626,81,37)
+  button('apply',tr('Зберегти','Сохранить','Save'),466,418,348,70)
+ elseif overlay=='history' then
   for i=1,4 do
    local l=logbook[#logbook-4*page+i]
    if l then

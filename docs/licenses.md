@@ -57,3 +57,6 @@ Asgard/failoria/title/*.svg та *.png — власні векторні зна�
 за макетом власника гри, PNG є їх растровими копіями. Asgard/docs/screens/title.jpg
 є кадром гри. Порт використовує оригінальні матеріали novel/game і мод
 novel/mods/lantern.zip на умовах вихідного проєкту.
+
+Шрифт меню Noto Serif Bold у Asgard/failoria/fonts, Google, SIL OFL 1.1.
+Оригінал з fonts-noto-core, авторство та ліцензія у Noto-LICENSE.txt.

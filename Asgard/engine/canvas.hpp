@@ -10,7 +10,7 @@ class Canvas {
     };
     SDL_Renderer *r;
     Files files;
-    std::unique_ptr<Font> title;
+    std::unique_ptr<Font> title, menu;
     std::list<Cached> cache;
     size_t used = 0;
     SDL_Texture *get(const string &path) {
@@ -47,6 +47,8 @@ class Canvas {
 
   public:
     Canvas(SDL_Renderer *renderer, const Files &f, const Json &config) : r(renderer), files(f) {
+        if (config.contains("menuFont"))
+            menu = std::make_unique<Font>(r, files.read(config.at("menuFont"), 8 << 20), true);
         if (config.contains("titleFont"))
             title = std::make_unique<Font>(r, files.read(config.at("titleFont"), 8 << 20));
     }
@@ -84,6 +86,10 @@ class Canvas {
                 else
                     SDL_RenderRect(r, &dest);
             } else {
+                if (menu && l.type == "inscription") {
+                    menu->inscription(l.data, dest, l.size, l.color);
+                    continue;
+                }
                 auto &face = title && l.type.starts_with("title") ? *title : font;
                 face.print(l.data, dest, l.size, l.color, !l.type.ends_with("Left"), l.type == "dialogueLeft");
             }

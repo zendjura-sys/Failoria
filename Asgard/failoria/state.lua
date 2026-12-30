@@ -1,6 +1,23 @@
 local A=Asgard
 local S,history,logbook,overlay,page,ticks,timeout,mode={}, {}, {},nil,1,0,0,nil
 local options=A.restore(9) or {lang=1,sound=true,motion=true,speed=1}
+-- Existing saves remain with the original local player.
+local function profile()
+ local id
+ repeat
+  id=math.random(10000000,99999999)
+  for _,p in ipairs(options.profiles or {}) do if p.id==id then id=nil;break end end
+ until id
+ return {id=id,name=''}
+end
+if not options.profiles then
+ options.profiles={profile()};options.active=1
+ A.store(9,options)
+end
+local function slot(n) return (options.active-1)*10+n end
+local function playerName(p)
+ return p.name~='' and p.name or ({'ГРАВЕЦЬ','ИГРОК','PLAYER'})[options.lang]
+end
 local auto,skip,seen=false,false,{}
 local message,expiry='',0
 local function tr(uk,ru,en) return ({uk,ru,en})[options.lang] end

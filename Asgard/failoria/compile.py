@@ -217,6 +217,7 @@ def lua(value):
 images={p.relative_to(game/'images').as_posix():True for p in (game/'images').rglob('*') if p.is_file()}
 for folder in ('images','audio','gui','fonts'):
     shutil.copytree(game/folder,out/folder,dirs_exist_ok=True)
+shutil.copytree(here/'fonts',out/'fonts',dirs_exist_ok=True)
 for icon in (here/'title').glob('*.png'):
     shutil.copyfile(icon,out/'gui/title'/icon.name)
 # Compile the bundled, versioned mod only. Never execute code supplied by archives.
@@ -278,7 +279,7 @@ for label, commands in story.labels.items():
 for link in links:
     link[1]=labels['lantern_'+link[1]]
 
-config={'name':'Failoria','version':1,'canvas':'failoria','font':'fonts/ShoreText.ttf','titleFont':'fonts/ShoreTitle.ttf',
+config={'name':'Failoria','version':1,'canvas':'failoria','menuFont':'fonts/NotoSerif-Bold.ttf','font':'fonts/ShoreText.ttf','titleFont':'fonts/ShoreTitle.ttf',
         'scene':'scene.json','script':'game.lua','sounds':{s:'audio/'+s+'.ogg' for s in sorted(sounds)}}
 (out/'asgard.json').write_text(json.dumps(config,indent=2))
 (out/'scene.json').write_text('{"entities":[]}')

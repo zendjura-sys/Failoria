@@ -3,6 +3,7 @@
   "type": "object",
   "properties": {
     "canvas": {"type":"string","pattern":"^[a-z0-9_-]{1,47}$"},
+    "menuFont": {"type":"string","minLength":1},
     "titleFont": {"type":"string","minLength":1},
     "name": {
       "type": "string",

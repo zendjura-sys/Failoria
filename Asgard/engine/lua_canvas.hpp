@@ -76,7 +76,7 @@ inline void addCanvas(sol::state &lua, sol::table api, World &w, Input &in, cons
         w.typing = typing;
     });
     api.set_function("store", [&w, app](int slot, sol::object data) {
-        check(slot >= 0 && slot <= 9, "Invalid slot");
+        check(slot >= 0 && slot <= 29, "Invalid slot");
         auto bytes = encodeState(data).dump();
         check(bytes.size() <= 4194304, "Save too large");
         if (w.testing) {
@@ -93,7 +93,7 @@ inline void addCanvas(sol::state &lua, sol::table api, World &w, Input &in, cons
                SDL_RenamePath(temp.c_str(), target.c_str());
     });
     api.set_function("restore", [&w, &lua, app](int slot) -> sol::object {
-        check(slot >= 0 && slot <= 9, "Invalid slot");
+        check(slot >= 0 && slot <= 29, "Invalid slot");
         try {
             string bytes;
             if (w.testing) {
