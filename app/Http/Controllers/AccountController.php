@@ -126,6 +126,9 @@ class AccountController
         $device = DB::table('game_devices')->where('digest', $key)->where('expires_at', '>', now());
         $uid = $device->value('user_id');
         abort_unless($uid, 401);
+        if ($action === 'pack') {
+            return ModController::download($uid, $r);
+        }
         if ($action === 'logout') {
             $device->delete();
 

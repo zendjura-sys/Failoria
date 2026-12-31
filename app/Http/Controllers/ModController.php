@@ -25,7 +25,9 @@ class ModController
         return DB::transaction(function () use ($uid, $revision) {
             $query = self::library($uid);
             $versions = (clone $query)->pluck('version', 'mods.slug');
-            $rev = hash('sha256', json_encode([$uid, $versions], JSON_THROW_ON_ERROR));
+            $dlc = DB::table('dlc_grants')->where('user_id', $uid)->orderBy('slug')
+                ->get(['slug as id', 'digest as hash', 'bytes as size']);
+            $rev = hash('sha256', json_encode([$uid, $versions, $dlc], JSON_THROW_ON_ERROR));
             if ($revision === $rev) {
                 return ['revision' => $rev];
             }
@@ -55,7 +57,7 @@ class ModController
                     'blocked' => isset($blocked[$a->id]), 'story' => json_decode($rows[$i]->story)];
             }
 
-            return ['revision' => $rev, 'mods' => $mods];
+            return ['revision' => $rev, 'mods' => $mods, 'dlc' => $dlc];
         });
     }
 
@@ -76,17 +78,64 @@ class ModController
     {
         $uid = AccountController::player($r)->id;
         abort_unless($r->header('Content-Type') === 'application/zip', 422);
-        abort_if(strlen($r->getContent()) > 524288, 413);
+        $limit = 256 * 1024 * 1024;
+        abort_if((int) $r->header('Content-Length') > $limit, 413);
         $compiler = config('services.mod_compiler');
         abort_unless($compiler && is_file($compiler), 503);
-        $worker = new Process(['python3', '-IB', $compiler], null, [], $r->getContent(), 5);
-        $worker->run();
-        abort_if($worker->getExitCode() === 3, 413);
-        abort_unless($worker->isSuccessful(), 422);
-        $data = json_decode($worker->getOutput(), true, flags: JSON_THROW_ON_ERROR);
+        $dir = storage_path('app/private/mods');
+        \Illuminate\Support\Facades\File::ensureDirectoryExists($dir, 0700);
+        $archive = tempnam($dir, 'zip-');
+        $pack = tempnam($dir, 'pack-');
+        try {
+            $out = fopen($archive, 'wb');
+            try {
+                $size = stream_copy_to_stream($r->getContent(true), $out, $limit + 1);
+                abort_if($size === false, 507);
+                abort_if($size > $limit, 413);
+                abort_if($r->hasHeader('Content-Length') && $size !== (int) $r->header('Content-Length'), 422);
+            } finally {
+                fclose($out);
+            }
+            $worker = new Process(['python3', '-IB', $compiler, '--pack', $archive, $pack], null, [], null, 240);
+            $worker->run();
+            abort_if($worker->getExitCode() === 3, 413);
+            abort_unless($worker->isSuccessful(), 422);
+            $data = json_decode($worker->getOutput(), true, flags: JSON_THROW_ON_ERROR);
+
+            return $this->saveMod($uid, $data, $pack);
+        } finally {
+            foreach ([$archive, $pack] as $file) {
+                if (is_file($file)) {
+                    unlink($file);
+                }
+            }
+        }
+    }
+
+    public static function download($uid, Request $r)
+    {
+        $r->validate(['slug' => 'required|string|max:48', 'hash' => 'required|string|regex:/^[a-f0-9]{64}$/D']);
+        if ($r->input('kind') === 'dlc') {
+            abort_unless(DB::table('dlc_grants')->where('user_id', $uid)
+                ->where('slug', $r->slug)->where('digest', $r->hash)->exists(), 404);
+
+            return response()->file(storage_path('app/private/dlc/'.$r->hash.'.vep'), [
+                'Content-Type' => 'application/octet-stream', 'Cache-Control' => 'private, no-store',
+            ]);
+        }
+        $story = self::library($uid)->where('mods.slug', $r->slug)->value('story');
+        abort_unless($story && (json_decode($story)->pack->hash ?? null) === $r->hash, 404);
+
+        return response()->file(storage_path('app/private/mods/'.$r->hash), [
+            'Content-Type' => 'application/octet-stream', 'Cache-Control' => 'private, no-store',
+        ]);
+    }
+
+    private function saveMod($uid, array $data, string $pack): array
+    {
         $meta = $data['meta'];
         $slug = $meta['id'];
-        DB::transaction(function () use ($uid, $meta, $slug, $data) {
+        DB::transaction(function () use ($uid, $meta, $slug, $data, $pack) {
             $prev = DB::table('mods')->where('slug', $slug)->lockForUpdate()->first();
             abort_if($prev && ($prev->user_id !== $uid || ! $prev->listed), 403);
             abort_if($prev && $prev->version >= (int) $meta['version'], 409);
@@ -101,6 +150,13 @@ class ModController
                     DB::table('mods')->insert(['slug' => $slug] + $values);
                 } catch (UniqueConstraintViolationException) {
                     abort(409);
+                }
+            }
+            if (isset($data['story']['pack'])) {
+                $hash = $data['story']['pack']['hash'];
+                $dest = storage_path('app/private/mods/'.$hash);
+                if (! is_file($dest)) {
+                    abort_unless(rename($pack, $dest), 507);
                 }
             }
         }, 3);

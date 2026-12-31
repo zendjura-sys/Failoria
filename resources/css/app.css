@@ -1115,6 +1115,7 @@ footer a,
 .workshop,.player form {grid-template-columns:minmax(0,1fr)}
 .workshop>* {min-width:0}
 .workshop article .btn {margin:12px 12px 0 0;vertical-align:middle}
+.workshop form label {display:grid;gap:.5rem;min-width:0;color:#d9b86c}
 .workshop input[type=file] {width:min(100%,23rem)}
 .workshop input::file-selector-button {background:#35385c;color:#fff1d2;border:0;padding:.5rem;border-radius:6px;margin-right:.75rem}
 .player {align-items:stretch;max-width:min(100%,450px)}

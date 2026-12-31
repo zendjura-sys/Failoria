@@ -50,7 +50,7 @@ class PlayerTest extends TestCase
         if (! config('services.mod_compiler')) {
             $this->markTestSkipped('Set FAILORIA_MOD_COMPILER to the game-g50 ModKit compiler for the upload test.');
         }
-        $upload($owner, 1, ['plot' => str_repeat('x', 524289)])->assertStatus(413);
+        $upload($owner, 1, ['plot' => str_repeat('x', 1048577)])->assertStatus(413);
         $upload($owner, 1)->assertOk();
         $upload($reader, 2)->assertForbidden();
         $upload($owner, 1)->assertConflict();
@@ -66,6 +66,11 @@ class PlayerTest extends TestCase
             ->assertJsonPath('mods.0.story.nodes.0.effect', 'bell')
             ->assertJsonPath('mods.0.story.nodes.1.choices.0.target', 3);
         $this->assertStringStartsWith('webp:', $sync->json('mods.0.story.media')['images/valley.png']);
+        $key = $sync->json('mods.0.story.pack.hash');
+        $params = ['slug' => 'test-mod', 'hash' => $key];
+        $pack = $this->postJson($api.'device/pack', $params)->assertOk()->baseResponse->getFile();
+        $this->assertSame($key, hash_file('sha256', $pack->getPathname()));
+        $this->postJson($api.'device/pack', ['slug' => 'incompatible', 'hash' => $key])->assertNotFound();
         $sync->assertJsonPath('mods.0.story.nodes.2.scene', 'images/valley.png');
         $this->postJson($api.'device/sync', ['revision' => $sync->json('revision')])->assertJsonMissingPath('mods');
         $upload($owner, 2)->assertOk();
@@ -75,6 +80,16 @@ class PlayerTest extends TestCase
         $this->withToken($device)->postJson($api.'device/sync')->assertJsonPath('mods.0.version', '2');
         $this->withToken($reader)->deleteJson($api.'library/test-mod')->assertOk();
         $this->withToken($device)->postJson($api.'device/sync')->assertJsonPath('mods', []);
+        $this->postJson($api.'device/pack', $params)->assertNotFound();
+        $uid = \App\Models\User::where('login', 'Reader')->firstOrFail()->id;
+        $grants = \Illuminate\Support\Facades\DB::table('dlc_grants');
+        $dlc = ['kind' => 'dlc', 'slug' => 'bonus', 'hash' => str_repeat('a', 64)];
+        $this->postJson($api.'device/pack', $dlc)->assertNotFound();
+        $grants->insert(['user_id' => $uid, 'slug' => 'bonus', 'digest' => $dlc['hash'], 'bytes' => 512]);
+        $revision = $this->postJson($api.'device/sync')->assertJsonPath('dlc.0.id', 'bonus')->json('revision');
+        $this->artisan('failoria:dlc', ['user' => (string) $uid, 'id' => 'bonus', '--revoke' => true])->assertExitCode(0);
+        $this->postJson($api.'device/sync', ['revision' => $revision])->assertJsonPath('dlc', []);
+        $this->postJson($api.'device/pack', $dlc)->assertNotFound();
         $this->postJson($api.'device/logout')->assertOk();
         $this->postJson($api.'device/hello')->assertUnauthorized();
     }

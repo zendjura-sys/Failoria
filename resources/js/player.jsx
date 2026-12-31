@@ -10,6 +10,7 @@ async function api(path,method='GET',data) {
     const token=sessionStorage.getItem(tokenKey);
     if (token) headers.Authorization='Bearer '+token;
     const zip=data instanceof File;
+    if (zip && data.size > 256 * 1024 * 1024) throw Error('413');
     if (data) headers['Content-Type']=zip?'application/zip':'application/json';
     const result=await fetch(endpoint+path,{method,headers,cache:'no-store',body:zip?data:JSON.stringify(data)});
     if (!result.ok) throw Error(String(result.status));
@@ -122,7 +123,7 @@ export function Catalog({user,lang,t}) {
             await api(path,method,file);await load();
             note(method==='PUT'?l('У черзі лаунчера','В очереди лаунчера','Queued for launcher'):l('Оновлено','Обновлено','Updated'));
         }catch(e){
-            note(e.message==='413'?l('Зменште фон або скоротіть звук. Архів і розпаковані файли до 512 КіБ, готовий мод до 110 КіБ.','Уменьшите фон или сократите звук. Архив и распакованные файлы до 512 КиБ, готовый мод до 110 КиБ.','Reduce the image size or shorten the sound. ZIP and extracted files up to 512 KiB, compiled mod up to 110 KiB.'):
+            note(e.message==='413'?l('До 256 МіБ у ZIP, 300 МіБ після розпакування та 40 МіБ на файл.','До 256 МиБ в ZIP, 300 МиБ после распаковки и 40 МиБ на файл.','Up to 256 MiB per ZIP, 300 MiB extracted and 40 MiB per file.'):
                 e.message==='409'?l('Перевірте версію, залежності та конфлікти','Проверьте версию, зависимости и конфликты','Check version, requirements and conflicts'):
                 e.message==='422'?l('Архів не пройшов перевірку','Архив не прошёл проверку','Archive validation failed'):t.error);
         }finally{wait(false)}
@@ -149,7 +150,7 @@ export function Catalog({user,lang,t}) {
             {m.canHide && m.listed && <button className="btn" disabled={busy} onClick={()=>{if(confirm(l('Зняти з публікації?','Снять с публикации?','Unpublish?')))change('catalog/'+m.id,'DELETE')}}>{l('Зняти з публікації','Снять с публикации','Unpublish')}</button>}
         </article>)}
         {user && <form onSubmit={e=>{e.preventDefault();change('catalog','POST',e.currentTarget.elements.archive.files[0])}}>
-            <input name="archive" type="file" required accept=".zip"/>
+            <label>{l('Мод · ZIP до 256 МіБ','Мод · ZIP до 256 МиБ','Mod · ZIP up to 256 MiB')} <input name="archive" type="file" required accept=".zip"/></label>
             <button className="btn" disabled={busy}><Upload/>{l('Опублікувати ZIP','Опубликовать ZIP','Publish ZIP')}</button>
         </form>}
         <a href="/developers">{t.create}</a>

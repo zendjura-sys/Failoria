@@ -26,7 +26,7 @@ Route::prefix('api/failoria')->middleware('throttle:150,1')->group(function () {
 
         return ['ok' => true];
     });
-    Route::post('device/{action}', [Account::class, 'device'])->whereIn('action', ['hello', 'sync', 'logout']);
+    Route::post('device/{action}', [Account::class, 'device'])->whereIn('action', ['hello', 'sync', 'logout', 'pack']);
     Route::get('catalog', [Mods::class, 'catalog']);
     Route::post('catalog', [Mods::class, 'publish'])->middleware('throttle:10,1,publish');
     Route::delete('catalog/{slug}', [Mods::class, 'hide']);
