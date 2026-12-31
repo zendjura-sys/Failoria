@@ -135,5 +135,12 @@ novel/game/chapters.rpy, system.rpy і screens.rpy. Дані проходжен�
 Дивись [реєстр](Valkyrie/docs/FORMATS.md). Працює VEG v1. Приклад demo_vn
 використовує game.veg, demo_arcade перевіряє сумісність з valkyrie.json.
 Компілятор Failoria генерує game.veg. Зміни формату перевіряй також у
-tools/manifest.py, android/stage.py та tests/check.py. Пакетам призначено
-.vep. Не перейменовуй наявні слоти, медіа або архіви простим перейменуванням.
+tools/manifest.py, android/stage.py та tests/check.py.
+
+VEC зберігає налаштування Failoria, старий save-9.json залишається.
+VEP містить лише медіа. VEA описує виключно DLC. Моди залишаються ZIP
+для ModKit. Для перевірки з Valkyrie запусти CTest, tests/saves.py build/valkyrie,
+failoria/check.py build/valkyrie --packed та
+tests/updates.py build/valkyrie build-failoria --packed (з VALKYRIE_UPDATES).
+Android stage.py failoria --pack вмикає пакування за вибором.
+Розповсюдження цілих пакетів і права на DLC залишаються окремою задачею.

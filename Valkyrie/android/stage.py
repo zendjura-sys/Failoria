@@ -4,17 +4,20 @@ import json
 from pathlib import Path
 import shutil
 import sys
+import tempfile
 from xml.etree import ElementTree as ET
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / "tools"))
 from manifest import read_game
+from vep import build
 
 parser = argparse.ArgumentParser()
 parser.add_argument("demo", choices=["demo_vn","demo_arcade","failoria"])
 parser.add_argument("--sdl", type=Path, default=root/"build/_deps/sdl3-src")
+parser.add_argument("--pack", action="store_true", help="Stage media in base.vep")
 args = parser.parse_args()
-out = root / ("build-android-" + args.demo)
+out = root / ("build-android-" + args.demo + ("-packed" if args.pack else ""))
 app = out / "app"
 main = app / "src/main"
 shutil.copytree(args.sdl/"android-project", out, dirs_exist_ok=True)
@@ -48,12 +51,21 @@ set(VALKYRIE_UPDATES %s CACHE BOOL "" FORCE)
 add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../../.." Valkyrie)
 """ % ("ON" if updates else "OFF"))
 assets = main/"assets"
-# Only the active entry point belongs in a new Android package.
-obsolete = {"valkyrie.json", "asgard.json"} if (project/"game.veg").is_file() else set()
-for filename in ("game.veg", "valkyrie.json", "asgard.json", "updates.json", "updates-ca.pem"):
-    if filename in obsolete or not (project/filename).exists():
-        (assets/"game"/filename).unlink(missing_ok=True)
-shutil.copytree(project, assets/"game", dirs_exist_ok=True,
-                ignore=lambda folder, names: obsolete if Path(folder) == project else set())
-(assets/"index.json").write_text(json.dumps(sorted(p.relative_to(project).as_posix() for p in project.rglob("*") if p.is_file() and p.relative_to(project).as_posix() not in obsolete)))
+if args.pack:
+    with tempfile.TemporaryDirectory(dir=out) as tmp:
+        packed = Path(tmp)/"game"
+        build(project, packed)
+        shutil.copytree(packed, assets/"game", dirs_exist_ok=True)
+        index = sorted(p.relative_to(packed).as_posix() for p in packed.rglob("*") if p.is_file())
+else:
+    # Only the active entry point belongs in a new Android package.
+    obsolete = {"valkyrie.json", "asgard.json"} if (project/"game.veg").is_file() else set()
+    for filename in ("game.veg", "valkyrie.json", "asgard.json", "updates.json", "updates-ca.pem"):
+        if filename in obsolete or not (project/filename).exists():
+            (assets/"game"/filename).unlink(missing_ok=True)
+    shutil.copytree(project, assets/"game", dirs_exist_ok=True,
+                    ignore=lambda folder, names: obsolete if Path(folder) == project else set())
+    index = sorted(p.relative_to(project).as_posix() for p in project.rglob("*")
+                   if p.is_file() and p.relative_to(project).as_posix() not in obsolete)
+(assets/"index.json").write_text(json.dumps(index))
 print(out)

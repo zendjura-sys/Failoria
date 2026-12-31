@@ -11,7 +11,10 @@ src = here.parent / "build-failoria"
 binary = Path(sys.argv[1]).resolve()
 with tempfile.TemporaryDirectory(dir=src.parent / 'build') as temp:
     project = Path(temp)/"game"
-    shutil.copytree(src, project)
+    if "--packed" in sys.argv[2:]:
+        subprocess.run([sys.executable, here.parent/"tools/vep.py", src, project], check=True)
+    else:
+        shutil.copytree(src, project)
     def run(frames, *args):
         output = subprocess.run([binary, "--headless", project, "--frames", str(frames), *args],
                                 capture_output=True, text=True, encoding="utf8")

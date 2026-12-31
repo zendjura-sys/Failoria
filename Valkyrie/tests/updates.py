@@ -27,7 +27,10 @@ def openssl(*args):
 
 def check(tmp):
     game, changes, site = (tmp/name for name in ("game", "changes", "site"))
-    shutil.copytree(project, game)
+    if "--packed" in sys.argv[3:]:
+        subprocess.run([sys.executable, root/"tools/vep.py", project, game], check=True)
+    else:
+        shutil.copytree(project, game)
     env = dict(os.environ, SDL_VIDEO_DRIVER="dummy", SDL_AUDIO_DRIVER="dummy",
                XDG_DATA_HOME=str(tmp/"home"), NO_PROXY="localhost,127.0.0.1")
     key = tmp/"test.pem"
@@ -80,15 +83,22 @@ def check(tmp):
 
     image = changes/"images/cover.jpg"
     image.parent.mkdir(parents=True)
-    shutil.copyfile(game/"images/bg hall.jpg", image)
+    shutil.copyfile(project/"images/bg hall.jpg", image)
     audio = changes/"audio/chime.ogg"
     audio.parent.mkdir()
-    shutil.copyfile(game/"audio/bell.ogg",audio)
+    shutil.copyfile(project/"audio/bell.ogg",audio)
     release(1)
     manifest = site/"manifest.bin"
     previous = manifest.read_bytes()
     launch(1)
-    launch(1)
+    entry = game/"game.veg"
+    original = entry.read_bytes()
+    entry.write_text(json.dumps(json.loads(original) | {"dlc": ["bonus.vea"]}))
+    (game/"bonus.vea").write_text(json.dumps(dict(format="Valkyrie DLC", version=1,
+        game="failoria", id="bonus", package="bonus.vep")))
+    (game/"bonus.vep").write_bytes(b"bad")
+    launch(1, "Skipping DLC bonus.vea")
+    entry.write_bytes(original)
     assert requests == ["/manifest.bin"], requests
     manifest.write_bytes(b"!"*64+previous[64:])
     launch(1, "Invalid asset signature")
@@ -107,7 +117,7 @@ def check(tmp):
     image.write_bytes(b"bad image")
     release(2)
     launch(1, "invalid image")
-    shutil.copyfile(game/"images/bg meadow.jpg", image)
+    shutil.copyfile(project/"images/bg meadow.jpg", image)
     release(3)
     blob = site/"objects"/hashlib.sha256(image.read_bytes()).hexdigest()
     blob.write_bytes(b"truncated")

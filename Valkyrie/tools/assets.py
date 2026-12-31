@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 
 from manifest import read_game
+from vep import read_index
 
 
 def publish(project, changes, output, revision, key):
@@ -16,6 +17,12 @@ def publish(project, changes, output, revision, key):
     if not 0 < revision < 2**63 or not changes.is_dir():
         raise ValueError("Expected a positive revision and an asset folder")
     game = read_game(project)
+    packed = set()
+    for package in game.get("packages", []):
+        archive = (project / package).resolve(strict=True)
+        if not archive.is_relative_to(project.resolve()) or archive.suffix != ".vep":
+            raise ValueError("Invalid package path")
+        packed.update(row[0] for row in read_index(archive))
     files = []
     manifest = dict(format=1, game=game["canvas"], revision=revision, files=files,
                     base=sha256((project / "game.lua").read_bytes()).hexdigest())
@@ -32,7 +39,7 @@ def publish(project, changes, output, revision, key):
             path = source.relative_to(changes).as_posix()
             audio = path.startswith("audio/") and path.endswith(".ogg")
             image = path.startswith(("images/", "gui/")) and path.endswith((".jpg", ".png", ".webp"))
-            if not (audio or image) or not (project / path).is_file() or "\\" in path or ":" in path:
+            if not (audio or image) or (path not in packed and not (project / path).is_file()) or "\\" in path or ":" in path:
                 raise ValueError(f"Unsupported replacement: {path}")
             size = source.stat().st_size
             total += size

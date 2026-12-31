@@ -2,11 +2,25 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "properties": {
-    "format": {"const":"Valkyrie Engine Game"},
-    "splash": {"type":"string","minLength":1},
-    "canvas": {"type":"string","pattern":"^[a-z0-9_-]{1,47}$"},
-    "menuFont": {"type":"string","minLength":1},
-    "titleFont": {"type":"string","minLength":1},
+    "format": {
+      "const": "Valkyrie Engine Game"
+    },
+    "splash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "canvas": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]{1,47}$"
+    },
+    "menuFont": {
+      "type": "string",
+      "minLength": 1
+    },
+    "titleFont": {
+      "type": "string",
+      "minLength": 1
+    },
     "name": {
       "type": "string",
       "minLength": 1
@@ -53,6 +67,26 @@
       "items": {
         "type": "string",
         "minLength": 1
+      }
+    },
+    "packages": {
+      "type": "array",
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 512,
+        "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}/)(?!.*//)[^:\\\\\\x00]+\\.vep$"
+      }
+    },
+    "dlc": {
+      "type": "array",
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 512,
+        "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}/)(?!.*//)[^:\\\\\\x00]+\\.vea$"
       }
     }
   },

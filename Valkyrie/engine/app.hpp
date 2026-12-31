@@ -1,5 +1,6 @@
 #pragma once
 #include "stream.hpp"
+#include "packages.hpp"
 #include "splash.hpp"
 #include "checkpoint.hpp"
 #ifdef VALKYRIE_UPDATES
@@ -18,7 +19,7 @@ struct Application {
     bool paused = false;
     std::unique_ptr<LuaVM> script;
     std::unique_ptr<NarrativeSystem> story;
-    static Json readProject(const Files &files, string manifest) {
+    static Json readProject(Files &files, string manifest, bool strict) {
         if (manifest.empty()) {
             for (auto candidate : {"game.veg", "valkyrie.json", "asgard.json"}) {
                 if (fs::exists(fs::symlink_status(files.root / candidate))) {
@@ -36,14 +37,15 @@ struct Application {
             config.erase("format");
         }
         fields(config,
-               {"version", "name", "scene", "font", "script", "story", "modules", "sounds",
+               {"packages", "dlc", "version", "name", "scene", "font", "script", "story", "modules", "sounds",
                 "splash", "canvas", "menuFont", "titleFont", "saveId", "revision"},
                manifest);
         check(config.contains("version") && config["version"] == 1, manifest + ": version must be 1");
+        mountContent(files, config, strict);
         return config;
     }
     explicit Application(fs::path root, bool testing = false, string entry = {})
-        : files(root), config(readProject(files, entry)), world(files, config), slot(config) {
+        : files(root), config(readProject(files, entry, testing)), world(files, config), slot(config) {
         world.testing = slot.testing = testing;
         world.canSave = !slot.id.empty();
         check(!world.canSave || B2_IS_NULL(world.physics.id), "Story saves cannot include physics");

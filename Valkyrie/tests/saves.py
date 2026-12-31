@@ -119,7 +119,14 @@ action('home')
 """)
     for i, raw in protected.items():
         assert (saves/f'save-{i}.json').read_bytes()==raw
-    settings = saves/'save-9.json'
+    settings = saves/'settings.vec'
+    assert settings.is_file()
+    legacy = saves/'save-9.json'
+    settings.rename(legacy)
+    original_settings = legacy.read_bytes()
+    run(second, "assert(options.active==1);action('profile2')")
+    assert legacy.read_bytes()==original_settings and settings.is_file()
+    run(second, "assert(options.active==2)")
     settings.write_bytes(b'{"sactive":3}')
     snapshot = {f.name: f.read_bytes() for f in saves.iterdir()}
     run(second, """

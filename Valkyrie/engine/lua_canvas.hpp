@@ -92,7 +92,9 @@ inline void addCanvas(sol::state &lua, sol::table api, World &w, Input &in, cons
                                                      SDL_free);
         if (!p)
             return false;
-        auto target = string(p.get()) + "save-" + std::to_string(slot) + ".json",
+        const string filename = app == "failoria" && slot == 9 ? "settings.vec"
+                                  : "save-" + std::to_string(slot) + ".json";
+        auto target = string(p.get()) + filename,
              temp = target + ".new";
         return SDL_SaveFile(temp.c_str(), bytes.data(), bytes.size()) &&
                SDL_RenamePath(temp.c_str(), target.c_str());
@@ -110,7 +112,8 @@ inline void addCanvas(sol::state &lua, sol::table api, World &w, Input &in, cons
                                                              SDL_free);
                 check(bool(p), "No storage");
                 const Files folder(utf8Path(p.get()));
-                const auto name = "save-" + std::to_string(slot) + ".json";
+                const auto name = app == "failoria" && slot == 9 ? settingsFile(folder.root)
+                                  : "save-" + std::to_string(slot) + ".json";
                 if (!fs::exists(fs::symlink_status(folder.root / name)))
                     return sol::make_object(lua, sol::nil);
                 check(!fs::is_symlink(folder.root / name), "Invalid save link");

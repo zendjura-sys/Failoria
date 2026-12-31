@@ -2,6 +2,7 @@
 #include <json.hpp>
 #include <filesystem>
 #include <map>
+#include <memory>
 #include <fstream>
 #include <iostream>
 #include <charconv>
@@ -43,11 +44,23 @@ struct CLIParser {
                   "Unknown command or extra arguments");
     }
 };
+inline string settingsFile(const fs::path &home) {
+    return fs::exists(fs::symlink_status(home / "settings.vec")) ? "settings.vec" : "save-9.json";
+}
+struct MediaEntry {
+    std::shared_ptr<const fs::path> source;
+    Uint64 offset;
+    size_t bytes;
+    Uint32 checksum;
+};
+using MediaIndex = std::map<string, MediaEntry>;
 struct Files {
+    std::shared_ptr<const MediaIndex> media;
+    bool packed(const string &file) const { return media && media->contains(file); }
     fs::path root;
     std::map<string, fs::path> overrides;
     explicit Files(fs::path p) : root(fs::canonical(p)) {}
-    string read(const string &file, size_t limit = 4194304) const {
+    fs::path localPath(const string &file) const {
         fs::path rel = utf8Path(file);
         check(!rel.empty() && !rel.has_root_path() && file.find('\0') == string::npos,
               "Invalid relative path " + file);
@@ -55,9 +68,27 @@ struct Files {
         auto local = p.lexically_relative(root);
         check(!local.empty() && *local.begin() != ".." && fs::is_regular_file(p),
               file + ": missing or outside project");
+        return p;
+    }
+    string read(const string &file, size_t limit = 4194304) const {
+        if (packed(file) && !overrides.contains(file)) {
+            const auto &entry = media->at(file);
+            check(entry.bytes <= limit, file + ": invalid size");
+            std::ifstream in(*entry.source, std::ios::binary);
+            string bytes(entry.bytes, ' ');
+            check(in.seekg(entry.offset) && in.read(bytes.data(), bytes.size()) &&
+                      SDL_crc32(0, bytes.data(), bytes.size()) == entry.checksum,
+                  file + ": corrupt VEP entry");
+            return bytes;
+        }
+        fs::path p;
         if (auto it = overrides.find(file); it != overrides.end()) {
+            if (!packed(file))
+                localPath(file);
             check(!fs::is_symlink(it->second), "Invalid cache entry");
             p = it->second;
+        } else {
+            p = localPath(file);
         }
         auto n = fs::file_size(p);
         check(n > 0 && n <= limit, file + ": invalid size");

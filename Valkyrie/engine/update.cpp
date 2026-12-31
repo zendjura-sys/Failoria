@@ -191,8 +191,7 @@ Files updateAssets(const Files &base, const fs::path &cache, const Json &setting
             for (auto &item : doc.at("files")) {
                 string path = item.at("path"), hash = item.at("sha256");
                 size_t size = item.at("size");
-                check(fs::is_regular_file(base.root /
-                                          fs::path(std::u8string(path.begin(), path.end()))),
+                check(base.packed(path) || fs::is_regular_file(base.root / utf8Path(path)),
                       "Unknown asset");
                 next.overrides.emplace(path, dir / hash);
                 if (!fs::is_symlink(dir / hash) && fs::is_regular_file(dir / hash) &&

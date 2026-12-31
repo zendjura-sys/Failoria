@@ -15,14 +15,29 @@ int main(int argc, char **argv) {
             if (std::find(paths.begin(), paths.end(), file) == paths.end())
                 fs::remove(fs::path(location) / file);
         }
+        string buffer(65536, ' ');
         for (auto &item : paths) {
             string key = item;
+            check(packagePath(key), "Invalid Android asset path");
             auto dest = fs::path(location) / key;
             fs::create_directories(dest.parent_path());
-            std::unique_ptr<void, decltype(&SDL_free)> data(
-                SDL_LoadFile(("game/" + key).c_str(), &length), SDL_free);
-            check(data && SDL_SaveFile(dest.string().c_str(), data.get(), length),
-                  "Cannot stage " + key);
+            std::unique_ptr<SDL_IOStream, decltype(&SDL_CloseIO)> stream(
+                SDL_IOFromFile(("game/" + key).c_str(), "rb"), SDL_CloseIO);
+            check(bool(stream), "Cannot open " + key);
+            Sint64 remaining = SDL_GetIOSize(stream.get());
+            check(remaining >= 0, "Cannot size " + key);
+            auto temp = dest;
+            temp += ".part";
+            std::ofstream out(temp, std::ios::binary);
+            while (remaining > 0) {
+                auto size = size_t(std::min<Sint64>(remaining, buffer.size()));
+                check(SDL_ReadIO(stream.get(), buffer.data(), size) == size &&
+                          out.write(buffer.data(), size), "Cannot stage " + key);
+                remaining -= size;
+            }
+            out.close();
+            check(bool(out), "Cannot finish " + key);
+            fs::rename(temp, dest);
         }
         Application app(location);
         return app.play();
@@ -35,6 +50,9 @@ int main(int argc, char **argv) {
             args.path = fs::absolute(args.path).parent_path();
         }
         Application app(args.path, args.mode != "--project", entry);
+        if (args.mode == "--validate" && app.files.media)
+            for (const auto &entry : *app.files.media)
+                app.files.read(entry.first, 32 << 20);
         if (args.mode == "--project")
             return app.play();
         std::map<int, Input> input;

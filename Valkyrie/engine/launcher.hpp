@@ -81,9 +81,10 @@ inline bool launchUpdates(SDL_Renderer *r, Files &files, const Json &config, Aud
         string utf8 = pref.get();
         auto home = fs::path(std::u8string(utf8.begin(), utf8.end()));
         int lang = 0;
-        if (fs::exists(home / "save-9.json")) {
+        const auto settingsName = settingsFile(home);
+        if (fs::exists(home / settingsName)) {
             try {
-                lang = std::clamp(Files(home).json("save-9.json").value("slang", 1), 1, 3) - 1;
+                lang = std::clamp(Files(home).json(settingsName).value("slang", 1), 1, 3) - 1;
             } catch (const std::exception &e) {
                 SDL_Log("Language: %s", e.what());
             }

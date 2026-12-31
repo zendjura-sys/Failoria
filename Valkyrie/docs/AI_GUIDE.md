@@ -3,6 +3,8 @@
 1. Скопіюй один приклад разом з art після конфігурації. Назви файлів і
    ключі чутливі до регістру. JSON у UTF-8, шляхи від теки проєкту.
 2. У [game.veg](FORMATS.md) визнач format "Valkyrie Engine Game", name, version 1, scene та font (TTF).
+   Поле packages підключає VEP, dlc приймає тільки VEA для DLC.
+   Після пакування перевір --validate та --headless. Дивись [формати](FORMATS.md).
    Додай story та/або script. Дивись schemas, приклади та CLI.
 3. scene.json задає images (PNG/JPEG), backgrounds (ім’я → ключ зображення),
    background, clear (RRGGBB), необов’язкову підказку hint, entities у порядку
