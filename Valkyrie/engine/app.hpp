@@ -8,7 +8,6 @@
 namespace valkyrie {
 struct Application {
     Files files;
-    string manifest;
     Json config;
     string name;
     std::unique_ptr<Image> splash;
@@ -19,22 +18,37 @@ struct Application {
     bool paused = false;
     std::unique_ptr<LuaVM> script;
     std::unique_ptr<NarrativeSystem> story;
-    explicit Application(fs::path root, bool testing = false)
-        : files(root),
-          manifest(!fs::exists(files.root / "valkyrie.json") && fs::exists(files.root / "asgard.json")
-                       ? "asgard.json"
-                       : "valkyrie.json"),
-          config(files.json(manifest)), world(files, config), slot(config) {
-        world.testing = slot.testing = testing;
-        world.canSave = !slot.id.empty();
-        check(!world.canSave || B2_IS_NULL(world.physics.id), "Story saves cannot include physics");
+    static Json readProject(const Files &files, string manifest) {
+        if (manifest.empty()) {
+            for (auto candidate : {"game.veg", "valkyrie.json", "asgard.json"}) {
+                if (fs::exists(fs::symlink_status(files.root / candidate))) {
+                    manifest = candidate;
+                    break;
+                }
+            }
+            check(!manifest.empty(), "Missing game.veg");
+        }
+        auto config = files.json(manifest);
+        if (manifest.ends_with(".veg")) {
+            check(config.is_object() && config.contains("format") &&
+                      config["format"] == "Valkyrie Engine Game",
+                  manifest + ": expected Valkyrie Engine Game");
+            config.erase("format");
+        }
         fields(config,
                {"version", "name", "scene", "font", "script", "story", "modules", "sounds",
                 "splash", "canvas", "menuFont", "titleFont", "saveId", "revision"},
                manifest);
-        check(config.at("version") == 1, manifest + ": version must be 1");
+        check(config.contains("version") && config["version"] == 1, manifest + ": version must be 1");
+        return config;
+    }
+    explicit Application(fs::path root, bool testing = false, string entry = {})
+        : files(root), config(readProject(files, entry)), world(files, config), slot(config) {
+        world.testing = slot.testing = testing;
+        world.canSave = !slot.id.empty();
+        check(!world.canSave || B2_IS_NULL(world.physics.id), "Story saves cannot include physics");
         name = config.at("name");
-        check(!name.empty(), manifest + ": empty name");
+        check(!name.empty(), "Empty game name");
         if (config.contains("splash")) {
             splash = std::make_unique<Image>(files, config.at("splash").get<string>());
             check(splash->w == splash->h, "Expected square splash logo");

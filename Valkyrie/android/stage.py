@@ -3,9 +3,13 @@ import argparse
 import json
 from pathlib import Path
 import shutil
+import sys
 from xml.etree import ElementTree as ET
 
 root = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(root / "tools"))
+from manifest import read_game
+
 parser = argparse.ArgumentParser()
 parser.add_argument("demo", choices=["demo_vn","demo_arcade","failoria"])
 parser.add_argument("--sdl", type=Path, default=root/"build/_deps/sdl3-src")
@@ -29,8 +33,7 @@ for perm in list(manifest):
 project = root/"build-failoria" if args.demo == "failoria" else root/"examples"/args.demo
 strings = main / "res/values/strings.xml"
 resources = ET.parse(strings)
-resources.find("string[@name='app_name']").text = json.loads(
-    (project / "valkyrie.json").read_text(encoding="utf8"))["name"]
+resources.find("string[@name='app_name']").text = read_game(project)["name"]
 resources.write(strings, encoding="utf-8", xml_declaration=True)
 updates = args.demo == "failoria" and (project/"updates.json").is_file()
 if updates:
@@ -45,9 +48,12 @@ set(VALKYRIE_UPDATES %s CACHE BOOL "" FORCE)
 add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../../.." Valkyrie)
 """ % ("ON" if updates else "OFF"))
 assets = main/"assets"
-for filename in ("updates.json", "updates-ca.pem"):
-    if not (project/filename).exists():
+# Only the active entry point belongs in a new Android package.
+obsolete = {"valkyrie.json", "asgard.json"} if (project/"game.veg").is_file() else set()
+for filename in ("game.veg", "valkyrie.json", "asgard.json", "updates.json", "updates-ca.pem"):
+    if filename in obsolete or not (project/filename).exists():
         (assets/"game"/filename).unlink(missing_ok=True)
-shutil.copytree(project,assets/"game",dirs_exist_ok=True)
-(assets/"index.json").write_text(json.dumps(sorted(p.relative_to(project).as_posix() for p in project.rglob("*") if p.is_file())))
+shutil.copytree(project, assets/"game", dirs_exist_ok=True,
+                ignore=lambda folder, names: obsolete if Path(folder) == project else set())
+(assets/"index.json").write_text(json.dumps(sorted(p.relative_to(project).as_posix() for p in project.rglob("*") if p.is_file() and p.relative_to(project).as_posix() not in obsolete)))
 print(out)

@@ -6,6 +6,8 @@ from pathlib import Path
 import subprocess
 import tempfile
 
+from manifest import read_game
+
 
 def publish(project, changes, output, revision, key):
     for directory in (project, changes, output):
@@ -13,10 +15,7 @@ def publish(project, changes, output, revision, key):
             raise ValueError("Keep the signing key outside all game and publication folders")
     if not 0 < revision < 2**63 or not changes.is_dir():
         raise ValueError("Expected a positive revision and an asset folder")
-    config = project / "valkyrie.json"
-    if not config.exists():
-        config = project / "asgard.json"
-    game = json.loads(config.read_text(encoding="utf8"))
+    game = read_game(project)
     files = []
     manifest = dict(format=1, game=game["canvas"], revision=revision, files=files,
                     base=sha256((project / "game.lua").read_bytes()).hexdigest())

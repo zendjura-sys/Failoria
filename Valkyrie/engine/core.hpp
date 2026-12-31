@@ -24,7 +24,7 @@ struct CLIParser {
     string replay;
     CLIParser(int argc, char **argv) {
         check(argc >= 3,
-              "Usage: valkyrie --project DIR | --validate DIR | --headless DIR --frames N | --capture-splash DIR");
+              "Usage: valkyrie --project PATH | --validate PATH | --headless PATH --frames N | --capture-splash PATH (folder or .veg)");
         mode = argv[1];
         path = utf8Path(argv[2]);
         if (mode == "--headless" || mode == "--capture") {

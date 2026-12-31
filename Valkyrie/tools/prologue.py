@@ -20,7 +20,7 @@ for filename in ("hall.jpg","elia.png","ShoreText.ttf","ShoreText-OFL.txt"):
 
 
 def write(name, value):
-    (target / (name+".json")).write_text(json.dumps(value, ensure_ascii=False, indent=2),encoding="utf8")
+    (target / name).write_text(json.dumps(value, ensure_ascii=False, indent=2),encoding="utf8")
 
 
 nodes = {}
@@ -49,10 +49,10 @@ while pending:
         key="69-say"
     nodes[key]=say
 
-write("valkyrie",{"name":"Failoria","version":1,"saveId":"prologue-"+args.lang,"revision":1,
+write("game.veg",{"format":"Valkyrie Engine Game","name":"Failoria","version":1,"saveId":"prologue-"+args.lang,"revision":1,
                 "scene":"scene.json","story":"story.json","font":"ShoreText.ttf"})
-write("scene",{"images":{"hall":"hall.jpg","elia":"elia.png"},"backgrounds":{"hall":"hall"},
+write("scene.json",{"images":{"hall":"hall.jpg","elia":"elia.png"},"backgrounds":{"hall":"hall"},
                "background":"hall","entities":[{"id":"elia","x":450,"y":85,
                "sprite":{"w":578,"h":632,"asset":"elia","visible":False}}]})
-write("story",{"start":pack["start"],"nodes":nodes})
+write("story.json",{"start":pack["start"],"nodes":nodes})
 print(target, len(nodes))

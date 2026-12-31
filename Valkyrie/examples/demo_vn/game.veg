@@ -1,4 +1,5 @@
 {
+  "format": "Valkyrie Engine Game",
   "version": 1,
   "name": "Orbits",
   "scene": "scene.json",

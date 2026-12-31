@@ -97,7 +97,7 @@ Failoria/check.py перевіряє переходи з перейменува�
 ## Valkyrie Game Engine · G50.3
 
 Робоча тека Valkyrie, ціль valkyrie, C++ namespace valkyrie, API Lua
-Valkyrie, маніфест valkyrie.json. Після переходу створи нову теку збірки
+Valkyrie, маніфест game.veg. Після переходу створи нову теку збірки
 CMake. Стару назву зберігаємо тільки для читання попередніх проєктів,
 слотів, параметрів CMake та для незмінного applicationId Failoria.
 Не змінюй applicationId під час оновлення рушія.
@@ -129,3 +129,11 @@ novel/game/chapters.rpy, system.rpy і screens.rpy. Дані проходжен�
 - temple_hall для treasury та throne
 - tavern inside для dining, gate для capital_gate, guild для rockbell_office
 - road для ant_forest
+
+## Контракти файлів Valkyrie
+
+Дивись [реєстр](Valkyrie/docs/FORMATS.md). Працює VEG v1. Приклад demo_vn
+використовує game.veg, demo_arcade перевіряє сумісність з valkyrie.json.
+Компілятор Failoria генерує game.veg. Зміни формату перевіряй також у
+tools/manifest.py, android/stage.py та tests/check.py. Пакетам призначено
+.vep. Не перейменовуй наявні слоти, медіа або архіви простим перейменуванням.

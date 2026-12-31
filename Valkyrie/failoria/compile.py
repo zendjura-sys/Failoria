@@ -281,9 +281,9 @@ for link in links:
     link[1]=labels['lantern_'+link[1]]
 
 shutil.copyfile(here.parent/'branding/valkyrie.png',out/'valkyrie.png')
-config={'name':'Failoria','splash':'valkyrie.png','version':1,'canvas':'failoria','menuFont':'fonts/ElMessiri-Bold.ttf','font':'fonts/ShoreText.ttf','titleFont':'fonts/ShoreTitle.ttf',
+config={'format':'Valkyrie Engine Game','name':'Failoria','splash':'valkyrie.png','version':1,'canvas':'failoria','menuFont':'fonts/ElMessiri-Bold.ttf','font':'fonts/ShoreText.ttf','titleFont':'fonts/ShoreTitle.ttf',
         'scene':'scene.json','script':'game.lua','sounds':{s:'audio/'+s+'.ogg' for s in sorted(sounds)}}
-(out/'valkyrie.json').write_text(json.dumps(config,indent=2))
+(out/'game.veg').write_text(json.dumps(config,indent=2),encoding='utf8')
 (out/'scene.json').write_text('{"entities":[]}')
 bundle={'D':data,'P':script,'labels':labels,'names':people,'tags':tags,'images':images,'skillOrder':list(data['SKILLS']),'friends':list(data['FRIENDS'])}
 # v1 is the frozen program layout of 567fbfb. Do not regenerate on edits.

@@ -11,7 +11,7 @@ int main(int argc, char **argv) {
                                                         SDL_free);
         check(bool(list), "Missing Android project index");
         auto paths = Json::parse(list.get(), list.get() + length);
-        for (const char *file : {"updates.json", "updates-ca.pem"}) {
+        for (const char *file : {"game.veg", "valkyrie.json", "asgard.json", "updates.json", "updates-ca.pem"}) {
             if (std::find(paths.begin(), paths.end(), file) == paths.end())
                 fs::remove(fs::path(location) / file);
         }
@@ -28,7 +28,13 @@ int main(int argc, char **argv) {
         return app.play();
 #else
         CLIParser args(argc, argv);
-        Application app(args.path, args.mode != "--project");
+        string entry;
+        if (args.path.extension() == ".veg" && !fs::is_directory(args.path)) {
+            auto filename = args.path.filename().u8string();
+            entry.assign(filename.begin(), filename.end());
+            args.path = fs::absolute(args.path).parent_path();
+        }
+        Application app(args.path, args.mode != "--project", entry);
         if (args.mode == "--project")
             return app.play();
         std::map<int, Input> input;

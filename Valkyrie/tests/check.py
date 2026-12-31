@@ -22,7 +22,7 @@ def run(project, frames=0, replay=None, bad=False):
 
 vn = examples / 'demo_vn'
 arcade = examples / 'demo_arcade'
-assert run(vn, 5, 'go.json')['node'] == 'away'
+assert run(vn/'game.veg', 5, 'go.json')['node'] == 'away'
 assert run(vn, 5, 'stay.json')['node'] == 'stay'
 assert run(arcade, 180, 'jump.json')['score'] == 1
 assert run(arcade, 180)['score'] == 0
@@ -42,6 +42,14 @@ with tempfile.TemporaryDirectory() as folder:
     for y, node in ((390,'away'), (470,'stay')):
         (novel/'touch.json').write_text(json.dumps([dict(frame=1,press=True), dict(frame=2,press=True,x=600,y=y)]))
         assert run(novel, 5, 'touch.json')['node'] == node
+    entry = novel/'game.veg'
+    renamed = novel/'Ліхтар.veg'
+    entry.rename(renamed)
+    assert run(renamed, 5, 'stay.json')['node'] == 'stay'
+    for broken in ({}, {"format":"Valkyrie Package"}, {"format":"Valkyrie Engine Game","version":2}):
+        (project/'game.veg').write_text(json.dumps(broken))
+        assert 'game.veg' in run(project, bad=True)['error']
+    (project/'game.veg').unlink()
     script = project / 'play.lua'
     script.write_text("function update(")
     assert 'play.lua' in run(project, bad=True)['error']
@@ -54,7 +62,7 @@ with tempfile.TemporaryDirectory() as folder:
     assert 'missing.png' in run(project,bad=True)['error']
     (project/'scene.json').write_text('{"entities":[{"id":"a"},{"id":"a"}]}')
     assert 'duplicate' in run(project,bad=True)['error']
-    (project/'valkyrie.json').write_text('{"scene":"../copy.json"}')
+    (project/'valkyrie.json').write_text('{"version":1,"scene":"../copy.json"}')
     (project.parent/'copy.json').write_text('{}')
     assert 'outside' in run(project,bad=True)['error']
 try:
@@ -65,6 +73,9 @@ else:
     for demo in (vn, arcade):
         for kind in ("valkyrie","scene","narrative"):
             filename = demo / ("story.json" if kind=="narrative" else kind+".json")
+            if kind == "valkyrie" and (demo/"game.veg").exists():
+                filename = demo/"game.veg"
+                assert json.loads(filename.read_text())["format"] == "Valkyrie Engine Game"
             if filename.exists():
                 schema = examples.parent/"schemas"/(kind+".json")
                 jsonschema.validate(json.loads(filename.read_text(encoding="utf8")),json.loads(schema.read_text(encoding="utf8")))
