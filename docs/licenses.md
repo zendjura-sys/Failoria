@@ -45,23 +45,30 @@
 ## G50 · Failoria Lab
 Ті самі ресурси з novel/game: cover.jpg, bg hall.jpg, elia.webp, gui/title/failoria.png, ShoreText і ShoreTitle (OFL). Джерела й права лишаються як у новелі. Нових зовнішніх ілюстрацій і звуків немає. Кристал генерує код проєкту. SDL3 (zlib), stb (public domain), nlohmann/json (MIT) і посилання наведені в native/THIRD-PARTY.txt.
 
-## Asgard · G50
-Повторне використання обкладинки, зали, лугу, логотипа та ShoreText новели. Перелік залежностей та ресурсів у Asgard/LICENSES.md.
+## Valkyrie · G50
+Повторне використання обкладинки, зали, лугу, логотипа та ShoreText новели. Перелік залежностей та ресурсів у Valkyrie/LICENSES.md.
 
-## Asgard · G50 · ефекти й імпорт
-Повторно використано novel/game/audio/chime.ogg та novel/game/images/elia.webp з новели. Джерела залежностей наведені в Asgard/LICENSES.md.
+## Valkyrie · G50 · ефекти й імпорт
+Повторно використано novel/game/audio/chime.ogg та novel/game/images/elia.webp з новели. Джерела залежностей наведені в Valkyrie/LICENSES.md.
 
-### Меню Asgard
+### Меню Valkyrie
 
-У Asgard/failoria/title шість піктограм continue, new, load, mods, settings,
+У Valkyrie/failoria/title шість піктограм continue, new, load, mods, settings,
 quit створено для Failoria за наданим власником макетом за допомогою OpenAI
 ImageGen. Використання за умовами OpenAI і правами власника на вихідний матеріал.
 Орнамент filigree, відблиск glint та панель account — власна графіка проєкту
 (SVG і растрові PNG). failoria.png — зменшена копія логотипа novel/game/gui/title.
-Права на логотип і ресурси гри без змін. Asgard/docs/screens/title.jpg є кадром гри.
+Права на логотип і ресурси гри без змін. Valkyrie/docs/screens/title.jpg є кадром гри.
 Порт також використовує матеріали novel/mods/lantern.zip на умовах першоджерела.
 
 Шрифт меню El Messiri Bold — The El Messiri Project Authors, SIL OFL 1.1,
 https://github.com/google/fonts/tree/main/ofl/elmessiri. Статичне накреслення
 отримане через fontTools varLib.instancer з параметром wght=700.
-Текст ліцензії в Asgard/failoria/fonts/El-OFL.txt.
+Текст ліцензії в Valkyrie/failoria/fonts/El-OFL.txt.
+
+### Логотип Valkyrie Game Engine
+
+Valkyrie/branding/valkyrie.png — оригінал 1798701000590.png з Pictures.zip,
+наданий власником проєкту для використання як знак рушія та заставка.
+Автор і окрема ліцензія для стороннього розповсюдження не зазначені.
+GIF до пакета гри не входить.

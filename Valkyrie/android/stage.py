@@ -1,0 +1,53 @@
+"""Generate a debug Gradle shell from the SDL source fetched by desktop CMake."""
+import argparse
+import json
+from pathlib import Path
+import shutil
+from xml.etree import ElementTree as ET
+
+root = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser()
+parser.add_argument("demo", choices=["demo_vn","demo_arcade","failoria"])
+parser.add_argument("--sdl", type=Path, default=root/"build/_deps/sdl3-src")
+args = parser.parse_args()
+out = root / ("build-android-" + args.demo)
+app = out / "app"
+main = app / "src/main"
+shutil.copytree(args.sdl/"android-project", out, dirs_exist_ok=True)
+gradle = app/"build.gradle"
+# Keep the installed game's package identity across engine upgrades.
+package = "studio.gcdev.asgard.failoria" if args.demo == "failoria" else "studio.gcdev.valkyrie." + args.demo
+gradle.write_text(gradle.read_text().replace("defaultConfig {", 'defaultConfig {\n        applicationId "' + package + '"').replace('minSdkVersion 21','minSdkVersion 26').replace('android-21','android-26'))
+ns = "{http://schemas.android.com/apk/res/android}"
+ET.register_namespace("android", ns[1:-1])
+m = main/"AndroidManifest.xml"
+tree = ET.parse(m)
+manifest = tree.getroot()
+for perm in list(manifest):
+    if perm.tag == "uses-permission" or perm.get(ns+"name")=="android.hardware.camera":
+        manifest.remove(perm)
+project = root/"build-failoria" if args.demo == "failoria" else root/"examples"/args.demo
+strings = main / "res/values/strings.xml"
+resources = ET.parse(strings)
+resources.find("string[@name='app_name']").text = json.loads(
+    (project / "valkyrie.json").read_text(encoding="utf8"))["name"]
+resources.write(strings, encoding="utf-8", xml_declaration=True)
+updates = args.demo == "failoria" and (project/"updates.json").is_file()
+if updates:
+    manifest.insert(0, ET.Element("uses-permission", {ns+"name":"android.permission.INTERNET"}))
+activity = manifest.find("application/activity")
+activity.set(ns+"name","org.libsdl.app.SDLActivity")
+activity.set(ns+"screenOrientation","sensorLandscape")
+tree.write(m,encoding="utf-8",xml_declaration=True)
+(app/"jni/CMakeLists.txt").write_text("""cmake_minimum_required(VERSION 3.24)
+project(ValkyrieAndroid LANGUAGES C CXX)
+set(VALKYRIE_UPDATES %s CACHE BOOL "" FORCE)
+add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../../.." Valkyrie)
+""" % ("ON" if updates else "OFF"))
+assets = main/"assets"
+for filename in ("updates.json", "updates-ca.pem"):
+    if not (project/filename).exists():
+        (assets/"game"/filename).unlink(missing_ok=True)
+shutil.copytree(project,assets/"game",dirs_exist_ok=True)
+(assets/"index.json").write_text(json.dumps(sorted(p.relative_to(project).as_posix() for p in project.rglob("*") if p.is_file())))
+print(out)

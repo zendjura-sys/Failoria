@@ -1,44 +1,44 @@
-# Asgard · передача роботи між Codex і Claude
+# Valkyrie · передача роботи між Codex і Claude
 
 **Почни з гілки game-g50 у zendjura-sys/Failoria.** База game — ae34f56.
 Перевір git status та git log, прочитай AGENTS.md, docs/plan.md, docs/backlog.md,
-Asgard/AGENTS.md і Asgard/docs/AI_GUIDE.md. Сайт живе окремо у main.
+Valkyrie/AGENTS.md і Valkyrie/docs/AI_GUIDE.md. Сайт живе окремо у main.
 Оригінал у novel/ лишається джерелом текстів та ресурсів. native/ — попередній
-прототип, у ньому є можливості, яких ще немає в Asgard. Не видаляй його.
+прототип, у ньому є можливості, яких ще немає в Valkyrie. Не видаляй його.
 
-## Архітектура Asgard
+## Архітектура Valkyrie
 
-Перед змінами ядра прочитай [спільний план рушія](Asgard/docs/ENGINE.md).
+Перед змінами ядра прочитай [спільний план рушія](Valkyrie/docs/ENGINE.md).
 Після кожної зміни можливостей онови таблицю, обмеження та перевірки.
 
 ## Стан G50
 
-- Asgard/ — ціль C++20 asgard з SDL3, EnTT, Lua 5.4, sol2, Box2D.
+- Valkyrie/ — ціль C++20 valkyrie з SDL3, EnTT, Lua 5.4, sol2, Box2D.
   Є CLI, JSON-схеми, реплеї, рендер спрайтів і тексту, дві тестові гри.
   Перезавантаження F5 замінює Lua VM, локальний стан скрипта починається заново.
 - Підключено модулі даних API 1, clip Ogg Vorbis, show.frames, один локальний
   слот для новели. Слот не серіалізує Lua, динамічні сутності чи Box2D.
   Перед зміною формату перевір старі записи, піднімай revision свідомо.
 - Експорт Unity SpriteRenderer та Unreal Actor Bounds у прямокутники 2D —
-  Asgard/integrations. Це не запуск .unitypackage, DLL, .uplugin або Blueprint.
+  Valkyrie/integrations. Це не запуск .unitypackage, DLL, .uplugin або Blueprint.
   Потрібні редактори та реальні проєкти для перевірки експорту.
-- Цільова гра тепер у Asgard/failoria. compile.py збирає пролог і п’ять глав
+- Цільова гра тепер у Valkyrie/failoria. compile.py збирає пролог і п’ять глав
   з novel/story та приклад lantern.zip. Старий tools/prologue.py залишено
   для регресійних тестів уривка. Не продовжуй гру з вузла 123.
 - Головне меню за новим макетом власника. Сторонні кнопки сюди не додавати.
   Мова, довідка, журнал змін і відомості про гру доступні в налаштуваннях.
-  Еталон поточної збірки — Asgard/docs/screens/title.jpg.
+  Еталон поточної збірки — Valkyrie/docs/screens/title.jpg.
 
 ## Перевірка гілки game-g50
 
-    cd Asgard
+    cd Valkyrie
     cmake -S . -B build
     cmake --build build --parallel 3
     ctest --test-dir build --output-on-failure
     python3 failoria/compile.py
-    build/asgard --validate build-failoria
-    python3 failoria/check.py build/asgard
-    build/asgard --project build-failoria
+    build/valkyrie --validate build-failoria
+    python3 failoria/check.py build/valkyrie
+    build/valkyrie --project build-failoria
 
 Linux, CTest 5/5. Шість маршрутів з різними рішеннями на трьох мовах,
 дві кінцівки ліхтаря, перехід через меню та відновлення у пам’яті.
@@ -54,7 +54,7 @@ Linux, CTest 5/5. Шість маршрутів з різними рішення
 3. Окремо перевірити Windows, Android, GPU, аудіопристрій та слоти на цих платформах.
    G50.1 перевірено на Linux. Для v1 збережи незмінними positions-v1.tsv
    і tests/saves-v1. Перед редагуванням українських реплік та позначок
-   прочитай розділ «Збереження Failoria» в Asgard/README.md.
+   прочитай розділ «Збереження Failoria» в Valkyrie/README.md.
    Збереження Ren’Py, хмара та встановлення ZIP під час гри ще не підтримані.
 4. Не робити force push або злиття без погодження. Оновити цей документ після рев’ю.
 
@@ -72,11 +72,11 @@ Linux, CTest 5/5. Шість маршрутів з різними рішення
 У game-g50 піктограми, парні лінії й відблиск книги лежать у failoria/title
 в розмірах полотна 1280×720. Під час пакування вони замінюють однойменні
 ресурси лише в build-failoria. Шрифт написів El Messiri Bold. Для звірки
-дивись Asgard/docs/screens/title.jpg. Перевір на Android і Windows.
+дивись Valkyrie/docs/screens/title.jpg. Перевір на Android і Windows.
 
 ### G50.9 · зміни в game-g50
 
-Спершу прочитай Asgard/docs/UPDATES.md і protocol/assets-v1.md. Реалізація
+Спершу прочитай Valkyrie/docs/UPDATES.md і protocol/assets-v1.md. Реалізація
 у engine/update.cpp, engine/launcher.hpp, tools/assets.py. Пройдено 11 запусків
 Linux через локальний HTTPS, CTest 5/5 і шість маршрутів Failoria. Перевірено
 підготовку шаблону Gradle з INTERNET і без нього. Немає налаштованого релізного
@@ -94,4 +94,17 @@ Failoria/check.py перевіряє переходи з перейменува�
 аудіо, згортання під час бою та оновлення поверх попередньої версії.
 Повернення в живий процес не гарантує відновлення після його знищення ОС.
 
-Заставка Asgard з вороном лише тестова. Основний знак надасть власник.
+## Valkyrie Game Engine · G50.3
+
+Робоча тека Valkyrie, ціль valkyrie, C++ namespace valkyrie, API Lua
+Valkyrie, маніфест valkyrie.json. Після переходу створи нову теку збірки
+CMake. Стару назву зберігаємо тільки для читання попередніх проєктів,
+слотів, параметрів CMake та для незмінного applicationId Failoria.
+Не змінюй applicationId під час оновлення рушія.
+
+Власник надав остаточний знак у Pictures.zip. Оригінал у
+Valkyrie/branding/valkyrie.png. Для перевірки з каталогу Valkyrie виконай
+`build/valkyrie --capture-splash build-failoria`. Перевірено на Linux
+шляхи з кирилицею, сумісність Lua, запуск без доступного драйвера звуку,
+повторне читання з диска. Перевірка F11 та Alt+Enter у реальних вікнах,
+GPU й чисті Windows і Linux залишаються в черзі.
