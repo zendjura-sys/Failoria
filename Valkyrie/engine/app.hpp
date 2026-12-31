@@ -5,6 +5,7 @@
 #include "checkpoint.hpp"
 #ifdef VALKYRIE_UPDATES
 #include "launcher.hpp"
+#include "portal.hpp"
 #endif
 namespace valkyrie {
 struct Application {
@@ -116,7 +117,7 @@ struct Application {
         std::unique_ptr<SDL_Renderer, decltype(&SDL_DestroyRenderer)> renderer(r,
                                                                                SDL_DestroyRenderer);
         if (splash) {
-            Splash intro(r, *splash);
+            Splash intro(r, *splash, world.app=="failoria"?&files:nullptr);
             splash.reset();
             if (!intro.play())
                 return 0;
@@ -124,6 +125,8 @@ struct Application {
 #ifdef VALKYRIE_UPDATES
         if (!launchUpdates(r, files, config, world.audio))
             return 0;
+        PlayerPortal portal;
+        if (world.app == "failoria") portal.start(files, world.online);
 #endif
         SDL3Renderer display(r, files, config, world);
         SDL_AudioSpec spec{SDL_AUDIO_S16, 2, 48000};
@@ -219,6 +222,10 @@ struct Application {
             auto keys = SDL_GetKeyboardState(nullptr);
             input.left = keys[SDL_SCANCODE_LEFT];
             input.right = keys[SDL_SCANCODE_RIGHT];
+#ifdef VALKYRIE_UPDATES
+            portal.tick(world.online,world.portalCommand,world.status.empty() || world.status.starts_with("title:") ||
+                world.status.starts_with("mods:") || world.status.starts_with("accounts:"));
+#endif
             auto now = SDL_GetTicksNS();
             pending += std::min(0.1, double(now - last) / 1e9);
             last = now;

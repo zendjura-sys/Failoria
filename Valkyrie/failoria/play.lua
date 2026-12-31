@@ -24,6 +24,18 @@ local function action(id)
  local k=S.screen
  local n=tonumber(id:match('%d+$'))
  if id=='accounts' then overlay='accounts'
+ elseif id=='login' then A.portal('login')
+ elseif id=='disconnect' then A.portal('logout')
+ elseif id=='catalog' then A.portal('catalog')
+ elseif id:match('^story%d+$') then
+  local m=library[n]
+  if m and not m.blocked then
+   episode=m;node=m.story.nodes[m.story.start];overlay='episode'
+  end
+ elseif id=='advance' or id:match('^branch%d+$') then
+  local target=id=='advance' and node.next or node.choices[n].target
+  if target==0 then overlay='mods';episode=nil;node=nil
+  else node=episode.story.nodes[target] end
  elseif id:find('^profile') then
   local prev=options.active
   local added=not options.profiles[n]
@@ -51,7 +63,8 @@ local function action(id)
  elseif id=='quit' then S.screen='quit'
  elseif id=='home' then if S.current then save(0) end;start();S.screen='title'
  elseif id=='close' then
-  if overlay=='about' or overlay=='updates' or overlay=='help' then overlay='settings'
+  if overlay=='episode' then overlay='mods';episode=nil;node=nil
+  elseif overlay=='about' or overlay=='updates' or overlay=='help' then overlay='settings'
   elseif overlay=='rename' then overlay='accounts' else overlay=nil end
  elseif id=='prev' then page=page-1
  elseif id=='more' then page=page+1
@@ -113,6 +126,22 @@ end
 function update(dt)
  ticks=ticks+1
  local touch,press,choice,x,y,entry,key=A.event()
+ readPortal()
+ if phase=='welcome' or phase=='checking' or phase=='loading' then
+  controls={}
+  img('images/cover.jpg',0,0,1280,720)
+  box(0,0,1280,720,0x09092299)
+  img('gui/title/failoria.png',350,133,580,194)
+  panel(186,392,908,130)
+  local title=phase=='checking' and tr('Перевірка акаунта','Проверка аккаунта','Checking account') or
+   tr('Перевірка модів','Проверка модов','Checking mods')
+  if phase=='welcome' then
+   title=(firstLogin and tr('Вітаємо','Добро пожаловать','Welcome') or tr('З поверненням','С возвращением','Welcome back'))..', '..accountName..'!'
+  end
+  txt(title,230,402,820,106,39,gold,'title')
+  A.mode('title:0',false)
+  return
+ end
  if S.screen=='quit' then A.mode('quit',false);return end
  local k=S.screen
  local id

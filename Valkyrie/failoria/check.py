@@ -76,6 +76,36 @@ end
 """
         (project/'game.lua').write_text(game+'\nlocal collect='+collect+'\n'+mod_test, encoding='utf8')
         assert run(80)=='done'
+    # Feed a private library through the same menu entry points used by SDL.
+    workshop = """
+local onlineVersion='1'
+A.portal=function() return 'ready','Player',false,'',onlineVersion end
+A.library=function()
+ if onlineVersion=='3' then return {} end
+ return {{id='sample',name='Sample',version=onlineVersion,blocked=onlineVersion=='2',
+   story={start=1,nodes={{text='Prompt',choices={{text='Left',target=2},{text='Right',target=3}}},
+          {text='Left',next=0},{text='Right',next=0}}}}}
+end
+local tick=update
+function update(dt)
+ readPortal()
+ action('mods')
+ action('story1')
+ assert(overlay=='episode' and node.text=='Prompt')
+ action('branch2')
+ assert(node.text=='Right')
+ action('advance')
+ assert(overlay=='mods' and not episode)
+ onlineVersion='2';readPortal();action('story1')
+ assert(overlay=='mods' and library[1].blocked)
+ onlineVersion='3';readPortal()
+ assert(#library==0)
+ tick(dt)
+ A.mode('library-ok',false)
+end
+"""
+    (project/'game.lua').write_text(game+'\n'+workshop,encoding='utf8')
+    assert run(1)=='library-ok'
     driver = (here/"test.lua").read_text(encoding="utf8")
     for route in range(1,7):
         lang = route%3+1

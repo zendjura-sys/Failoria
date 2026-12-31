@@ -52,6 +52,8 @@ struct World {
     std::vector<Layer> layers;
     string music, ambience;
     string app, status;
+    Json online = Json::object();
+    string portalCommand;
     bool typing = false, testing = false;
     std::map<int, string> slots;
     Physics physics;

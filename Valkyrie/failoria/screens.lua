@@ -95,6 +95,13 @@ end
 local resume=readSave(0) and true or false
 local slotLabels={}
 local focus,mx,my=nil,0,0
+local phase,accountName,firstLogin,pairCode,revision
+local library,episode,node={},nil,nil
+local function readPortal()
+ local old,prev=revision,phase
+ phase,accountName,firstLogin,pairCode,revision=A.portal('')
+ if old~=revision or prev~=phase then library=A.library() end
+end
 local function lobby()
  img('images/cover.jpg',0,0,1280,720)
  img('gui/shade.png',0,0,1280,720)
@@ -138,7 +145,7 @@ local function lobby()
  if focus==7 then box(855,622,389,72,0xffda7888) end
  img('gui/title/account.png',822,615,440,88)
  hot('accounts',822,615,440,88)
- txt(playerName(p),911,625,144,39,28,gold)
+ txt(accountName and accountName~="" and accountName or playerName(p),911,625,144,39,28,gold)
  txt('ID: '..p.id,911,659,144,31,20,gold)
  txt(tr('КЕРУВАННЯ','УПРАВЛЕНИЕ','MANAGE'),1118,634,115,24,20,gold)
  txt(tr('АКАУНТОМ','АККАУНТОМ','ACCOUNT'),1118,655,115,24,20,gold)
@@ -293,7 +300,15 @@ local function popup()
    end
   end
   button('rename',tr('Змінити ім’я','Изменить имя','Rename'),390,485,500,68)
-  txt(tr('Збереження доступні лише на цьому пристрої.','Сохранения доступны только на этом устройстве.','Saves are only available on this device.'),225,560,830,46,21,muted)
+  if phase=='pair' then
+   button('disconnect',tr('Звірте код','Сверьте код','Match code')..' · '..pairCode..'  ×',290,560,700,64)
+  elseif phase=='guest' then
+   button('login',tr('Увійти','Войти','Sign in')..' · Failoria / Discord',290,560,700,64)
+  elseif phase~='' then
+   button('disconnect',accountName..' · '..tr('Відключити','Отключить','Disconnect'),290,560,700,64)
+  else
+   txt(tr('Локальний режим','Локальный режим','Local mode'),225,560,830,46,21,muted)
+  end
  elseif overlay=='rename' then
   txt(tr('Ім’я гравця','Имя игрока','Player name'),225,193,827,70,42,gold,'title')
   box(323,295,634,78,0x08071baa)
@@ -316,8 +331,32 @@ local function popup()
   end
  elseif overlay=='mods' then
   txt(tr('Моди','Моды','Mods'),230,114,820,68,44,gold,'title')
-  img('images/bg pier.jpg',361,192,558,314)
-  button('lantern',lang(D.lantern),300,525,680,81)
+  if #library==0 then
+   img('images/bg pier.jpg',410,187,460,259)
+   button('lantern',lang(D.lantern),300,525,680,81)
+  else
+   page=math.max(1,math.min(page,math.ceil(#library/3)))
+   for i=1,3 do
+    local index=(page-1)*3+i
+    local m=library[index]
+    if m then
+     local title=lang(m.name)..' · v'..m.version
+     if m.blocked then title=title..tr(' · Конфлікт',' · Конфликт',' · Conflict') end
+     button('story'..index,title,260,188+(i-1)*80,760,70)
+    end
+   end
+   button('lantern',lang(D.lantern),310,547,660,66)
+   pageButtons(math.ceil(#library/3))
+  end
+  if phase~='' then button('catalog',tr('Каталог','Каталог','Catalog')..' · failoria.sbs',348,453,584,65) end
+ elseif overlay=='episode' then
+  txt(lang(episode.name),254,115,712,70,40,gold,'title')
+  txt(lang(node.text),253,188,774,170,26,cream,'textLeft')
+  if node.choices then
+   for i,c in ipairs(node.choices) do button('branch'..i,lang(c.text),269,365+(i-1)*79,742,73) end
+  else
+   button('advance',node.next==0 and tr('Завершити','Завершить','Finish') or tr('Далі','Далее','Next'),420,493,440,80)
+  end
  elseif overlay=='updates' then
   local entry=D.updates[page]
   txt(entry[1]..'  ·  '..lang(entry[2]),226,150,826,78,38,gold,'title')

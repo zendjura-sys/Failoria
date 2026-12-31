@@ -11,7 +11,7 @@ int main(int argc, char **argv) {
                                                         SDL_free);
         check(bool(list), "Missing Android project index");
         auto paths = Json::parse(list.get(), list.get() + length);
-        for (const char *file : {"game.veg", "valkyrie.json", "asgard.json", "updates.json", "updates-ca.pem"}) {
+        for (const char *file : {"game.veg", "valkyrie.json", "asgard.json", "portal.json", "updates.json", "updates-ca.pem"}) {
             if (std::find(paths.begin(), paths.end(), file) == paths.end())
                 fs::remove(fs::path(location) / file);
         }
@@ -104,7 +104,7 @@ int main(int argc, char **argv) {
             check(bool(renderer), SDL_GetError());
             if (args.mode == "--capture-splash") {
                 check(bool(app.splash), "Project has no splash logo");
-                Splash(renderer.get(), *app.splash).draw(1.f);
+                Splash(renderer.get(), *app.splash, app.world.app=="failoria"?&app.files:nullptr).draw(1.f);
             } else {
                 SDL3Renderer display(renderer.get(), app.files, app.config, app.world);
                 display.draw(app.world, "");

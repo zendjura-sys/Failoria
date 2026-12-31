@@ -1,3 +1,7 @@
+> Архівний прототип. Не розгортати. Чинний сайт працює на Laravel і MariaDB
+> у гілці failoria-account-mods. З цієї теки для нього потрібен compile_mod.py.
+> Дивись [інструкції](../Valkyrie/docs/PLAYER.md).
+
 # Портал Failoria
 
 Це окремий застосунок Node.js 24 з SQLite. Адмінка, чат, дописи фандому, каталог посилань на моди та DLC. Оплати й завантаження файлів на сервер немає. Для зображень збережіть поруч із portal структуру novel/game з файлами images/cover.jpg та gui/title/failoria.png.

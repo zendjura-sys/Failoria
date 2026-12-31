@@ -50,6 +50,17 @@ inline sol::object decodeState(sol::state &vm, const Json &v) {
     }
     return table;
 }
+inline sol::object libraryObject(sol::state &vm,const Json &value) {
+    if (!value.is_structured()) return decodeState(vm,value);
+    auto table=vm.create_table();
+    if (value.is_array()) {
+        int i=1;
+        for (const auto &child:value) table[i++]=libraryObject(vm,child);
+    } else {
+        for (const auto &[key,child]:value.items()) table[key]=libraryObject(vm,child);
+    }
+    return table;
+}
 inline void addCanvas(sol::state &lua, sol::table api, World &w, Input &in, const string &app) {
     lua.open_libraries(sol::lib::base, sol::lib::string, sol::lib::table, sol::lib::utf8);
     for (auto key :
@@ -75,6 +86,15 @@ inline void addCanvas(sol::state &lua, sol::table api, World &w, Input &in, cons
     api.set_function("tracks", [&w](string music, string ambience) {
         w.music = music;
         w.ambience = ambience;
+    });
+    api.set_function("portal", [&w](string command) {
+        if (!command.empty() && !w.testing) w.portalCommand=command;
+        return std::make_tuple(w.online.value("phase",""),w.online.value("name",""),
+            w.online.value("first",false),w.online.value("code",""),w.online.value("revision",""));
+    });
+    api.set_function("library", [&w,&lua]() -> sol::object {
+        if (!w.online.contains("mods")) return lua.create_table();
+        return libraryObject(lua,w.online.at("mods"));
     });
     api.set_function("mode", [&w](string state, bool typing) {
         w.status = state;

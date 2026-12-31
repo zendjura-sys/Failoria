@@ -1,3 +1,12 @@
+## Актуальна інтеграція Failoria
+
+Сайт і його MariaDB у гілці failoria-account-mods. Дивись WEBSITE.md там та
+[Valkyrie/docs/PLAYER.md](Valkyrie/docs/PLAYER.md) тут. Рішення щодо Firebase та
+Google для входу скасовано. Не запускай старий портал Node. Для сайту потрібні
+тільки portal/compile_mod.py і novel/game/modkit.py з ігрової гілки. Не змішуй
+гілки. Не додавай секрети, токени або параметри робочого сервера.
+Наступне рев’ю охоплює живий callback Discord, пристрої, підтримку медіа та DLC.
+
 # Valkyrie · передача роботи між Codex і Claude
 
 **Почни з гілки game-g50 у zendjura-sys/Failoria.** База game — ae34f56.

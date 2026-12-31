@@ -38,7 +38,7 @@ strings = main / "res/values/strings.xml"
 resources = ET.parse(strings)
 resources.find("string[@name='app_name']").text = read_game(project)["name"]
 resources.write(strings, encoding="utf-8", xml_declaration=True)
-updates = args.demo == "failoria" and (project/"updates.json").is_file()
+updates = args.demo == "failoria" and any((project/name).is_file() for name in ("updates.json","portal.json"))
 if updates:
     manifest.insert(0, ET.Element("uses-permission", {ns+"name":"android.permission.INTERNET"}))
 activity = manifest.find("application/activity")
@@ -60,7 +60,7 @@ if args.pack:
 else:
     # Only the active entry point belongs in a new Android package.
     obsolete = {"valkyrie.json", "asgard.json"} if (project/"game.veg").is_file() else set()
-    for filename in ("game.veg", "valkyrie.json", "asgard.json", "updates.json", "updates-ca.pem"):
+    for filename in ("game.veg", "valkyrie.json", "asgard.json", "portal.json", "updates.json", "updates-ca.pem"):
         if filename in obsolete or not (project/filename).exists():
             (assets/"game"/filename).unlink(missing_ok=True)
     shutil.copytree(project, assets/"game", dirs_exist_ok=True,
