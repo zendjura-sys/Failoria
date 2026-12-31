@@ -122,7 +122,8 @@ export function Catalog({user,lang,t}) {
             await api(path,method,file);await load();
             note(method==='PUT'?l('У черзі лаунчера','В очереди лаунчера','Queued for launcher'):l('Оновлено','Обновлено','Updated'));
         }catch(e){
-            note(e.message==='409'?l('Перевірте версію, залежності та конфлікти','Проверьте версию, зависимости и конфликты','Check version, requirements and conflicts'):
+            note(e.message==='413'?l('Зменште фон або скоротіть звук. Архів і розпаковані файли до 512 КіБ, готовий мод до 110 КіБ.','Уменьшите фон или сократите звук. Архив и распакованные файлы до 512 КиБ, готовый мод до 110 КиБ.','Reduce the image size or shorten the sound. ZIP and extracted files up to 512 KiB, compiled mod up to 110 KiB.'):
+                e.message==='409'?l('Перевірте версію, залежності та конфлікти','Проверьте версию, зависимости и конфликты','Check version, requirements and conflicts'):
                 e.message==='422'?l('Архів не пройшов перевірку','Архив не прошёл проверку','Archive validation failed'):t.error);
         }finally{wait(false)}
     }

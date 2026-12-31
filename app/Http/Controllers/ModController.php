@@ -75,11 +75,13 @@ class ModController
     public function publish(Request $r): array
     {
         $uid = AccountController::player($r)->id;
-        abort_unless($r->header('Content-Type') === 'application/zip' && strlen($r->getContent()) <= 524288, 422);
+        abort_unless($r->header('Content-Type') === 'application/zip', 422);
+        abort_if(strlen($r->getContent()) > 524288, 413);
         $compiler = config('services.mod_compiler');
         abort_unless($compiler && is_file($compiler), 503);
         $worker = new Process(['python3', '-IB', $compiler], null, [], $r->getContent(), 5);
         $worker->run();
+        abort_if($worker->getExitCode() === 3, 413);
         abort_unless($worker->isSuccessful(), 422);
         $data = json_decode($worker->getOutput(), true, flags: JSON_THROW_ON_ERROR);
         $meta = $data['meta'];

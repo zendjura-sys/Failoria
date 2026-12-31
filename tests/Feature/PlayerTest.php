@@ -38,7 +38,8 @@ class PlayerTest extends TestCase
             $zip->open($file, \ZipArchive::OVERWRITE);
             $zip->addFromString('mod.json', json_encode($extra + ['id' => 'test-mod', 'version' => $version, 'game' => 'wrong-system',
                 'format' => 1, 'about' => 'Test', 'name' => 'Branch', 'plot' => 'Story', 'scenarios' => 'Paths']));
-            $zip->addFromString('story/main.txt', "label start\nscene pier\nsound bell\n> Hello\nchoice Which?\n* Home -> home\nlabel home\n> Done\nend");
+            $zip->addFromString('images/valley.png', base64_decode('iVBORw0KGgoAAAANSUhEUgAAABAAAAAJCAIAAAC0SDtlAAAAF0lEQVR4nGNkYGhgIAUwkaR6VAOtNAAA7DoAki4VukMAAAAASUVORK5CYII='));
+            $zip->addFromString('story/main.txt', "label start\nscene pier\nsound bell\n> Hello\nchoice Which?\n* Home -> home\nlabel home\nscene valley\n> Done\nend");
             $zip->close();
             $raw = file_get_contents($file);
             unlink($file);
@@ -49,6 +50,7 @@ class PlayerTest extends TestCase
         if (! config('services.mod_compiler')) {
             $this->markTestSkipped('Set FAILORIA_MOD_COMPILER to the game-g50 ModKit compiler for the upload test.');
         }
+        $upload($owner, 1, ['plot' => str_repeat('x', 524289)])->assertStatus(413);
         $upload($owner, 1)->assertOk();
         $upload($reader, 2)->assertForbidden();
         $upload($owner, 1)->assertConflict();
@@ -63,6 +65,8 @@ class PlayerTest extends TestCase
             ->assertJsonPath('mods.0.story.nodes.0.scene', 'pier')
             ->assertJsonPath('mods.0.story.nodes.0.effect', 'bell')
             ->assertJsonPath('mods.0.story.nodes.1.choices.0.target', 3);
+        $this->assertStringStartsWith('webp:', $sync->json('mods.0.story.media')['images/valley.png']);
+        $sync->assertJsonPath('mods.0.story.nodes.2.scene', 'images/valley.png');
         $this->postJson($api.'device/sync', ['revision' => $sync->json('revision')])->assertJsonMissingPath('mods');
         $upload($owner, 2)->assertOk();
         $this->postJson($api.'device/sync', ['revision' => $sync->json('revision')])->assertJsonPath('mods.0.version', '2');
