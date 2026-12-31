@@ -51,7 +51,8 @@ local function action(id)
  elseif id=='quit' then S.screen='quit'
  elseif id=='home' then if S.current then save(0) end;start();S.screen='title'
  elseif id=='close' then
-  if overlay=='about' or overlay=='updates' or overlay=='help' then overlay='settings' else overlay=nil end
+  if overlay=='about' or overlay=='updates' or overlay=='help' then overlay='settings'
+  elseif overlay=='rename' then overlay='accounts' else overlay=nil end
  elseif id=='prev' then page=page-1
  elseif id=='more' then page=page+1
  elseif id=='settings' or id=='history' or id=='load' or id=='save' or id=='updates' or id=='help' or id=='about' or id=='mods' or id=='bag' then
@@ -128,6 +129,7 @@ function update(dt)
   elseif press and not touch then id=({'continue','new','load','mods','settings','quit','accounts'})[focus or (resume and 1 or 2)] end
  end
  if key=='back' then
+  id=nil;touch=false
   if overlay then action('close') else action('settings') end
  elseif (k=='name' and not overlay) or overlay=='rename' then
   if overlay=='rename' and press and not touch then id='apply' end

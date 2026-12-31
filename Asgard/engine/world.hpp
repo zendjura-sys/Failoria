@@ -1,5 +1,6 @@
 #pragma once
 #include "systems.hpp"
+#include "mobile_input.hpp"
 #include <entt/entity/registry.hpp>
 #include <map>
 #define STBI_MAX_DIMENSIONS 4096
@@ -182,12 +183,5 @@ struct World {
             registry.emplace<ScriptComponent>(create("$script", 0, 0),
                                               config.at("script").get<string>());
     }
-};
-struct Input {
-    bool pressed = false;
-    float x = 0, y = 0;
-    int choice = 0;
-    bool left = false, right = false, touch = false;
-    string text{}, key{};
 };
 } // namespace asgard

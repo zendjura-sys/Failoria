@@ -121,6 +121,8 @@ struct Application {
             }
             noticeUntil = SDL_GetTicks() + 2000;
         };
+        ResumeWatch resume;
+        check(resume.install(), SDL_GetError());
         auto last = SDL_GetTicksNS();
         double pending = 0;
         while (true) {
@@ -163,23 +165,17 @@ struct Application {
                         input.choice = int(key - SDLK_1) + 1;
                 }
                 if (ev.type == SDL_EVENT_MOUSE_BUTTON_DOWN || ev.type == SDL_EVENT_MOUSE_MOTION) {
-                    SDL_ConvertEventToRenderCoordinates(r, &ev);
-                    if (ev.type == SDL_EVENT_MOUSE_MOTION) {
-                        input.x = ev.motion.x;
-                        input.y = ev.motion.y;
+                    if (!input.pointer(r, ev))
                         continue;
+                    if (world.canSave && !paused && input.y >= 16 && input.y < 72 &&
+                        input.x >= 850 && input.x < 1260) {
+                        const bool save = input.x < 1055;
+                        input = {};
+                        checkpoint(save);
                     }
-                    if (world.canSave && !paused && ev.button.y >= 16 && ev.button.y < 72 &&
-                        ev.button.x >= 850 && ev.button.x < 1260) {
-                        checkpoint(ev.button.x < 1055);
-                        continue;
-                    }
-                    input.x = ev.button.x;
-                    input.y = ev.button.y;
-                    input.pressed = true;
-                    input.touch = true;
                 }
             }
+            resume.sync(input, last, pending);
             auto keys = SDL_GetKeyboardState(nullptr);
             input.left = keys[SDL_SCANCODE_LEFT];
             input.right = keys[SDL_SCANCODE_RIGHT];

@@ -20,7 +20,13 @@ with tempfile.TemporaryDirectory(dir=src.parent / 'build') as temp:
         return json.loads(output.stdout)["status"]
 
     def replay(events, status):
-        inputs = [dict(frame=i, x=x, y=y, press=True) if x else dict(frame=i,key="back") for i,(x,y) in enumerate(events,1)]
+        inputs = []
+        for i, event in enumerate(events, 1):
+            if isinstance(event, dict):
+                inputs.append(dict(frame=i, **event))
+            else:
+                x, y = event
+                inputs.append(dict(frame=i, x=x, y=y, press=True) if x else dict(frame=i,key="back"))
         (project/"check.json").write_text(json.dumps(inputs))
         actual = run(len(events)+1, "--replay", "check.json")
         assert actual==status, (events,actual,status)
@@ -32,6 +38,11 @@ with tempfile.TemporaryDirectory(dir=src.parent / 'build') as temp:
     replay(secondary, 'title:0')
     replay(secondary+[(1120,651),(631,235),(201,306)], 'say:2')
     replay([(1120,651),(631,522)], 'rename:0')
+    rename = [(1120,651),(631,522)]
+    replay(rename + [(0,0)], "accounts:0")
+    replay(rename + [dict(text="Марко"), dict(key="delete"), dict(text="ія"), (630,450)], "accounts:0")
+    replay([dict(key="back", press=True, x=201, y=376)], "settings:0")
+    replay([(201,580),(650,501),(0,0),(0,0)], "title:0")
     replay([(201,443)], "load:0")
     replay([(201,512),(641,561)], "chapter:2359")
     replay([(201,306)], "title:0")
