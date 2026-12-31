@@ -48,17 +48,40 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <meta name="robots" content="noindex,nofollow">
     @endif
-    <title>{{ $portalCfg['site_name'] ?: 'Failoria' }} — {{ $title }}</title>
-    @if ($legal)
-        <meta name="description" content="{{ $title }} · {{ $portalCfg['site_name'] ?: 'Failoria' }} · {{ config('legal.operator') }}">
-    @else
-    <meta name="description" content="{{ $portalCfg['site_description'] }}">
-    @endif
+    @php
+        $siteName = $portalCfg['site_name'] ?: 'Failoria';
+        $metaDesc = $legal
+            ? ($title.' · '.$siteName.' · '.config('legal.operator'))
+            : $portalCfg['site_description'];
+        $canonicalUrl = 'https://failoria.sbs/'.$canonicalPath;
+    @endphp
+    <title>{{ $siteName }} — {{ $title }}</title>
+    <meta name="description" content="{{ $metaDesc }}">
     <link rel="icon" href="/art/gcdev.webp" type="image/webp">
-    <link rel="canonical" href="https://failoria.sbs/{{ $canonicalPath }}">
+    <link rel="canonical" href="{{ $canonicalUrl }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ $siteName }}">
+    <meta property="og:title" content="{{ $siteName }} — {{ $title }}">
+    <meta property="og:description" content="{{ $metaDesc }}">
+    <meta property="og:url" content="{{ $canonicalUrl }}">
     <meta property="og:image" content="https://failoria.sbs/art/cover.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $siteName }} — {{ $title }}">
+    <meta name="twitter:description" content="{{ $metaDesc }}">
+    <meta name="twitter:image" content="https://failoria.sbs/art/cover.jpg">
     @if ($page === 'home')
     <link rel="preload" href="/art/cover.jpg" as="image">
+    <script type="application/ld+json">{!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'VideoGame',
+        'name' => $siteName,
+        'description' => $metaDesc,
+        'url' => 'https://failoria.sbs/',
+        'image' => 'https://failoria.sbs/art/cover.jpg',
+        'genre' => ['Visual Novel', 'Fantasy RPG'],
+        'gamePlatform' => ['Android', 'Windows', 'Linux'],
+        'author' => ['@type' => 'Organization', 'name' => config('legal.operator', 'GCDEV Studio')],
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
     @endif
     @viteReactRefresh
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])

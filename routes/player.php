@@ -1,12 +1,15 @@
 <?php
 
 use App\Http\Controllers\AccountController as Account;
+use App\Http\Controllers\CloudSaveController as Saves;
 use App\Http\Controllers\ModController as Mods;
+use App\Http\Controllers\NewsController as News;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('api/failoria')->middleware('throttle:150,1')->group(function () {
+    Route::get('news', [News::class, 'publicIndex']);
     Route::post('auth/{action}', [Account::class, 'password'])->whereIn('action', ['register', 'login'])->middleware('throttle:12,1,password');
     Route::post('auth/discord', [Account::class, 'discord']);
     Route::post('auth/callback', [Account::class, 'callback']);
@@ -55,6 +58,16 @@ Route::prefix('api/failoria')->middleware('throttle:150,1')->group(function () {
         return ['ok' => true];
     });
     Route::post('device/{action}', [Account::class, 'device'])->whereIn('action', ['hello', 'sync', 'logout', 'pack']);
+
+    // G50.8 · Cloud Saves & Conflict Resolution (game client & web account)
+    Route::get('device/saves', [Saves::class, 'deviceIndex']);
+    Route::get('device/saves/{profile}/{slot}', [Saves::class, 'deviceShow'])
+        ->where('profile', '[1-3]')->where('slot', '[a-z0-9_-]{1,32}');
+    Route::put('device/saves/{profile}/{slot}', [Saves::class, 'deviceUpsert'])
+        ->where('profile', '[1-3]')->where('slot', '[a-z0-9_-]{1,32}');
+    Route::get('saves', [Saves::class, 'webIndex']);
+    Route::post('saves/backups/{id}/restore', [Saves::class, 'restoreBackup'])->whereNumber('id');
+
     Route::get('catalog', [Mods::class, 'catalog']);
     Route::get('catalog/{slug}', [Mods::class, 'show'])->where('slug', '[a-z0-9][a-z0-9_-]{0,39}');
     Route::post('catalog', [Mods::class, 'publish'])->middleware('throttle:10,1,publish');

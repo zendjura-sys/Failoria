@@ -343,6 +343,8 @@ export function AccountPage({ account, lang, t }) {
     const { user, device, busy, message, approveKey, dismiss, discord, revokeAllDevices, logout } = account;
     const [devices, setDevices] = useState([]);
     const [library, setLibrary] = useState([]);
+    const [saves, setSaves] = useState({ slots: [], backups: [] });
+    const [restoringId, setRestoringId] = useState(0);
     const [show18, setShow18] = useState(readNsfwPref);
     const [emailDraft, setEmailDraft] = useState(user?.email || '');
     const [optIn, setOptIn] = useState(user?.marketing_opt_in !== false);
@@ -360,10 +362,29 @@ export function AccountPage({ account, lang, t }) {
         api('catalog')
             .then((list) => active && setLibrary(list.filter((m) => m.installed)))
             .catch(() => {});
+        api('saves')
+            .then((data) => active && setSaves({ slots: data.slots || [], backups: data.backups || [] }))
+            .catch(() => {});
         return () => {
             active = false;
         };
     }, [user]);
+
+    async function restoreBackup(backupId) {
+        if (restoringId) return;
+        setRestoringId(backupId);
+        setLocalMsg('');
+        try {
+            await api(`saves/backups/${backupId}/restore`, 'POST', {});
+            const fresh = await api('saves');
+            setSaves({ slots: fresh.slots || [], backups: fresh.backups || [] });
+            setLocalMsg(l('Резервну копію збереження відновлено в активний слот.', 'Резервная копия сохранения восстановлена в активный слот.', 'Backup restored to active cloud save slot.'));
+        } catch {
+            setLocalMsg(t.error);
+        } finally {
+            setRestoringId(0);
+        }
+    }
 
     async function saveProfile(e) {
         e.preventDefault();
@@ -576,6 +597,65 @@ export function AccountPage({ account, lang, t }) {
                                         </div>
                                     </div>
                                 ))}
+                            </div>
+                        )}
+                    </section>
+
+                    {/* Cloud Saves (G50.8) */}
+                    <section className="surface-card">
+                        <div className="card-head">
+                            <h3>
+                                {l('Хмарні збереження · Valkyrie Cloud', 'Облачные сохранения · Valkyrie Cloud', 'Cloud saves · Valkyrie Cloud')} · {saves.slots.length}
+                            </h3>
+                        </div>
+                        {!saves.slots.length ? (
+                            <div className="empty-inline">
+                                {l('Хмарних збережень ще немає. Увійдіть в акаунт у грі, щоб синхронізувати прогрес між ПК та Android.', 'Облачных сохранений пока нет. Войдите в аккаунт в игре, чтобы синхронизировать прогресс между ПК и Android.', 'No cloud saves synced yet. Sign in inside Failoria to sync progress across PC & Android.')}
+                            </div>
+                        ) : (
+                            <div className="mini-mod-list">
+                                {saves.slots.map((s) => (
+                                    <div className="mini-mod-row" key={`${s.profile}-${s.slot}`}>
+                                        <div>
+                                            <strong>
+                                                {l('Профіль', 'Профиль', 'Profile')} {s.profile} · {s.slot} — {s.chapter}
+                                            </strong>
+                                            <div className="adm-sub-txt">
+                                                {s.progress_pct}% · rev #{s.revision} · {(s.client_saved_at || s.updated_at || '').slice(0, 16).replace('T', ' ')}
+                                            </div>
+                                        </div>
+                                        <span className="pill cyan">v{s.format_version}</span>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                        {saves.backups.length > 0 && (
+                            <div className="spaced-top">
+                                <span className="field-label">
+                                    {l('Резервні копії після конфліктів', 'Резервные копии после конфликтов', 'Conflict backups')}
+                                </span>
+                                <div className="mini-mod-list">
+                                    {saves.backups.slice(0, 5).map((b) => (
+                                        <div className="mini-mod-row" key={b.id}>
+                                            <div>
+                                                <strong>
+                                                    P{b.profile}/{b.slot} · {b.chapter} ({b.progress_pct}%)
+                                                </strong>
+                                                <div className="adm-sub-txt">
+                                                    rev #{b.revision} · {b.reason}
+                                                </div>
+                                            </div>
+                                            <button
+                                                type="button"
+                                                className="btn outline xs"
+                                                disabled={restoringId === b.id}
+                                                onClick={() => restoreBackup(b.id)}
+                                            >
+                                                {l('Відновити', 'Восстановить', 'Restore')}
+                                            </button>
+                                        </div>
+                                    ))}
+                                </div>
                             </div>
                         )}
                     </section>

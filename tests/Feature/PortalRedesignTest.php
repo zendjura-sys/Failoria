@@ -519,4 +519,166 @@ class PortalRedesignTest extends TestCase
 
         \Illuminate\Support\Facades\Cache::flush();
     }
+
+    public function test_g50_8_cloud_saves_conflicts_admin_dlc_and_news_cms(): void
+    {
+        $this->migrateMemory();
+        \Illuminate\Support\Facades\Cache::flush();
+
+        $admin = 'https://admin.'.parse_url(config('app.url'), PHP_URL_HOST);
+        $api = config('app.url').'/api/failoria/';
+
+        $creatorToken = $this->postJson($api.'auth/register', [
+            'login' => 'Monsory',
+            'password' => 'creator-monsory-pass',
+        ])->assertOk()->json('token');
+        $uid = (int) $this->withToken($creatorToken)->getJson($api.'me')->json('id');
+
+        // Approve a Valkyrie game device token
+        $rawDeviceToken = 'device-secret-token-alpha-01';
+        $digest = hash('sha256', $rawDeviceToken);
+        $this->withToken($creatorToken)->postJson($api.'approve', ['key' => $digest])->assertOk();
+
+        // 1. Initial upload -> created (rev 1)
+        $payloadV1 = json_encode(['v' => 2, 'scene' => 'ch1_tavern', 'gold' => 120]);
+        $this->withToken($rawDeviceToken)->putJson($api.'device/saves/1/slot_1', [
+            'format_version' => 2,
+            'base_revision' => 0,
+            'chapter' => 'Chapter 1 · Tavern',
+            'progress_pct' => 25,
+            'playtime_sec' => 1800,
+            'client_saved_at' => '2026-12-31T20:00:00Z',
+            'device_name' => 'Android Pixel',
+            'payload' => $payloadV1,
+        ])->assertOk()
+            ->assertJsonPath('status', 'created')
+            ->assertJsonPath('save.revision', 1);
+
+        // 2. Identical retry -> unchanged (rev remains 1)
+        $this->withToken($rawDeviceToken)->putJson($api.'device/saves/1/slot_1', [
+            'format_version' => 2,
+            'base_revision' => 0,
+            'chapter' => 'Chapter 1 · Tavern',
+            'progress_pct' => 25,
+            'client_saved_at' => '2026-12-31T20:00:00Z',
+            'payload' => $payloadV1,
+        ])->assertOk()
+            ->assertJsonPath('status', 'unchanged')
+            ->assertJsonPath('save.revision', 1);
+
+        // 3. Second device advances slot to rev 2
+        $payloadV2 = json_encode(['v' => 2, 'scene' => 'ch2_guild', 'gold' => 350]);
+        $this->withToken($rawDeviceToken)->putJson($api.'device/saves/1/slot_1', [
+            'format_version' => 2,
+            'base_revision' => 1,
+            'chapter' => 'Chapter 2 · Guild Hall',
+            'progress_pct' => 55,
+            'client_saved_at' => '2026-12-31T21:00:00Z',
+            'device_name' => 'Windows PC',
+            'payload' => $payloadV2,
+        ])->assertOk()
+            ->assertJsonPath('status', 'updated')
+            ->assertJsonPath('save.revision', 2);
+
+        // 4. Stale offline device retries with base_revision=1 -> 409 Conflict, does NOT overwrite rev 2!
+        $payloadOffline = json_encode(['v' => 2, 'scene' => 'ch1_forest', 'gold' => 210]);
+        $this->withToken($rawDeviceToken)->putJson($api.'device/saves/1/slot_1', [
+            'format_version' => 2,
+            'base_revision' => 1,
+            'chapter' => 'Chapter 1 · Forest',
+            'progress_pct' => 35,
+            'client_saved_at' => '2026-12-31T20:45:00Z',
+            'device_name' => 'Android Pixel',
+            'payload' => $payloadOffline,
+        ])->assertStatus(409)
+            ->assertJsonPath('status', 'conflict')
+            ->assertJsonPath('server.revision', 2)
+            ->assertJsonPath('server.chapter', 'Chapter 2 · Guild Hall')
+            ->assertJsonPath('client.chapter', 'Chapter 1 · Forest');
+
+        // Verify server copy is still rev 2
+        $this->withToken($rawDeviceToken)->getJson($api.'device/saves/1/slot_1')
+            ->assertOk()
+            ->assertJsonPath('revision', 2)
+            ->assertJsonPath('payload', $payloadV2);
+
+        // 5. Resolve conflict with keep_client -> archives server copy to backups and writes rev 3
+        $backupId = $this->withToken($rawDeviceToken)->putJson($api.'device/saves/1/slot_1', [
+            'format_version' => 2,
+            'base_revision' => 1,
+            'chapter' => 'Chapter 1 · Forest',
+            'progress_pct' => 35,
+            'client_saved_at' => '2026-12-31T20:45:00Z',
+            'payload' => $payloadOffline,
+            'resolution' => 'keep_client',
+        ])->assertOk()
+            ->assertJsonPath('status', 'resolved_client')
+            ->assertJsonPath('save.revision', 3)
+            ->json('backup_id');
+
+        $this->assertGreaterThan(0, $backupId);
+
+        // 6. Player views cloud saves & restores archived Chapter 2 backup from /account web API
+        $this->withToken($creatorToken)->getJson($api.'saves')
+            ->assertOk()
+            ->assertJsonPath('slots.0.revision', 3)
+            ->assertJsonPath('backups.0.chapter', 'Chapter 2 · Guild Hall');
+
+        $this->withToken($creatorToken)->postJson($api.'saves/backups/'.$backupId.'/restore')
+            ->assertOk()
+            ->assertJsonPath('save.chapter', 'Chapter 2 · Guild Hall')
+            ->assertJsonPath('save.revision', 4);
+
+        // 7. Admin DLC Manager (grant + list + revoke valid VEP1 test package)
+        $dlcDir = storage_path('app/private/dlc');
+        \Illuminate\Support\Facades\File::ensureDirectoryExists($dlcDir);
+        $dlcSlug = 'test_dlc_'.substr(md5((string) microtime(true)), 0, 6);
+        $veaPath = "{$dlcDir}/{$dlcSlug}.vea";
+        $vepPath = "{$dlcDir}/{$dlcSlug}.vep";
+        file_put_contents($veaPath, json_encode([
+            'format' => 'Valkyrie DLC',
+            'version' => 1,
+            'game' => 'failoria',
+            'id' => $dlcSlug,
+            'package' => "{$dlcSlug}.vep",
+        ]));
+        file_put_contents($vepPath, 'VEP1'.str_repeat('X', 64));
+        $vepHash = hash_file('sha256', $vepPath);
+
+        try {
+            $this->withToken($creatorToken)->getJson($admin.'/dlc')
+                ->assertOk()
+                ->assertSee($dlcSlug);
+
+            $this->withToken($creatorToken)->postJson($admin.'/dlc/grant', [
+                'user_id' => $uid,
+                'slug' => $dlcSlug,
+            ])->assertOk()->assertJsonPath('digest', $vepHash);
+
+            $this->withToken($creatorToken)->deleteJson($admin."/dlc/{$uid}/{$dlcSlug}")
+                ->assertOk()->assertJsonPath('ok', true);
+        } finally {
+            @unlink($veaPath);
+            @unlink($vepPath);
+            @unlink("{$dlcDir}/{$vepHash}.vep");
+        }
+
+        // 8. Admin News CMS -> Public /api/failoria/news
+        $newsId = $this->withToken($creatorToken)->postJson($admin.'/news', [
+            'tag' => 'Failoria v0.22',
+            'cover' => 'guild',
+            'title_uk' => 'Хмарні збереження готові',
+            'title_ru' => 'Облачные сохранения готовы',
+            'title_en' => 'Cloud Saves are live',
+            'body_uk' => 'Синхронізація між ПК та Android із захистом від конфліктів.',
+            'published' => true,
+            'pinned' => true,
+        ])->assertOk()->json('id');
+
+        $this->getJson($api.'news')
+            ->assertOk()
+            ->assertJsonPath('0.title.2', 'Cloud Saves are live');
+
+        $this->withToken($creatorToken)->deleteJson($admin.'/news/'.$newsId)->assertOk();
+    }
 }

@@ -1,8 +1,4 @@
-import { initializeApp, getApps } from 'firebase/app';
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth';
-import { getAnalytics, isSupported, logEvent } from 'firebase/analytics';
-
-let firebaseApp = null;
+let appPromise = null;
 let analyticsPromise = null;
 
 function readConfig() {
@@ -30,27 +26,27 @@ function readConfig() {
     return null;
 }
 
-export function getFirebaseApp() {
-    if (firebaseApp) return firebaseApp;
-    const config = readConfig();
-    if (!config) return null;
-    firebaseApp = getApps().length ? getApps()[0] : initializeApp(config);
-    return firebaseApp;
-}
-
 export function isFirebaseReady() {
     const cfg = readConfig();
     return Boolean(cfg && cfg.authEnabled !== false);
 }
 
-export function getFirebaseAuth() {
-    const app = getFirebaseApp();
-    return app ? getAuth(app) : null;
+async function getFirebaseApp() {
+    const config = readConfig();
+    if (!config) return null;
+    if (!appPromise) {
+        appPromise = import('firebase/app').then(({ initializeApp, getApps }) =>
+            getApps().length ? getApps()[0] : initializeApp(config),
+        );
+    }
+    return appPromise;
 }
 
 export async function signInWithFirebaseGoogle() {
-    const auth = getFirebaseAuth();
-    if (!auth) throw new Error('firebase_unconfigured');
+    const app = await getFirebaseApp();
+    if (!app) throw new Error('firebase_unconfigured');
+    const { getAuth, GoogleAuthProvider, signInWithPopup } = await import('firebase/auth');
+    const auth = getAuth(app);
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({ prompt: 'select_account' });
     const credential = await signInWithPopup(auth, provider);
@@ -60,22 +56,28 @@ export async function signInWithFirebaseGoogle() {
 }
 
 export async function signOutFirebase() {
-    const auth = getFirebaseAuth();
-    if (!auth) return;
+    const cfg = readConfig();
+    if (!cfg) return;
     try {
-        await signOut(auth);
+        const app = await getFirebaseApp();
+        if (!app) return;
+        const { getAuth, signOut } = await import('firebase/auth');
+        await signOut(getAuth(app));
     } catch {
         /* ignore */
     }
 }
 
 export function initAnalytics() {
-    const app = getFirebaseApp();
     const cfg = readConfig();
-    if (!app || !cfg?.measurementId) return Promise.resolve(null);
+    if (!cfg?.measurementId || cfg.analyticsEnabled === false) return Promise.resolve(null);
     if (!analyticsPromise) {
-        analyticsPromise = isSupported()
-            .then((ok) => (ok ? getAnalytics(app) : null))
+        analyticsPromise = Promise.all([getFirebaseApp(), import('firebase/analytics')])
+            .then(async ([app, mod]) => {
+                if (!app) return null;
+                const supported = await mod.isSupported().catch(() => false);
+                return supported ? { analytics: mod.getAnalytics(app), logEvent: mod.logEvent } : null;
+            })
             .catch(() => null);
     }
     return analyticsPromise;
@@ -83,8 +85,8 @@ export function initAnalytics() {
 
 export function trackEvent(name, params = {}) {
     initAnalytics()
-        .then((analytics) => {
-            if (analytics) logEvent(analytics, name, params);
+        .then((ctx) => {
+            if (ctx) ctx.logEvent(ctx.analytics, name, params);
         })
         .catch(() => {
             /* ignore blocked analytics */

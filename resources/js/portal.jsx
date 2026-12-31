@@ -23,7 +23,6 @@ import { DownloadPage } from './releases';
 import { trackEvent } from './firebase';
 import skills from './skills.json';
 
-export { Admin } from './admin';
 export { useAccount } from './player';
 
 const appEl = document.getElementById('app');

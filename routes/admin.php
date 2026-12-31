@@ -1,8 +1,10 @@
 <?php
 
 use App\Http\Controllers\AdminUserController;
+use App\Http\Controllers\DlcAdminController;
 use App\Http\Controllers\MailBroadcastController;
 use App\Http\Controllers\ModController;
+use App\Http\Controllers\NewsController;
 use App\Http\Controllers\ReleaseController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\SiteUpdateController;
@@ -90,6 +92,8 @@ Route::middleware(['throttle:60,1', PortalAdmin::class])->group(function () {
     Route::get('/settings', [SettingsController::class, 'show']);
     Route::get('/users', [AdminUserController::class, 'index'])->middleware(PortalAdmin::class.':users');
     Route::get('/mail', [MailBroadcastController::class, 'index'])->middleware(PortalAdmin::class.':mail');
+    Route::get('/dlc', [DlcAdminController::class, 'index'])->middleware(PortalAdmin::class.':releases');
+    Route::get('/news', [NewsController::class, 'adminIndex']);
     Route::get('/update', [SiteUpdateController::class, 'show'])->middleware(PortalAdmin::class.':deploy');
 });
 
@@ -103,6 +107,15 @@ Route::middleware(['throttle:400,1', PortalAdmin::class])->group(function () {
 
     Route::post('/mail/test', [MailBroadcastController::class, 'test'])->middleware(PortalAdmin::class.':mail');
     Route::post('/mail/broadcast', [MailBroadcastController::class, 'send'])->middleware(PortalAdmin::class.':mail');
+
+    Route::post('/dlc/grant', [DlcAdminController::class, 'grant'])->middleware(PortalAdmin::class.':releases');
+    Route::delete('/dlc/{userId}/{slug}', [DlcAdminController::class, 'revoke'])
+        ->whereNumber('userId')->where('slug', '[a-z0-9_-]{1,48}')
+        ->middleware(PortalAdmin::class.':releases');
+
+    Route::post('/news', [NewsController::class, 'store'])->middleware(PortalAdmin::class.':mods');
+    Route::put('/news/{id}', [NewsController::class, 'update'])->whereNumber('id')->middleware(PortalAdmin::class.':mods');
+    Route::delete('/news/{id}', [NewsController::class, 'destroy'])->whereNumber('id')->middleware(PortalAdmin::class.':mods');
 
     Route::put('/releases', [ReleaseController::class, 'settings'])->middleware(PortalAdmin::class.':releases');
     Route::post('/releases/{platform}', [ReleaseController::class, 'upload'])

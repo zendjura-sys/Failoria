@@ -14,6 +14,7 @@ import {
     LogOut,
     Mail,
     MoreHorizontal,
+    Newspaper,
     Package,
     Plug,
     Radio,
@@ -33,6 +34,8 @@ import { ReleaseEditor } from './releases';
 import { SiteUpdatePanel } from './admin-update';
 import { AdminUsersPanel, roleLabels } from './admin-users';
 import { AdminMailPanel } from './admin-mail';
+import { AdminDlcPanel } from './admin-dlc';
+import { AdminNewsPanel } from './admin-news';
 
 const pick = (lang) => (uk, ru, en) => [uk, ru, en][lang];
 
@@ -178,10 +181,11 @@ export function Admin({ account, t, lang, changeLang }) {
             badge: data ? (data.stats?.mods_active ?? 0) + (data.stats?.mods_hidden ?? 0) : 0,
         },
         { id: 'accounts', perm: 'users', icon: Users, label: l('Акаунти і права', 'Аккаунты и права', 'Accounts & roles') },
+        { id: 'news', perm: 'mods', icon: Newspaper, label: l('Новини та анонси', 'Новости и анонсы', 'News & updates') },
         { id: 'mail', perm: 'mail', icon: Mail, label: l('Пошта та розсилки', 'Почта и рассылки', 'Mail & broadcasts') },
         { id: 'integrations', perm: 'integrations', icon: Plug, label: l('Інтеграції', 'Интеграции', 'Integrations') },
         { id: 'deploy', perm: 'deploy', icon: Rocket, label: l('Оновлення сайту', 'Обновление сайта', 'Site deploy') },
-        { id: 'vep', perm: 'overview', icon: Radio, label: l('Канал VEP і DLC', 'Канал VEP и DLC', 'VEP & DLC channel') },
+        { id: 'vep', perm: 'releases', icon: Radio, label: l('Канал VEP і DLC', 'Канал VEP и DLC', 'VEP & DLC channel') },
         { id: 'settings', perm: 'settings', icon: Settings, label: l('Налаштування системи', 'Настройки системы', 'System settings') },
     ];
     const navItems = allNavItems.filter((item) => hasPerm(item.perm));
@@ -866,25 +870,14 @@ export function Admin({ account, t, lang, changeLang }) {
                                 />
                             )}
 
-                            {/* VEP & DLC Channel */}
-                            {tab === 'vep' && (
-                                <section className="adm-panel">
-                                    <div className="adm-panel-head">
-                                        <h3>{l('Канал VEP-оновлень і права DLC', 'Канал VEP-обновлений и права DLC', 'VEP updates & DLC grants')}</h3>
-                                    </div>
-                                    <div className="adm-info-grid">
-                                        <div className="adm-info-tile">
-                                            <span>{l('Активні права DLC (dlc_grants)', 'Активные права DLC (dlc_grants)', 'Active DLC grants')}</span>
-                                            <strong>{data.stats?.dlc_grants ?? 0}</strong>
-                                            <p>{l('Видача та відкликання виконуються через CLI: php artisan failoria:dlc <user_id> <slug> [--revoke]', 'Выдача и отзыв выполняются через CLI: php artisan failoria:dlc <user_id> <slug> [--revoke]', 'Manage grants via CLI: php artisan failoria:dlc <user_id> <slug> [--revoke]')}</p>
-                                        </div>
-                                        <div className="adm-info-tile">
-                                            <span><Cpu size={15} /> {l('Пакети VEP1 / Ed25519', 'Пакеты VEP1 / Ed25519', 'VEP1 / Ed25519 packages')}</span>
-                                            <strong>v{engineVer}</strong>
-                                            <p>{l('Приватні пакети модів (до 256 МіБ) зберігаються у storage/app/private/mods і віддаються за SHA-256.', 'Приватные пакеты модов (до 256 МиБ) хранятся в storage/app/private/mods и выдаются по SHA-256.', 'Private mod packs (up to 256 MiB) live in storage/app/private/mods and stream by SHA-256.')}</p>
-                                        </div>
-                                    </div>
-                                </section>
+                            {/* Portal News CMS */}
+                            {tab === 'news' && hasPerm('mods') && (
+                                <AdminNewsPanel user={user} lang={lang} t={t} />
+                            )}
+
+                            {/* VEP & DLC Channel Manager */}
+                            {tab === 'vep' && hasPerm('releases') && (
+                                <AdminDlcPanel user={user} engineVer={engineVer} lang={lang} t={t} />
                             )}
 
                             {/* =================================================================
@@ -1179,6 +1172,18 @@ export function Admin({ account, t, lang, changeLang }) {
                             </button>
                         </div>
                         <div className="sheet-list">
+                            {hasPerm('mods') && (
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setTab('news');
+                                        setSheetOpen(false);
+                                    }}
+                                >
+                                    <Newspaper size={17} />
+                                    <span>{l('Новини та анонси', 'Новости и анонсы', 'News & updates')}</span>
+                                </button>
+                            )}
                             {hasPerm('mail') && (
                                 <button
                                     type="button"

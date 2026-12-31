@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { animate } from 'animejs';
 import {
@@ -23,8 +23,10 @@ import {
     X,
 } from 'lucide-react';
 import { copy, heroEmotions, heroMarks, heroRoles, heroes, languages } from './copy';
-import { Admin, Portal, page, portalCopy, releaseInfo, useAccount } from './portal';
+import { Portal, page, portalCopy, releaseInfo, useAccount } from './portal';
 import { initAnalytics, trackEvent } from './firebase';
+
+const Admin = lazy(() => import('./admin').then((m) => ({ default: m.Admin })));
 
 const root = document.getElementById('app');
 const portalSettings = (() => {
@@ -35,6 +37,15 @@ const portalSettings = (() => {
     }
 })();
 const landscapes = ['cover.jpg', 'luntatta.webp', 'guild.webp', 'mountains.webp'];
+const newsCovers = {
+    cover: '/art/cover.jpg',
+    luntatta: '/art/luntatta.webp',
+    guild: '/art/guild.webp',
+    tavern: '/art/tavern.webp',
+    hall: '/art/hall.webp',
+    mountains: '/art/mountains.webp',
+    lantern: '/art/lantern.jpg',
+};
 const languageNames = ['Українська', 'Русский', 'English'];
 
 function enter(element) {
@@ -59,6 +70,7 @@ function App() {
     const [scrolled, setScrolled] = useState(false);
     const [sheetOpen, setSheetOpen] = useState(false);
     const [worldModal, setWorldModal] = useState(false);
+    const [newsItems, setNewsItems] = useState([]);
     const introRef = useRef(null);
 
     const t = Object.fromEntries(
@@ -83,6 +95,12 @@ function App() {
     useEffect(() => {
         initAnalytics();
         trackEvent('page_view', { page_path: location.pathname, page_key: page });
+        if (page === 'home') {
+            fetch('/api/failoria/news', { headers: { Accept: 'application/json' } })
+                .then((r) => (r.ok ? r.json() : []))
+                .then((list) => Array.isArray(list) && setNewsItems(list))
+                .catch(() => {});
+        }
     }, []);
 
     useEffect(() => {
@@ -105,7 +123,11 @@ function App() {
     }, []);
 
     if (page === 'admin') {
-        return <Admin account={account} t={t} lang={lang} changeLang={changeLang} />;
+        return (
+            <Suspense fallback={<div className="adm-shell adm-auth-screen"><div className="adm-loading">{t.check}</div></div>}>
+                <Admin account={account} t={t} lang={lang} changeLang={changeLang} />
+            </Suspense>
+        );
     }
 
     if (portalSettings.maintenance_mode) {
@@ -426,22 +448,37 @@ function App() {
                                 <span className="pill gold">v{gameVersion}</span>
                             </div>
                             <div className="news-stack">
-                                <article className="news-item">
-                                    <img src="/art/guild.webp" alt="" loading="lazy" />
-                                    <div>
-                                        <span className="news-tag">Valkyrie v{engineVersion}</span>
-                                        <h3>{t.newsTitle}</h3>
-                                        <p>{t.update}</p>
-                                    </div>
-                                </article>
-                                <article className="news-item">
-                                    <img src="/art/mountains.webp" alt="" loading="lazy" />
-                                    <div>
-                                        <span className="news-tag">Failoria v{gameVersion}</span>
-                                        <h3>{t.act}</h3>
-                                        <p>{t.chapters}</p>
-                                    </div>
-                                </article>
+                                {newsItems.length > 0 ? (
+                                    newsItems.slice(0, 4).map((item) => (
+                                        <article className="news-item" key={item.id}>
+                                            <img src={newsCovers[item.cover] || '/art/guild.webp'} alt="" loading="lazy" />
+                                            <div>
+                                                <span className="news-tag">{item.tag}</span>
+                                                <h3>{item.title[lang] || item.title[0]}</h3>
+                                                <p>{item.body[lang] || item.body[0]}</p>
+                                            </div>
+                                        </article>
+                                    ))
+                                ) : (
+                                    <>
+                                        <article className="news-item">
+                                            <img src="/art/guild.webp" alt="" loading="lazy" />
+                                            <div>
+                                                <span className="news-tag">Valkyrie v{engineVersion}</span>
+                                                <h3>{t.newsTitle}</h3>
+                                                <p>{t.update}</p>
+                                            </div>
+                                        </article>
+                                        <article className="news-item">
+                                            <img src="/art/mountains.webp" alt="" loading="lazy" />
+                                            <div>
+                                                <span className="news-tag">Failoria v{gameVersion}</span>
+                                                <h3>{t.act}</h3>
+                                                <p>{t.chapters}</p>
+                                            </div>
+                                        </article>
+                                    </>
+                                )}
                             </div>
                         </div>
                     </section>
