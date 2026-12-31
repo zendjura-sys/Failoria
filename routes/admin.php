@@ -3,6 +3,7 @@
 use App\Http\Controllers\ModController;
 use App\Http\Controllers\ReleaseController;
 use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\SiteUpdateController;
 use App\Http\Middleware\PortalAdmin;
 use App\Services\PortalSettings;
 use App\Services\ReleaseCatalog;
@@ -68,9 +69,12 @@ Route::middleware(['throttle:30,1', PortalAdmin::class])->group(function () {
         ]);
     });
     Route::get('/settings', [SettingsController::class, 'show']);
+    Route::get('/update', [SiteUpdateController::class, 'show']);
 });
 
 Route::middleware(['throttle:400,1', PortalAdmin::class])->group(function () {
+    Route::get('/update/status', [SiteUpdateController::class, 'status']);
+    Route::post('/update', [SiteUpdateController::class, 'trigger']);
     Route::put('/settings', [SettingsController::class, 'update']);
     Route::put('/releases', [ReleaseController::class, 'settings']);
     Route::post('/releases/{platform}', [ReleaseController::class, 'upload'])

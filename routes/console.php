@@ -52,3 +52,25 @@ Artisan::command('failoria:dlc {user} {id} {--revoke}', function () {
         DB::table('dlc_grants')->updateOrInsert($key, ['digest' => $hash, 'bytes' => filesize($dest)]);
     });
 })->purpose('Grant or revoke a private Failoria DLC for one account');
+
+Artisan::command('failoria:owner {user}', function () {
+    $arg = trim((string) $this->argument('user'));
+    $query = ctype_digit($arg)
+        ? DB::table('users')->where('id', (int) $arg)
+        : DB::table('users')->where('login', strtolower($arg));
+    $row = $query->first(['id', 'login', 'name']);
+    if (! $row) {
+        $this->error("User not found: {$arg}");
+
+        return 1;
+    }
+    $admins = array_filter(array_map('trim', (array) config('services.admin_ids', [])));
+    if ($admins !== [] && ! in_array((string) $row->id, $admins, true)) {
+        $this->error("User #{$row->id} ({$row->name}) is not in admin_ids.");
+
+        return 1;
+    }
+    $this->line((string) $row->id);
+
+    return 0;
+})->purpose('Resolve numeric owner user ID for systemd site update installer');

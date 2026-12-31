@@ -3576,11 +3576,162 @@ button.skill-tile:hover:not(:disabled) {
 .maintenance-card h1 {
     font: 600 34px/1.15 var(--font-display);
 }
+.adm-deploy-badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.adm-setup-box {
+    padding: 14px;
+    border-radius: var(--radius-md);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-gold);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.adm-setup-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+}
+.adm-cmd-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-code);
+    border: 1px solid var(--border-subtle);
+    overflow-x: auto;
+}
+.adm-cmd-row code {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent-cyan);
+    white-space: nowrap;
+}
+.adm-deploy-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+.adm-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 11px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    font-size: 12px;
+    color: var(--text-muted);
+}
+.adm-step.active {
+    border-color: var(--accent-gold);
+    color: var(--text-primary);
+    background: rgba(217, 184, 108, 0.12);
+}
+.adm-step.done {
+    border-color: var(--accent-cyan);
+    color: var(--text-primary);
+    background: rgba(86, 204, 242, 0.1);
+}
+.adm-step-num {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--bg-code);
+    color: var(--accent-gold);
+    flex-shrink: 0;
+}
+.adm-step.done .adm-step-num {
+    background: var(--accent-cyan);
+    color: var(--bg-base);
+}
+.adm-deploy-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.adm-commit-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+.adm-commit-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    font-size: 12.5px;
+}
+.adm-commit-list code {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--accent-gold);
+    flex-shrink: 0;
+}
+.adm-log-box {
+    margin: 0;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-code);
+    border: 1px solid var(--border-subtle);
+    color: #d6daee;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    line-height: 1.5;
+    max-height: 300px;
+    overflow: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+.adm-rev-diff {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--text-muted);
+}
+.adm-confirm-modal {
+    width: min(460px, 100%);
+    border-color: var(--border-gold-strong);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.adm-modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 4px;
+}
+.danger-ico {
+    color: var(--accent-danger);
+}
 @media (max-width: 1120px) {
     .adm-split-even,
     .adm-grid-3,
     .adm-toggle-grid {
         grid-template-columns: 1fr;
+    }
+    .adm-deploy-steps {
+        grid-template-columns: 1fr 1fr;
     }
 }
 

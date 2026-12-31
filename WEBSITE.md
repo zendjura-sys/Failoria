@@ -156,6 +156,23 @@ Settings). Після входу на сайті ID-токен перевіря�
   (`APP_KEY`) і ніколи не повертаються у відкритому вигляді в API. У `.env` достатньо
   один раз задати `APP_KEY`, `APP_URL` та доступ до БД MariaDB.
 
+## Деплой через адмін-панель (systemd path-unit)
+
+У каталозі `deploy/` реалізовано безпечний деплой без виконання shell-команд із PHP:
+
+- Одноразове встановлення на сервері (від `root`):
+  ```bash
+  sudo bash /var/www/failoria/deploy/update/install.sh <логін_або_ID_власника> failoria-site-redesign
+  ```
+- Служба `failoria-update.path` стежить за файлом `storage/app/deploy/request`. Кнопка в
+  `admin.failoria.sbs` → **«Оновлення сайту»** (після повторної перевірки пароля власника)
+  записує туди лише слово `update` або `rollback`. Репозиторій і гілка зберігаються поза
+  веб-коренем у `/etc/failoria/update.conf` (`chmod 600`).
+- Деплой виконує: бекап БД → збірку `composer` + `npm` у свіжому клоні (сайт працює без простою)
+  → збереження попередньої версії у `/root/failoria-prev` → коротку заміну коду й міграції →
+  HTTP-перевірку (при помилці спрацьовує авто-відкат).
+- Також доступно в SSH-консолі: `failoria-update`, `failoria-update rollback`, `failoria-update log`.
+
 ## Кадри локальної перевірки
 
 [Завантаження ZIP на ПК](docs/screenshots/workshop1360.jpg) · [На телефоні](docs/screenshots/workshop390.jpg).

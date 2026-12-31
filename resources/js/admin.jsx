@@ -15,6 +15,7 @@ import {
     Package,
     Plug,
     Radio,
+    Rocket,
     Save,
     Search,
     Server,
@@ -27,6 +28,7 @@ import {
     X,
 } from 'lucide-react';
 import { ReleaseEditor } from './releases';
+import { SiteUpdatePanel } from './admin-update';
 
 const pick = (lang) => (uk, ru, en) => [uk, ru, en][lang];
 
@@ -167,6 +169,7 @@ export function Admin({ account, t, lang, changeLang }) {
             badge: data ? (data.stats?.mods_active ?? 0) + (data.stats?.mods_hidden ?? 0) : 0,
         },
         { id: 'integrations', icon: Plug, label: l('Інтеграції', 'Интеграции', 'Integrations') },
+        { id: 'deploy', icon: Rocket, label: l('Оновлення сайту', 'Обновление сайта', 'Site deploy') },
         { id: 'accounts', icon: Users, label: l('Акаунти і пристрої', 'Аккаунты и устройства', 'Accounts & devices') },
         { id: 'vep', icon: Radio, label: l('Канал VEP і DLC', 'Канал VEP и DLC', 'VEP & DLC channel') },
         { id: 'settings', icon: Settings, label: l('Налаштування системи', 'Настройки системы', 'System settings') },
@@ -1093,6 +1096,8 @@ export function Admin({ account, t, lang, changeLang }) {
                                     </form>
                                 </div>
                             )}
+
+                            {tab === 'deploy' && <SiteUpdatePanel user={user} lang={lang} t={t} />}
                         </>
                     )}
                 </div>
@@ -1155,6 +1160,16 @@ export function Admin({ account, t, lang, changeLang }) {
                             </button>
                         </div>
                         <div className="sheet-list">
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setTab('deploy');
+                                    setSheetOpen(false);
+                                }}
+                            >
+                                <Rocket size={17} />
+                                <span>{l('Оновлення сайту (Деплой)', 'Обновление сайта (Деплой)', 'Site deploy')}</span>
+                            </button>
                             <button
                                 type="button"
                                 onClick={() => {

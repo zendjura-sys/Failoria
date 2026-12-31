@@ -17,6 +17,9 @@ return [
     ],
     'admin_ids'=>array_map('trim',explode(',',env('FAILORIA_ADMIN_IDS',''))),
     'mod_compiler'=>env('FAILORIA_MOD_COMPILER'),
+    'site_update' => [
+        'dir' => env('FAILORIA_UPDATE_DIR', '/var/lib/failoria-deploy'),
+    ],
     /*
     |--------------------------------------------------------------------------
     | Third Party Services

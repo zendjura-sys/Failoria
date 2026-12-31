@@ -1,0 +1,120 @@
+#!/usr/bin/env bash
+# Оновлення Failoria однією командою. Встановлюється через deploy/update/install.sh у /usr/local/sbin.
+#   failoria-update            — забрати останній код із GitHub та оновити сайт
+#   failoria-update rollback   — миттєво повернути попередню версію
+#   failoria-update log        — переглянути журнал останнього запуску
+#
+# Кнопка в admin.failoria.sbs → «Оновлення сайту» лише кладе слово «update» або «rollback»
+# у storage/app/deploy/request; гілка, репозиторій і команди зберігаються поза веб-коренем
+# у /etc/failoria/update.conf, куди веб-сервер не має прав на запис.
+set -euo pipefail
+
+CONF="${FAILORIA_UPDATE_CONF:-/etc/failoria/update.conf}"
+STATE="${FAILORIA_UPDATE_STATE:-/var/lib/failoria-deploy}"
+LIB="${FAILORIA_UPDATE_LIB:-/usr/local/lib/failoria}"
+
+# Журнал читається без root
+if [ "${1:-}" = log ]; then
+    exec less -fR +G "$STATE/log"
+fi
+
+if [ "$(id -u)" != 0 ] && [ -z "${FAILORIA_UPDATE_STATE:-}" ]; then
+    exec sudo /usr/local/sbin/failoria-update "$@"
+fi
+
+[ -r "$CONF" ] || { echo "✗ Немає $CONF — спершу запустіть sudo bash deploy/update/install.sh" >&2; exit 1; }
+# shellcheck disable=SC1090
+. "$CONF"
+APP="${APP:-/var/www/failoria}"
+SRC="${SRC:-/root/failoria-src}"
+: "${REPO:?}" "${BRANCH:?}"
+
+ACTION="${1:-update}"
+BY=console
+if [ "$ACTION" = --from-site ]; then
+    REQUEST="$APP/storage/app/deploy/request"
+    [ -e "$REQUEST" ] || [ -L "$REQUEST" ] || exit 0
+    ACTION=''
+    [ -f "$REQUEST" ] && [ ! -L "$REQUEST" ] && ACTION="$(head -c 16 "$REQUEST" | tr -dc 'a-z')"
+    rm -f "$REQUEST"
+    BY=site
+    # Захист від спаму запусків із вебу (мінімум 120 с між запусками)
+    LAST="$(stat -c %Y "$STATE/last-site-run" 2>/dev/null || echo 0)"
+    [ $(($(date +%s) - LAST)) -ge 120 ] || { echo "✗ Зачасто: зачекайте 2 хвилини" >&2; exit 0; }
+    touch "$STATE/last-site-run"
+fi
+
+case "$ACTION" in
+    update | rollback) ;;
+    *) echo "✗ Невідома дія: $ACTION" >&2; exit 1 ;;
+esac
+
+mkdir -p "$STATE"
+exec 9> "$STATE/lock"
+flock -n 9 || { echo "✗ Оновлення вже виконується: failoria-update log" >&2; exit 1; }
+
+# При запуску з консолі працюємо від’єднано, щоб обрив SSH не перервав деплой
+if [ "$BY" = console ] && [ -z "${FAILORIA_DETACHED:-}" ]; then
+    : > "$STATE/log"
+    chmod 644 "$STATE/log"
+    exec 9>&-
+    FAILORIA_DETACHED=1 setsid nohup "$0" "$ACTION" > /dev/null 2>&1 < /dev/null &
+    PID=$!
+    tail --pid="$PID" -n +1 -f "$STATE/log" 2>/dev/null || true
+    CODE=0
+    wait "$PID" || CODE=$?
+    exit "$CODE"
+fi
+
+revision() {
+    head -c 160 "$APP/REVISION" 2>/dev/null | tr -d '\n\r"\\' || true
+}
+
+STARTED="$(date -u +%FT%TZ)"
+FROM="$(revision)"
+
+write_state() {
+    local json finished
+    finished="$([ "$1" = running ] && echo null || date -u +'"%FT%TZ"')"
+    json=$(printf '{"state":"%s","action":"%s","by":"%s","started_at":"%s","finished_at":%s,"from":"%s","to":"%s"}' \
+        "$1" "$ACTION" "$BY" "$STARTED" "$finished" "$FROM" "$(revision)")
+    printf '%s\n' "$json" > "$STATE/status.json.new"
+    chmod 644 "$STATE/status.json.new"
+    mv "$STATE/status.json.new" "$STATE/status.json"
+    if [ "$1" != running ]; then
+        { printf '%s\n' "$json"; head -n 19 "$STATE/history.jsonl" 2>/dev/null || true; } > "$STATE/history.new"
+        chmod 644 "$STATE/history.new"
+        mv "$STATE/history.new" "$STATE/history.jsonl"
+    fi
+}
+
+[ -n "${FAILORIA_DETACHED:-}" ] || { : > "$STATE/log"; chmod 644 "$STATE/log"; }
+write_state running
+
+run() {
+    if [ "$ACTION" = rollback ]; then
+        FAILORIA_APP="$APP" bash "$LIB/rollback.sh"
+        return
+    fi
+    if [ -n "${GH_TOKEN:-}" ]; then
+        export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.https://github.com/.extraheader"
+        GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+        export GIT_CONFIG_VALUE_0
+    fi
+    rm -rf "$SRC"
+    echo "→ Клоную $REPO ($BRANCH)…"
+    GIT_TERMINAL_PROMPT=0 git clone --quiet --depth 1 -b "$BRANCH" "${REPO_URL:-https://github.com/$REPO.git}" "$SRC"
+    unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0 GH_TOKEN
+    FAILORIA_APP="$APP" bash "$SRC/deploy/server-deploy.sh"
+    install -m 755 "$SRC/deploy/rollback.sh" "$LIB/rollback.sh"
+    [ "${SELF_UPDATE:-1}" = 1 ] && install -m 755 "$SRC/deploy/update/failoria-update" /usr/local/sbin/failoria-update
+    return 0
+}
+
+set +e
+(set -e; run) 2>&1 | tee -a "$STATE/log"
+CODE=${PIPESTATUS[0]}
+set -e
+
+write_state "$([ "$CODE" = 0 ] && echo done || echo failed)"
+exit "$CODE"

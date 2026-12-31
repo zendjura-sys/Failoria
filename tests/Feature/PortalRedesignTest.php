@@ -280,4 +280,121 @@ class PortalRedesignTest extends TestCase
 
         \Illuminate\Support\Facades\Cache::flush();
     }
+
+    public function test_admin_site_update_deploy_service_and_owner_command(): void
+    {
+        $this->migrateMemory();
+        \Illuminate\Support\Facades\Cache::flush();
+
+        $admin = 'https://admin.'.parse_url(config('app.url'), PHP_URL_HOST);
+        $api = config('app.url').'/api/failoria/';
+
+        // Create owner & secondary admin accounts
+        $ownerToken = $this->postJson($api.'auth/register', [
+            'login' => 'SiteOwner',
+            'password' => 'owner-deploy-pass-1',
+        ])->assertOk()->json('token');
+        $otherToken = $this->postJson($api.'auth/register', [
+            'login' => 'OtherAdmin',
+            'password' => 'other-admin-pass-2',
+        ])->assertOk()->json('token');
+
+        $ownerId = (string) $this->withToken($ownerToken)->getJson($api.'me')->json('id');
+        $otherId = (string) $this->withToken($otherToken)->getJson($api.'me')->json('id');
+        config(['services.admin_ids' => [$ownerId, $otherId]]);
+
+        // Test failoria:owner artisan command
+        $this->artisan('failoria:owner', ['user' => 'SiteOwner'])
+            ->expectsOutput($ownerId)
+            ->assertExitCode(0);
+
+        $stateDir = storage_path('framework/testing/site-update-'.uniqid());
+        \Illuminate\Support\Facades\File::ensureDirectoryExists($stateDir);
+        config(['services.site_update.dir' => $stateDir]);
+        $reqPath = storage_path('app/deploy/request');
+        @unlink($reqPath);
+
+        try {
+            // 1. Not installed yet -> ready=false, POST returns 503
+            $this->withToken($ownerToken)->getJson($admin.'/update')
+                ->assertOk()
+                ->assertJsonPath('ready', false)
+                ->assertJsonPath('owner', false);
+
+            $this->withToken($ownerToken)->postJson($admin.'/update', [
+                'action' => 'update',
+                'password' => 'owner-deploy-pass-1',
+            ])->assertStatus(503);
+
+            // 2. Simulate install.sh config.json + running log + history
+            file_put_contents($stateDir.'/config.json', json_encode([
+                'owner_id' => (int) $ownerId,
+                'repo' => 'zendjura-sys/Failoria',
+                'branch' => 'failoria-site-redesign',
+            ]));
+            file_put_contents($stateDir.'/log', "\e[32m✓ Бекап:\e[0m /root/b.sql.gz\n✓ Нову версію зібрано\n");
+            file_put_contents($stateDir.'/history.jsonl', json_encode([
+                'state' => 'done',
+                'action' => 'update',
+                'by' => 'site',
+                'started_at' => '2026-12-31T20:00:00Z',
+                'finished_at' => '2026-12-31T20:01:00Z',
+                'from' => '3c74724 old',
+                'to' => '40716d9 new',
+            ])."\n");
+
+            $this->withToken($ownerToken)->getJson($admin.'/update/status')
+                ->assertOk()
+                ->assertJsonPath('ready', true)
+                ->assertJsonPath('owner', true)
+                ->assertJsonPath('step', 2)
+                ->assertJsonPath('history.0.state', 'done');
+
+            // 3. Non-owner admin can read status, but cannot trigger deploy (403)
+            $this->withToken($otherToken)->getJson($admin.'/update/status')
+                ->assertOk()
+                ->assertJsonPath('owner', false);
+
+            $this->withToken($otherToken)->postJson($admin.'/update', [
+                'action' => 'update',
+                'password' => 'other-admin-pass-2',
+            ])->assertForbidden();
+
+            // 4. Owner with wrong password is rejected (422)
+            $this->withToken($ownerToken)->postJson($admin.'/update', [
+                'action' => 'update',
+                'password' => 'wrong-password-here',
+            ])->assertStatus(422);
+
+            // 5. Owner with valid password writes single word 'update' to request file
+            $this->withToken($ownerToken)->postJson($admin.'/update', [
+                'action' => 'update',
+                'password' => 'owner-deploy-pass-1',
+            ])->assertOk()
+                ->assertJsonPath('pending', true)
+                ->assertJsonPath('busy', true);
+
+            $this->assertFileExists($reqPath);
+            $this->assertSame('update', file_get_contents($reqPath));
+
+            // 6. Concurrent request while busy returns 409
+            $this->withToken($ownerToken)->postJson($admin.'/update', [
+                'action' => 'rollback',
+                'password' => 'owner-deploy-pass-1',
+            ])->assertStatus(409);
+
+            // 7. After systemd consumes request, rollback can be queued
+            @unlink($reqPath);
+            $this->withToken($ownerToken)->postJson($admin.'/update', [
+                'action' => 'rollback',
+                'password' => 'owner-deploy-pass-1',
+            ])->assertOk()
+                ->assertJsonPath('pending', true);
+            $this->assertSame('rollback', file_get_contents($reqPath));
+        } finally {
+            @unlink($reqPath);
+            \Illuminate\Support\Facades\File::deleteDirectory($stateDir);
+            \Illuminate\Support\Facades\Cache::flush();
+        }
+    }
 }
