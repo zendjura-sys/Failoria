@@ -106,6 +106,39 @@ JSON з індексом до 110 КіБ. Не відкривайте storage/ap
 до 256 МіБ кожне. Права перевіряються при завантаженні. Клієнт вимикає
 відкликані доповнення після синхронізації в меню. Оплати не реалізовано.
 
+## Firebase Auth та Аналітика
+
+Для входу через Google (Firebase Auth) і веб-аналітики (Firebase Analytics)
+задайте публічні змінні у `.env` (не комітьте їх у репозиторій):
+
+```ini
+FIREBASE_API_KEY=
+FIREBASE_AUTH_DOMAIN=
+FIREBASE_PROJECT_ID=
+FIREBASE_STORAGE_BUCKET=
+FIREBASE_MESSAGING_SENDER_ID=
+FIREBASE_APP_ID=
+FIREBASE_MEASUREMENT_ID=
+```
+
+Додайте `failoria.sbs` до **Authorized domains** у Firebase Console (Authentication →
+Settings). Після входу на сайті ID-токен перевіряється на бекенді через RS256
+(`POST /api/failoria/auth/firebase`), прив’язується до запису користувача у MariaDB
+(`users.firebase_uid`) і видає стандартну сесію Sanctum.
+
+## Оформлення модів і версія рушія
+
+- `/mods` — Бібліотека модів для гравців (категорії `Сюжет`, `Інтерфейс (UI)`,
+  `Персонажі`, `Системні можливості`, `Звук` + опціональний фільтр `18+`, вимкнений
+  за замовчуванням).
+- `/mods/{slug}` — повна сторінка мода з версією сумісності, залежностями та правами.
+- `/mods/create` — студія оформлення сторінки мода й завантаження ZIP до 256 МіБ
+  (`PUT /api/failoria/catalog/{slug}/page`, міграція `portal_meta`).
+- `/developers` — портал розробників (ModKit, REST/Lua API, версія рушія Valkyrie).
+- На `admin.failoria.sbs` версію гри та версію рушія Valkyrie (`engine_version`)
+  можна оновлювати у розділі «Релізи та збірки», а моди модерувати через
+  `POST /mods/{slug}/toggle`.
+
 ## Кадри локальної перевірки
 
 [Завантаження ZIP на ПК](docs/screenshots/workshop1360.jpg) · [На телефоні](docs/screenshots/workshop390.jpg).

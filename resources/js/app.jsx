@@ -2,72 +2,38 @@ import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { animate } from 'animejs';
 import {
-    UserRound,
-    ArrowDown,
+    ArrowRight,
     ArrowUpRight,
-    Sparkles,
-    Maximize2,
     BookOpen,
     ChevronDown,
     ChevronLeft,
     ChevronRight,
+    Code2,
     Download,
     Globe,
+    Home,
+    Library,
     Menu,
+    Monitor,
+    Newspaper,
+    Smartphone,
+    Sparkles,
+    UserRound,
+    Users,
     X,
 } from 'lucide-react';
-import { copy, languages, heroes, sections } from './copy';
-import { Admin, Portal, page, portalCopy, useAccount } from './portal';
+import { copy, heroEmotions, heroMarks, heroRoles, heroes, languages } from './copy';
+import { Admin, Portal, page, portalCopy, releaseInfo, useAccount } from './portal';
+import { initAnalytics, trackEvent } from './firebase';
 
 const root = document.getElementById('app');
-
-const landscapes = ['cover.jpg', 'luntatta.webp', 'mountains.webp'];
+const landscapes = ['cover.jpg', 'luntatta.webp', 'guild.webp', 'mountains.webp'];
 const languageNames = ['Українська', 'Русский', 'English'];
 
 function enter(element) {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const animation = animate(element, { opacity: [0, 1], y: [12, 0], duration: 460, ease: 'outQuad' });
+    if (!element || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const animation = animate(element, { opacity: [0, 1], y: [14, 0], duration: 480, ease: 'outQuad' });
     return () => animation.revert();
-}
-
-function Heading({ children }) {
-    return (
-        <h2>
-            <Sparkles aria-hidden="true" />
-            {children}
-        </h2>
-    );
-}
-
-function Modal({ title, close, children, wide }) {
-    const ref = useRef(null);
-    useEffect(() => {
-        const dialog = ref.current;
-        dialog.showModal();
-        const cancel = enter(dialog);
-        return () => {
-            cancel?.();
-            dialog.close();
-        };
-    }, []);
-    return (
-        <dialog
-            ref={ref}
-            aria-labelledby="panel-title"
-            className={wide ? 'wide' : ''}
-            onCancel={close}
-            onClick={(e) => {
-                if (e.target === ref.current) close();
-            }}
-        >
-            <article>
-                <button className="close" aria-label={title} onClick={close}>
-                    <X />
-                </button>
-                {children}
-            </article>
-        </dialog>
-    );
 }
 
 function App() {
@@ -78,306 +44,502 @@ function App() {
             return 0;
         }
     });
-    const [panel, open] = useState(null);
-    const [menu, toggle] = useState(false);
-    const [active, highlight] = useState('home');
-    const [slide, select] = useState(0);
-    const intro = useRef(null);
-    const start = useRef(null);
+    const [slide, setSlide] = useState(0);
+    const [activeHero, setActiveHero] = useState(0);
+    const [activeEmotion, setActiveEmotion] = useState(0);
     const [scrolled, setScrolled] = useState(false);
+    const [sheetOpen, setSheetOpen] = useState(false);
+    const [worldModal, setWorldModal] = useState(false);
+    const introRef = useRef(null);
+
     const t = Object.fromEntries(
         Object.entries(copy).map(([k, v]) => [k, v[lang].includes('|') ? v[lang].split('|') : v[lang]]),
     );
-    Object.assign(t, portalCopy(lang), { mods: t.nav[3] });
-    const account = useAccount(t,lang);
-    const downloadLink = (
-        <a className="btn gold" href="/app">
-            <Download size={19} />
-            {t.app}
-        </a>
-    );
+    Object.assign(t, portalCopy(lang), { mods: t.nav[2] });
+    const account = useAccount(t, lang);
+
+    const gameVersion = releaseInfo.version || '0.22';
+    const engineVersion = releaseInfo.engine_version || '1.0.0';
+
     useEffect(() => {
         document.documentElement.lang = languages[lang];
-        document.title = 'Failoria — ' + (page === 'home' ? t.tagline : t[page]);
+        document.title = 'Failoria — ' + (page === 'home' ? t.tagline : t[page] || t.tagline);
         try {
             localStorage.setItem('locale', languages[lang]);
         } catch {
-            /* Session only. */
+            /* Session only */
         }
     }, [lang]);
+
     useEffect(() => {
-        const update = () => {
-            setScrolled(window.scrollY > 40);
-            if (page !== 'home') return;
-            highlight(
-                window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
-                    ? 'mods'
-                    : sections
-                          .filter(
-                              (id) =>
-                                  document.getElementById(id).getBoundingClientRect().top <=
-                                  innerHeight * 0.38,
-                          )
-                          .at(-1) || 'home',
-            );
+        initAnalytics();
+        trackEvent('page_view', { page_path: location.pathname, page_key: page });
+    }, []);
+
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 28);
+        const onKey = (e) => {
+            if (e.key === 'Escape') {
+                setSheetOpen(false);
+                setWorldModal(false);
+            }
         };
-        const escape = (e) => {
-            if (e.key === 'Escape') toggle(false);
-        };
-        update();
-        addEventListener('scroll', update, { passive: true });
-        addEventListener('keydown', escape);
-        const cancel = intro.current && enter(intro.current);
+        onScroll();
+        addEventListener('scroll', onScroll, { passive: true });
+        addEventListener('keydown', onKey);
+        const cancel = enter(introRef.current);
         return () => {
             cancel?.();
-            removeEventListener('scroll', update);
-            removeEventListener('keydown', escape);
+            removeEventListener('scroll', onScroll);
+            removeEventListener('keydown', onKey);
         };
     }, []);
-    const move = (delta) => select((slide + delta + landscapes.length) % landscapes.length);
-    if (page === 'admin') return <Admin account={account} t={t} lang={lang} changeLang={changeLang} />;
-    const mod = (
-        <article className="mod">
-            <img loading="lazy" src="/art/lantern.jpg" alt="" />
-            <div>
-                <h3>{t.mod}</h3>
-                <p>{t.install}</p>
-                <a className="btn" href="/mods">
-                    <Download size={18} />
-                    {t.mods}
-                </a>
-            </div>
-        </article>
-    );
-    const gallery = (
-        <div className="slider">
-            <button aria-label={t.back} onClick={() => move(-1)}>
-                <ChevronLeft />
-            </button>
-            {landscapes.map((file, i) => (
-                <button
-                    key={file}
-                    aria-label={t.locations[i]}
-                    aria-pressed={slide === i}
-                    onClick={() => select(i)}
-                >
-                    <img src={'/art/' + file} alt="" />
-                </button>
-            ))}
-            <button aria-label={t.next} onClick={() => move(1)}>
-                <ChevronRight />
-            </button>
-        </div>
-    );
-    const swipe = {
-        onTouchStart: (e) => {
-            start.current = e.touches.length === 1 ? e.touches[0] : null;
-        },
-        onTouchEnd: (e) => {
-            if (!start.current) return;
-            const dx = e.changedTouches[0].clientX - start.current.clientX;
-            const dy = e.changedTouches[0].clientY - start.current.clientY;
-            if (Math.abs(dx) > Math.max(55, Math.abs(dy) * 1.5)) move(dx < 0 ? 1 : -1);
-            start.current = null;
-        },
+
+    if (page === 'admin') {
+        return <Admin account={account} t={t} lang={lang} changeLang={changeLang} />;
+    }
+
+    // Player-only top navigation (Developers lives cleanly in the footer & mobile More sheet)
+    const navLinks = [
+        { id: 'home', href: '/', label: t.nav[0] },
+        { id: 'characters', href: '/#characters', label: t.nav[1] },
+        { id: 'mods', href: '/mods', label: t.nav[2] },
+        { id: 'wiki', href: '/wiki', label: t.nav[3] },
+        { id: 'news', href: '/#news', label: t.nav[4] },
+    ];
+
+    const isCurrent = (id) => {
+        if (id === 'mods' && ['mods', 'mod-detail', 'mod-create'].includes(page)) return true;
+        if (id === 'wiki' && ['wiki', 'community'].includes(page)) return true;
+        return page === id;
     };
+
+    const currentEmotions = heroEmotions[activeHero][lang];
+
     return (
         <>
-            <header className={scrolled || menu || page !== 'home' ? 'solid' : ''}>
-                <div className="bar">
-                    <a className="brand" href="/#home" onClick={() => toggle(false)}>
-                        <img src="/art/gcdev.webp" alt="GCDEV Studio" />
+            {/* Clean Player-Only Top Navigation Bar */}
+            <header className={'site-header ' + (scrolled || page !== 'home' ? 'solid' : '')}>
+                <div className="header-inner">
+                    <a className="brand-lockup" href="/">
+                        <img className="brand-gcdev" src="/art/gcdev.webp" alt="GCDEV Studio" />
+                        <span className="brand-sep" aria-hidden="true" />
+                        <img className="brand-failoria" src="/art/logo.webp" alt="Failoria" />
                     </a>
-                    <nav className={menu ? 'open' : ''}>
-                        {[...sections, 'community', 'wiki'].map((id, i) => (
+
+                    <nav className="desktop-nav" aria-label="Primary">
+                        {navLinks.map((item) => (
                             <a
-                                key={id}
-                                href={i < 3 ? '/#' + id : '/' + id}
-                                aria-current={
-                                    (page === 'home' ? active : page) === id ? 'location' : undefined
-                                }
-                                onClick={() => toggle(false)}
+                                key={item.id}
+                                href={item.href}
+                                aria-current={isCurrent(item.id) ? 'page' : undefined}
                             >
-                                {t.nav[i] || t[id]}
+                                {item.label}
                             </a>
                         ))}
                     </nav>
-                    <button
-                        className="expand icon"
-                        aria-label={t.gallery}
-                        onClick={() => {
-                            toggle(false);
-                            open('gallery');
-                        }}
-                    >
-                        <Maximize2 size={18} />
-                    </button>
-                    <label className="language">
-                        <Globe size={18} />
-                        {lang === 0 ? 'UA' : languages[lang].toUpperCase()}
-                        <ChevronDown size={15} />
-                        <select
-                            aria-label={t.language}
-                            value={lang}
-                            onChange={(e) => changeLang(Number(e.target.value))}
+
+                    <div className="header-right">
+                        <label className="lang-pill">
+                            <Globe size={15} />
+                            <span>{lang === 0 ? 'UA' : languages[lang].toUpperCase()}</span>
+                            <ChevronDown size={13} />
+                            <select
+                                aria-label={t.language}
+                                value={lang}
+                                onChange={(e) => changeLang(Number(e.target.value))}
+                            >
+                                {languageNames.map((name, i) => (
+                                    <option key={name} value={i}>
+                                        {name}
+                                    </option>
+                                ))}
+                            </select>
+                        </label>
+
+                        <a
+                            className={'account-pill ' + (page === 'account' ? 'active' : '')}
+                            href="/account"
+                            aria-label={account.user ? account.user.name : t.login}
                         >
-                            {languageNames.map((name, i) => (
-                                <option key={name} value={i}>
-                                    {name}
-                                </option>
-                            ))}
-                        </select>
-                    </label>
-                    <a className="login" aria-label={account.user ? t.account : t.login} href="/account">
-                        <UserRound size={18} />
-                        <span>{account.user ? t.account : t.login}</span>
-                    </a>
-                    <button
-                        className="hamburger"
-                        aria-label={t.menu}
-                        aria-expanded={menu}
-                        onClick={() => toggle(!menu)}
-                    >
-                        {menu ? <X /> : <Menu />}
-                    </button>
+                            <UserRound size={15} />
+                            <span>{account.user ? account.user.name : t.account}</span>
+                        </a>
+                    </div>
                 </div>
             </header>
+
             {page !== 'home' ? (
-                <Portal t={t} lang={lang} account={account.control} user={account.user} />
+                <Portal t={t} lang={lang} account={account} user={account.user} />
             ) : (
-                <main>
-                    <section id="home" {...swipe}>
+                <main className="home-main">
+                    {/* 1. Edge-to-Edge Cinematic Hero (NO launcher connect button!) */}
+                    <section id="home" className="hero-stage">
                         {landscapes.map((file, i) => (
                             <img
                                 key={file}
                                 alt=""
-                                className={'landscape ' + (slide === i ? 'shown' : '')}
+                                className={'hero-bg ' + (slide === i ? 'shown' : '')}
                                 src={'/art/' + file}
-                                fetchPriority={i ? 'low' : 'high'}
+                                fetchPriority={i === 0 ? 'high' : 'low'}
                             />
                         ))}
-                        <div className="stars" aria-hidden="true" />
-                        <div className="intro" ref={intro}>
-                            <span className="eyebrow">
-                                <span>RPG</span> {t.genre}
-                            </span>
-                            <h1>
+                        <div className="hero-vignette" aria-hidden="true" />
+                        <div className="hero-inner" ref={introRef}>
+                            <div className="hero-eyebrow">
+                                <span>Valkyrie Engine v{engineVersion}</span>
+                                <i className="diamond">◆</i>
+                                <span>{t.genre}</span>
+                            </div>
+                            <h1 className="hero-logo">
                                 <img src="/art/logo.webp" alt="Failoria" />
                             </h1>
-                            <p>{t.tagline}</p>
-                            <div className="hook">{t.hook}</div>
-                            <div className="actions">
-                                {downloadLink}
-                                <button className="btn" onClick={() => open('about')}>
-                                    <BookOpen size={20} />
-                                    {t.about}
+                            <p className="hero-tagline">{t.tagline}</p>
+                            <p className="hero-hook">{t.hook}</p>
+                            <div className="hero-cta-row">
+                                <a
+                                    className="btn gold lg"
+                                    href="/app"
+                                    onClick={() => trackEvent('download_click', { location: 'hero' })}
+                                >
+                                    <Download size={19} />
+                                    <span>{t.app}</span>
+                                    <span className="plat-mini" aria-hidden="true">
+                                        <Smartphone size={14} />
+                                        <Monitor size={14} />
+                                    </span>
+                                </a>
+                                <button type="button" className="btn ghost lg" onClick={() => setWorldModal(true)}>
+                                    <span>{t.about}</span>
+                                    <ArrowRight size={17} />
                                 </button>
                             </div>
                         </div>
-                        <div className="gallery-bar">
-                            <a href="#characters">
-                                <ArrowDown size={19} />
-                                {t.nav[1]}
-                            </a>
-                            {gallery}
-                        </div>
-                    </section>
-                    <section id="characters" className="wrap">
-                        <Heading>{t.nav[1]}</Heading>
-                        <div className="cast">
-                            {heroes.map((id, i) => (
-                                <button key={id} onClick={() => open(i)}>
-                                    <img src={'/art/' + id + '.webp'} alt="" />
-                                    <span>
-                                        {t.names[i]} <ArrowUpRight size={20} />
-                                    </span>
+
+                        {/* Subtle Hero Slide Switcher */}
+                        <div className="hero-thumbs" aria-label={t.gallery}>
+                            <button
+                                type="button"
+                                className="thumb-arrow"
+                                aria-label={t.back}
+                                onClick={() => setSlide((slide - 1 + landscapes.length) % landscapes.length)}
+                            >
+                                <ChevronLeft size={16} />
+                            </button>
+                            {landscapes.map((file, i) => (
+                                <button
+                                    type="button"
+                                    key={file}
+                                    className={'thumb-btn ' + (slide === i ? 'active' : '')}
+                                    aria-label={t.locations[i]}
+                                    aria-pressed={slide === i}
+                                    onClick={() => setSlide(i)}
+                                >
+                                    <img src={'/art/' + file} alt="" />
                                 </button>
                             ))}
+                            <button
+                                type="button"
+                                className="thumb-arrow"
+                                aria-label={t.next}
+                                onClick={() => setSlide((slide + 1) % landscapes.length)}
+                            >
+                                <ChevronRight size={16} />
+                            </button>
                         </div>
                     </section>
-                    <section id="news" className="wrap">
-                        <Heading>{t.nav[2]}</Heading>
-                        <div className="news">
-                            {[t.newsTitle, t.act].map((title, i) => (
-                                <article key={i}>
-                                    <img loading="lazy" src={'/art/' + landscapes[2 - i]} alt="" />
+
+                    {/* 2. Asymmetric Modern 3-Card Bento Strip */}
+                    <section className="home-band bento-strip">
+                        <a className="bento-card wide" href="/app">
+                            <img className="bento-bg" src="/art/luntatta.webp" alt="" loading="lazy" />
+                            <div className="bento-content">
+                                <span className="eyebrow-sm">Failoria v{gameVersion} ◆ UA / RU / EN</span>
+                                <h3>{t.act}</h3>
+                                <p>{t.chapters}</p>
+                            </div>
+                        </a>
+
+                        <a className="bento-card" href="/wiki">
+                            <div className="bento-head">
+                                <Sparkles size={20} className="cyan-ico" />
+                                <span className="pill gold">EX / SSS</span>
+                            </div>
+                            <h3>{t.simTitle}</h3>
+                            <p>{t.simShort}</p>
+                            <span className="bento-link">
+                                {t.trySim} <ArrowRight size={15} />
+                            </span>
+                        </a>
+
+                        <a className="bento-card" href="/mods">
+                            <div className="bento-head">
+                                <BookOpen size={20} className="gold-ico" />
+                                <span className="pill cyan">Auto-Sync</span>
+                            </div>
+                            <h3>{t.mods}</h3>
+                            <p>{t.install}</p>
+                            <span className="bento-link">
+                                {t.openLibrary} <ArrowRight size={15} />
+                            </span>
+                        </a>
+                    </section>
+
+                    {/* 3. Borderless Open-Stage Character Showcase */}
+                    <section id="characters" className="char-stage">
+                        <div className="char-stage-inner">
+                            <div className="char-watermark" aria-hidden="true">
+                                {heroMarks[activeHero]}
+                            </div>
+
+                            <div className="char-info">
+                                <span className="eyebrow-sm">◆ {t.nav[1]}</span>
+                                <h2 className="char-name">{t.names[activeHero]}</h2>
+                                <div className="char-role">{heroRoles[activeHero][lang]}</div>
+                                <p className="char-bio">{t.bios[activeHero]}</p>
+
+                                <div className="emotion-pills">
+                                    {currentEmotions.map((emo, idx) => (
+                                        <button
+                                            type="button"
+                                            key={emo}
+                                            className={'emo-pill ' + (activeEmotion === idx ? 'active' : '')}
+                                            onClick={() => setActiveEmotion(idx)}
+                                        >
+                                            {emo}
+                                        </button>
+                                    ))}
+                                </div>
+
+                                <div className="char-avatars" role="tablist" aria-label={t.nav[1]}>
+                                    {heroes.map((id, idx) => (
+                                        <button
+                                            type="button"
+                                            role="tab"
+                                            aria-selected={activeHero === idx}
+                                            key={id}
+                                            className={'char-avatar-btn ' + (activeHero === idx ? 'active' : '')}
+                                            onClick={() => {
+                                                setActiveHero(idx);
+                                                setActiveEmotion(0);
+                                                trackEvent('character_view', { character: id });
+                                            }}
+                                        >
+                                            <span className="avatar-ring">
+                                                <img src={'/art/' + id + '.webp'} alt={t.shortNames[idx]} />
+                                            </span>
+                                            <small>{t.shortNames[idx]}</small>
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <div className="char-portrait" key={heroes[activeHero]}>
+                                <div className="char-constellation" aria-hidden="true" />
+                                <img src={'/art/' + heroes[activeHero] + '.webp'} alt={t.names[activeHero]} />
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* 4. Lower Editorial Band: Player Mod Library Preview + News (NO mod upload form!) */}
+                    <section className="home-band lower-editorial" id="news">
+                        <div className="surface-card lower-mods">
+                            <div className="card-head">
+                                <div>
+                                    <span className="eyebrow-sm">◆ {t.mods}</span>
+                                    <h2>{t.mods}</h2>
+                                </div>
+                                <a className="inline-link" href="/mods">
+                                    {t.openLibrary} <ArrowUpRight size={16} />
+                                </a>
+                            </div>
+                            <p className="muted-copy">{t.install}</p>
+                            <div className="home-mod-pair">
+                                <a className="mini-poster" href="/mods">
+                                    <img src="/art/lantern.jpg" alt={t.mod} loading="lazy" />
                                     <div>
-                                        <strong>v0.{22 - i}</strong>
-                                        <h3>{title}</h3>
-                                        <p>{i ? t.chapters : t.update}</p>
+                                        <strong>{t.mod}</strong>
+                                        <span>ModKit · v1</span>
+                                    </div>
+                                </a>
+                                <a className="mini-poster" href="/mods">
+                                    <img src="/art/guild.webp" alt="" loading="lazy" />
+                                    <div>
+                                        <strong>{t.nav[2]}</strong>
+                                        <span>UI · Story · Sprites</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div className="surface-card lower-news">
+                            <div className="card-head">
+                                <div>
+                                    <span className="eyebrow-sm">◆ {t.nav[4]}</span>
+                                    <h2>{t.nav[4]}</h2>
+                                </div>
+                                <span className="pill gold">v{gameVersion}</span>
+                            </div>
+                            <div className="news-stack">
+                                <article className="news-item">
+                                    <img src="/art/guild.webp" alt="" loading="lazy" />
+                                    <div>
+                                        <span className="news-tag">Valkyrie v{engineVersion}</span>
+                                        <h3>{t.newsTitle}</h3>
+                                        <p>{t.update}</p>
                                     </div>
                                 </article>
-                            ))}
+                                <article className="news-item">
+                                    <img src="/art/mountains.webp" alt="" loading="lazy" />
+                                    <div>
+                                        <span className="news-tag">Failoria v{gameVersion}</span>
+                                        <h3>{t.act}</h3>
+                                        <p>{t.chapters}</p>
+                                    </div>
+                                </article>
+                            </div>
                         </div>
-                    </section>
-                    <section id="mods" className="wrap">
-                        <Heading>{t.nav[3]}</Heading>
-                        {mod}
-                        <a className="more" href="/mods">
-                            {t.mods}
-                            <ArrowUpRight size={18} />
-                        </a>
                     </section>
                 </main>
             )}
-            <footer>
-                <div>
-                    <img src="/art/gcdev.webp" alt="GCDEV Studio" loading="lazy" />
-                    <small>© GCDEV Studio · Failoria</small>
-                </div>
-                {[
-                    ['app', 'mods', 'community', 'account'],
-                    ['docs', 'wiki', 'developers'],
-                    ['rules', 'privacy', 'terms'],
-                ].map((group) => (
-                    <div key={group[0]}>
-                        {group.map((id) => (
-                            <a key={id} href={'/' + id}>
-                                {t[id]}
-                            </a>
-                        ))}
+
+            {/* Clean Minimalist Footer (Developers lives HERE!) */}
+            <footer className="site-footer">
+                <div className="footer-inner">
+                    <div className="footer-brand">
+                        <img src="/art/gcdev.webp" alt="GCDEV Studio" loading="lazy" />
+                        <span>© GCDEV Studio · Failoria · Valkyrie Engine v{engineVersion}</span>
                     </div>
-                ))}
+
+                    <div className="footer-devs">
+                        <a href="/developers" className="footer-dev-lead">
+                            <Code2 size={15} />
+                            {t.developers}: ModKit · API
+                        </a>
+                        <span>·</span>
+                        <a href="/mods/create">{t.create}</a>
+                    </div>
+
+                    <div className="footer-legal">
+                        <a href="/app">{t.app}</a>
+                        <a href="/docs">{t.docs}</a>
+                        <a href="/rules">{t.rules}</a>
+                        <a href="/privacy">{t.privacy}</a>
+                        <a href="/terms">{t.terms}</a>
+                    </div>
+                </div>
             </footer>
-            {panel !== null && (
-                <Modal key={panel} wide={panel === 'gallery'} title={t.close} close={() => open(null)}>
-                    {panel === 'gallery' ? (
-                        <div className="gallery" {...swipe}>
-                            <img src={'/art/' + landscapes[slide]} alt={t.locations[slide]} />
-                            <h3 id="panel-title" aria-live="polite">
-                                {t.locations[slide]}
-                            </h3>
-                            {gallery}
+
+            {/* Mobile Thumb-Zone Bottom Tab Bar */}
+            <nav className="mobile-tabbar portal-tabbar" aria-label="Mobile navigation">
+                <a href="/" className={page === 'home' ? 'active' : ''}>
+                    <Home size={19} />
+                    <span>{t.nav[0]}</span>
+                </a>
+                <a href="/#characters">
+                    <Users size={19} />
+                    <span>{t.nav[1]}</span>
+                </a>
+                <a href="/mods" className={['mods', 'mod-detail', 'mod-create'].includes(page) ? 'active' : ''}>
+                    <BookOpen size={19} />
+                    <span>{lang === 2 ? 'Mods' : lang === 1 ? 'Моды' : 'Моди'}</span>
+                </a>
+                <a href="/wiki" className={['wiki', 'community'].includes(page) ? 'active' : ''}>
+                    <Library size={19} />
+                    <span>{t.wiki}</span>
+                </a>
+                <button type="button" className={sheetOpen ? 'active' : ''} onClick={() => setSheetOpen(!sheetOpen)}>
+                    <Menu size={19} />
+                    <span>{t.menu}</span>
+                </button>
+            </nav>
+
+            {/* Mobile Slide-Up Menu Sheet */}
+            {sheetOpen && (
+                <div className="sheet-backdrop" onClick={() => setSheetOpen(false)}>
+                    <div
+                        className="bottom-sheet"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label={t.menu}
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className="sheet-handle" />
+                        <div className="sheet-head">
+                            <strong>Failoria · {t.menu}</strong>
+                            <button type="button" className="icon-btn" onClick={() => setSheetOpen(false)}>
+                                <X size={16} />
+                            </button>
                         </div>
-                    ) : panel === 'about' ? (
-                        <div className="details">
-                            <h3 id="panel-title">{t.about}</h3>
-                            <p>{t.aboutText}</p>
-                            <p>{t.chapters}</p>
-                            <div className="actions">{downloadLink}</div>
+                        <div className="sheet-list">
+                            <a href="/app" onClick={() => setSheetOpen(false)}>
+                                <Download size={17} />
+                                <span>{t.app}</span>
+                            </a>
+                            <a href="/#news" onClick={() => setSheetOpen(false)}>
+                                <Newspaper size={17} />
+                                <span>{t.nav[4]}</span>
+                            </a>
+                            <a href="/account" onClick={() => setSheetOpen(false)}>
+                                <UserRound size={17} />
+                                <span>{account.user ? account.user.name : t.account}</span>
+                            </a>
+                            <a href="/docs" onClick={() => setSheetOpen(false)}>
+                                <BookOpen size={17} />
+                                <span>{t.docs}</span>
+                            </a>
+                            <a href="/developers" onClick={() => setSheetOpen(false)}>
+                                <Code2 size={17} />
+                                <span>{t.developers} · ModKit & API</span>
+                            </a>
+                            <a href="/mods/create" onClick={() => setSheetOpen(false)}>
+                                <Sparkles size={17} />
+                                <span>{t.create}</span>
+                            </a>
                         </div>
-                    ) : (
-                        <div className="details bio">
-                            <img alt="" src={'/art/' + heroes[panel] + '.webp'} />
-                            <h3 id="panel-title">{t.names[panel]}</h3>
-                            <p>{t.bios[panel]}</p>
-                            <div className="actions">
-                                {[-1, 1].map((n) => (
-                                    <button
-                                        key={n}
-                                        className="icon"
-                                        aria-label={n < 0 ? t.back : t.next}
-                                        onClick={() => open((panel + n + heroes.length) % heroes.length)}
-                                    >
-                                        {n < 0 ? <ChevronLeft /> : <ChevronRight />}
-                                    </button>
-                                ))}
-                            </div>
+                        <div className="sheet-lang">
+                            {languageNames.map((name, i) => (
+                                <button
+                                    type="button"
+                                    key={name}
+                                    className={lang === i ? 'active' : ''}
+                                    onClick={() => changeLang(i)}
+                                >
+                                    {name}
+                                </button>
+                            ))}
                         </div>
-                    )}
-                </Modal>
+                    </div>
+                </div>
+            )}
+
+            {/* About World Modal */}
+            {worldModal && (
+                <div className="sheet-backdrop center" onClick={() => setWorldModal(false)}>
+                    <article className="world-modal surface-card" onClick={(e) => e.stopPropagation()}>
+                        <div className="card-head">
+                            <h3>{t.about}</h3>
+                            <button type="button" className="icon-btn" onClick={() => setWorldModal(false)}>
+                                <X size={17} />
+                            </button>
+                        </div>
+                        <p className="detail-prose">{t.aboutText}</p>
+                        <p className="muted-copy">{t.chapters}</p>
+                        <div className="spotlight-actions">
+                            <a className="btn gold" href="/app">
+                                <Download size={17} />
+                                {t.app}
+                            </a>
+                            <a className="btn outline" href="/wiki">
+                                <Sparkles size={16} />
+                                {t.simTitle}
+                            </a>
+                        </div>
+                    </article>
+                </div>
             )}
         </>
     );
 }
+
 createRoot(root).render(<App />);

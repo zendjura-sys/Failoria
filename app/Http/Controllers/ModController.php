@@ -61,6 +61,58 @@ class ModController
         });
     }
 
+    public const CATEGORIES = ['story', 'ui', 'characters', 'system', 'audio'];
+
+    public const CAPABILITIES = ['ui_theme', 'sprites', 'scenes_audio', 'system_hooks'];
+
+    public const COVERS = ['luntatta', 'guild', 'tavern', 'hall', 'mountains', 'lantern'];
+
+    private static function defaultPortalMeta(): array
+    {
+        return [
+            'categories' => ['story'],
+            'capabilities' => ['scenes_audio'],
+            'nsfw' => false,
+            'game_version' => '0.22+',
+            'engine_version' => '1.0',
+            'description' => '',
+            'changelog' => '',
+            'cover' => 'luntatta',
+            'extra_requires' => [],
+            'extra_conflicts' => [],
+        ];
+    }
+
+    private static function hasPortalMeta(): bool
+    {
+        return \Illuminate\Support\Facades\Schema::hasColumn('mods', 'portal_meta');
+    }
+
+    private static function formatMod(object $row, ?int $uid, array $installed, array $counts, array $authors): array
+    {
+        $meta = json_decode($row->meta, true) ?: [];
+        $portal = self::defaultPortalMeta();
+        if (property_exists($row, 'portal_meta') && $row->portal_meta) {
+            $decoded = json_decode($row->portal_meta, true);
+            if (is_array($decoded)) {
+                $portal = array_merge($portal, $decoded);
+            }
+        }
+        $isAdmin = $uid && in_array((string) $uid, config('services.admin_ids'), true);
+
+        return $meta + [
+            'mine' => $row->user_id === $uid,
+            'installed' => in_array($row->slug, $installed, true),
+            'listed' => (bool) $row->listed,
+            'canHide' => $row->user_id === $uid || $isAdmin,
+            'canEdit' => $row->user_id === $uid || $isAdmin,
+            'author' => $authors[$row->user_id] ?? 'Creator',
+            'installs' => (int) ($counts[$row->slug] ?? 0),
+            'updated_at' => (string) ($row->updated_at ?? ''),
+            'portal' => $portal,
+        ];
+    }
+
     public function catalog(Request $r): array
     {
         $uid = AccountController::player($r, true)?->id;
@@ -69,9 +121,80 @@ class ModController
         if ($uid) {
             $query->orWhere('user_id', $uid)->orWhereIn('slug', $installed);
         }
+        $cols = ['meta', 'slug', 'listed', 'user_id', 'updated_at'];
+        if (self::hasPortalMeta()) {
+            $cols[] = 'portal_meta';
+        }
+        $rows = $query->orderByDesc('updated_at')->get($cols);
+        $counts = DB::table('mod_library')->select('slug', DB::raw('COUNT(*) as total'))->groupBy('slug')->pluck('total', 'slug')->all();
+        $userIds = $rows->pluck('user_id')->unique()->all();
+        $authors = $userIds ? DB::table('users')->whereIn('id', $userIds)->pluck('name', 'id')->all() : [];
 
-        return $query->orderByDesc('updated_at')->get(['meta', 'slug', 'listed', 'user_id'])->map(fn ($m) => json_decode($m->meta, true) + ['mine' => $m->user_id === $uid, 'installed' => in_array($m->slug, $installed, true),
-            'listed' => (bool) $m->listed, 'canHide' => $m->user_id === $uid || ($uid && in_array((string) $uid, config('services.admin_ids'), true))])->all();
+        return $rows->map(fn ($m) => self::formatMod($m, $uid, $installed, $counts, $authors))->all();
+    }
+
+    public function show(Request $r, string $slug): array
+    {
+        $uid = AccountController::player($r, true)?->id;
+        $installed = $uid ? self::library($uid)->pluck('mods.slug')->all() : [];
+        $cols = ['meta', 'slug', 'listed', 'user_id', 'updated_at'];
+        if (self::hasPortalMeta()) {
+            $cols[] = 'portal_meta';
+        }
+        $row = DB::table('mods')->where('slug', $slug)->first($cols);
+        $isAdmin = $uid && in_array((string) $uid, config('services.admin_ids'), true);
+        abort_unless($row && ($row->listed || $row->user_id === $uid || in_array($slug, $installed, true) || $isAdmin), 404);
+        $counts = [$slug => DB::table('mod_library')->where('slug', $slug)->count()];
+        $authors = [$row->user_id => DB::table('users')->where('id', $row->user_id)->value('name') ?: 'Creator'];
+
+        return self::formatMod($row, $uid, $installed, $counts, $authors);
+    }
+
+    public function updatePage(Request $r, string $slug): array
+    {
+        $uid = AccountController::player($r)->id;
+        $isAdmin = in_array((string) $uid, config('services.admin_ids'), true);
+        $row = DB::table('mods')->where('slug', $slug)->first();
+        abort_unless($row, 404);
+        abort_unless($row->user_id === $uid || $isAdmin, 403);
+
+        $data = $r->validate([
+            'categories' => ['sometimes', 'array', 'max:5'],
+            'categories.*' => ['string', 'in:'.implode(',', self::CATEGORIES)],
+            'capabilities' => ['sometimes', 'array', 'max:4'],
+            'capabilities.*' => ['string', 'in:'.implode(',', self::CAPABILITIES)],
+            'nsfw' => ['sometimes', 'boolean'],
+            'game_version' => ['sometimes', 'string', 'max:32'],
+            'engine_version' => ['sometimes', 'string', 'max:32'],
+            'description' => ['sometimes', 'nullable', 'string', 'max:4000'],
+            'changelog' => ['sometimes', 'nullable', 'string', 'max:2000'],
+            'cover' => ['sometimes', 'string', 'in:'.implode(',', self::COVERS)],
+            'extra_requires' => ['sometimes', 'array', 'max:16'],
+            'extra_requires.*' => ['string', 'max:64'],
+            'extra_conflicts' => ['sometimes', 'array', 'max:16'],
+            'extra_conflicts.*' => ['string', 'max:64'],
+        ]);
+
+        if (self::hasPortalMeta()) {
+            $current = $row->portal_meta ? (json_decode($row->portal_meta, true) ?: []) : [];
+            $merged = array_merge(self::defaultPortalMeta(), $current, $data);
+            DB::table('mods')->where('slug', $slug)->update([
+                'portal_meta' => json_encode($merged, JSON_UNESCAPED_UNICODE),
+                'updated_at' => now(),
+            ]);
+        }
+
+        return $this->show($r, $slug);
+    }
+
+    public function toggleListing(string $slug): array
+    {
+        $row = DB::table('mods')->where('slug', $slug)->first(['slug', 'listed']);
+        abort_unless($row, 404);
+        $next = ! (bool) $row->listed;
+        DB::table('mods')->where('slug', $slug)->update(['listed' => $next, 'updated_at' => now()]);
+
+        return ['slug' => $slug, 'listed' => $next];
     }
 
     public function publish(Request $r): array

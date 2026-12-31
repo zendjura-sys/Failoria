@@ -109,6 +109,41 @@ class AccountController
         return $this->session($user);
     }
 
+    public function firebase(Request $r, \App\Services\FirebaseVerifier $verifier): array
+    {
+        $r->validate(['id_token' => ['required', 'string', 'max:4096']]);
+        abort_unless(config('services.firebase.project_id'), 503);
+        $claims = $verifier->verify($r->input('id_token'));
+        abort_unless($claims && ! empty($claims['uid']), 401);
+        $fbUid = $claims['uid'];
+        $current = self::player($r, true);
+
+        try {
+            if ($current) {
+                abort_if($current->firebase_uid && $current->firebase_uid !== $fbUid, 409);
+                $current->firebase_uid = $fbUid;
+                $current->save();
+
+                return ['linked' => true];
+            }
+
+            $user = User::where('firebase_uid', $fbUid)->first();
+            if (! $user) {
+                $user = new User;
+                $fallbackName = $claims['name']
+                    ?: ($claims['email'] ? strstr($claims['email'], '@', true) : 'Player_'.substr($fbUid, 0, 6));
+                $user->name = mb_substr($fallbackName ?: 'Player', 0, 32);
+                $user->email = $claims['email'];
+                $user->firebase_uid = $fbUid;
+                $user->save();
+            }
+        } catch (UniqueConstraintViolationException) {
+            abort(409);
+        }
+
+        return $this->session($user);
+    }
+
     public function approve(Request $r): array
     {
         $player = self::player($r);

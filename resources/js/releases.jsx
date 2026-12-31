@@ -1,7 +1,17 @@
-import { useState } from 'react';
-import { ArrowUpRight, Download, Monitor, Smartphone, Upload, Trash2 } from 'lucide-react';
+import { useRef, useState } from 'react';
+import {
+    ArrowUpRight,
+    Check,
+    Copy,
+    Download,
+    ExternalLink,
+    Monitor,
+    Smartphone,
+    Trash2,
+    Upload,
+} from 'lucide-react';
 
-const platforms = {
+export const platforms = {
     google_play: 'Google Play',
     app_store: 'App Store',
     galaxy_store: 'Galaxy Store',
@@ -14,15 +24,18 @@ const platforms = {
     macos: 'macOS',
     linux: 'Linux',
 };
+
 const types = {
     apk: '.apk',
     windows: '.exe,.msi,.msix,.zip',
     macos: '.dmg,.pkg,.zip',
     linux: '.deb,.rpm,.appimage,.tar.gz,.zip',
 };
+
 const mobile = ['google_play', 'app_store', 'galaxy_store', 'app_gallery', 'xiaomi', 'amazon', 'apk'];
 const desktop = ['microsoft_store', 'windows', 'macos', 'linux'];
 const shots = ['main-uk', 'updates', 'language'];
+
 const labels = {
     phone: ['На телефон', 'На телефон', 'Mobile'],
     desktop: ['На комп’ютер', 'На компьютер', 'Desktop'],
@@ -31,9 +44,10 @@ const labels = {
         'Готовим первую сборку. Как только игра станет доступна, здесь появятся ссылки для скачивания.',
         'The first build is in preparation. Download links will appear here when the game is available.',
     ],
-    recommended: ['Для твого пристрою', 'Для твоего устройства', 'For your device'],
-    version: ['Версія', 'Версия', 'Version'],
-    save: ['Зберегти посилання', 'Сохранить ссылки', 'Save links'],
+    recommended: ['Рекомендовано для пристрою', 'Рекомендовано для устройства', 'Recommended for your device'],
+    version: ['Версія гри (Failoria)', 'Версия игры (Failoria)', 'Game version (Failoria)'],
+    engineVersion: ['Версія рушія (Valkyrie)', 'Версия движка (Valkyrie)', 'Engine version (Valkyrie)'],
+    save: ['Зберегти налаштування', 'Сохранить настройки', 'Save settings'],
     publish: ['Опублікувати файл', 'Опубликовать файл', 'Publish file'],
     remove: [
         'Прибрати файл? Якщо є посилання, воно знову стане активним.',
@@ -51,81 +65,146 @@ const labels = {
         'Главное меню|Обновления|Выбор языка',
         'Main menu|Updates|Language selection',
     ],
+    buildsTitle: [
+        'Збірки платформ · Chunked Upload до 1 GiB',
+        'Сборки платформ · Chunked Upload до 1 GiB',
+        'Platform builds · Chunked Upload up to 1 GiB',
+    ],
+    storesTitle: ['Версії та зовнішні магазини', 'Версии и внешние магазины', 'Versions & external stores'],
+    dropHint: [
+        'Перетягніть APK / ZIP / TAR.GZ або оберіть файл · Завантаження частинами по 4 МіБ',
+        'Перетащите APK / ZIP / TAR.GZ или выберите файл · Загрузка частями по 4 МиБ',
+        'Drop APK / ZIP / TAR.GZ or pick a file · Chunked upload in 4 MiB parts',
+    ],
+    chooseFile: ['Обрати файл', 'Выбрать файл', 'Choose file'],
+    published: ['Опубліковано', 'Опубликовано', 'Published'],
+    linkOnly: ['Лише посилання', 'Только ссылка', 'Link only'],
+    empty: ['Не завантажено', 'Не загружено', 'Not uploaded'],
+    uploading: ['Завантаження', 'Загрузка', 'Uploading'],
+    copied: ['SHA-256 скопійовано', 'SHA-256 скопирован', 'SHA-256 copied'],
+    colPlatform: ['Платформа', 'Платформа', 'Platform'],
+    colFile: ['Файл збірки', 'Файл сборки', 'Build file'],
+    colSize: ['Розмір', 'Размер', 'Size'],
+    colStatus: ['Статус', 'Статус', 'Status'],
+    colActions: ['Дії', 'Действия', 'Actions'],
 };
+
 function device() {
     const ua = navigator.userAgent;
     if (/Android/i.test(ua)) return mobile.filter((key) => key !== 'app_store');
-    if (/iPad|iPhone|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1))
-        return ['app_store'];
+    if (/iPad|iPhone|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return ['app_store'];
     if (/Windows/.test(ua)) return ['microsoft_store', 'windows'];
     if (/Macintosh/.test(ua)) return ['macos', 'app_store'];
     return /Linux/.test(ua) ? ['linux'] : [];
 }
+
 export function DownloadPage({ lang, t }) {
-    const { version, links, files } = JSON.parse(document.getElementById('app').dataset.release);
+    const raw = document.getElementById('app').dataset.release;
+    const { version, engine_version: engineVersion = '1.0.0', links = {}, files = {} } = raw ? JSON.parse(raw) : {};
     const [shot, show] = useState(0);
+    const [copiedSha, setCopiedSha] = useState('');
     const names = labels.shots[lang].split('|');
     const available = (k) => files[k] || links[k];
     const preferred = device().find(available);
     const groups = desktop.includes(preferred) ? [desktop, mobile] : [mobile, desktop];
+
+    const copySha = async (sha) => {
+        try {
+            await navigator.clipboard.writeText(sha);
+            setCopiedSha(sha);
+            setTimeout(() => setCopiedSha(''), 1800);
+        } catch {
+            /* Clipboard unavailable. */
+        }
+    };
+
     return (
-        <div className="release">
-            <div>
-                <strong>Failoria {version && '· ' + version}</strong>
-                <p>{t.chapters}</p>
-                {!Object.keys(platforms).some(available) && <p className="notice">{labels.pending[lang]}</p>}
+        <div className="release-grid">
+            <div className="release-main">
+                <div className="version-row">
+                    <span className="pill gold">Failoria {version ? 'v' + version : 'v0.22'}</span>
+                    <span className="pill cyan">Valkyrie Engine v{engineVersion}</span>
+                </div>
+                <p className="lead-text">{t.chapters}</p>
+                {!Object.keys(platforms).some(available) && <p className="callout-box">{labels.pending[lang]}</p>}
                 {groups.map((group) => {
                     const keys = group
                         .filter(available)
                         .sort((a, b) => Number(b === preferred) - Number(a === preferred));
                     if (!keys.length) return null;
                     return (
-                        <section key={group[0]}>
+                        <section key={group[0]} className="platform-group">
                             <h3>
-                                {group === desktop ? <Monitor /> : <Smartphone />}
+                                {group === desktop ? <Monitor size={20} /> : <Smartphone size={20} />}
                                 {(group === desktop ? labels.desktop : labels.phone)[lang]}
                             </h3>
-                            {keys.map((k) => {
-                                const file = files[k];
-                                return (
-                                    <div className="build" key={k}>
-                                        <a
-                                            className={'btn ' + (preferred === k ? 'gold' : '')}
-                                            href={file ? '/app/files/' + k + '/' + file.sha256 : links[k]}
-                                        >
-                                            {file ? <Download size={19} /> : <ArrowUpRight size={19} />}
-                                            {platforms[k]}
-                                        </a>
-                                        {preferred === k && <small>{labels.recommended[lang]}</small>}
-                                        {file && (
-                                            <details>
-                                                <summary>
-                                                    {file.name} · {(file.size / 1048576).toFixed(2)} MiB
-                                                </summary>
-                                                <code>SHA-256 · {file.sha256}</code>
-                                            </details>
-                                        )}
-                                    </div>
-                                );
-                            })}
+                            <div className="build-cards">
+                                {keys.map((k) => {
+                                    const file = files[k];
+                                    return (
+                                        <div className={'build-card ' + (preferred === k ? 'featured' : '')} key={k}>
+                                            <div className="build-card-top">
+                                                <div>
+                                                    <div className="build-name">{platforms[k]}</div>
+                                                    {preferred === k && <span className="pill cyan">{labels.recommended[lang]}</span>}
+                                                </div>
+                                                <a
+                                                    className={'btn ' + (preferred === k ? 'gold' : 'outline')}
+                                                    href={file ? '/app/files/' + k + '/' + file.sha256 : links[k]}
+                                                    target={file ? undefined : '_blank'}
+                                                    rel={file ? undefined : 'noreferrer'}
+                                                >
+                                                    {file ? <Download size={18} /> : <ExternalLink size={18} />}
+                                                    {t.download}
+                                                </a>
+                                            </div>
+                                            {file && (
+                                                <div className="build-meta">
+                                                    <span>
+                                                        {file.name} · {(file.size / 1048576).toFixed(2)} MiB
+                                                    </span>
+                                                    <button
+                                                        type="button"
+                                                        className="sha-chip"
+                                                        onClick={() => copySha(file.sha256)}
+                                                        title={file.sha256}
+                                                    >
+                                                        <code>SHA-256: {file.sha256.slice(0, 14)}…</code>
+                                                        {copiedSha === file.sha256 ? <Check size={14} /> : <Copy size={14} />}
+                                                    </button>
+                                                </div>
+                                            )}
+                                        </div>
+                                    );
+                                })}
+                            </div>
                         </section>
                     );
                 })}
-                <a href="/docs">
-                    {t.docs} <ArrowUpRight size={16} />
-                </a>
+                <div className="release-links">
+                    <a className="inline-link" href="/docs">
+                        {t.docs} <ArrowUpRight size={16} />
+                    </a>
+                    <a className="inline-link" href="/mods">
+                        {t.mods} <ArrowUpRight size={16} />
+                    </a>
+                </div>
             </div>
-            <section className="screens">
-                <img src={'/art/screen-' + shots[shot] + '.webp'} alt={names[shot]} />
-                <div className="slider">
+            <section className="release-screens">
+                <div className="screen-frame">
+                    <img src={'/art/screen-' + shots[shot] + '.webp'} alt={names[shot]} />
+                </div>
+                <div className="screen-thumbs">
                     {shots.map((id, i) => (
                         <button
+                            type="button"
                             aria-label={names[i]}
                             key={id}
                             aria-pressed={i === shot}
                             onClick={() => show(i)}
                         >
                             <img alt="" src={'/art/screen-' + id + '.webp'} />
+                            <span>{names[i]}</span>
                         </button>
                     ))}
                 </div>
@@ -134,18 +213,21 @@ export function DownloadPage({ lang, t }) {
     );
 }
 
-export function ReleaseEditor({ initial, user, lang, t }) {
+export function ReleaseEditor({ initial, user, lang, t, onChange }) {
     const [catalog, set] = useState(initial);
     const [platform, choose] = useState('apk');
     const [busy, wait] = useState(false);
     const [message, report] = useState('');
     const [progress, update] = useState(null);
-    const selected = catalog.files[platform];
+    const [copiedSha, setCopiedSha] = useState('');
+    const [dragOver, setDragOver] = useState(false);
+    const fileInput = useRef(null);
+
     async function request(method, path, body) {
         const headers = {
             Accept: 'application/json',
             Authorization: 'Bearer ' + (await user.getIdToken()),
-            'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content,
+            'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]')?.content || '',
         };
         if (method === 'PUT') {
             headers['Content-Type'] = 'application/json';
@@ -155,12 +237,15 @@ export function ReleaseEditor({ initial, user, lang, t }) {
         if (!res.ok) throw Error(String(res.status));
         return res.json();
     }
+
     async function submit(action) {
         if (busy) return;
         wait(true);
         report('');
         try {
-            set(await action());
+            const next = await action();
+            set(next);
+            onChange?.(next);
             report(labels.saved[lang]);
         } catch {
             report(labels.error[lang]);
@@ -169,100 +254,331 @@ export function ReleaseEditor({ initial, user, lang, t }) {
             update(null);
         }
     }
-    async function upload(form, file) {
-        const size = 4194304,
-            total = Math.ceil(file.size / size),
-            upload_id = crypto.randomUUID();
+
+    async function upload(file, targetPlatform = platform) {
+        const size = 4194304;
+        const total = Math.ceil(file.size / size);
+        const upload_id = crypto.randomUUID();
         if (!total || total > 256) throw Error('size');
         let result;
         for (let index = 0; index < total; index++) {
             const data = new FormData();
-            for (const [k, v] of Object.entries({ index, total, upload_id, name: file.name }))
-                data.append(k, v);
+            for (const [k, v] of Object.entries({ index, total, upload_id, name: file.name })) data.append(k, v);
             data.append('chunk', file.slice(index * size, (index + 1) * size), 'part.bin');
-            result = await request('POST', '/' + platform, data);
+            result = await request('POST', '/' + targetPlatform, data);
             update((index + 1) / total);
         }
         if (!result.complete) throw Error('incomplete');
-        form.reset();
+        if (fileInput.current) fileInput.current.value = '';
         return result;
     }
+
+    const copySha = async (sha) => {
+        try {
+            await navigator.clipboard.writeText(sha);
+            setCopiedSha(sha);
+            report(labels.copied[lang]);
+            setTimeout(() => setCopiedSha(''), 1800);
+        } catch {
+            /* Clipboard unavailable. */
+        }
+    };
+
+    const filePlatforms = Object.keys(types);
+
     return (
-        <section className="editor">
-            <h3>{t.app}</h3>
-            <form
-                onSubmit={(e) => {
-                    e.preventDefault();
-                    const data = new FormData(e.currentTarget);
-                    const version = data.get('version');
-                    data.delete('version');
-                    submit(() => request('PUT', '', { version, links: Object.fromEntries(data) }));
-                }}
-            >
-                <fieldset disabled={busy}>
-                    <label>
-                        {labels.version[lang]}
-                        <input name="version" defaultValue={catalog.version || ''} placeholder="0.22" />
-                    </label>
-                    {Object.entries(platforms).map(([id, name]) => (
-                        <label key={id}>
-                            {name}
-                            <input
-                                name={id}
-                                type="url"
-                                pattern="https://.+"
-                                defaultValue={catalog.links[id] || ''}
-                                placeholder="https://"
-                            />
-                        </label>
-                    ))}
-                    <button className="btn">{labels.save[lang]}</button>
-                </fieldset>
-            </form>
-            <form
-                onSubmit={(e) => {
-                    e.preventDefault();
-                    const form = e.currentTarget;
-                    const file = form.elements.file.files[0];
-                    if (file) submit(() => upload(form, file));
-                }}
-            >
-                <fieldset disabled={busy}>
-                    <select aria-label="Platform" value={platform} onChange={(e) => choose(e.target.value)}>
-                        {Object.keys(types).map((k) => (
-                            <option key={k} value={k}>
+        <div className="adm-split">
+            <section className="adm-panel">
+                <div className="adm-panel-head">
+                    <h3>{labels.buildsTitle[lang]}</h3>
+                    <div className="adm-platform-pills">
+                        {filePlatforms.map((k) => (
+                            <button
+                                type="button"
+                                key={k}
+                                className={'adm-chip ' + (platform === k ? 'active' : '')}
+                                onClick={() => choose(k)}
+                            >
                                 {platforms[k]}
-                            </option>
+                            </button>
                         ))}
-                    </select>
-                    <input
-                        key={platform}
-                        type="file"
-                        name="file"
-                        required
-                        aria-label={labels.publish[lang]}
-                        accept={types[platform]}
-                    />
-                    <button className="btn gold">
-                        <Upload size={18} />
-                        {labels.publish[lang]}
-                    </button>
-                </fieldset>
-            </form>
-            {progress !== null && <progress value={progress} max="1" />}
-            {selected && (
-                <button
-                    disabled={busy}
-                    onClick={() => {
-                        if (confirm(labels.remove[lang]))
-                            submit(() => request('DELETE', '/' + platform + '/' + selected.sha256));
+                    </div>
+                </div>
+
+                {/* Desktop Table */}
+                <div className="adm-table-wrap">
+                    <table className="adm-table">
+                        <thead>
+                            <tr>
+                                <th>{labels.colPlatform[lang]}</th>
+                                <th>{labels.colFile[lang]}</th>
+                                <th>{labels.colSize[lang]}</th>
+                                <th>SHA-256</th>
+                                <th>{labels.colStatus[lang]}</th>
+                                <th>{labels.colActions[lang]}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {filePlatforms.map((k) => {
+                                const file = catalog.files?.[k];
+                                const link = catalog.links?.[k];
+                                const uploadingHere = busy && progress !== null && platform === k;
+                                return (
+                                    <tr key={k} className={platform === k ? 'selected' : ''}>
+                                        <td>
+                                            <span className="adm-plat">
+                                                {k === 'apk' ? <Smartphone size={15} /> : <Monitor size={15} />}
+                                                {platforms[k]}
+                                            </span>
+                                        </td>
+                                        <td className="mono">{file ? file.name : link ? 'HTTPS URL' : '—'}</td>
+                                        <td>{file ? (file.size / 1048576).toFixed(1) + ' MiB' : '—'}</td>
+                                        <td>
+                                            {file ? (
+                                                <button
+                                                    type="button"
+                                                    className="adm-sha"
+                                                    onClick={() => copySha(file.sha256)}
+                                                    title={file.sha256}
+                                                >
+                                                    <code>{file.sha256.slice(0, 6)}…{file.sha256.slice(-4)}</code>
+                                                    {copiedSha === file.sha256 ? <Check size={13} /> : <Copy size={13} />}
+                                                </button>
+                                            ) : (
+                                                '—'
+                                            )}
+                                        </td>
+                                        <td>
+                                            {uploadingHere ? (
+                                                <span className="adm-badge gold">
+                                                    {labels.uploading[lang]} {Math.round(progress * 100)}%
+                                                </span>
+                                            ) : file ? (
+                                                <span className="adm-badge cyan">{labels.published[lang]}</span>
+                                            ) : link ? (
+                                                <span className="adm-badge gold">{labels.linkOnly[lang]}</span>
+                                            ) : (
+                                                <span className="adm-badge muted">{labels.empty[lang]}</span>
+                                            )}
+                                        </td>
+                                        <td>
+                                            <div className="adm-row-actions">
+                                                {file && (
+                                                    <>
+                                                        <a
+                                                            className="adm-icon-btn"
+                                                            href={'/app/files/' + k + '/' + file.sha256}
+                                                            title={t.download}
+                                                        >
+                                                            <Download size={15} />
+                                                        </a>
+                                                        <button
+                                                            type="button"
+                                                            className="adm-icon-btn danger"
+                                                            disabled={busy}
+                                                            title={labels.remove[lang]}
+                                                            onClick={() => {
+                                                                if (confirm(labels.remove[lang]))
+                                                                    submit(() => request('DELETE', '/' + k + '/' + file.sha256));
+                                                            }}
+                                                        >
+                                                            <Trash2 size={15} />
+                                                        </button>
+                                                    </>
+                                                )}
+                                                <button
+                                                    type="button"
+                                                    className="adm-mini-btn"
+                                                    disabled={busy}
+                                                    onClick={() => {
+                                                        choose(k);
+                                                        setTimeout(() => fileInput.current?.click(), 0);
+                                                    }}
+                                                >
+                                                    <Upload size={13} />
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                );
+                            })}
+                        </tbody>
+                    </table>
+                </div>
+
+                {/* Mobile Stacked Build Cards */}
+                <div className="adm-mobile-cards">
+                    {filePlatforms.map((k) => {
+                        const file = catalog.files?.[k];
+                        const link = catalog.links?.[k];
+                        const uploadingHere = busy && progress !== null && platform === k;
+                        return (
+                            <div className="adm-mcard" key={k}>
+                                <div className="adm-mcard-top">
+                                    <span className="adm-plat">
+                                        {k === 'apk' ? <Smartphone size={16} /> : <Monitor size={16} />}
+                                        {platforms[k]}
+                                    </span>
+                                    {uploadingHere ? (
+                                        <span className="adm-badge gold">{Math.round(progress * 100)}%</span>
+                                    ) : file ? (
+                                        <span className="adm-badge cyan">{labels.published[lang]}</span>
+                                    ) : link ? (
+                                        <span className="adm-badge gold">{labels.linkOnly[lang]}</span>
+                                    ) : (
+                                        <span className="adm-badge muted">{labels.empty[lang]}</span>
+                                    )}
+                                </div>
+                                <div className="adm-mcard-meta">
+                                    {file ? `${file.name} · ${(file.size / 1048576).toFixed(1)} MiB` : link || labels.empty[lang]}
+                                </div>
+                                {file && (
+                                    <button type="button" className="adm-sha full" onClick={() => copySha(file.sha256)}>
+                                        <code>SHA-256: {file.sha256.slice(0, 18)}…</code>
+                                        <Copy size={14} />
+                                    </button>
+                                )}
+                                <div className="adm-mcard-actions">
+                                    <button
+                                        type="button"
+                                        className="btn gold sm"
+                                        disabled={busy}
+                                        onClick={() => {
+                                            choose(k);
+                                            setTimeout(() => fileInput.current?.click(), 0);
+                                        }}
+                                    >
+                                        <Upload size={15} />
+                                        {labels.publish[lang]}
+                                    </button>
+                                    {file && (
+                                        <button
+                                            type="button"
+                                            className="btn danger-outline sm"
+                                            disabled={busy}
+                                            onClick={() => {
+                                                if (confirm(labels.remove[lang]))
+                                                    submit(() => request('DELETE', '/' + k + '/' + file.sha256));
+                                            }}
+                                        >
+                                            <Trash2 size={15} />
+                                        </button>
+                                    )}
+                                </div>
+                            </div>
+                        );
+                    })}
+                </div>
+
+                {/* Dropzone for chunked upload */}
+                <div
+                    className={'adm-dropzone ' + (dragOver ? 'over' : '')}
+                    onDragOver={(e) => {
+                        e.preventDefault();
+                        setDragOver(true);
+                    }}
+                    onDragLeave={() => setDragOver(false)}
+                    onDrop={(e) => {
+                        e.preventDefault();
+                        setDragOver(false);
+                        const file = e.dataTransfer.files?.[0];
+                        if (file) submit(() => upload(file, platform));
                     }}
                 >
-                    <Trash2 size={18} />
-                    {selected.name}
-                </button>
-            )}
-            <output>{message}</output>
-        </section>
+                    <input
+                        ref={fileInput}
+                        key={platform}
+                        type="file"
+                        hidden
+                        accept={types[platform]}
+                        onChange={(e) => {
+                            const file = e.currentTarget.files?.[0];
+                            if (file) submit(() => upload(file, platform));
+                        }}
+                    />
+                    <div className="adm-drop-copy">
+                        <strong>
+                            {platforms[platform]} · {types[platform]}
+                        </strong>
+                        <span>{labels.dropHint[lang]}</span>
+                    </div>
+                    <button
+                        type="button"
+                        className="btn outline sm"
+                        disabled={busy}
+                        onClick={() => fileInput.current?.click()}
+                    >
+                        <Upload size={15} />
+                        {labels.chooseFile[lang]}
+                    </button>
+                </div>
+
+                {progress !== null && (
+                    <div className="adm-progress">
+                        <div className="adm-progress-bar" style={{ width: Math.round(progress * 100) + '%' }} />
+                    </div>
+                )}
+                {message && <div className="adm-status" role="status">{message}</div>}
+            </section>
+
+            {/* Right Panel: Game Version, Engine Version, External Stores */}
+            <section className="adm-panel">
+                <div className="adm-panel-head">
+                    <h3>{labels.storesTitle[lang]}</h3>
+                </div>
+                <form
+                    className="adm-form"
+                    onSubmit={(e) => {
+                        e.preventDefault();
+                        const data = new FormData(e.currentTarget);
+                        const version = data.get('version') || null;
+                        const engine_version = data.get('engine_version') || '1.0.0';
+                        data.delete('version');
+                        data.delete('engine_version');
+                        submit(() =>
+                            request('PUT', '', {
+                                version,
+                                engine_version,
+                                links: Object.fromEntries(data),
+                            }),
+                        );
+                    }}
+                >
+                    <fieldset disabled={busy}>
+                        <div className="adm-field-pair">
+                            <label>
+                                {labels.version[lang]}
+                                <input name="version" defaultValue={catalog.version || ''} placeholder="0.22" />
+                            </label>
+                            <label>
+                                {labels.engineVersion[lang]}
+                                <input
+                                    name="engine_version"
+                                    defaultValue={catalog.engine_version || '1.0.0'}
+                                    placeholder="1.0.0"
+                                />
+                            </label>
+                        </div>
+                        <div className="adm-links-list">
+                            {Object.entries(platforms).map(([id, name]) => (
+                                <label key={id}>
+                                    <span>{name}</span>
+                                    <input
+                                        name={id}
+                                        type="url"
+                                        pattern="https://.+"
+                                        defaultValue={catalog.links?.[id] || ''}
+                                        placeholder="https://"
+                                    />
+                                </label>
+                            ))}
+                        </div>
+                        <button className="btn gold full" disabled={busy}>
+                            {labels.save[lang]}
+                        </button>
+                    </fieldset>
+                </form>
+            </section>
+        </div>
     );
 }

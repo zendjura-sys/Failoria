@@ -4,10 +4,22 @@ use App\Http\Controllers\ReleaseController;
 use App\Services\ReleaseCatalog;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'welcome', ['page' => 'home']);
+Route::get('/', fn (ReleaseCatalog $catalog) => view('welcome', [
+    'page' => 'home', 'release' => $catalog->catalog(),
+]));
+
+Route::get('/mods/create', fn (ReleaseCatalog $catalog) => view('welcome', [
+    'page' => 'mod-create', 'release' => $catalog->catalog(),
+]));
+
+Route::get('/mods/{slug}', fn (ReleaseCatalog $catalog, string $slug) => view('welcome', [
+    'page' => 'mod-detail', 'modSlug' => $slug, 'release' => $catalog->catalog(),
+]))->where('slug', '[a-z0-9][a-z0-9_-]{0,39}');
 
 foreach (['mods', 'community', 'wiki', 'docs', 'developers', 'rules', 'privacy', 'terms', 'account'] as $page) {
-    Route::view('/'.$page, 'welcome', ['page' => $page]);
+    Route::get('/'.$page, fn (ReleaseCatalog $catalog) => view('welcome', [
+        'page' => $page, 'release' => $catalog->catalog(),
+    ]));
 }
 
 Route::get('/app', fn (ReleaseCatalog $catalog) => view('welcome', [

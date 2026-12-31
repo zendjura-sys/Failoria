@@ -3,6 +3,7 @@
   --bg-base: #0E1022;
   --bg-surface: #171933;
   --bg-elevated: #212447;
+  --bg-code: #0A0C1A;
 
   --accent-gold: #D9B86C;
   --accent-gold-hover: #E5C983;
@@ -14,18 +15,22 @@
 
   --border-gold: rgba(217, 184, 108, 0.28);
   --border-gold-strong: rgba(217, 184, 108, 0.55);
+  --border-cyan: rgba(86, 204, 242, 0.42);
+  --border-danger: rgba(232, 74, 111, 0.45);
   --border-subtle: rgba(154, 155, 184, 0.16);
 
   /* Typography */
-  --font-display: 'ShoreTitle', Georgia, serif;
-  --font-sans: 'ShoreText', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Cormorant Garamond', ShoreTitle, Georgia, serif;
+  --font-sans: 'Manrope', ShoreText, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, 'JetBrains Mono', 'Fira Code', Menlo, monospace;
 
   /* Radii & Spacing */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
 
   /* Transitions */
   --transition-fast: 150ms ease;
-  --transition-base: 250ms ease;
+  --transition-base: 240ms ease;
 }

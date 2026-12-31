@@ -21,9 +21,10 @@ class ReleaseCatalog
     public function settings(): array
     {
         $settings = Storage::disk('local')->json('releases/settings.json') ?? [
-            'version' => null, 'links' => ['apk' => config('app.android_url')],
+            'version' => null, 'engine_version' => '1.0.0', 'links' => ['apk' => config('app.android_url')],
         ];
-        $settings['links'] = array_filter($settings['links'], fn ($url) => is_string($url)
+        $settings['engine_version'] = $settings['engine_version'] ?? '1.0.0';
+        $settings['links'] = array_filter($settings['links'] ?? [], fn ($url) => is_string($url)
             && filter_var($url, FILTER_VALIDATE_URL) && str_starts_with($url, 'https://'));
 
         return $settings;

@@ -19,9 +19,13 @@ class ReleaseController extends Controller
         $keys = [...ReleaseCatalog::STORES, ...array_keys(ReleaseCatalog::FILES)];
         $fields = $request->validate([
             'version' => ['nullable', 'string', 'max:32', 'regex:/^[0-9][a-zA-Z0-9.+-]*$/'],
+            'engine_version' => ['nullable', 'string', 'max:32', 'regex:/^[0-9][a-zA-Z0-9.+-]*$/'],
             'links' => ['present', 'array:'.implode(',', $keys)],
             'links.*' => ['nullable', 'url:https', 'max:2048', 'regex:/^https:\/\//'],
         ]);
+        if (! array_key_exists('engine_version', $fields)) {
+            $fields['engine_version'] = $this->catalog->settings()['engine_version'] ?? '1.0.0';
+        }
         $this->catalog->publish('settings', $fields);
 
         return $this->catalog->catalog();

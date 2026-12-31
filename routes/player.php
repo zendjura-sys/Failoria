@@ -10,10 +10,16 @@ Route::prefix('api/failoria')->middleware('throttle:150,1')->group(function () {
     Route::post('auth/{action}', [Account::class, 'password'])->whereIn('action', ['register', 'login'])->middleware('throttle:12,1,password');
     Route::post('auth/discord', [Account::class, 'discord']);
     Route::post('auth/callback', [Account::class, 'callback']);
+    Route::post('auth/firebase', [Account::class, 'firebase'])->middleware('throttle:15,1,firebase');
     Route::get('me', function (Request $r) {
         $player = Account::player($r);
 
-        return ['name' => $player->name, 'id' => $player->id, 'discord' => (bool) $player->discord_id];
+        return [
+            'name' => $player->name,
+            'id' => $player->id,
+            'discord' => (bool) $player->discord_id,
+            'firebase' => (bool) ($player->firebase_uid ?? false),
+        ];
     });
     Route::post('auth/logout', function (Request $r) {
         Account::player($r)->currentAccessToken()->delete();
@@ -21,6 +27,23 @@ Route::prefix('api/failoria')->middleware('throttle:150,1')->group(function () {
         return ['ok' => true];
     });
     Route::post('approve', [Account::class, 'approve']);
+    Route::get('devices', function (Request $r) {
+        $uid = Account::player($r)->id;
+
+        return DB::table('game_devices')
+            ->where('user_id', $uid)
+            ->where('expires_at', '>', now())
+            ->orderByDesc('expires_at')
+            ->get(['digest', 'expires_at'])
+            ->map(fn ($d) => ['code' => substr($d->digest, 0, 8), 'expires_at' => (string) $d->expires_at])
+            ->all();
+    });
+    Route::delete('devices/{prefix}', function (Request $r, string $prefix) {
+        $uid = Account::player($r)->id;
+        DB::table('game_devices')->where('user_id', $uid)->where('digest', 'like', $prefix.'%')->delete();
+
+        return ['ok' => true];
+    })->where('prefix', '[a-f0-9]{8}');
     Route::delete('devices', function (Request $r) {
         DB::table('game_devices')->where('user_id', Account::player($r)->id)->delete();
 
@@ -28,7 +51,9 @@ Route::prefix('api/failoria')->middleware('throttle:150,1')->group(function () {
     });
     Route::post('device/{action}', [Account::class, 'device'])->whereIn('action', ['hello', 'sync', 'logout', 'pack']);
     Route::get('catalog', [Mods::class, 'catalog']);
+    Route::get('catalog/{slug}', [Mods::class, 'show'])->where('slug', '[a-z0-9][a-z0-9_-]{0,39}');
     Route::post('catalog', [Mods::class, 'publish'])->middleware('throttle:10,1,publish');
+    Route::put('catalog/{slug}/page', [Mods::class, 'updatePage'])->where('slug', '[a-z0-9][a-z0-9_-]{0,39}');
     Route::delete('catalog/{slug}', [Mods::class, 'hide']);
     Route::match(['PUT', 'DELETE'], 'library/{slug}', [Mods::class, 'change']);
 });
