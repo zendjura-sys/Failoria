@@ -45,6 +45,8 @@ struct Layer {
     SDL_FRect box;
     SDL_Color color;
     int size;
+    bool flipX = false;
+    float angle = 0;
 };
 struct World {
     std::vector<Layer> layers;

@@ -109,8 +109,8 @@ local function step()
   elseif k=='awaken' then
     if not own(v) then table.insert(S.awakened,v);sound('name_glow');S.screen=k;history={} end
   elseif k=='chapter' then
-    S.bg=op[4]:gsub('^bg ','');S.actors={};S.order={};S.screen=k
-  elseif k=='battle' then beginFight(op);S.screen=k
+    expiry=0;S.bg=op[4]:gsub('^bg ','');S.actors={};S.order={};S.screen=k
+  elseif k=='battle' then expiry=0;beginFight(op);S.screen=k
   elseif k=='menu' then
     S.options={}
     for _,o in ipairs(v) do if test(o[3]) then table.insert(S.options,o) end end

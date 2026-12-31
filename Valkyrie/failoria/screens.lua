@@ -1,5 +1,24 @@
 local gold,cream,muted=0xffdf9fff,0xfff9edff,0xc6c5e6ff
 local controls={}
+local selected
+local function underPointer(x,y)
+ for _,b in ipairs(controls) do
+  if x>=b[2] and x<b[2]+b[4] and y>=b[3] and y<b[3]+b[5] then return b[1] end
+ end
+end
+local function navigate(key)
+ local ids={}
+ for _,b in ipairs(controls) do
+  if overlay or b[1]:match('^choice') then table.insert(ids,b[1]) end
+ end
+ if #ids==0 then return end
+ local current=index(ids,selected)
+ if not current then
+  if key=='up' then return ids[#ids] end
+  return ids[ids[1]=='close' and #ids>1 and 2 or 1]
+ end
+ return ids[1+(current-1+(key=='up' and -1 or 1))%#ids]
+end
 local function draw(typ,value,x,y,w,h,c,size)
  A.draw{typ,value or '',x,y,w,h,c or 0xffffffff,size or 22}
 end
@@ -15,8 +34,10 @@ local function panel(x,y,w,h)
 end
 local function hot(id,x,y,w,h) controls[#controls+1]={id,x,y,w,h} end
 local function button(id,t,x,y,w,h,on,icon,size)
- draw('plate',on and 'gui/sys/plate_hover.png' or 'gui/sys/plate_idle.png',x,y,w,h)
+ local focused=selected==id
+ draw('plate',(on or focused) and 'gui/sys/plate_hover.png' or 'gui/sys/plate_idle.png',x,y,w,h)
  hot(id,x,y,w,h)
+ if focused then img('gui/turn/line.png',x+w*.2,y+h-10,w*.6,9) end
  if icon then img('images/'..icon..'.png',x+18,y+5,h-10,h-10);x=x+h+8;w=w-h-8 end
  txt(t,x+6,y+1,w-12,h-2,size or 23,on and gold or cream)
 end
@@ -27,7 +48,7 @@ local function particles()
   img('images/spark.png',(i*137+15*math.sin(frame/90+i))%1280,(i*113-frame*.24)%720,d,d,175)
  end
 end
-local function backdrop(bg)
+local function backdrop(bg,zoom)
  if bg=='black' or bg=='white' then box(0,0,1280,720,bg=='black' and 0x030313ff or 0xfffaf0ff);return end
  local key='bg '..bg..'.jpg'
  if not images[key] then key='bg '..assert(D.PLACES[bg],bg)[1]..'.jpg' end
@@ -37,21 +58,27 @@ local function backdrop(bg)
   if tint~='#ffffff' then color=tonumber(tint:sub(2),16)*256+255 end
  end
  local shake=options.motion and S.shake and S.shake>ticks and math.sin(ticks*2)*6 or 0
- local pad=shake~=0 and 6 or 0
- draw('image','images/'..key,shake-pad,0,1280+pad*2,720,color)
+ local pad=(shake~=0 and 6 or 0)+640*((zoom or 1)-1)
+ local dy=360*((zoom or 1)-1)
+ draw('image','images/'..key,shake-pad,-dy,1280+pad*2,720+dy*2,color)
 end
-local function actor(name,mood,x,y,h)
+local function actor(name,mood,x,y,h,limit,flip)
  if (name=='kaede' and S.travel) or (name=='marianna' and S.trousers) then name=name..'_travel' end
  local path='pose/'..name..'/'..(mood or '')..'.webp'
+ local alt=({angry='smug',confused='scared',calm='indifferent'})[mood]
+ if not images[path] and alt then path='pose/'..name..'/'..alt..'.webp' end
  if not images[path] then path=name..'.webp' end
- if images[path] then draw('actor','images/'..path,x,y,0,h) end
+ if images[path] then A.draw{'actor','images/'..path,x,y,limit or 0,h,0xffffffff,22,flipX=flip or false} end
 end
 local function stage()
  local prompt=(S.screen=='say' or S.screen=='menu') and P[S.last]
  local cue=prompt and prompt[5]
  if cue=='evening_guests' or cue=='capital_evening' then
   local garden=cue=='evening_guests'
-  draw('image',garden and 'images/bg mansion.jpg' or 'images/bg gate.jpg',0,0,1280,720,0x6269b1ff)
+  local location=garden and 'roan_house' or 'capital_gate'
+  local file='bg '..location..'.jpg'
+  if not images[file] then file=garden and 'bg mansion.jpg' or 'bg gate.jpg' end
+  draw('image','images/'..file,0,0,1280,720,0x7881caff)
   if garden then actor('marianna','love',640,720,710)
   else actor('kaede','joy',308,720,620);actor('toru','thoughtful',966,720,710) end
   return
@@ -137,7 +164,7 @@ end
 local function summary(o)
  panel(213,82,854,556)
  txt(text(o[2]),246,103,788,83,51,gold,'title')
- txt(S.hero..'   ·   '..tr('рівень ','уровень ','level ')..(1+S.xp//60)..'   ·   '..format(S.coins)..'  ◇',260,178,760,54,28)
+ txt(S.hero..'   ·   '..tr('рівень ','уровень ','level ')..(1+S.xp//60)..'   ·   '..tr('монет: ','монет: ','coins: ')..format(S.coins),260,178,760,54,28)
  local all=clone(S.skills);for _,k in ipairs(S.awakened) do table.insert(all,k) end
  local rows=math.max(1,math.ceil(#all/10));local n=math.ceil(#all/rows)
  for i,k in ipairs(all) do
@@ -149,7 +176,7 @@ local function summary(o)
   if p then
    local r=p>=90 and 5 or p>=71 and 4 or p>=46 and 3 or p>=21 and 2 or 1
    local x=243+(i%3)*264;local y=378+(i//3)*57
-   txt(lang(D.FRIENDS[k])..' · '..p,x,y,260,29,23,cream)
+   txt(lang(D.FRIENDS[k])..' · '..p,x,y,260,29,23,gold)
    txt(lang((index(D.LOVES,k) and D.LOVE_RANKS or D.FRIEND_RANKS)[r]),x,y+27,260,26,19,muted)
    i=i+1
   end
@@ -160,25 +187,44 @@ local function battleView()
  local b=S.fight
  backdrop(S.bg)
  local count=#b.pack
+ local team=#b.team
  for i,k in ipairs(b.team) do
-  actor(k:match('%w+'),k:match(' (%w+)'),i==1 and 225 or 454,i==1 and 563 or 514,i==1 and 516 or 371)
+  local x=20+(i-.5)*600/team
+  actor(k:match('[%w_]+'),k:match(' (%w+)'),x,514,i%2==1 and 467 or 392)
  end
- for i,f in ipairs(b.pack) do
-  if f[2]>0 then
-   local x=count==1 and 924 or (920+(i-2)*212)
-   local y=count==1 and 468 or 421+(i%2)*31
-   local h=count==1 and 421 or 205
-   actor(f[1],b.open[i] and 'scared' or i==b.attacker and 'rage' or 'angry',x,y,h)
-   local width=count==1 and 278 or 155
-   box(x-width/2,y-h+18,width,10,0x251531ef)
-   box(x-width/2,y-h+18,width*f[2]/b.max[i][2],10,i==b.target and gold or 0xfd6275ff)
-   if i==b.attacker then img('images/item/'..(b.open[i] and 'stun' or b.intent)..'.png',x-39,math.max(4,y-h-70),78,78) end
-   hot('aim'..i,x-width/2,0,width,y)
+ local boss=count==1
+ local span=team>0 and 600 or 1080
+ local step=span/count
+ local spec=D.FOES[b.key]
+ -- Draw distant ranks first. Keep indicators above the sprite bounds.
+ for row=0,1 do
+  for i,f in ipairs(b.pack) do
+   if f[2]>0 and i%2==row then
+    local x=boss and 940 or (team>0 and 653 or 100)+(i-.5)*step
+    local y=row==0 and 443 or 481
+    local h=math.min(boss and 351 or 302,(spec and spec.tall or 610)*2/3)*(row==0 and .84 or 1)
+    local width=boss and 278 or math.min(174,step*.8)
+    local limit=boss and 626 or step*1.1
+    local mood=b.open[i] and 'confused' or i~=b.attacker and 'indifferent' or b.intent=='leap' and 'rage' or 'angry'
+    local bob=options.motion and math.sin(ticks*.055+i)*2 or 0
+    img('images/shadow.png',x-limit*.43,y-h*.09,limit*.86,h*.13)
+    actor(f[1],mood,x,y+bob,h,limit,team>0)
+    local bar=y-h-15
+    box(x-width/2,bar,width,13,0x251531ef)
+    box(x-width/2,bar,width*f[2]/b.max[i][2],13,i==b.target and gold or 0xfd6275ff)
+    if i==b.attacker or b.open[i] then
+     local icon=b.open[i] and 'item/stun' or boss and b.intent=='leap' and 'skill/dragon' or 'item/'..b.intent
+     local size=math.floor(width/3)
+     img('images/'..icon..'.png',x-size/2,bar-size-6,size,size)
+    end
+    local hit=boss and limit or step
+    hot('aim'..i,x-hit/2,bar-width/3-6,hit,y-bar+width/3+6)
+   end
   end
  end
  panel(17,485,1246,235)
  txt(tr('Здоров’я ','Здоровье ','Health ')..S.health,69,506,270,36,23,cream,'textLeft')
- box(68,548,221,14,0x3e2549ff);box(68,548,221*S.health/100,14,0xff596aff)
+ box(68,548,280,14,0x3e2549ff);box(68,548,280*S.health/100,14,0xff596aff)
  txt(fightText(b),376,492,809,86,26,cream,'textLeft')
  local moves={{'strike',tr('Удар','Удар','Strike'),'item/sword'},{'dodge',tr('Ухил','Уклон','Dodge'),'item/dodge'}}
  for _,k in ipairs({'blade','dash','flurry','tea'}) do
@@ -280,8 +326,8 @@ local function popup()
  elseif overlay=='settings' then
   txt(tr('Налаштування','Настройки','Settings'),274,95,715,71,43,gold,'title')
   for i,t in ipairs({'Українська','Русский','English'}) do button('lang'..i,t,239+270*(i-1),195,261,66,options.lang==i) end
-  button('sound',tr('Звук','Звук','Audio')..(options.sound and '  ✓' or '  —'),266,303,350,68,options.sound)
-  button('motion',tr('Анімація','Анимация','Animation')..(options.motion and '  ✓' or '  —'),655,303,350,68,options.motion)
+  button('sound',tr('Звук','Звук','Audio')..(options.sound and tr(' · Увімк.',' · Вкл.',' · On') or tr(' · Вимк.',' · Выкл.',' · Off')),266,303,350,68,options.sound)
+  button('motion',tr('Анімація','Анимация','Animation')..(options.motion and tr(' · Увімк.',' · Вкл.',' · On') or tr(' · Вимк.',' · Выкл.',' · Off')),655,303,350,68,options.motion)
   button('speed',tr('Авто','Авто','Auto')..'  × '..options.speed,466,400,344,68)
   for i,v in ipairs({{'about',tr('Про гру','Об игре','About')},{'updates',tr('Що нового','Что нового','Updates')},{'help',tr('Допомога','Помощь','Help')}}) do
    button(v[1],v[2],240+(i-1)*268,477,261,56)
@@ -302,22 +348,33 @@ local function render()
  if k=='title' then lobby()
  elseif k=='battle' then battleView()
  elseif k=='chapter' then
-  backdrop(S.bg)
+  local tone=({flame=0xff8a5cff,clock=0xffe9b8ff,portal=0x8fd0ffff,page=0xf4d7a0ff})[o[5]]
+  local function reveal(delay,seconds)
+   if not options.motion then return 1 end
+   return 1-(1-math.min(1,math.max(0,(elapsed/60-delay)/seconds)))^3
+  end
+  local function fade(color,value) return (color & 0xffffff00)+math.floor(255*value) end
+  backdrop(S.bg,1+.12*(1-reveal(0,9)))
   box(0,0,1280,720,({flame=0x330d12ba,clock=0x1c1240ba,portal=0x0d1c44ba,page=0x2c1c14ba})[o[5]])
-  img('images/magic_circle.png',285,5,710,710,110)
+  A.draw{'image','images/magic_circle.png',304,11,672,672,fade(tone,.4),22,angle=options.motion and elapsed*.1 or 0}
   particles()
-  txt(text(o[2]),195,184,890,63,34,gold,'title')
-  img('gui/turn/line.png',274,257,732,21)
-  txt(text(o[3]),120,274,1040,137,71,gold,'title')
-  img('gui/turn/line.png',274,411,732,21)
-  if o[6] then txt(text(o[6]),160,442,960,68,28) end
+  local offset=o[6] and -30 or 0
+  txt(text(o[2]),195,184+offset,890,63,34,fade(tone,reveal(.9,1.1)),'title')
+  local progress=reveal(1.2,1)
+  if progress>0 then
+   for _,y in ipairs({257,411}) do
+    img('gui/turn/line.png',640-366*progress,y+offset,732*progress,21,math.floor(255*progress))
+   end
+  end
+  txt(text(o[3]),120,274+offset,1040,137,71,fade(gold,reveal(1.5,1.1)),'title')
+  if o[6] then txt(text(o[6]),160,442+offset,960,68,28,fade(cream,reveal(2.4,1.1))) end
  else
   stage()
   if k=='say' or k=='menu' then
    dialogue()
    if k=='menu' then
     for i,m in ipairs(S.options) do
-     local h=math.min(77,440//#S.options)
+     local h=math.min(76,316//#S.options)
      button('choice'..i,text(m[1]),148,487-(#S.options-i+1)*h,984,h-3,false,nil,23)
     end
    end
@@ -383,7 +440,7 @@ local function render()
   end
  end
  if overlay then controls={};popup() end
- if expiry>ticks and not overlay then
+ if expiry>ticks and not overlay and k~='chapter' and k~='chapter_card' and k~='battle' then
   box(320,21,640,55,0x100c2bcc);txt(message,327,20,626,56,22,gold)
  end
 end

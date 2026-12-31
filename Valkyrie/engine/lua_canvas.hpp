@@ -1,4 +1,5 @@
 #pragma once
+#include <cmath>
 namespace valkyrie {
 // Preserve numeric array indices separately from named fields, including sparse tables.
 inline Json encodeState(sol::object o, int depth = 0) {
@@ -60,11 +61,13 @@ inline void addCanvas(sol::state &lua, sol::table api, World &w, Input &in, cons
         auto c = t.get<unsigned>(7);
         int size = t.get<int>(8);
         check(size >= 8 && size <= 96, "Bad font size");
+        const float angle = t.get_or("angle", 0.f);
+        check(std::isfinite(angle), "Invalid layer angle");
         w.layers.push_back({t.get<string>(1),
                             t.get<string>(2),
                             {t.get<float>(3), t.get<float>(4), t.get<float>(5), t.get<float>(6)},
                             {Uint8(c >> 24), Uint8(c >> 16), Uint8(c >> 8), Uint8(c)},
-                            size});
+                            size, t.get_or("flipX", false), angle});
     });
     api.set_function("event", [&in]() {
         return std::make_tuple(in.touch, in.pressed, in.choice, in.x, in.y, in.text, in.key);

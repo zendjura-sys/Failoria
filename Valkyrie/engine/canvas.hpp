@@ -74,11 +74,18 @@ class Canvas {
                 SDL_SetTextureColorMod(t, l.color.r, l.color.g, l.color.b);
                 SDL_SetTextureAlphaMod(t, l.color.a);
                 if (l.type == "actor") {
+                    // A positive width limits the sprite without stretching the image.
+                    if (dest.w > 0)
+                        dest.h = std::min(dest.h, dest.w * t->h / t->w);
                     dest.w = t->w * dest.h / t->h;
                     dest.x -= dest.w / 2;
                     dest.y -= dest.h;
                 }
-                SDL_RenderTexture(r, t, nullptr, &dest);
+                if (l.flipX || l.angle != 0)
+                    SDL_RenderTextureRotated(r, t, nullptr, &dest, l.angle, nullptr,
+                                             l.flipX ? SDL_FLIP_HORIZONTAL : SDL_FLIP_NONE);
+                else
+                    SDL_RenderTexture(r, t, nullptr, &dest);
             } else if (l.type == "box" || l.type == "line") {
                 SDL_SetRenderDrawColor(r, l.color.r, l.color.g, l.color.b, l.color.a);
                 if (l.type == "box")

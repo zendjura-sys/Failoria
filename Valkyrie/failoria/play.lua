@@ -116,6 +116,16 @@ function update(dt)
  if S.screen=='quit' then A.mode('quit',false);return end
  local k=S.screen
  local id
+ local previous=overlay
+ if overlay or k=='menu' then
+  if x~=mx or y~=my then
+   mx,my=x,y
+   selected=underPointer(x,y)
+   if not overlay and selected and not selected:match('^choice') then selected=nil end
+  end
+  if key=='up' or key=='down' then selected=navigate(key)
+  elseif press and not touch and selected then id=selected end
+ end
  if k=='title' and not overlay then
   if x~=mx or y~=my then
    mx,my=x,y
@@ -132,26 +142,23 @@ function update(dt)
   id=nil;touch=false
   if overlay then action('close') else action('settings') end
  elseif (k=='name' and not overlay) or overlay=='rename' then
-  if overlay=='rename' and press and not touch then id='apply' end
+  if overlay=='rename' and press and not touch and not id then id='apply' end
   if key=='delete' then S.edit=S.edit:sub(1,(utf8.offset(S.edit,-1) or 1)-1) end
   for _,v in utf8.codes(entry) do
    if utf8.len(S.edit)<16 and (v>=65 and v<=90 or v>=97 and v<=122 or v>=1024 and v<=1327 or v==32 or v==39 or v==45 or v==8217) then S.edit=S.edit..utf8.char(v) end
   end
  end
- if touch then
-  for _,b in ipairs(controls) do
-   if x>=b[2] and x<b[2]+b[4] and y>=b[3] and y<b[3]+b[5] then id=b[1];break end
-  end
- end
+ if touch then id=underPointer(x,y) end
  if not overlay and not id and key~='back' then
   if choice>0 and k=='menu' and S.options[choice] then id='choice'..choice
   elseif press then
    if k=='say' or k=='chapter' or k=='pause' or k=='chapter_card' or k=='inspect' or k=='conflict' or k=='quest_close' or k=='alien_note' or k=='awaken' or (k=='name' and not touch) then id='next'
    elseif not touch then id=({title='new',battle='strike',skill_select='confirm',sys_menu='leave',grab='catch'})[k] end
   elseif k=='say' and (auto and ticks>=timeout or skip and seen[S.last] and ticks%4==0) then id='next'
-  elseif k=='chapter' and ticks-S.start>240 or k=='pause' and ticks-S.start>60*P[S.current][2] then id='next' end
+  elseif k=='chapter' and ticks-S.start>=(P[S.current][6] and 276 or 228) or k=='pause' and ticks-S.start>60*P[S.current][2] then id='next' end
  end
  if id then action(id) end
+ if previous~=overlay or k~=S.screen or touch or id=='prev' or id=='more' then selected=nil end
  if S.screen=='chapter' and k~='chapter' and writeSave(0,snapshot()) then resume=true end
  if S.screen~='quit' then render() end
  A.mode((overlay or S.screen)..':'..(S.current or 0),(S.screen=='name' and not overlay) or overlay=='rename')

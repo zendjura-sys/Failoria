@@ -108,3 +108,24 @@ Valkyrie/branding/valkyrie.png. Для перевірки з каталогу Va
 шляхи з кирилицею, сумісність Lua, запуск без доступного драйвера звуку,
 повторне читання з диска. Перевірка F11 та Alt+Enter у реальних вікнах,
 GPU й чисті Windows і Linux залишаються в черзі.
+
+## G50.4 · Failoria на рушії Valkyrie
+
+G50.3 відкладено до підготовки збірки Android за вказівкою власника.
+Дивись [до і після](Valkyrie/docs/screens/failoria-comparison.jpg)
+та [кадри гри](Valkyrie/docs/screens/failoria-scenes.jpg). Обидві колонки
+порівняння отримано з Valkyrie. Оригінал звіряли з кадрами власника та
+novel/game/chapters.rpy, system.rpy і screens.rpy. Дані проходження не
+підганяли під приклад. Точне розчинення за маскою Ren’Py ще не перенесене.
+
+У novel/game/images бракує 18 окремих фонів. Відповідники PLACES з look.rpy
+нижче. Для вечірнього запрошення в roan_house тимчасово показуємо mansion.
+З появою власних bg roan_house.jpg та bg capital_gate.jpg сцени виберуть їх.
+
+- road для mountain_road та camp_forest
+- meadow для roan_house, mansion для guest_room та roan_office
+- market для einark та einark_pit
+- dungeon для ruins, ruins_bridge, demon_hall, mushroom_hall та ant_nest
+- temple_hall для treasury та throne
+- tavern inside для dining, gate для capital_gate, guild для rockbell_office
+- road для ant_forest

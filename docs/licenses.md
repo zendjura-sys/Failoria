@@ -72,3 +72,8 @@ Valkyrie/branding/valkyrie.png — оригінал 1798701000590.png з Picture
 наданий власником проєкту для використання як знак рушія та заставка.
 Автор і окрема ліцензія для стороннього розповсюдження не зазначені.
 GIF до пакета гри не входить.
+
+### Кадри Failoria G50.4
+
+Valkyrie/docs/screens/failoria-comparison.jpg та failoria-scenes.jpg
+отримано з ігрових матеріалів проєкту програмним рендером Valkyrie.
