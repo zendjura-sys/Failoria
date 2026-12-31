@@ -76,14 +76,37 @@ end
 """
         (project/'game.lua').write_text(game+'\nlocal collect='+collect+'\n'+mod_test, encoding='utf8')
         assert run(80)=='done'
+    welcome = """
+local tick,drawLayer,frame,seen=update,A.draw,0,{}
+A.draw=function(layer)
+ assert(layer[1]~='frame' and layer[1]~='plate')
+ if layer[1]=='menuText' then seen[layer[2]]=true end
+ drawLayer(layer)
+end
+A.portal=function() return 'welcome','Марко',frame==1,'','' end
+options.lang=1
+function update(dt)
+ frame=frame+1
+ tick(dt)
+ if frame==2 then
+  assert(seen['Вітаємо, Марко!'] and seen['З поверненням, Марко!'])
+  A.mode('welcome-ok',false)
+ end
+end
+"""
+    (project/'game.lua').write_text(game+'\n'+welcome,encoding='utf8')
+    assert run(2)=='welcome-ok'
     # Feed a private library through the same menu entry points used by SDL.
     workshop = """
 local onlineVersion='1'
+local bells=0
+options.sound=true
+A.sound=function(key) if key=='bell' then bells=bells+1 end end
 A.portal=function() return 'ready','Player',false,'',onlineVersion end
 A.library=function()
  if onlineVersion=='3' then return {} end
  return {{id='sample',name='Sample',version=onlineVersion,blocked=onlineVersion=='2',
-   story={start=1,nodes={{text='Prompt',choices={{text='Left',target=2},{text='Right',target=3}}},
+   story={start=1,nodes={{scene='market',effect='bell',text='Prompt',choices={{text='Left',target=2},{text='Right',target=3}}},
           {text='Left',next=0},{text='Right',next=0}}}}}
 end
 local tick=update
@@ -93,7 +116,7 @@ function update(dt)
  action('story1')
  assert(overlay=='episode' and node.text=='Prompt')
  action('branch2')
- assert(node.text=='Right')
+ assert(node.text=='Right' and episodeBg=='market' and bells==1)
  action('advance')
  assert(overlay=='mods' and not episode)
  onlineVersion='2';readPortal();action('story1')

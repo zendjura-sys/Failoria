@@ -97,6 +97,10 @@ class Canvas {
                     menu->inscription(l.data, dest, l.size, l.color);
                     continue;
                 }
+                if (menu && l.type == "menuText") {
+                    menu->print(l.data, dest, l.size, l.color);
+                    continue;
+                }
                 auto &face = title && l.type.starts_with("title") ? *title : font;
                 face.print(l.data, dest, l.size, l.color, !l.type.ends_with("Left"), l.type == "dialogueLeft");
             }

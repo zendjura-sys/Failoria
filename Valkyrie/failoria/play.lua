@@ -20,6 +20,14 @@ local function restore(n)
   S=p;history={};logbook={};S.start=ticks;timeout=ticks+160;overlay=nil;skip=false;auto=false
  else alert(tr('Немає збереження','Нет сохранения','No saved game')) end
 end
+local effects={bell=true,chime=true,splash=true,door=true,coins=true,wood=true,fire=true,blade=true}
+local function enterNode(index)
+ node=episode.story.nodes[index]
+ if type(node.scene)=='string' and (node.scene=='black' or images['bg '..node.scene..'.jpg']) then
+  episodeBg=node.scene
+ end
+ if effects[node.effect] then sound(node.effect) end
+end
 local function action(id)
  local k=S.screen
  local n=tonumber(id:match('%d+$'))
@@ -30,12 +38,12 @@ local function action(id)
  elseif id:match('^story%d+$') then
   local m=library[n]
   if m and not m.blocked then
-   episode=m;node=m.story.nodes[m.story.start];overlay='episode'
+   episode=m;episodeBg='pier';enterNode(m.story.start);overlay='episode'
   end
  elseif id=='advance' or id:match('^branch%d+$') then
   local target=id=='advance' and node.next or node.choices[n].target
   if target==0 then overlay='mods';episode=nil;node=nil
-  else node=episode.story.nodes[target] end
+  else enterNode(target) end
  elseif id:find('^profile') then
   local prev=options.active
   local added=not options.profiles[n]
@@ -132,13 +140,13 @@ function update(dt)
   img('images/cover.jpg',0,0,1280,720)
   box(0,0,1280,720,0x09092299)
   img('gui/title/failoria.png',350,133,580,194)
-  panel(186,392,908,130)
   local title=phase=='checking' and tr('Перевірка акаунта','Проверка аккаунта','Checking account') or
    tr('Перевірка модів','Проверка модов','Checking mods')
   if phase=='welcome' then
    title=(firstLogin and tr('Вітаємо','Добро пожаловать','Welcome') or tr('З поверненням','С возвращением','Welcome back'))..', '..accountName..'!'
   end
-  txt(title,230,402,820,106,39,gold,'title')
+  txt(title,121,355,1040,160,62,0x100b22cc,'menuText')
+  txt(title,120,351,1040,160,62,0xfffbf6ff,'menuText')
   A.mode('title:0',false)
   return
  end

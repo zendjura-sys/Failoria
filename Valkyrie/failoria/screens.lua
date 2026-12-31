@@ -96,7 +96,7 @@ local resume=readSave(0) and true or false
 local slotLabels={}
 local focus,mx,my=nil,0,0
 local phase,accountName,firstLogin,pairCode,revision
-local library,episode,node={},nil,nil
+local library,episode,node,episodeBg={},nil,nil,nil
 local function readPortal()
  local old,prev=revision,phase
  phase,accountName,firstLogin,pairCode,revision=A.portal('')
@@ -285,6 +285,22 @@ local function pageButtons(total)
  if page<total then button('more','›',976,565,112,65) end
 end
 local function popup()
+ if overlay=='episode' and episodeBg then
+  backdrop(episodeBg)
+  panel(20,430,1240,282)
+  button('close','×',1125,447,100,57)
+  txt(lang(episode.name),65,449,1030,55,35,gold,'textLeft')
+  txt(lang(node.text),65,505,1150,101,25,cream,'textLeft')
+  if node.choices then
+   local width=1170/#node.choices
+   for i,c in ipairs(node.choices) do
+    button('branch'..i,lang(c.text),65+(i-1)*width,610,width-20,80)
+   end
+  else
+   button('advance',node.next==0 and tr('Завершити','Завершить','Finish') or tr('Далі','Далее','Next'),420,610,440,80)
+  end
+  return
+ end
  box(0,0,1280,720,0x08041999)
  if overlay=='bag' then bag();return end
  panel(155,60,970,605)
@@ -349,14 +365,6 @@ local function popup()
    pageButtons(math.ceil(#library/3))
   end
   if phase~='' then button('catalog',tr('Каталог','Каталог','Catalog')..' · failoria.sbs',348,453,584,65) end
- elseif overlay=='episode' then
-  txt(lang(episode.name),254,115,712,70,40,gold,'title')
-  txt(lang(node.text),253,188,774,170,26,cream,'textLeft')
-  if node.choices then
-   for i,c in ipairs(node.choices) do button('branch'..i,lang(c.text),269,365+(i-1)*79,742,73) end
-  else
-   button('advance',node.next==0 and tr('Завершити','Завершить','Finish') or tr('Далі','Далее','Next'),420,493,440,80)
-  end
  elseif overlay=='updates' then
   local entry=D.updates[page]
   txt(entry[1]..'  ·  '..lang(entry[2]),226,150,826,78,38,gold,'title')

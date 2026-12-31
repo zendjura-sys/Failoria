@@ -10,6 +10,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'novel/game'))
 from modkit import Mod
 
+SCENES = {f'images/bg {key}.jpg': key for key in
+          'pier pier_bright meadow market hall mountains road tavern dungeon gate'.split()}
+EFFECTS = {f'audio/{key}.ogg': key for key in 'bell chime splash door coins wood fire blade'.split()}
+
 
 def require(condition):
     if not condition:
@@ -31,8 +35,10 @@ def compile_mod(data):
         temp.flush()
         mod = Mod(temp.name)
     card = json.loads(mod.text('mod.json'))
-    story = mod.check(lambda _: False)
-    mod.zip.close()
+    try:
+        story = mod.check(lambda path: path in SCENES or path in EFFECTS)
+    finally:
+        mod.zip.close()
     meta = dict(id=mod.id, name=mod.name, version=mod.version, about=mod.about)
     require(mod.about and len(mod.name) <= 60 and re.fullmatch(r'[1-9][0-9]{0,8}',mod.version))
     for key in ['plot','scenarios','addons']:
@@ -51,7 +57,16 @@ def compile_mod(data):
     for label, commands in story.labels.items():
         labels[label] = len(nodes)+1
         require(commands and commands[-1][2] in ('end','choice'))
+        pending = {}
         for n, (_,_,op,*args) in enumerate(commands):
+            if op == 'scene':
+                require(args[1] == 'dissolve' and 'scene' not in pending)
+                pending['scene'] = SCENES[args[0].removeprefix('game:')] if args[0] else 'black'
+                continue
+            if op == 'sound':
+                require(args[0] and 'effect' not in pending)
+                pending['effect'] = EFFECTS[args[0].removeprefix('game:')]
+                continue
             if op=='end':
                 require(n==len(commands)-1 and n>0 and commands[n-1][2]=='say')
                 nodes[-1]['next'] = 0
@@ -68,6 +83,8 @@ def compile_mod(data):
                     require(not condition and len(text)<=42)
                     choices.append(dict(text=text,target=target))
                 nodes.append(dict(text=args[0] or '…',choices=choices))
+            nodes[-1].update(pending)
+            pending.clear()
             require(len(nodes[-1]['text'])<=200 and '{' not in nodes[-1]['text'])
     for node in nodes:
         for choice in node.get('choices',[]):
