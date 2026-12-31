@@ -10,7 +10,7 @@ from compile_mod import EFFECTS, SCENES, TooLarge, compile_mod
 from modkit import ModError
 
 
-def compile_graph(script, files=None):
+def compile_graph(script, files=None, pack=None):
     data = io.BytesIO()
     with zipfile.ZipFile(data, 'w') as archive:
         archive.writestr('mod.json', json.dumps(dict(
@@ -19,7 +19,7 @@ def compile_graph(script, files=None):
         archive.writestr('story/main.txt', 'label start\n' + script)
         for path, raw in (files or {}).items():
             archive.writestr(path, raw)
-    return json.loads(compile_mod(data.getvalue()))['story']
+    return json.loads(compile_mod(data.getvalue(), pack))['story']
 
 
 def compile_story(script):
@@ -68,4 +68,19 @@ class TestMedia(unittest.TestCase):
 
     def test_limit(self):
         with self.assertRaises(TooLarge):
-            compile_graph('scene coast\n> Hello\nend', {'images/coast.png': bytes(524288)})
+            import tempfile
+            from compile_mod import MAX_UPLOAD, compile_file
+            with tempfile.NamedTemporaryFile() as f:
+                f.truncate(MAX_UPLOAD + 1)
+                compile_file(f.name)
+
+    def test_large_pack(self):
+        import hashlib
+        image = io.BytesIO()
+        Image.new('RGB', (640, 360), 'blue').save(image, 'PNG', compress_level=0)
+        self.assertGreater(image.tell(), 524288)
+        pack = io.BytesIO()
+        graph = compile_graph('scene coast\n> Hello\nend', {'images/coast.png': image.getvalue()}, pack)
+        key = hashlib.sha256(pack.getvalue()).hexdigest()
+        self.assertEqual(graph['pack'], {'hash': key, 'size': pack.tell()})
+        self.assertEqual(graph['media']['images/coast.png'], f'webp:@{key}:0:{pack.tell()}')

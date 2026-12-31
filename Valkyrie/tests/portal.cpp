@@ -1,4 +1,5 @@
 #include "portal.hpp"
+#include "inline_media.hpp"
 #include <iostream>
 using namespace valkyrie;
 
@@ -8,6 +9,14 @@ int main(int argc, char **argv) {
     PlayerPortal p;
     p.home=argv[1];
     fs::create_directories(p.home);
+    PackSlice slice;
+    const string hash(64,'a');
+    check(!slice.parse("@../file:0:2") && !slice.parse("@"+hash+":0:524289") &&
+          !slice.parse("@"+hash+":134217727:2") && !slice.parse("@"+hash+":0:2x"),"bad slice");
+    check(slice.parse("@"+hash+":2:3"),"valid slice");
+    fs::create_directories(p.home/"mod-packs");
+    std::ofstream(p.home/"mod-packs"/hash,std::ios::binary)<<"abcdef";
+    check(slice.read(p.home)=="cde","wrong media slice");
     p.origin="https://invalid.local";
     p.pending=string(64,'a');
     p.expiry=SDL_GetTicks()+60000;
@@ -31,6 +40,7 @@ int main(int argc, char **argv) {
     story["nodes"][0]["effect"]="audio/tap.ogg";
     reply("sync",snapshot);
     check(view.at("phase")=="ready" && view.at("mods").size()==1,"download");
+    check(!fs::exists(p.home/"mod-packs"/hash),"orphan pack");
     const auto saved=Files(p.home).read("library.json");
     story["media"]["audio/tap.ogg"]="pcm:broken!";
     reply("sync",snapshot);

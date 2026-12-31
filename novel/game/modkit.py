@@ -78,12 +78,12 @@ def own_language(text, lang):
 
 
 class Mod:
-    def __init__(self, path):
+    def __init__(self, path, max_zip=MAX_ZIP):
         self.path = path
         self.lock = threading.Lock()
         try:
-            if os.path.getsize(path) > MAX_ZIP:
-                raise ModError("Архів завеликий: дозволено до %d МБ.", MAX_ZIP // MB)
+            if os.path.getsize(path) > max_zip:
+                raise ModError("Архів завеликий: дозволено до %d МБ.", max_zip // MB)
             self.zip = zipfile.ZipFile(path)
         except (zipfile.BadZipFile, OSError, ValueError):
             raise ModError("Це не ZIP-архів або він пошкоджений.")

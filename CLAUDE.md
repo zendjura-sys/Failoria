@@ -8,7 +8,10 @@ Google для входу скасовано. Не запускай старий 
 Наступне рев’ю охоплює живий callback Discord, пристрої, власні медіафайли та DLC.
 Команди scene і sound підтримують вбудовані та власні ресурси. Перед публікацією
 онови компілятор і перевір Pillow з WebP та ffmpeg у середовищі PHP. Не додавай
-DLC до story.media. Доставка DLC і перевірка прав ще в роботі.
+DLC до story.media. Для ZIP до 256 МіБ потрібні нові compile_mod.py і modkit.py,
+міграція dlc_grants та ліміти проксі з WEBSITE.md. Перевірено на Linux і MariaDB
+з ZIP рівно 256 МіБ та перевищенням на байт. Локально перевірено видачу DLC,
+читання через Files і відкликання. Потрібна перевірка на пристроях.
 Перевірка з кореня — `python3 -B -m unittest discover -s portal -p test_compile_mod.py`.
 
 # Valkyrie · передача роботи між Codex і Claude
@@ -158,5 +161,4 @@ tests/updates.py build/valkyrie build-failoria --packed (з VALKYRIE_UPDATES).
 Android stage.py failoria --pack вмикає пакування за вибором.
 G50.9 підтримує підписані пакети оновлень VEP через tools/assets.py
 з --bundle. Типовий канал окремих файлів v1 працює далі. Дивись
-[Valkyrie/docs/UPDATES.md](Valkyrie/docs/UPDATES.md). Доставка DLC
-та перевірка прав на них залишаються в G50.10.
+[Valkyrie/docs/UPDATES.md](Valkyrie/docs/UPDATES.md). Протокол DLC описано у Valkyrie/docs/PLAYER.md.

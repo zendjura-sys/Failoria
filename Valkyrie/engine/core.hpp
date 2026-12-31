@@ -55,7 +55,7 @@ struct MediaEntry {
 };
 using MediaIndex = std::map<string, MediaEntry>;
 struct Files {
-    std::shared_ptr<const MediaIndex> media, patch;
+    std::shared_ptr<const MediaIndex> media, patch, dlc;
     bool packed(const string &file) const { return media && media->contains(file); }
     fs::path root;
     std::map<string, fs::path> overrides;
@@ -71,7 +71,8 @@ struct Files {
         return p;
     }
     string read(const string &file, size_t limit = 4194304) const {
-        const auto &index = patch && patch->contains(file) ? patch : media;
+        const auto &index = dlc && dlc->contains(file) ? dlc :
+                            patch && patch->contains(file) ? patch : media;
         if (index && index->contains(file) && !overrides.contains(file)) {
             const auto &entry = index->at(file);
             check(entry.bytes <= limit, file + ": invalid size");

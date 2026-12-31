@@ -5,6 +5,7 @@
 namespace valkyrie {
 struct PlayerPortal {
     fs::path home;
+    std::shared_ptr<const MediaIndex> dlc;
     string origin, ca, token, pending, request;
     Uint64 next = 0, expiry = 0;
     bool menu = false;

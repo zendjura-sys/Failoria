@@ -92,6 +92,12 @@ inline void addCanvas(sol::state &lua, sol::table api, World &w, Input &in, cons
         return std::make_tuple(w.online.value("phase",""),w.online.value("name",""),
             w.online.value("first",false),w.online.value("code",""),w.online.value("revision",""));
     });
+    api.set_function("hasDlc", [&w](const string &id) {
+        if (w.online.contains("dlc"))
+            for (const auto &item : w.online.at("dlc"))
+                if (item.at("id") == id) return true;
+        return false;
+    });
     api.set_function("library", [&w,&lua]() -> sol::object {
         if (!w.online.contains("mods")) return lua.create_table();
         return libraryObject(lua,w.online.at("mods"));

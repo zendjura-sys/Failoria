@@ -62,6 +62,16 @@ class Canvas {
         if (config.contains("titleFont"))
             title = std::make_unique<Font>(r, files.read(config.at("titleFont"), 8 << 20));
     }
+    void setDlc(const std::shared_ptr<const MediaIndex> &next) {
+        if (files.dlc == next) return;
+        for (auto it = cache.begin(); it != cache.end();) {
+            if (it->path.starts_with("dlc/")) {
+                used -= it->bytes;
+                it = cache.erase(it);
+            } else ++it;
+        }
+        files.dlc = next;
+    }
     void draw(Font &font, const std::vector<Layer> &layers) {
         for (auto &l : layers) {
             auto dest = l.box;

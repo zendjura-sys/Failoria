@@ -225,6 +225,7 @@ struct Application {
 #ifdef VALKYRIE_UPDATES
             portal.tick(world.online,world.portalCommand,world.status.empty() || world.status.starts_with("title:") ||
                 world.status.starts_with("mods:") || world.status.starts_with("accounts:"));
+            display.canvas.setDlc(portal.dlc);
 #endif
             auto now = SDL_GetTicksNS();
             pending += std::min(0.1, double(now - last) / 1e9);

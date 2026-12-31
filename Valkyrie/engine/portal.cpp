@@ -1,3 +1,5 @@
+#include "packages.hpp"
+#include <set>
 #include "inline_media.hpp"
 #include <webp/decode.h>
 #include "portal.hpp"
@@ -32,7 +34,20 @@ Json parseReply(const string &data) {
         return true;
     });
 }
-Json post(string url,string token,string payload,string ca) {
+struct Transfer {
+    std::ofstream file;
+    size_t remaining;
+
+    static size_t write(char *data,size_t size,size_t count,void *ctx) noexcept {
+        auto &t=*static_cast<Transfer *>(ctx);
+        if (!size || count>t.remaining/size) return 0;
+        auto n=size*count;
+        if (!t.file.write(data,n)) return 0;
+        t.remaining-=n;
+        return n;
+    }
+};
+Json post(string url,string token,string payload,string ca,Transfer *transfer=nullptr) {
     std::unique_ptr<CURL,decltype(&curl_easy_cleanup)> req(curl_easy_init(),curl_easy_cleanup);
     check(bool(req),"HTTPS");
     auto set=[&](CURLoption key,auto value){check(curl_easy_setopt(req.get(),key,value)==CURLE_OK,"HTTPS option");};
@@ -48,10 +63,10 @@ Json post(string url,string token,string payload,string ca) {
     set(CURLOPT_HTTPHEADER,headers.get());
     set(CURLOPT_POSTFIELDS,payload.c_str());
     set(CURLOPT_NOSIGNAL,1L);
-    set(CURLOPT_TIMEOUT_MS,6500L);
+    set(CURLOPT_TIMEOUT_MS,transfer ? 300000L : 6500L);
     set(CURLOPT_CONNECTTIMEOUT_MS,3000L);
-    set(CURLOPT_WRITEFUNCTION,receiveBody);
-    set(CURLOPT_WRITEDATA,&data);
+    set(CURLOPT_WRITEFUNCTION,transfer ? Transfer::write : receiveBody);
+    set(CURLOPT_WRITEDATA,transfer ? static_cast<void *>(transfer) : static_cast<void *>(&data));
     curl_blob cert{ca.data(),ca.size(),CURL_BLOB_NOCOPY};
     if (!ca.empty()) set(CURLOPT_CAINFO_BLOB,&cert);
     long status=0;
@@ -59,7 +74,7 @@ Json post(string url,string token,string payload,string ca) {
         curl_easy_getinfo(req.get(),CURLINFO_RESPONSE_CODE,&status)==CURLE_OK,"Network");
     if (status==401) return {{"expired",true}};
     check(status==200,"Portal unavailable");
-    return parseReply(data);
+    return transfer ? Json::object() : parseReply(data);
 }
 void validateLibrary(const Json &data) {
     const auto &mods=data.at("mods");
@@ -71,18 +86,30 @@ void validateLibrary(const Json &data) {
             m.at("blocked").is_boolean() && nodes.is_array() && nodes.size()<=2048 &&
             target(m.at("story").at("start")),"Mod");
         const auto &story=m.at("story");
+        if (story.contains("pack"))
+            check(!story.at("media").empty(),"Empty pack");
         if (story.contains("media")) {
             const auto &media=story.at("media");
-            check(media.is_object() && media.size()<=8 && story.dump().size()<=110*1024,"Media");
+            check(media.is_object() && media.size()<=256 && story.dump().size()<=110*1024,"Media");
             for (const auto &[path,value]:media.items()) {
                 const auto &text=value.get_ref<const string &>();
-                if (path.starts_with("images/") && text.starts_with("webp:")) {
+                if (story.contains("pack")) {
+                    const auto &pack=story.at("pack");
+                    PackSlice slice;
+                    bool image=path.starts_with("images/") && text.starts_with("webp:@");
+                    check((image || (path.starts_with("audio/") && text.starts_with("pcm:@"))) &&
+                          slice.parse(std::string_view(text).substr(image ? 5 : 4)) &&
+                          slice.hash==pack.at("hash").get<string>() && pack.at("size").is_number_unsigned() &&
+                          slice.offset+slice.length<=pack.at("size").get<uint64_t>() && pack.at("size")<=(128u<<20) &&
+                          (image || (slice.length<=64000 && slice.length%2==0)), "Pack reference");
+                } else if (path.starts_with("images/") && text.starts_with("webp:")) {
+                    check(!text.starts_with("webp:@"),"Missing pack");
                     auto raw=mediaBytes(std::string_view(text).substr(5));
                     int width, height;
                     check(WebPGetInfo(reinterpret_cast<const uint8_t *>(raw.data()),raw.size(),
                                       &width,&height) && width<=1280 && height<=720,"Mod background");
                 } else {
-                    check(path.starts_with("audio/") && text.starts_with("pcm:"),"Mod effect");
+                    check(path.starts_with("audio/") && text.starts_with("pcm:") && !text.starts_with("pcm:@"),"Mod effect");
                     auto raw=mediaBytes(std::string_view(text).substr(4));
                     check(!raw.empty() && raw.size()<=64000 && raw.size()%2==0,"PCM");
                 }
@@ -105,6 +132,82 @@ void validateLibrary(const Json &data) {
             check(choices.is_array() && choices.size()>=1 && choices.size()<=3,"Choices");
             for (const auto &c:choices) check(c.at("text").is_string() && target(c.at("target")),"Choice");
         }
+    }
+}
+bool verified(const fs::path &path,size_t size,const string &hash) {
+    if (!fs::is_regular_file(path) || fs::file_size(path)!=size) return false;
+    std::ifstream file(path,std::ios::binary);
+    std::unique_ptr<EVP_MD_CTX,decltype(&EVP_MD_CTX_free)> ctx(EVP_MD_CTX_new(),EVP_MD_CTX_free);
+    check(ctx && EVP_DigestInit_ex(ctx.get(),EVP_sha256(),nullptr)==1,"Pack SHA-256");
+    char block[65536];
+    while (file.read(block,sizeof block) || file.gcount())
+        check(EVP_DigestUpdate(ctx.get(),block,file.gcount())==1,"Pack read");
+    unsigned char digest[32];
+    return file.eof() && EVP_DigestFinal_ex(ctx.get(),digest,nullptr)==1 && hex(digest)==hash;
+}
+
+Json requestLibrary(string base,string op,string token,string revision,string ca,fs::path home) {
+    auto reply=post(base+op,token,Json{{"revision",revision}}.dump(),ca);
+    if (op!="sync" || !reply.contains("mods")) return reply;
+    validateLibrary(reply);
+    auto dir=home/"mod-packs";
+    auto fetch=[&](const Json &id,const Json &pack,const string &kind) {
+        string hash=pack.at("hash");
+        size_t size=pack.at("size");
+        fs::create_directories(dir);
+        auto path=dir/hash, tmp=dir/(hash+".part");
+        if (verified(path,size,hash)) return true;
+        try {
+            Transfer t{std::ofstream(tmp,std::ios::binary),size};
+            check(bool(t.file),"Pack storage");
+            auto result=post(base+"pack",token,Json{{"slug",id},{"hash",hash},{"kind",kind}}.dump(),ca,&t);
+            t.file.close();
+            if (result.value("expired",false)) {
+                fs::remove(tmp);
+                return false;
+            }
+            check(t.file && !t.remaining && verified(tmp,size,hash),"Damaged mod pack");
+            check(SDL_RenamePath(tmp.string().c_str(),path.string().c_str()),"Pack rename");
+        } catch (...) {
+            std::error_code ignored;
+            fs::remove(tmp,ignored);
+            throw;
+        }
+        return true;
+    };
+    for (const auto &mod:reply.at("mods")) {
+        const auto &story=mod.at("story");
+        if (story.contains("pack") && !fetch(mod.at("id"),story.at("pack"),"mod"))
+            return {{"expired",true}};
+    }
+    if (reply.contains("dlc")) {
+        auto &items=reply.at("dlc");
+        check(items.is_array() && items.size()<=32,"DLC count");
+        for (const auto &item:items) {
+            string id=item.at("id");
+            check(!id.empty() && id.size()<=48 &&
+                  id.find_first_not_of("abcdefghijklmnopqrstuvwxyz0123456789_-")==string::npos &&
+                  validKey(item.at("hash")) && item.at("size").is_number_unsigned() &&
+                  item.at("size")>8 && item.at("size")<=(256u<<20),"DLC descriptor");
+            if (!fetch(id,item,"dlc")) return {{"expired",true}};
+        }
+    }
+    return reply;
+}
+
+void prunePacks(const fs::path &home,const Json &view) {
+    auto dir=home/"mod-packs";
+    if (!fs::is_directory(dir)) return;
+    std::set<string> active;
+    if (view.contains("mods"))
+        for (const auto &m:view.at("mods"))
+            if (m.at("story").contains("pack"))
+                active.insert(m.at("story").at("pack").at("hash").get<string>());
+    if (view.contains("dlc"))
+        for (const auto &item:view.at("dlc")) active.insert(item.at("hash").get<string>());
+    for (const auto &item:fs::directory_iterator(dir)) {
+        auto name=item.path().filename().string();
+        if (validKey(name) && !active.contains(name)) fs::remove(item.path());
     }
 }
 void store(const fs::path &path,const string &bytes) {
@@ -148,15 +251,17 @@ void PlayerPortal::tick(Json &view,string &command,bool inMenu) {
     if (!menu) return;
     auto submit=[&](string op, const string &secret) {
         request=op;
-        worker=std::async(std::launch::async,post,origin+"/api/failoria/device/"+op,secret,
-            Json{{"revision",view.value("revision","")}}.dump(),ca);
+        worker=std::async(std::launch::async,requestLibrary,origin+"/api/failoria/device/",op,secret,
+            view.value("revision",""),ca,home);
     };
     auto clear=[&] {
+        dlc.reset();
         token.clear();
         pending.clear();
         view={{"phase","guest"}};
         fs::remove(home/"device.token");
         fs::remove(home/"library.json");
+        prunePacks(home,view);
     };
     bool actionFailed=false;
     try {
@@ -181,10 +286,21 @@ void PlayerPortal::tick(Json &view,string &command,bool inMenu) {
             } else {
                 if (reply.contains("mods")) {
                     validateLibrary(reply);
+                    auto grants=reply.value("dlc",Json::array());
+                    reply.erase("dlc"); // An offline snapshot never grants access.
+                    auto index=std::make_shared<MediaIndex>();
+                    if (!grants.empty()) {
+                        Files cache(home/"mod-packs");
+                        for (const auto &item:grants)
+                            indexMedia(cache,*index,item.at("hash"),"dlc/"+item.at("id").get<string>()+"/");
+                    }
                     reply["owner"]=deviceKey(token);
                     store(home/"library.json",reply.dump());
+                    dlc=index;
+                    view["dlc"]=std::move(grants);
                     view["mods"]=std::move(reply.at("mods"));
                     view["revision"]=reply.at("revision");
+                    prunePacks(home,view);
                 } else check(reply.at("revision")==view.at("revision"),"Wrong revision");
                 view["phase"]="ready";
             }
@@ -225,6 +341,11 @@ void PlayerPortal::tick(Json &view,string &command,bool inMenu) {
         if (!pending.empty()) {
             if (now>=expiry || actionFailed) clear();
             return;
+        }
+        if (dlc) {
+            dlc.reset();
+            view.erase("dlc");
+            view.erase("revision");
         }
         view["phase"]="offline";
         if (!token.empty() && !view.contains("mods") && fs::exists(home/"library.json")) {
