@@ -96,7 +96,11 @@ Asgard.tracks(music, ambience) приймає імена без audio/ і .ogg �
 Asgard.store(slot, data) та Asgard.restore(slot) зберігають дерево даних
 у слотах 0–29, у CLI поза --project тільки в пам’яті. У Failoria слот 0
 відповідає за продовження, 1–6 за ручні записи, 9 за параметри. Для профілів 2 і 3 додай 10 або 20 до номера слота гри.
-Після зміни порядку сюжетних команд перевір сумісність формату.
+Для дерева даних restore повертає nil за відсутності слота і false при
+помилці читання або декодування. Не записуй поверх помилки.
+У Failoria використовуй readSave та writeSave. Ідентифікатори v2 створює
+failoria/anchors.py. Не перегенеровуй failoria/positions-v1.tsv.
+Після зміни сценарію запусти python3 tests/saves.py build/asgard на Linux.
 Зразок і тести в failoria/. Не редагуй згенерований build-failoria/game.lua.
 
 Необов’язковий menuFont вмикає шар inscription. Передавай один рядок,

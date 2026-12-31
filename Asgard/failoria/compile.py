@@ -223,6 +223,7 @@ for icon in (here/'title').glob('*.png'):
 # Compile the bundled, versioned mod only. Never execute code supplied by archives.
 import sys
 sys.dont_write_bytecode = True
+from anchors import positions
 sys.path.insert(0, str(game))
 from modkit import Mod
 
@@ -284,9 +285,13 @@ config={'name':'Failoria','version':1,'canvas':'failoria','menuFont':'fonts/ElMe
 (out/'asgard.json').write_text(json.dumps(config,indent=2))
 (out/'scene.json').write_text('{"entities":[]}')
 bundle={'D':data,'P':script,'labels':labels,'names':people,'tags':tags,'images':images,'skillOrder':list(data['SKILLS']),'friends':list(data['FRIENDS'])}
+# v1 is the frozen program layout of 567fbfb. Do not regenerate on edits.
+bundle['legacy'] = {int(pc): key for pc, key in
+                    (row.split() for row in (here/'positions-v1.tsv').read_text().splitlines())}
+bundle['anchors'] = positions(script, labels)
 with (out/'game.lua').open('w',encoding='utf8') as f:
     for k,v in bundle.items():
         f.write('local '+k+'='+lua(v)+'\n')
-    for part in ['state','battle','screens','play']:
+    for part in ['state','battle','saves','screens','play']:
         f.write((here/(part+'.lua')).read_text(encoding='utf8')+'\n')
 print(len(labels),'labels,',len(script),'commands,',len(images),'assets')

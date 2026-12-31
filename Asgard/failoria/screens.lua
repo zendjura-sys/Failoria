@@ -65,11 +65,7 @@ local function stage()
  end
  if S.sparks then particles() end
 end
-local function validSave(p)
- return type(p)=='table' and p.version==1 and p.screen and P[p.current] and p.pc
-   and type(p.hero)=='string' and type(p.xp)=='number' and p.skills and p.actors and true
-end
-local resume=validSave(A.restore(slot(0)))
+local resume=readSave(0) and true or false
 local slotLabels={}
 local focus,mx,my=nil,0,0
 local function lobby()

@@ -1,6 +1,23 @@
 local A=Asgard
 local S,history,logbook,overlay,page,ticks,timeout,mode={}, {}, {},nil,1,0,0,nil
-local options=A.restore(9) or {lang=1,sound=true,motion=true,speed=1}
+local settings=A.restore(9)
+local function validSettings(o)
+ if type(o)~='table' or not ({true,true,true})[o.lang] or type(o.speed)~='number' or o.speed<=0
+    or type(o.sound)~='boolean' or type(o.motion)~='boolean' then return false end
+ if o.profiles==nil and o.active==nil then return true end
+ if type(o.profiles)~='table' or #o.profiles>3 then return false end
+ for i in pairs(o.profiles) do
+  if math.type(i)~='integer' or i<1 or i>#o.profiles then return false end
+ end
+ for i=1,#o.profiles do
+  local p=o.profiles[i]
+  if type(p)~='table' or type(p.id)~='number' or type(p.name)~='string' then return false end
+ end
+ return math.type(o.active)=='integer' and o.active>=1 and o.active<=#o.profiles
+end
+local settingsProtected=settings~=nil and not validSettings(settings)
+local function storeSettings(o) return not settingsProtected and A.store(9,o) end
+local options=not settingsProtected and settings or {lang=1,sound=true,motion=true,speed=1}
 -- Existing saves remain with the original local player.
 local function profile()
  local id
@@ -12,7 +29,7 @@ local function profile()
 end
 if not options.profiles then
  options.profiles={profile()};options.active=1
- A.store(9,options)
+ storeSettings(options)
 end
 local function slot(n) return (options.active-1)*10+n end
 local function playerName(p)
@@ -143,7 +160,7 @@ local function finish(i)
  S.quest=nil;sound('name_glow');history={}
 end
 local function start()
- S={version=1,pc=labels.start,hero='',stack={},actors={},order={},bg='black',health=100,xp=0,coins=0,bag={},worn={},trust={},skills={},awakened={},quick_menu=true,party='Блукаюча бригада¦Блуждающая бригада¦The Wandering Brigade',panta_name='Панта¦Панта¦Panta'}
+ S={version=2,pc=labels.start,hero='',stack={},actors={},order={},bg='black',health=100,xp=0,coins=0,bag={},worn={},trust={},skills={},awakened={},quick_menu=true,party='Блукаюча бригада¦Блуждающая бригада¦The Wandering Brigade',panta_name='Панта¦Панта¦Panta'}
  history={};logbook={};overlay=nil;mode=nil;auto=false;skip=false
 end
 start();S.screen='title'

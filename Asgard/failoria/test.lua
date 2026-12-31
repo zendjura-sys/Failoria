@@ -54,6 +54,11 @@ function update(dt)
  if clickId then x,y=click(clickId) end
  A.event=function()return clickId~=nil,press or clickId~=nil,0,x,y,typed,'' end
  tick(dt)
+ if S.current then
+  assert(A.store(8,snapshot()))
+  local copy=readSave(8)
+  assert(copy and copy.current==S.current and copy.pc==S.pc and #copy.stack==#S.stack,"Bad snapshot at "..S.current.." "..S.screen)
+ end
  if S.current then count[S.current]=(count[S.current] or 0)+1;assert(count[S.current]<230,'stuck '..S.current) end
  A.log(table.concat({frame,clickId and math.floor(x) or -1,clickId and math.floor(y) or -1,press and 1 or 0,typed,S.current or 0,S.screen,S.bg,S.fight and S.fight.key or '-'},'|'))
  frame=frame+1

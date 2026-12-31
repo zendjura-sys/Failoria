@@ -7,13 +7,16 @@ local function proceed()
  step()
 end
 local function save(n)
- local ok=A.store(slot(n),S)
- if ok and (n==0 or A.store(slot(0),S)) then resume=true end
+ local p=snapshot()
+ local ok=writeSave(n,p)
+ if ok and (n==0 or writeSave(0,p)) then resume=true end
+ if not ok and readSave(n)==false then alert(protectedLabel());return end
  alert(ok and tr('Збережено','Сохранено','Saved') or tr('Помилка запису','Ошибка записи','Write error'))
 end
 local function restore(n)
- local p=A.restore(slot(n))
- if validSave(p) then
+ local p=readSave(n)
+ if p==false then overlay=nil;alert(protectedLabel());return end
+ if p then
   S=p;history={};logbook={};S.start=ticks;timeout=ticks+160;overlay=nil;skip=false;auto=false
  else alert(tr('Немає збереження','Нет сохранения','No saved game')) end
 end
@@ -26,9 +29,9 @@ local function action(id)
   local added=not options.profiles[n]
   if added then options.profiles[n]=profile() end
   options.active=n
-  if A.store(9,options) then
+  if storeSettings(options) then
    start();S.screen='title';focus=nil;seen={}
-   resume=validSave(A.restore(slot(0)))
+   resume=readSave(0) and true or false
    if added then S.edit='';overlay='rename' end
   else
    options.active=prev
@@ -40,7 +43,7 @@ local function action(id)
   local p=options.profiles[options.active]
   local old=p.name
   p.name=S.edit:match('^%s*(.-)%s*$')
-  if A.store(9,options) then overlay='accounts'
+  if storeSettings(options) then overlay='accounts'
   else p.name=old;overlay=nil;alert(tr('Помилка запису','Ошибка записи','Write error')) end
  elseif id=='continue' then restore(0)
  elseif id=='lantern' then start();S.pc=labels.lantern_start;step()
@@ -55,15 +58,15 @@ local function action(id)
   overlay=id;auto=false;skip=false;page=1
   if id=='load' or id=='save' then
    for i=1,6 do
-    local p=A.restore(slot(i))
-    slotLabels[i]=validSave(p) and (p.hero..'  ·  '..(p.xp//60+1)..' LV') or '—'
+    local p=readSave(i)
+    slotLabels[i]=p==false and protectedLabel() or p and (p.hero..'  ·  '..(p.xp//60+1)..' LV') or '—'
    end
   end
  elseif id=='speed' or id=='motion' or id=='sound' or id:find('^lang') then
   if id=='speed' then options.speed=options.speed==2 and .5 or options.speed*2
   elseif n then options.lang=n
   else options[id]=not options[id] end
-  A.store(9,options)
+  storeSettings(options)
  elseif id:find('^slot') then
   if overlay=='save' then save(n);overlay=nil else restore(n) end
  elseif id=='qs' then save(1)
@@ -147,7 +150,7 @@ function update(dt)
   elseif k=='chapter' and ticks-S.start>240 or k=='pause' and ticks-S.start>60*P[S.current][2] then id='next' end
  end
  if id then action(id) end
- if S.screen=='chapter' and k~='chapter' and A.store(slot(0),S) then resume=true end
+ if S.screen=='chapter' and k~='chapter' and writeSave(0,snapshot()) then resume=true end
  if S.screen~='quit' then render() end
  A.mode((overlay or S.screen)..':'..(S.current or 0),(S.screen=='name' and not overlay) or overlay=='rename')
  A.tracks(options.sound and (S.screen=='title' and 'menu_theme' or S.music or '') or '',options.sound and (S.ambience or '') or '')

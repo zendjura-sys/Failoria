@@ -40,9 +40,11 @@ inline sol::object decodeState(sol::state &vm, const Json &v) {
     for (auto &[k, x] : v.items()) {
         if (k.starts_with("s"))
             table[k.substr(1)] = decodeState(vm, x);
-        else if (k.starts_with("n"))
-            table[std::stoi(k.substr(1))] = decodeState(vm, x);
-        else
+        else if (k.starts_with("n")) {
+            int index = std::stoi(k.substr(1));
+            check(k == "n" + std::to_string(index), "Invalid numeric save key");
+            table[index] = decodeState(vm, x);
+        } else
             throw std::runtime_error("Invalid save key");
     }
     return table;
@@ -104,14 +106,21 @@ inline void addCanvas(sol::state &lua, sol::table api, World &w, Input &in, cons
                 std::unique_ptr<char, decltype(&SDL_free)> p(SDL_GetPrefPath("GCDEV", app.c_str()),
                                                              SDL_free);
                 check(bool(p), "No storage");
-                bytes = Files(fs::path(p.get())).read("save-" + std::to_string(slot) + ".json");
+                const string path = p.get();
+                const Files folder(fs::path(std::u8string(path.begin(), path.end())));
+                const auto name = "save-" + std::to_string(slot) + ".json";
+                if (!fs::exists(fs::symlink_status(folder.root / name)))
+                    return sol::make_object(lua, sol::nil);
+                check(!fs::is_symlink(folder.root / name), "Invalid save link");
+                bytes = folder.read(name);
             }
             return decodeState(lua, Json::parse(bytes, [](int depth, Json::parse_event_t, Json &) {
                                    check(depth < 36, "Too deep");
                                    return true;
                                }));
         } catch (const std::exception &) {
-            return sol::make_object(lua, sol::nil);
+            // nil is reserved for empty slots. A failed read must never look writable.
+            return sol::make_object(lua, false);
         }
     });
 }
