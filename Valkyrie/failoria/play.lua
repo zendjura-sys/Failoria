@@ -23,10 +23,16 @@ end
 local effects={bell=true,chime=true,splash=true,door=true,coins=true,wood=true,fire=true,blade=true}
 local function enterNode(index)
  node=episode.story.nodes[index]
- if type(node.scene)=='string' and (node.scene=='black' or images['bg '..node.scene..'.jpg']) then
+ local media=episode.story.media or {}
+ local bg=media[node.scene]
+ if type(bg)=='string' and bg:sub(1,5)=='webp:' then
+  episodeBg=bg
+ elseif type(node.scene)=='string' and (node.scene=='black' or images['bg '..node.scene..'.jpg']) then
   episodeBg=node.scene
  end
- if effects[node.effect] then sound(node.effect) end
+ local clip=media[node.effect]
+ if type(clip)=='string' and clip:sub(1,4)=='pcm:' then sound(clip)
+ elseif effects[node.effect] then sound(node.effect) end
 end
 local function action(id)
  local k=S.screen

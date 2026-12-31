@@ -1,5 +1,6 @@
 #pragma once
 #include "core.hpp"
+#include "inline_media.hpp"
 #include <box2d/box2d.h>
 #define STB_VORBIS_NO_STDIO
 #define STB_VORBIS_HEADER_ONLY
@@ -80,6 +81,23 @@ struct Audio {
         }
     }
     void play(string key) {
+        if (key.starts_with("pcm:")) {
+            auto pcm = mediaBytes(std::string_view(key).substr(4));
+            if (pcm.empty() || pcm.size() > 64000 || pcm.size() % 2)
+                return;
+            SDL_AudioSpec src{SDL_AUDIO_S16LE, 1, 16000}, dst{SDL_AUDIO_S16, 2, 48000};
+            Uint8 *data = nullptr;
+            int size = 0;
+            if (!SDL_ConvertAudioSamples(&src, reinterpret_cast<const Uint8 *>(pcm.data()),
+                                         int(pcm.size()), &dst, &data, &size)) {
+                SDL_Log("Mod sound: %s", SDL_GetError());
+                return;
+            }
+            std::unique_ptr<Uint8, decltype(&SDL_free)> handle(data, SDL_free);
+            key = "pcm:";
+            auto start = reinterpret_cast<short *>(data);
+            samples[key].assign(start, start + size / 2);
+        }
         check(samples.count(key), "Missing sound " + key);
         if (queued.size() < 8)
             queued.push_back(key);

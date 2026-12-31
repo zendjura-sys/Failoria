@@ -26,9 +26,20 @@ int main(int argc, char **argv) {
     Json snapshot=Json::parse(R"({"mods":[{"id":"quest","name":"Story","version":"1","blocked":false,
         "story":{"start":1,"nodes":[{"text":"Start","choices":[{"text":"Done","target":2}]},{"text":"End","next":0}]}}]})");
     snapshot["revision"]=string(64,'b');
+    auto &story=snapshot["mods"][0]["story"];
+    story["media"]["audio/tap.ogg"]="pcm:AAA";
+    story["nodes"][0]["effect"]="audio/tap.ogg";
     reply("sync",snapshot);
     check(view.at("phase")=="ready" && view.at("mods").size()==1,"download");
     const auto saved=Files(p.home).read("library.json");
+    story["media"]["audio/tap.ogg"]="pcm:broken!";
+    reply("sync",snapshot);
+    check(Files(p.home).read("library.json")==saved,"bad audio replaced library");
+    story["media"]["audio/tap.ogg"]="pcm:AAA";
+    story["nodes"][0]["scene"]="images/missing.png";
+    reply("sync",snapshot);
+    check(Files(p.home).read("library.json")==saved,"missing background replaced library");
+    story["nodes"][0].erase("scene");
     snapshot["mods"][0]["story"]["nodes"][0]["choices"][0]["target"]=7;
     reply("sync",snapshot);
     check(Files(p.home).read("library.json")==saved,"invalid update changed cache");

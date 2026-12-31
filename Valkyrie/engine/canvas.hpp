@@ -1,6 +1,7 @@
 #pragma once
 #include <webp/decode.h>
 #include <list>
+#include "inline_media.hpp"
 namespace valkyrie {
 class Canvas {
     struct Cached {
@@ -21,15 +22,24 @@ class Canvas {
             return cache.front().texture.get();
         }
         Texture tex(nullptr, SDL_DestroyTexture);
-        if (path.ends_with(".webp")) {
-            auto data = files.read(path, 16 << 20);
+        const bool embedded = path.starts_with("webp:");
+        if (embedded || path.ends_with(".webp")) {
+            auto data = embedded ? mediaBytes(std::string_view(path).substr(5))
+                                 : files.read(path, 16 << 20);
             auto bytes = reinterpret_cast<const uint8_t *>(data.data());
             int w, h;
-            check(WebPGetInfo(bytes, data.size(), &w, &h) && w <= 4096 && h <= 4096,
-                  "Bad WebP: " + path);
+            const bool valid = WebPGetInfo(bytes, data.size(), &w, &h);
+            if (embedded) {
+                if (!valid || w > 1280 || h > 720)
+                    return nullptr;
+            } else {
+                check(valid && w <= 4096 && h <= 4096, "Bad WebP: " + path);
+            }
             std::unique_ptr<uint8_t, decltype(&WebPFree)> rgba(
                 WebPDecodeRGBA(bytes, data.size(), &w, &h), WebPFree);
-            check(bool(rgba), "WebP decode failed: " + path);
+            if (embedded && !rgba)
+                return nullptr;
+            if (!rgba) throw std::runtime_error("WebP decode failed: " + path);
             tex = makeTexture(r, w, h, rgba.get());
         } else {
             Image i(files, path);
@@ -57,6 +67,7 @@ class Canvas {
             auto dest = l.box;
             if (l.type == "frame" || l.type == "plate") {
                 auto t = get(l.data);
+                if (!t) continue;
                 const bool plate = l.type == "plate";
                 float sw = plate ? 80 : 100, sh = plate ? 40 : 100;
                 float dw = std::min(dest.w / 2, sw * .66f), dh = std::min(dest.h / 2, sh * .66f);
@@ -71,6 +82,7 @@ class Canvas {
                     }
             } else if (l.type == "image" || l.type == "actor") {
                 auto t = get(l.data);
+                if (!t) continue;
                 SDL_SetTextureColorMod(t, l.color.r, l.color.g, l.color.b);
                 SDL_SetTextureAlphaMod(t, l.color.a);
                 if (l.type == "actor") {

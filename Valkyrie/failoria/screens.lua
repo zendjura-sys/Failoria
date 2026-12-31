@@ -286,7 +286,10 @@ local function pageButtons(total)
 end
 local function popup()
  if overlay=='episode' and episodeBg then
-  backdrop(episodeBg)
+  if episodeBg:sub(1,5)=='webp:' then
+   box(0,0,1280,720,0x030313ff)
+   img(episodeBg,0,0,1280,720)
+  else backdrop(episodeBg) end
   panel(20,430,1240,282)
   button('close','×',1125,447,100,57)
   txt(lang(episode.name),65,449,1030,55,35,gold,'textLeft')

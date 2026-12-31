@@ -1,3 +1,5 @@
+#include "inline_media.hpp"
+#include <webp/decode.h>
 #include "portal.hpp"
 #include <curl/curl.h>
 #include <openssl/rand.h>
@@ -68,7 +70,32 @@ void validateLibrary(const Json &data) {
         check(m.at("id").is_string() && m.at("name").is_string() && m.at("version").is_string() &&
             m.at("blocked").is_boolean() && nodes.is_array() && nodes.size()<=2048 &&
             target(m.at("story").at("start")),"Mod");
+        const auto &story=m.at("story");
+        if (story.contains("media")) {
+            const auto &media=story.at("media");
+            check(media.is_object() && media.size()<=8 && story.dump().size()<=110*1024,"Media");
+            for (const auto &[path,value]:media.items()) {
+                const auto &text=value.get_ref<const string &>();
+                if (path.starts_with("images/") && text.starts_with("webp:")) {
+                    auto raw=mediaBytes(std::string_view(text).substr(5));
+                    int width, height;
+                    check(WebPGetInfo(reinterpret_cast<const uint8_t *>(raw.data()),raw.size(),
+                                      &width,&height) && width<=1280 && height<=720,"Mod background");
+                } else {
+                    check(path.starts_with("audio/") && text.starts_with("pcm:"),"Mod effect");
+                    auto raw=mediaBytes(std::string_view(text).substr(4));
+                    check(!raw.empty() && raw.size()<=64000 && raw.size()%2==0,"PCM");
+                }
+            }
+        }
         for (const auto &node:nodes) {
+            for (const char *field:{"scene","effect"}) {
+                if (!node.contains(field)) continue;
+                const auto &key=node.at(field).get_ref<const string &>();
+                if (key.find('/')!=string::npos)
+                    check(story.at("media").contains(key) &&
+                          key.starts_with(string(field)=="scene" ? "images/" : "audio/"),"Mod reference");
+            }
             check(node.at("text").is_string(),"Dialogue");
             if (!node.contains("choices")) {
                 check(node.at("next")==0 || target(node.at("next")),"Next");

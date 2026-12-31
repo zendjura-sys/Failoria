@@ -119,6 +119,18 @@ function update(dt)
  assert(node.text=='Right' and episodeBg=='market' and bells==1)
  action('advance')
  assert(overlay=='mods' and not episode)
+ library[1].story.media={['images/valley.webp']='webp:AAAA',['audio/tap.ogg']='pcm:AAA'}
+ local first=library[1].story.nodes[1]
+ first.scene='images/valley.webp';first.effect='audio/tap.ogg'
+ local clips=0
+ A.sound=function(key) if key=='pcm:AAA' then clips=clips+1 end end
+ for pass=1,2 do
+  options.sound=pass==1
+  action('story1')
+  action('branch1')
+  assert(episodeBg=='webp:AAAA' and clips==1)
+  action('advance')
+ end
  onlineVersion='2';readPortal();action('story1')
  assert(overlay=='mods' and library[1].blocked)
  onlineVersion='3';readPortal()
