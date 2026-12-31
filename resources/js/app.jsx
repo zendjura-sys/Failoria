@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { animate } from 'animejs';
+import { animate, stagger } from 'animejs';
 import {
     ArrowRight,
     ArrowUpRight,
@@ -9,6 +9,7 @@ import {
     ChevronLeft,
     ChevronRight,
     Code2,
+    Cookie,
     Download,
     Globe,
     Home,
@@ -25,6 +26,7 @@ import {
 import { copy, heroEmotions, heroMarks, heroRoles, heroes, languages } from './copy';
 import { page, portalCopy, releaseInfo, useAccount } from './portal-core';
 import { initAnalytics, trackEvent } from './firebase';
+import { CookieBanner, openCookieSettings } from './cookies';
 
 const Admin = lazy(() => import('./admin').then((m) => ({ default: m.Admin })));
 const Portal = lazy(() => import('./portal').then((m) => ({ default: m.Portal })));
@@ -51,7 +53,16 @@ const languageNames = ['Українська', 'Русский', 'English'];
 
 function enter(element) {
     if (!element || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const animation = animate(element, { opacity: [0, 1], y: [14, 0], duration: 480, ease: 'outQuad' });
+    const targets = element.querySelectorAll('[data-hero-stagger]');
+    const animation = targets.length
+        ? animate(targets, {
+              opacity: [0, 1],
+              y: [22, 0],
+              duration: 620,
+              delay: stagger(85, { start: 40 }),
+              ease: 'outExpo',
+          })
+        : animate(element, { opacity: [0, 1], y: [14, 0], duration: 480, ease: 'outQuad' });
     return () => animation.revert();
 }
 
@@ -66,9 +77,11 @@ function App() {
         return Math.max(0, languages.indexOf(portalSettings.default_locale || 'uk'));
     });
     const [slide, setSlide] = useState(0);
+    const [heroPaused, setHeroPaused] = useState(false);
     const [activeHero, setActiveHero] = useState(0);
     const [activeEmotion, setActiveEmotion] = useState(0);
     const [scrolled, setScrolled] = useState(false);
+    const [scrollProgress, setScrollProgress] = useState(0);
     const [sheetOpen, setSheetOpen] = useState(false);
     const [worldModal, setWorldModal] = useState(false);
     const [newsItems, setNewsItems] = useState([]);
@@ -96,16 +109,28 @@ function App() {
     useEffect(() => {
         initAnalytics();
         trackEvent('page_view', { page_path: location.pathname, page_key: page });
+        const onConsent = (e) => {
+            if (e?.detail?.analytics) {
+                initAnalytics();
+                trackEvent('page_view', { page_path: location.pathname, page_key: page });
+            }
+        };
+        window.addEventListener('failoria:consent-changed', onConsent);
         if (page === 'home') {
             fetch('/api/failoria/news', { headers: { Accept: 'application/json' } })
                 .then((r) => (r.ok ? r.json() : []))
                 .then((list) => Array.isArray(list) && setNewsItems(list))
                 .catch(() => {});
         }
+        return () => window.removeEventListener('failoria:consent-changed', onConsent);
     }, []);
 
     useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 28);
+        const onScroll = () => {
+            setScrolled(window.scrollY > 28);
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            setScrollProgress(docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0);
+        };
         const onKey = (e) => {
             if (e.key === 'Escape') {
                 setSheetOpen(false);
@@ -122,6 +147,38 @@ function App() {
             removeEventListener('keydown', onKey);
         };
     }, []);
+
+    useEffect(() => {
+        if (page !== 'home' || heroPaused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const timer = setInterval(() => {
+            setSlide((prev) => (prev + 1) % landscapes.length);
+        }, 7200);
+        return () => clearInterval(timer);
+    }, [heroPaused]);
+
+    useEffect(() => {
+        if (page === 'admin') return;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const nodes = document.querySelectorAll('[data-reveal]');
+        if (!nodes.length) return;
+        if (reduced || typeof IntersectionObserver === 'undefined') {
+            nodes.forEach((el) => el.classList.add('is-visible'));
+            return;
+        }
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+        );
+        nodes.forEach((el) => observer.observe(el));
+        return () => observer.disconnect();
+    }, [newsItems.length]);
 
     if (page === 'admin') {
         return (
@@ -179,6 +236,7 @@ function App() {
             </a>
             {/* Clean Player-Only Top Navigation Bar */}
             <header className={'site-header ' + (scrolled || page !== 'home' ? 'solid' : '')}>
+                <div className="header-progress" style={{ width: `${scrollProgress}%` }} aria-hidden="true" />
                 <div className="header-inner">
                     <a className="brand-lockup" href="/">
                         <img className="brand-gcdev" src="/art/gcdev.webp" alt="GCDEV Studio" />
@@ -241,7 +299,7 @@ function App() {
             </header>
 
             {page !== 'home' ? (
-                <div id="main-content">
+                <div id="main-content" className="page-transition">
                     <Suspense fallback={<main className="subpage-shell"><div className="adm-loading">{t.check}</div></main>}>
                         <Portal t={t} lang={lang} account={account} user={account.user} />
                     </Suspense>
@@ -249,7 +307,12 @@ function App() {
             ) : (
                 <main id="main-content" className="home-main">
                     {/* 1. Edge-to-Edge Cinematic Hero (NO launcher connect button!) */}
-                    <section id="home" className="hero-stage">
+                    <section
+                        id="home"
+                        className="hero-stage"
+                        onMouseEnter={() => setHeroPaused(true)}
+                        onMouseLeave={() => setHeroPaused(false)}
+                    >
                         {landscapes.map((file, i) => (
                             <img
                                 key={file}
@@ -260,20 +323,22 @@ function App() {
                             />
                         ))}
                         <div className="hero-vignette" aria-hidden="true" />
+                        <div className="hero-grid-accent" aria-hidden="true" />
                         <div className="hero-inner" ref={introRef}>
-                            <div className="hero-eyebrow">
+                            <div className="hero-eyebrow" data-hero-stagger="">
+                                <span className="eyebrow-pulse" aria-hidden="true" />
                                 <span>Valkyrie Engine v{engineVersion}</span>
                                 <i className="diamond">◆</i>
                                 <span>{t.genre}</span>
                             </div>
-                            <h1 className="hero-logo">
+                            <h1 className="hero-logo" data-hero-stagger="">
                                 <img src="/art/logo.webp" alt="Failoria" />
                             </h1>
-                            <p className="hero-tagline">{t.tagline}</p>
-                            <p className="hero-hook">{t.hook}</p>
-                            <div className="hero-cta-row">
+                            <p className="hero-tagline" data-hero-stagger="">{t.tagline}</p>
+                            <p className="hero-hook" data-hero-stagger="">{t.hook}</p>
+                            <div className="hero-cta-row" data-hero-stagger="">
                                 <a
-                                    className="btn gold lg"
+                                    className="btn gold lg btn-shimmer"
                                     href="/app"
                                     onClick={() => trackEvent('download_click', { location: 'hero' })}
                                 >
@@ -284,7 +349,7 @@ function App() {
                                         <Monitor size={14} />
                                     </span>
                                 </a>
-                                <button type="button" className="btn ghost lg" onClick={() => setWorldModal(true)}>
+                                <button type="button" className="btn ghost lg btn-hero-about" onClick={() => setWorldModal(true)}>
                                     <span>{t.about}</span>
                                     <ArrowRight size={17} />
                                 </button>
@@ -311,6 +376,7 @@ function App() {
                                     onClick={() => setSlide(i)}
                                 >
                                     <img src={'/art/' + file} alt="" />
+                                    {slide === i && !heroPaused && <span className="thumb-progress" key={slide} />}
                                 </button>
                             ))}
                             <button
@@ -326,7 +392,7 @@ function App() {
 
                     {/* 2. Asymmetric Modern 3-Card Bento Strip */}
                     <section className="home-band bento-strip">
-                        <a className="bento-card wide" href="/app">
+                        <a className="bento-card wide reveal-item" data-reveal="" style={{ '--reveal-delay': '0ms' }} href="/app">
                             <img className="bento-bg" src="/art/luntatta.webp" alt="" loading="lazy" />
                             <div className="bento-content">
                                 <span className="eyebrow-sm">Failoria v{gameVersion} ◆ UA / RU / EN</span>
@@ -335,7 +401,7 @@ function App() {
                             </div>
                         </a>
 
-                        <a className="bento-card" href="/wiki">
+                        <a className="bento-card reveal-item" data-reveal="" style={{ '--reveal-delay': '90ms' }} href="/wiki">
                             <div className="bento-head">
                                 <Sparkles size={20} className="cyan-ico" />
                                 <span className="pill gold">EX / SSS</span>
@@ -347,7 +413,7 @@ function App() {
                             </span>
                         </a>
 
-                        <a className="bento-card" href="/mods">
+                        <a className="bento-card reveal-item" data-reveal="" style={{ '--reveal-delay': '180ms' }} href="/mods">
                             <div className="bento-head">
                                 <BookOpen size={20} className="gold-ico" />
                                 <span className="pill cyan">Auto-Sync</span>
@@ -361,15 +427,15 @@ function App() {
                     </section>
 
                     {/* 3. Borderless Open-Stage Character Showcase */}
-                    <section id="characters" className="char-stage">
+                    <section id="characters" className="char-stage reveal-item" data-reveal="">
                         <div className="char-stage-inner">
-                            <div className="char-watermark" aria-hidden="true">
+                            <div className="char-watermark" key={'wm-' + heroes[activeHero]} aria-hidden="true">
                                 {heroMarks[activeHero]}
                             </div>
 
                             <div className="char-info">
                                 <span className="eyebrow-sm">◆ {t.nav[1]}</span>
-                                <h2 className="char-name">{t.names[activeHero]}</h2>
+                                <h2 className="char-name" key={'nm-' + heroes[activeHero]}>{t.names[activeHero]}</h2>
                                 <div className="char-role">{heroRoles[activeHero][lang]}</div>
                                 <p className="char-bio">{t.bios[activeHero]}</p>
 
@@ -418,7 +484,7 @@ function App() {
 
                     {/* 4. Lower Editorial Band: Player Mod Library Preview + News (NO mod upload form!) */}
                     <section className="home-band lower-editorial" id="news">
-                        <div className="surface-card lower-mods">
+                        <div className="surface-card lower-mods reveal-item" data-reveal="" style={{ '--reveal-delay': '0ms' }}>
                             <div className="card-head">
                                 <div>
                                     <span className="eyebrow-sm">◆ {t.mods}</span>
@@ -447,7 +513,7 @@ function App() {
                             </div>
                         </div>
 
-                        <div className="surface-card lower-news">
+                        <div className="surface-card lower-news reveal-item" data-reveal="" style={{ '--reveal-delay': '120ms' }}>
                             <div className="card-head">
                                 <div>
                                     <span className="eyebrow-sm">◆ {t.nav[4]}</span>
@@ -521,6 +587,10 @@ function App() {
                         <a href="/rules">{t.rules}</a>
                         <a href="/privacy">{t.privacy}</a>
                         <a href="/terms">{t.terms}</a>
+                        <button type="button" className="footer-cookie-btn" onClick={openCookieSettings}>
+                            <Cookie size={13} />
+                            <span>Cookies</span>
+                        </button>
                     </div>
                 </div>
             </footer>
@@ -604,6 +674,16 @@ function App() {
                                 <Sparkles size={17} />
                                 <span>{t.create}</span>
                             </a>
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setSheetOpen(false);
+                                    openCookieSettings();
+                                }}
+                            >
+                                <Cookie size={17} />
+                                <span>Cookies</span>
+                            </button>
                         </div>
                         <div className="sheet-lang">
                             {languageNames.map((name, i) => (
@@ -646,6 +726,8 @@ function App() {
                     </article>
                 </div>
             )}
+
+            <CookieBanner lang={lang} enabled={portalSettings.cookie_banner_enabled !== false} />
         </>
     );
 }

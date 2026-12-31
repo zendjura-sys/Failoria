@@ -10,11 +10,11 @@ return [
         ],
     ],
     [
-        ['Сеанс і дані на пристрої', 'Сеанс и данные на устройстве', 'Session and device storage'],
+        ['Сеанс, файли cookie та аналітика', 'Сеанс, файлы cookie и аналитика', 'Session, cookies and analytics'],
         [
-            'Сайт використовує технічні cookie для сеансу та захисту запитів. Вибрана мова зберігається в localStorage до зміни або очищення даних сайту. Посилання на набір навичок містить їхні коди після знака #. Їх побачить кожен, хто отримає посилання.',
-            'Сайт использует технические cookie для сеанса и защиты запросов. Выбранный язык хранится в localStorage до смены языка или очистки данных сайта. Ссылка на набор навыков содержит их коды после знака #. Их увидит каждый, кто получит ссылку.',
-            'The site uses essential cookies for sessions and request security. The language stays in localStorage until you change it or clear site data. Skill links include skill IDs after the # sign. Anyone with the link can see them.',
+            'Сайт використовує необхідні технічні cookie для сеансу, захисту CSRF і збереження вибору згоди (failoria_consent). Вибрана мова зберігається в localStorage до зміни або очищення даних сайту. Додаткова аналітика (Firebase Analytics) активується лише після вашої явної згоди в банері cookie; ви можете будь-коли змінити свій вибір через кнопку «Cookies» у підвалі сайту. Посилання на набір навичок містить їхні коди після знака # — їх побачить кожен, хто отримає посилання.',
+            'Сайт использует необходимые технические cookie для сессии, защиты CSRF и хранения вашего выбора согласия (failoria_consent). Выбранный язык хранится в localStorage до смены языка или очистки данных сайта. Дополнительная аналитика (Firebase Analytics) активируется только после вашего явного согласия в баннере cookie; вы можете в любой момент изменить выбор через кнопку «Cookies» в подвале сайта. Ссылка на набор навыков содержит их коды после знака # — их увидит каждый, кто получит ссылку.',
+            'The site uses essential cookies for sessions, CSRF protection, and storing your consent choice (failoria_consent). Your language stays in localStorage until you change it or clear site data. Optional analytics (Firebase Analytics) is activated only after your explicit consent in the cookie banner, and you can update your choice anytime via the "Cookies" button in the footer. Skill links include skill IDs after the # sign; anyone with the link can see them.',
         ],
     ],
     [

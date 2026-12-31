@@ -900,6 +900,7 @@ export function Admin({ account, t, lang, changeLang }) {
                                                 registration_enabled: Boolean(settingsDraft.registration_enabled),
                                                 show_app_page: Boolean(settingsDraft.show_app_page),
                                                 allow_nsfw_mods: Boolean(settingsDraft.allow_nsfw_mods),
+                                                cookie_banner_enabled: Boolean(settingsDraft.cookie_banner_enabled),
                                                 android_fallback_url: settingsDraft.android_fallback_url || null,
                                                 admin_ids: settingsDraft.admin_ids || '',
                                                 legal_operator: settingsDraft.legal_operator || '',
@@ -998,6 +999,19 @@ export function Admin({ account, t, lang, changeLang }) {
                                                             className="switch-input cyan"
                                                             checked={Boolean(settingsDraft.allow_nsfw_mods)}
                                                             onChange={(e) => updateDraft('allow_nsfw_mods', e.target.checked)}
+                                                        />
+                                                    </label>
+
+                                                    <label className="adm-toggle-card">
+                                                        <div>
+                                                            <strong>{l('Банер згоди на файли cookie', 'Баннер согласия на файлы cookie', 'Cookie consent banner')}</strong>
+                                                            <span>{l('Показує запит на згоду та керує запуском Firebase Analytics.', 'Показывает запрос согласия и управляет запуском Firebase Analytics.', 'Displays the consent prompt and gates Firebase Analytics.')}</span>
+                                                        </div>
+                                                        <input
+                                                            type="checkbox"
+                                                            className="switch-input cyan"
+                                                            checked={settingsDraft.cookie_banner_enabled !== false}
+                                                            onChange={(e) => updateDraft('cookie_banner_enabled', e.target.checked)}
                                                         />
                                                     </label>
                                                 </div>

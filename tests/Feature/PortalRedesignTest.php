@@ -692,6 +692,7 @@ class PortalRedesignTest extends TestCase
             ->assertSee('og:title', false)
             ->assertSee('application/ld+json', false)
             ->assertSee('VideoGame', false)
+            ->assertSee('cookie_banner_enabled', false)
             ->assertSee('/art/cover.webp', false);
 
         $this->get('/sitemap.xml')

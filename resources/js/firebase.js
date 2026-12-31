@@ -1,3 +1,5 @@
+import { hasAnalyticsConsent } from './cookies';
+
 let appPromise = null;
 let analyticsPromise = null;
 
@@ -69,6 +71,7 @@ export async function signOutFirebase() {
 }
 
 export function initAnalytics() {
+    if (!hasAnalyticsConsent()) return Promise.resolve(null);
     const cfg = readConfig();
     if (!cfg?.measurementId || cfg.analyticsEnabled === false) return Promise.resolve(null);
     if (!analyticsPromise) {
@@ -84,6 +87,7 @@ export function initAnalytics() {
 }
 
 export function trackEvent(name, params = {}) {
+    if (!hasAnalyticsConsent()) return;
     initAnalytics()
         .then((ctx) => {
             if (ctx) ctx.logEvent(ctx.analytics, name, params);

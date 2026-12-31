@@ -47,6 +47,7 @@ class SettingsController extends Controller
             'registration_enabled' => ['sometimes', 'boolean'],
             'show_app_page' => ['sometimes', 'boolean'],
             'allow_nsfw_mods' => ['sometimes', 'boolean'],
+            'cookie_banner_enabled' => ['sometimes', 'boolean'],
             'android_fallback_url' => ['sometimes', 'nullable', 'url:https', 'max:2048', 'regex:/^https:\/\//'],
             'admin_ids' => ['sometimes', 'nullable', 'string', 'max:500'],
             'legal_operator' => ['sometimes', 'nullable', 'string', 'max:120'],
