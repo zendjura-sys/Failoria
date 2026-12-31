@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["url", "publicKey"],
+  "additionalProperties": false,
+  "properties": {
+    "url": {"type":"string", "pattern":"^https://[^\\s?#@]+[^/\\s?#@]$"},
+    "publicKey": {"type":"string", "pattern":"^[0-9a-f]{64}$"}
+  }
+}

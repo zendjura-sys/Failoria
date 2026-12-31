@@ -2,6 +2,9 @@
 #include "stream.hpp"
 #include "render.hpp"
 #include "checkpoint.hpp"
+#ifdef ASGARD_UPDATES
+#include "launcher.hpp"
+#endif
 namespace asgard {
 struct Application {
     Files files;
@@ -86,6 +89,10 @@ struct Application {
         check(r != nullptr, SDL_GetError());
         std::unique_ptr<SDL_Renderer, decltype(&SDL_DestroyRenderer)> renderer(r,
                                                                                SDL_DestroyRenderer);
+#ifdef ASGARD_UPDATES
+        if (!launchUpdates(r, files, config, world.audio))
+            return 0;
+#endif
         SDL3Renderer display(r, files, config, world);
         SDL_AudioSpec spec{SDL_AUDIO_S16, 2, 48000};
         std::unique_ptr<SDL_AudioStream, decltype(&SDL_DestroyAudioStream)> stream(

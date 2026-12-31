@@ -24,16 +24,23 @@ manifest = tree.getroot()
 for perm in list(manifest):
     if perm.tag == "uses-permission" or perm.get(ns+"name")=="android.hardware.camera":
         manifest.remove(perm)
+project = root/"build-failoria" if args.demo == "failoria" else root/"examples"/args.demo
+updates = args.demo == "failoria" and (project/"updates.json").is_file()
+if updates:
+    manifest.insert(0, ET.Element("uses-permission", {ns+"name":"android.permission.INTERNET"}))
 activity = manifest.find("application/activity")
 activity.set(ns+"name","org.libsdl.app.SDLActivity")
 activity.set(ns+"screenOrientation","sensorLandscape")
 tree.write(m,encoding="utf-8",xml_declaration=True)
 (app/"jni/CMakeLists.txt").write_text("""cmake_minimum_required(VERSION 3.24)
 project(AsgardAndroid LANGUAGES C CXX)
+set(ASGARD_UPDATES %s CACHE BOOL "" FORCE)
 add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../../.." Asgard)
-""")
-project = root/"build-failoria" if args.demo == "failoria" else root/"examples"/args.demo
+""" % ("ON" if updates else "OFF"))
 assets = main/"assets"
+for filename in ("updates.json", "updates-ca.pem"):
+    if not (project/filename).exists():
+        (assets/"game"/filename).unlink(missing_ok=True)
 shutil.copytree(project,assets/"game",dirs_exist_ok=True)
 (assets/"index.json").write_text(json.dumps(sorted(p.relative_to(project).as_posix() for p in project.rglob("*") if p.is_file())))
 print(out)

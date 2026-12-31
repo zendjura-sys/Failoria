@@ -11,6 +11,10 @@ int main(int argc, char **argv) {
                                                         SDL_free);
         check(bool(list), "Missing Android project index");
         auto paths = Json::parse(list.get(), list.get() + length);
+        for (const char *file : {"updates.json", "updates-ca.pem"}) {
+            if (std::find(paths.begin(), paths.end(), file) == paths.end())
+                fs::remove(fs::path(location) / file);
+        }
         for (auto &item : paths) {
             string key = item;
             auto dest = fs::path(location) / key;

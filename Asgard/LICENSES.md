@@ -23,3 +23,7 @@
 El Messiri Bold, The El Messiri Project Authors, SIL OFL 1.1,
 failoria/fonts/ElMessiri-Bold.ttf і failoria/fonts/El-OFL.txt.
 Джерело https://github.com/google/fonts/tree/main/ofl/elmessiri
+
+Для ASGARD_UPDATES потрібні libcurl (curl license, https://curl.se/docs/copyright.html)
+і OpenSSL Crypto (для OpenSSL 3 — Apache-2.0, https://openssl-library.org/).
+При постачанні бібліотек додайте ліцензії відповідних версій у дистрибутив.

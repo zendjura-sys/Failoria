@@ -1,6 +1,7 @@
 #pragma once
 #include <json.hpp>
 #include <filesystem>
+#include <map>
 #include <fstream>
 #include <iostream>
 #include <charconv>
@@ -41,6 +42,7 @@ struct CLIParser {
 };
 struct Files {
     fs::path root;
+    std::map<string, fs::path> overrides;
     explicit Files(fs::path p) : root(fs::canonical(p)) {}
     string read(const string &file, size_t limit = 4194304) const {
         fs::path rel = fs::path(std::u8string(file.begin(), file.end()));
@@ -50,6 +52,10 @@ struct Files {
         auto local = p.lexically_relative(root);
         check(!local.empty() && *local.begin() != ".." && fs::is_regular_file(p),
               file + ": missing or outside project");
+        if (auto it = overrides.find(file); it != overrides.end()) {
+            check(!fs::is_symlink(it->second), "Invalid cache entry");
+            p = it->second;
+        }
         auto n = fs::file_size(p);
         check(n > 0 && n <= limit, file + ": invalid size");
         string bytes(n, ' ');

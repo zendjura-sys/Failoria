@@ -66,3 +66,12 @@ Linux, CTest 5/5. Шість маршрутів з різними рішення
 в розмірах полотна 1280×720. Під час пакування вони замінюють однойменні
 ресурси лише в build-failoria. Шрифт написів El Messiri Bold. Для звірки
 дивись Asgard/docs/screens/title.jpg. Перевір на Android і Windows.
+
+### G50.9 · зміни в game-g50
+
+Спершу прочитай Asgard/docs/UPDATES.md і protocol/assets-v1.md. Реалізація
+у engine/update.cpp, engine/launcher.hpp, tools/assets.py. Пройдено 11 запусків
+Linux через локальний HTTPS, CTest 5/5 і шість маршрутів Failoria. Перевірено
+підготовку шаблону Gradle з INTERNET і без нього. Немає налаштованого релізного
+сервісу. Потрібні рев’ю, перевірка скасування, збірки Windows та Android,
+перевірка сховища на реальних пристроях. Не коміть ключі та конфігурацію сервера.
