@@ -185,4 +185,99 @@ class PortalRedesignTest extends TestCase
             'links' => ['apk' => 'https://example.org/failoria.apk'],
         ])->assertOk()->assertJsonPath('engine_version', '1.0.1');
     }
+
+    public function test_admin_system_settings_and_integrations_without_env(): void
+    {
+        $this->migrateMemory();
+        \Illuminate\Support\Facades\Cache::flush();
+
+        $admin = 'https://admin.'.parse_url(config('app.url'), PHP_URL_HOST);
+        $api = config('app.url').'/api/failoria/';
+        config(['services.admin_ids' => ['admin-42']]);
+        $this->mock(PortalIdentity::class)->shouldReceive('verifiedUid')->andReturn('admin-42');
+
+        // Initial GET returns defaults and live diagnostics
+        $this->withToken('admin-tok')->getJson($admin.'/settings')
+            ->assertOk()
+            ->assertJsonPath('registration_enabled', true)
+            ->assertJsonPath('allow_nsfw_mods', true)
+            ->assertJsonPath('has_discord_client_secret', false)
+            ->assertJsonStructure(['diagnostics' => ['php_version', 'laravel_version', 'firebase_configured', 'discord_configured']]);
+
+        // Save System + Integrations settings from admin UI (no .env editing)
+        $res = $this->withToken('admin-tok')->putJson($admin.'/settings', [
+            'site_name' => 'Failoria Portal',
+            'default_locale' => 'en',
+            'maintenance_mode' => false,
+            'registration_enabled' => false,
+            'allow_nsfw_mods' => false,
+            'admin_ids' => 'other-admin-99',
+            'legal_operator' => 'GCDEV Studio Ltd',
+            'legal_email' => 'ops@failoria.sbs',
+            'firebase_auth_enabled' => true,
+            'firebase_analytics_enabled' => true,
+            'firebase_api_key' => 'AIzaSyRuntimeKey123',
+            'firebase_project_id' => 'failoria-live',
+            'firebase_measurement_id' => 'G-LIVE9999',
+            'discord_enabled' => true,
+            'discord_client_id' => '123456789012345678',
+            'discord_client_secret' => 'super-secret-value-7890',
+            'discord_invite_url' => 'https://discord.gg/failoria',
+            'mod_max_mb' => 128,
+        ])->assertOk();
+
+        // Secret is masked in response and encrypted in DB
+        $res->assertJsonPath('discord_client_secret', '')
+            ->assertJsonPath('has_discord_client_secret', true)
+            ->assertJsonPath('discord_client_secret_hint', '••••••7890')
+            ->assertJsonPath('mod_max_mb', 128)
+            ->assertJsonPath('diagnostics.firebase_configured', true)
+            ->assertJsonPath('diagnostics.discord_configured', true);
+
+        // Anti-lockout guard preserved current admin UID ('admin-42') alongside 'other-admin-99'
+        $savedAdminIds = explode(',', (string) $res->json('admin_ids'));
+        $this->assertContains('other-admin-99', $savedAdminIds);
+        $this->assertContains('admin-42', $savedAdminIds);
+
+        $secretRow = DB::table('portal_settings')->where('key', 'discord_client_secret')->first();
+        $this->assertNotNull($secretRow);
+        $this->assertTrue((bool) $secretRow->encrypted);
+        $this->assertNotSame('super-secret-value-7890', $secretRow->value);
+
+        // Omitting/blank secret keeps the previously saved encrypted secret
+        $this->withToken('admin-tok')->putJson($admin.'/settings', [
+            'discord_client_secret' => '',
+            'site_name' => 'Failoria Live',
+        ])->assertOk()
+            ->assertJsonPath('has_discord_client_secret', true)
+            ->assertJsonPath('discord_client_secret_hint', '••••••7890');
+
+        // Runtime enforcement: registration disabled returns 403
+        $this->postJson($api.'auth/register', [
+            'login' => 'BlockedUser',
+            'password' => 'valid-password-1234',
+        ])->assertForbidden();
+
+        // Welcome view injects DB-backed Firebase config and data-portal flags
+        $this->withoutVite()->get('/')
+            ->assertOk()
+            ->assertSee('failoria-live')
+            ->assertSee('G-LIVE9999')
+            ->assertSee('https://discord.gg/failoria', false)
+            ->assertSee('Failoria Live');
+
+        // Explicit clear removes the stored secret and updates runtime config
+        $this->withToken('admin-tok')->putJson($admin.'/settings', [
+            'clear_discord_secret' => true,
+            'firebase_auth_enabled' => false,
+        ])->assertOk()
+            ->assertJsonPath('has_discord_client_secret', false)
+            ->assertJsonPath('discord_client_secret_hint', '')
+            ->assertJsonPath('diagnostics.discord_configured', false);
+
+        // Disabled Firebase Auth returns 503
+        $this->postJson($api.'auth/firebase', ['id_token' => 'any.jwt.token'])->assertStatus(503);
+
+        \Illuminate\Support\Facades\Cache::flush();
+    }
 }

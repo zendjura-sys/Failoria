@@ -201,7 +201,8 @@ class ModController
     {
         $uid = AccountController::player($r)->id;
         abort_unless($r->header('Content-Type') === 'application/zip', 422);
-        $limit = 256 * 1024 * 1024;
+        $maxMb = max(1, min(256, (int) (app(\App\Services\PortalSettings::class)->all()['mod_max_mb'] ?? 256)));
+        $limit = $maxMb * 1024 * 1024;
         abort_if((int) $r->header('Content-Length') > $limit, 413);
         $compiler = config('services.mod_compiler');
         abort_unless($compiler && is_file($compiler), 503);

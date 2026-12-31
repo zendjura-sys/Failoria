@@ -44,6 +44,8 @@ class AccountController
         abort_if(RateLimiter::tooManyAttempts($key, 10), 429);
         RateLimiter::hit($key, 60);
         if ($action === 'register') {
+            $portal = app(\App\Services\PortalSettings::class)->all();
+            abort_unless($portal['registration_enabled'], 403);
             $user = new User;
             $user->login = $login;
             $user->name = $request->login;
@@ -64,6 +66,8 @@ class AccountController
 
     public function discord(Request $r): array
     {
+        $portal = app(\App\Services\PortalSettings::class)->all();
+        abort_unless($portal['discord_enabled'], 503);
         $config = config('services.discord');
         abort_unless($config['client_id'] && $config['client_secret'], 503);
         $state = Str::random(64);
@@ -112,7 +116,8 @@ class AccountController
     public function firebase(Request $r, \App\Services\FirebaseVerifier $verifier): array
     {
         $r->validate(['id_token' => ['required', 'string', 'max:4096']]);
-        abort_unless(config('services.firebase.project_id'), 503);
+        $portal = app(\App\Services\PortalSettings::class)->all();
+        abort_unless($portal['firebase_auth_enabled'] && config('services.firebase.project_id'), 503);
         $claims = $verifier->verify($r->input('id_token'));
         abort_unless($claims && ! empty($claims['uid']), 401);
         $fbUid = $claims['uid'];

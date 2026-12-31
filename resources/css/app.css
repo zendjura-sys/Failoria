@@ -3420,6 +3420,170 @@ button.skill-tile:hover:not(:disabled) {
     }
 }
 
+/* ============================================================================
+   ADMIN INTEGRATIONS, SYSTEM SETTINGS & MAINTENANCE SCREEN
+   ============================================================================ */
+.adm-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.adm-split-even {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    align-items: start;
+}
+.adm-head-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.adm-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+.adm-toggle-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+.adm-toggle-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.adm-toggle-card {
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px !important;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    cursor: pointer;
+}
+.adm-toggle-card.danger-card {
+    border-color: var(--border-danger);
+    background: rgba(232, 74, 111, 0.09);
+}
+.adm-toggle-card strong {
+    display: block;
+    color: var(--text-primary);
+    font-size: 13px;
+}
+.adm-toggle-card span {
+    font-size: 11.5px;
+    color: var(--text-muted);
+}
+.switch-input.cyan {
+    accent-color: var(--accent-cyan);
+}
+.adm-form textarea {
+    width: 100%;
+    padding: 10px 13px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    font-size: 13.5px;
+    resize: vertical;
+}
+.adm-form-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-subtle);
+}
+.adm-paste-box {
+    margin-bottom: 14px;
+    padding: 12px;
+    border-radius: var(--radius-md);
+    background: var(--bg-code);
+    border: 1px dashed var(--border-gold);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.adm-paste-box textarea {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    outline: none;
+    color: var(--accent-cyan);
+    font-family: var(--font-mono);
+    font-size: 12px;
+}
+.adm-paste-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.label-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.adm-diag-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 12px;
+    border-radius: var(--radius-md);
+    background: var(--bg-code);
+    border: 1px solid var(--border-subtle);
+    font-size: 12px;
+}
+.adm-diag-box > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.adm-diag-box span {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+.maintenance-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: var(--bg-base);
+}
+.maintenance-card {
+    width: min(480px, 100%);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+.maint-logo {
+    width: 220px;
+    height: auto;
+}
+.maintenance-card h1 {
+    font: 600 34px/1.15 var(--font-display);
+}
+@media (max-width: 1120px) {
+    .adm-split-even,
+    .adm-grid-3,
+    .adm-toggle-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;

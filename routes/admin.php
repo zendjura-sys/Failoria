@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\ModController;
 use App\Http\Controllers\ReleaseController;
+use App\Http\Controllers\SettingsController;
 use App\Http\Middleware\PortalAdmin;
+use App\Services\PortalSettings;
 use App\Services\ReleaseCatalog;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
@@ -11,7 +13,7 @@ use Illuminate\Support\Facades\Schema;
 Route::view('/', 'welcome', ['page' => 'admin']);
 
 Route::middleware(['throttle:30,1', PortalAdmin::class])->group(function () {
-    Route::get('/overview', function (ReleaseCatalog $catalog) {
+    Route::get('/overview', function (ReleaseCatalog $catalog, PortalSettings $portalSettings) {
         $stats = [
             'users' => 0,
             'devices' => 0,
@@ -62,11 +64,14 @@ Route::middleware(['throttle:30,1', PortalAdmin::class])->group(function () {
             'site' => config('app.url'),
             'stats' => $stats,
             'mods' => $mods,
+            'settings' => $portalSettings->forAdmin(),
         ]);
     });
+    Route::get('/settings', [SettingsController::class, 'show']);
 });
 
 Route::middleware(['throttle:400,1', PortalAdmin::class])->group(function () {
+    Route::put('/settings', [SettingsController::class, 'update']);
     Route::put('/releases', [ReleaseController::class, 'settings']);
     Route::post('/releases/{platform}', [ReleaseController::class, 'upload'])
         ->whereIn('platform', array_keys(ReleaseCatalog::FILES));

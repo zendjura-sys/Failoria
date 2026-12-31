@@ -33,6 +33,17 @@ const deviceKey = 'failoria.device';
 const nsfwKey = 'failoria.show18';
 const endpoint = '/api/failoria/';
 const pick = (lang) => (uk, ru, en) => [uk, ru, en][lang];
+const portalFlags = (() => {
+    try {
+        return JSON.parse(document.getElementById('app')?.dataset.portal || 'null') || {};
+    } catch {
+        return {};
+    }
+})();
+const maxModMb = Math.max(1, Math.min(256, Number(portalFlags.mod_max_mb || 256)));
+const allowNsfw = portalFlags.allow_nsfw_mods !== false;
+const allowRegister = portalFlags.registration_enabled !== false;
+const allowDiscord = portalFlags.discord_enabled !== false;
 
 export const coverMap = {
     luntatta: '/art/luntatta.webp',
@@ -59,6 +70,7 @@ export const capabilityMeta = [
 ];
 
 export function readNsfwPref() {
+    if (!allowNsfw) return false;
     try {
         return localStorage.getItem(nsfwKey) === '1';
     } catch {
@@ -79,7 +91,7 @@ export async function api(path, method = 'GET', data) {
     const token = sessionStorage.getItem(tokenKey);
     if (token) headers.Authorization = 'Bearer ' + token;
     const zip = data instanceof File;
-    if (zip && data.size > 256 * 1024 * 1024) throw Error('413');
+    if (zip && data.size > maxModMb * 1024 * 1024) throw Error('413');
     if (data) headers['Content-Type'] = zip ? 'application/zip' : 'application/json';
     const result = await fetch(endpoint + path, {
         method,
@@ -246,7 +258,7 @@ export function useAccount(t, lang) {
                     <button className="btn gold full" disabled={busy}>
                         {signup ? l('Створити акаунт', 'Создать аккаунт', 'Create account') : t.login}
                     </button>
-                    {!admin && (
+                    {!admin && allowRegister && (
                         <button type="button" className="btn outline full" onClick={() => register(!signup)}>
                             {signup ? t.login : l('Реєстрація', 'Регистрация', 'Register')}
                         </button>
@@ -277,7 +289,7 @@ export function useAccount(t, lang) {
                         : t.login + ' · Google (Firebase)'}
                 </button>
             )}
-            {!admin && !user?.discord && (
+            {!admin && allowDiscord && !user?.discord && (
                 <button type="button" className="btn outline full" disabled={busy} onClick={discord}>
                     <Link2 size={17} />
                     {user ? l('Прив’язати Discord', 'Привязать Discord', 'Link Discord') : t.login + ' · Discord'}
@@ -541,16 +553,20 @@ export function AccountPage({ account, lang, t }) {
                                 <p>
                                     {user.discord
                                         ? l('Ваш профіль Discord успішно прив’язано до цього акаунту.', 'Ваш профиль Discord успешно привязан к этому аккаунту.', 'Your Discord profile is linked to this Failoria account.')
-                                        : l('Прив’яжіть Discord для швидкого входу на порталі.', 'Привяжите Discord для быстрого входа на портале.', 'Link Discord for quick one-click portal login.')}
+                                        : allowDiscord
+                                          ? l('Прив’яжіть Discord для швидкого входу на порталі.', 'Привяжите Discord для быстрого входа на портале.', 'Link Discord for quick one-click portal login.')
+                                          : l('Інтеграцію Discord вимкнено в налаштуваннях порталу.', 'Интеграция Discord отключена в настройках портала.', 'Discord integration is disabled in portal settings.')}
                                 </p>
                             </div>
                             {user.discord ? (
                                 <span className="pill cyan">{l('Прив’язано ✓', 'Привязано ✓', 'Linked ✓')}</span>
-                            ) : (
+                            ) : allowDiscord ? (
                                 <button type="button" className="btn outline sm" disabled={busy} onClick={discord}>
                                     <Link2 size={15} />
                                     {l('Прив’язати', 'Привязать', 'Link')}
                                 </button>
+                            ) : (
+                                <span className="pill muted">OFF</span>
                             )}
                         </div>
                         <div className="discord-box spaced-top">
@@ -561,7 +577,7 @@ export function AccountPage({ account, lang, t }) {
                                         ? l('Firebase Auth прив’язано — готово для сайту й майбутньої синхронізації.', 'Firebase Auth привязан — готово для сайта и будущей синхронизации.', 'Firebase Auth linked — ready for web & upcoming app sign-in.')
                                         : account.firebaseEnabled
                                           ? l('Прив’яжіть Google через Firebase Auth для єдиного входу.', 'Привяжите Google через Firebase Auth для единого входа.', 'Link Google via Firebase Auth for unified sign-in.')
-                                          : l('Налаштуйте змінні FIREBASE_* у .env для активації Firebase Auth.', 'Укажите переменные FIREBASE_* в .env для активации Firebase Auth.', 'Configure FIREBASE_* env vars to enable Firebase Auth.')}
+                                          : l('Налаштуйте Firebase в адмін-панелі (Інтеграції) для активації входу через Google.', 'Настройте Firebase в админ-панели (Интеграции) для активации входа через Google.', 'Configure Firebase in Admin → Integrations to enable Google sign-in.')}
                                 </p>
                             </div>
                             {user.firebase ? (
@@ -572,7 +588,7 @@ export function AccountPage({ account, lang, t }) {
                                     {l('Прив’язати', 'Привязать', 'Link')}
                                 </button>
                             ) : (
-                                <span className="pill muted">ENV</span>
+                                <span className="pill muted">OFF</span>
                             )}
                         </div>
                     </section>
@@ -582,23 +598,29 @@ export function AccountPage({ account, lang, t }) {
                         <div className="card-head">
                             <h3>{l('Безпека та налаштування', 'Безопасность и настройки', 'Safety & preferences')}</h3>
                         </div>
-                        <label className="toggle-row">
-                            <div>
-                                <strong>{l('Фільтр контенту 18+ у Бібліотеці модів', 'Фильтр контента 18+ в Библиотеке модов', 'Show 18+ adult mods in Mod Library')}</strong>
-                                <span>
-                                    {l('За замовчуванням приховано. Увімкніть лише якщо вам є 18 років.', 'По умолчанию скрыто. Включайте только если вам исполнилось 18 лет.', 'Hidden by default. Enable only if you are 18 or older.')}
-                                </span>
-                            </div>
-                            <input
-                                type="checkbox"
-                                className="switch-input danger"
-                                checked={show18}
-                                onChange={(e) => {
-                                    setShow18(e.target.checked);
-                                    writeNsfwPref(e.target.checked);
-                                }}
-                            />
-                        </label>
+                        {allowNsfw ? (
+                            <label className="toggle-row">
+                                <div>
+                                    <strong>{l('Фільтр контенту 18+ у Бібліотеці модів', 'Фильтр контента 18+ в Библиотеке модов', 'Show 18+ adult mods in Mod Library')}</strong>
+                                    <span>
+                                        {l('За замовчуванням приховано. Увімкніть лише якщо вам є 18 років.', 'По умолчанию скрыто. Включайте только если вам исполнилось 18 лет.', 'Hidden by default. Enable only if you are 18 or older.')}
+                                    </span>
+                                </div>
+                                <input
+                                    type="checkbox"
+                                    className="switch-input danger"
+                                    checked={show18}
+                                    onChange={(e) => {
+                                        setShow18(e.target.checked);
+                                        writeNsfwPref(e.target.checked);
+                                    }}
+                                />
+                            </label>
+                        ) : (
+                            <p className="muted-copy small">
+                                {l('Контент 18+ глобально вимкнено адміністрацією порталу.', 'Контент 18+ глобально отключён администрацией портала.', '18+ content is globally disabled by portal administrators.')}
+                            </p>
+                        )}
                         <div className="legal-inline spaced">
                             <a href="/privacy">{t.privacy}</a>
                             <span>·</span>
@@ -672,7 +694,7 @@ export function Catalog({ user, lang, t }) {
         let list = items.filter((m) => {
             if (tab === 'mine' ? !m.installed : !m.listed) return false;
             const nsfw = Boolean(m.portal?.nsfw);
-            if (nsfw && !show18) return false;
+            if (nsfw && (!allowNsfw || !show18)) return false;
             const cats = m.portal?.categories || ['story'];
             if (cat !== 'all' && !cats.includes(cat)) return false;
             return !q || [m.id, m.name, m.plot, m.about, m.author].join(' ').toLowerCase().includes(q);
@@ -754,17 +776,19 @@ export function Catalog({ user, lang, t }) {
                             placeholder={l('Пошук за назвою, сюжетом або автором…', 'Поиск по названию, сюжету или автору…', 'Search by title, plot, or author…')}
                         />
                     </label>
-                    <label className={'nsfw-toggle ' + (show18 ? 'on' : '')}>
-                        <input
-                            type="checkbox"
-                            checked={show18}
-                            onChange={(e) => {
-                                setShow18(e.target.checked);
-                                writeNsfwPref(e.target.checked);
-                            }}
-                        />
-                        <span>18+</span>
-                    </label>
+                    {allowNsfw && (
+                        <label className={'nsfw-toggle ' + (show18 ? 'on' : '')}>
+                            <input
+                                type="checkbox"
+                                checked={show18}
+                                onChange={(e) => {
+                                    setShow18(e.target.checked);
+                                    writeNsfwPref(e.target.checked);
+                                }}
+                            />
+                            <span>18+</span>
+                        </label>
+                    )}
                 </div>
             </div>
 
@@ -1392,7 +1416,7 @@ export function ModCreatePage({ user, lang, t, release }) {
             await api('catalog/' + targetSlug + '/page', 'PUT', {
                 categories,
                 capabilities,
-                nsfw,
+                nsfw: allowNsfw ? nsfw : false,
                 game_version: gameVersion,
                 engine_version: engineVersion,
                 description,
@@ -1405,7 +1429,7 @@ export function ModCreatePage({ user, lang, t, release }) {
         } catch (err) {
             setStatus(
                 err.message === '413'
-                    ? l('Архів перевищує ліміт 256 МіБ (300 МіБ після розпакування).', 'Архив превышает лимит 256 МиБ (300 МиБ после распаковки).', 'Archive exceeds 256 MiB limit (300 MiB extracted).')
+                    ? l(`Архів перевищує ліміт ${maxModMb} МіБ.`, `Архив превышает лимит ${maxModMb} МиБ.`, `Archive exceeds ${maxModMb} MiB limit.`)
                     : err.message === '409'
                       ? l('Цей slug вже зайнятий або версія не більша за попередню.', 'Этот slug уже занят или версия не больше предыдущей.', 'Slug already exists or version must be higher than current.')
                       : err.message === '422'
@@ -1521,25 +1545,27 @@ export function ModCreatePage({ user, lang, t, release }) {
                             </div>
                         </div>
 
-                        <label className={'nsfw-row ' + (nsfw ? 'active' : '')}>
-                            <input
-                                type="checkbox"
-                                className="switch-input danger"
-                                checked={nsfw}
-                                onChange={(e) => setNsfw(e.target.checked)}
-                            />
-                            <div>
-                                <strong>{l('Категорія 18+ (контент для дорослих)', 'Категория 18+ (контент для взрослых)', '18+ Adult Category')}</strong>
-                                <span>
-                                    {l(
-                                        'Приховується за замовчуванням; відкривається лише користувачам з активним фільтром 18+.',
-                                        'Скрывается по умолчанию; открывается только пользователям с активным фильтром 18+.',
-                                        'Hidden by default; visible only when the user enables the 18+ filter.',
-                                    )}
-                                </span>
-                            </div>
-                            <span className="pill danger">18+</span>
-                        </label>
+                        {allowNsfw && (
+                            <label className={'nsfw-row ' + (nsfw ? 'active' : '')}>
+                                <input
+                                    type="checkbox"
+                                    className="switch-input danger"
+                                    checked={nsfw}
+                                    onChange={(e) => setNsfw(e.target.checked)}
+                                />
+                                <div>
+                                    <strong>{l('Категорія 18+ (контент для дорослих)', 'Категория 18+ (контент для взрослых)', '18+ Adult Category')}</strong>
+                                    <span>
+                                        {l(
+                                            'Приховується за замовчуванням; відкривається лише користувачам з активним фільтром 18+.',
+                                            'Скрывается по умолчанию; открывается только пользователям с активным фильтром 18+.',
+                                            'Hidden by default; visible only when the user enables the 18+ filter.',
+                                        )}
+                                    </span>
+                                </div>
+                                <span className="pill danger">18+</span>
+                            </label>
+                        )}
 
                         <div className="field-block">
                             <span className="field-label">{l('Обкладинка сторінки мода', 'Обложка страницы мода', 'Mod page cover backdrop')}</span>
@@ -1637,7 +1663,7 @@ export function ModCreatePage({ user, lang, t, release }) {
 
                     {/* ZIP Archive Dropzone */}
                     <div className="surface-card">
-                        <h3>◆ {l('Архів мода (ModKit ZIP до 256 МіБ)', 'Архив мода (ModKit ZIP до 256 МиБ)', 'Mod archive (ModKit ZIP up to 256 MiB)')}</h3>
+                        <h3>◆ {l(`Архів мода (ModKit ZIP до ${maxModMb} МіБ)`, `Архив мода (ModKit ZIP до ${maxModMb} МиБ)`, `Mod archive (ModKit ZIP up to ${maxModMb} MiB)`)}</h3>
                         <div
                             className={'zip-dropzone ' + (dragOver ? 'over' : '')}
                             onDragOver={(e) => {
@@ -1670,7 +1696,7 @@ export function ModCreatePage({ user, lang, t, release }) {
                                           : l('Перетягніть ZIP-архів мода або натисніть для вибору', 'Перетащите ZIP-архив мода или нажмите для выбора', 'Drop your ModKit ZIP archive here or click to browse')}
                                 </strong>
                                 <span>
-                                    {l('До 256 МіБ у ZIP, до 256 медіафайлів (WebP 16:9, Ogg ≤ 2 с). Автоперевірка структури ModKit.', 'До 256 МиБ в ZIP, до 256 медиафайлов (WebP 16:9, Ogg ≤ 2 с). Автопроверка структуры ModKit.', 'Up to 256 MiB ZIP, 256 media files (WebP 16:9, Ogg ≤ 2s). Automatic ModKit validation.')}
+                                    {l(`До ${maxModMb} МіБ у ZIP, до 256 медіафайлів (WebP 16:9, Ogg ≤ 2 с). Автоперевірка структури ModKit.`, `До ${maxModMb} МиБ в ZIP, до 256 медиафайлов (WebP 16:9, Ogg ≤ 2 с). Автопроверка структуры ModKit.`, `Up to ${maxModMb} MiB ZIP, 256 media files (WebP 16:9, Ogg ≤ 2s). Automatic ModKit validation.`)}
                                 </span>
                             </div>
                         </div>

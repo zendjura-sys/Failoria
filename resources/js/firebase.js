@@ -39,7 +39,8 @@ export function getFirebaseApp() {
 }
 
 export function isFirebaseReady() {
-    return Boolean(readConfig());
+    const cfg = readConfig();
+    return Boolean(cfg && cfg.authEnabled !== false);
 }
 
 export function getFirebaseAuth() {

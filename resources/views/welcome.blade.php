@@ -24,19 +24,22 @@
         'mod-detail' => 'mods/'.($modSlug ?? ''),
         default => $page,
     };
+    $portalCfg = app(\App\Services\PortalSettings::class)->forPublic();
     $fb = config('services.firebase');
-    $firebaseConfig = (! empty($fb['api_key']) && ! empty($fb['project_id'])) ? array_filter([
+    $firebaseConfig = (! empty($fb['api_key']) && ! empty($fb['project_id']) && ($portalCfg['firebase_auth_enabled'] || $portalCfg['firebase_analytics_enabled'])) ? array_filter([
         'apiKey' => $fb['api_key'],
         'authDomain' => $fb['auth_domain'] ?: $fb['project_id'].'.firebaseapp.com',
         'projectId' => $fb['project_id'],
         'storageBucket' => $fb['storage_bucket'] ?? null,
         'messagingSenderId' => $fb['messaging_sender_id'] ?? null,
         'appId' => $fb['app_id'] ?? null,
-        'measurementId' => $fb['measurement_id'] ?? null,
-    ]) : null;
+        'measurementId' => $portalCfg['firebase_analytics_enabled'] ? ($fb['measurement_id'] ?? null) : null,
+        'authEnabled' => $portalCfg['firebase_auth_enabled'],
+        'analyticsEnabled' => $portalCfg['firebase_analytics_enabled'],
+    ], fn ($v) => $v !== null && $v !== '') : null;
 @endphp
 <!doctype html>
-<html lang="uk">
+<html lang="{{ $portalCfg['default_locale'] ?: 'uk' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -45,11 +48,11 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <meta name="robots" content="noindex,nofollow">
     @endif
-    <title>Failoria — {{ $title }}</title>
+    <title>{{ $portalCfg['site_name'] ?: 'Failoria' }} — {{ $title }}</title>
     @if ($legal)
-        <meta name="description" content="{{ $title }} · Failoria · {{ config('legal.operator') }}">
+        <meta name="description" content="{{ $title }} · {{ $portalCfg['site_name'] ?: 'Failoria' }} · {{ config('legal.operator') }}">
     @else
-    <meta name="description" content="Фентезійна візуальна новела від GCDEV Studio. Знайомтеся з героями, обирайте навички та завантажуйте Failoria.">
+    <meta name="description" content="{{ $portalCfg['site_description'] }}">
     @endif
     <link rel="icon" href="/art/gcdev.webp" type="image/webp">
     <link rel="canonical" href="https://failoria.sbs/{{ $canonicalPath }}">
@@ -61,7 +64,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
 </head>
 <body>
-    <div id="app" data-page="{{ $page }}" data-slug="{{ $modSlug ?? '' }}" data-release="{{ json_encode($release ?? null) }}" data-firebase="{{ json_encode($firebaseConfig) }}">
+    <div id="app" data-page="{{ $page }}" data-slug="{{ $modSlug ?? '' }}" data-release="{{ json_encode($release ?? null, JSON_UNESCAPED_SLASHES) }}" data-firebase="{{ json_encode($firebaseConfig, JSON_UNESCAPED_SLASHES) }}" data-portal="{{ json_encode($portalCfg, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}">
         @if ($legal)
             <article id="legal" class="wrap subpage legal" data-sections="{{ json_encode($legal, JSON_UNESCAPED_UNICODE) }}"
                      data-operator="{{ config('legal.operator') }}" data-email="{{ config('legal.email') }}">

@@ -27,6 +27,13 @@ import { Admin, Portal, page, portalCopy, releaseInfo, useAccount } from './port
 import { initAnalytics, trackEvent } from './firebase';
 
 const root = document.getElementById('app');
+const portalSettings = (() => {
+    try {
+        return JSON.parse(root.dataset.portal || 'null') || {};
+    } catch {
+        return {};
+    }
+})();
 const landscapes = ['cover.jpg', 'luntatta.webp', 'guild.webp', 'mountains.webp'];
 const languageNames = ['Українська', 'Русский', 'English'];
 
@@ -39,10 +46,12 @@ function enter(element) {
 function App() {
     const [lang, changeLang] = useState(() => {
         try {
-            return Math.max(0, languages.indexOf(localStorage.getItem('locale')));
+            const saved = localStorage.getItem('locale');
+            if (saved && languages.includes(saved)) return languages.indexOf(saved);
         } catch {
-            return 0;
+            /* ignore */
         }
+        return Math.max(0, languages.indexOf(portalSettings.default_locale || 'uk'));
     });
     const [slide, setSlide] = useState(0);
     const [activeHero, setActiveHero] = useState(0);
@@ -63,7 +72,7 @@ function App() {
 
     useEffect(() => {
         document.documentElement.lang = languages[lang];
-        document.title = 'Failoria — ' + (page === 'home' ? t.tagline : t[page] || t.tagline);
+        document.title = (portalSettings.site_name || 'Failoria') + ' — ' + (page === 'home' ? t.tagline : t[page] || t.tagline);
         try {
             localStorage.setItem('locale', languages[lang]);
         } catch {
@@ -97,6 +106,30 @@ function App() {
 
     if (page === 'admin') {
         return <Admin account={account} t={t} lang={lang} changeLang={changeLang} />;
+    }
+
+    if (portalSettings.maintenance_mode) {
+        return (
+            <main className="maintenance-screen">
+                <div className="maintenance-card surface-card">
+                    <img src="/art/logo.webp" alt="Failoria" className="maint-logo" />
+                    <span className="pill gold">Failoria · Maintenance</span>
+                    <h1>{lang === 2 ? 'Scheduled Maintenance' : lang === 1 ? 'Технические работы' : 'Технічні роботи'}</h1>
+                    <p className="muted-copy">
+                        {lang === 2
+                            ? 'We are updating the Failoria portal. Please check back shortly.'
+                            : lang === 1
+                              ? 'Обновляем портал Failoria. Загляните чуть позже.'
+                              : 'Оновлюємо портал Failoria. Завітайте трохи пізніше.'}
+                    </p>
+                    {portalSettings.discord_invite_url && (
+                        <a className="btn gold sm" href={portalSettings.discord_invite_url} target="_blank" rel="noreferrer">
+                            Discord <ArrowUpRight size={15} />
+                        </a>
+                    )}
+                </div>
+            </main>
+        );
     }
 
     // Player-only top navigation (Developers lives cleanly in the footer & mobile More sheet)
@@ -140,6 +173,18 @@ function App() {
                     </nav>
 
                     <div className="header-right">
+                        {portalSettings.discord_invite_url && (
+                            <a
+                                className="lang-pill"
+                                href={portalSettings.discord_invite_url}
+                                target="_blank"
+                                rel="noreferrer"
+                                title="Discord"
+                            >
+                                <span>Discord</span>
+                                <ArrowUpRight size={13} />
+                            </a>
+                        )}
                         <label className="lang-pill">
                             <Globe size={15} />
                             <span>{lang === 0 ? 'UA' : languages[lang].toUpperCase()}</span>
@@ -421,7 +466,12 @@ function App() {
                     </div>
 
                     <div className="footer-legal">
-                        <a href="/app">{t.app}</a>
+                        {portalSettings.show_app_page !== false && <a href="/app">{t.app}</a>}
+                        {portalSettings.discord_invite_url && (
+                            <a href={portalSettings.discord_invite_url} target="_blank" rel="noreferrer">
+                                Discord
+                            </a>
+                        )}
                         <a href="/docs">{t.docs}</a>
                         <a href="/rules">{t.rules}</a>
                         <a href="/privacy">{t.privacy}</a>
@@ -472,10 +522,12 @@ function App() {
                             </button>
                         </div>
                         <div className="sheet-list">
-                            <a href="/app" onClick={() => setSheetOpen(false)}>
-                                <Download size={17} />
-                                <span>{t.app}</span>
-                            </a>
+                            {portalSettings.show_app_page !== false && (
+                                <a href="/app" onClick={() => setSheetOpen(false)}>
+                                    <Download size={17} />
+                                    <span>{t.app}</span>
+                                </a>
+                            )}
                             <a href="/#news" onClick={() => setSheetOpen(false)}>
                                 <Newspaper size={17} />
                                 <span>{t.nav[4]}</span>
@@ -484,6 +536,17 @@ function App() {
                                 <UserRound size={17} />
                                 <span>{account.user ? account.user.name : t.account}</span>
                             </a>
+                            {portalSettings.discord_invite_url && (
+                                <a
+                                    href={portalSettings.discord_invite_url}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    onClick={() => setSheetOpen(false)}
+                                >
+                                    <ArrowUpRight size={17} />
+                                    <span>Discord</span>
+                                </a>
+                            )}
                             <a href="/docs" onClick={() => setSheetOpen(false)}>
                                 <BookOpen size={17} />
                                 <span>{t.docs}</span>
