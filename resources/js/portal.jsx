@@ -65,9 +65,9 @@ const strings = {
     ],
     create: ['Створення мода', 'Создание мода', 'Create a mod'],
     steps: [
-        'Вкажіть у mod.json власний id, назву, опис, сюжет і сценарії. Збільшуйте цілий номер version з кожним оновленням.|У story/main.txt доступні репліки, choice та end. До трьох варіантів вибору. Без коду й медіа.|Завантажте ZIP до 512 КіБ у каталозі. Вкажіть ID залежностей у requires, несумісних модів у conflicts і перевірених у compatible.',
-        'Укажите в mod.json свой id, название, описание, сюжет и сценарии. Увеличивайте целое число version с каждым обновлением.|В story/main.txt доступны реплики, choice и end. До трёх вариантов выбора. Без кода и медиа.|Загрузите ZIP до 512 КиБ в каталоге. Укажите ID зависимостей в requires, несовместимых модов в conflicts и проверенных в compatible.',
-        'Set a unique id, name, description, plot and scenarios in mod.json. Increment the integer version for each update.|Use dialogue, choice and end in story/main.txt. Up to three choices. No scripts or media.|Publish a ZIP up to 512 KiB in the catalog. List dependencies in requires, incompatible IDs in conflicts and tested IDs in compatible.',
+        'Вкажіть у mod.json власний id, назву, опис, сюжет і сценарії. Збільшуйте цілий номер version з кожним оновленням.|У story/main.txt доступні репліки, choice та end. До трьох варіантів вибору. Перед реплікою або вибором можна змінити фон (scene pier) і відтворити звук (sound bell). Власні файли медіа та код заборонені.|Завантажте ZIP до 512 КіБ у каталозі. Вкажіть ID залежностей у requires, несумісних модів у conflicts і перевірених у compatible.',
+        'Укажите в mod.json свой id, название, описание, сюжет и сценарии. Увеличивайте целое число version с каждым обновлением.|В story/main.txt доступны реплики, choice и end. До трёх вариантов выбора. Перед репликой или выбором можно сменить фон (scene pier) и воспроизвести звук (sound bell). Свои файлы медиа и код запрещены.|Загрузите ZIP до 512 КиБ в каталоге. Укажите ID зависимостей в requires, несовместимых модов в conflicts и проверенных в compatible.',
+        'Set a unique id, name, description, plot and scenarios in mod.json. Increment the integer version for each update.|Use dialogue, choice and end in story/main.txt. Up to three choices. Set a backdrop (scene pier) or play a sound (sound bell) before a line or choice. No bundled media or scripts.|Publish a ZIP up to 512 KiB in the catalog. List dependencies in requires, incompatible IDs in conflicts and tested IDs in compatible.',
     ],
     conduct: [
         'Позначай спойлери. Поважай інших гравців і не публікуй чужі особисті дані. Поширюй лише моди, на які маєш права. Не додавай до архівів виконуваних файлів.',
@@ -208,8 +208,10 @@ export function Portal({ t, lang, account, user }) {
                         ))}
                     </ol>
                     <pre>
-                        label start{'\n'}&gt; {t.mod}{'\n'}end
+                        label start{'\n'}scene pier{'\n'}sound bell{'\n'}&gt; {t.mod}{'\n'}end
                     </pre>
+                    <p><code>scene</code> · pier, pier_bright, meadow, market, hall, mountains, road, tavern, dungeon, gate, black</p>
+                    <p><code>sound</code> · bell, chime, splash, door, coins, wood, fire, blade</p>
                     <a className="btn gold" download href="/example-mod.zip">
                         {t.download} ZIP
                     </a>

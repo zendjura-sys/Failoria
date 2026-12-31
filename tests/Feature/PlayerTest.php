@@ -38,7 +38,7 @@ class PlayerTest extends TestCase
             $zip->open($file, \ZipArchive::OVERWRITE);
             $zip->addFromString('mod.json', json_encode($extra + ['id' => 'test-mod', 'version' => $version, 'game' => 'wrong-system',
                 'format' => 1, 'about' => 'Test', 'name' => 'Branch', 'plot' => 'Story', 'scenarios' => 'Paths']));
-            $zip->addFromString('story/main.txt', "label start\n> Hello\nchoice Which?\n* Home -> home\nlabel home\n> Done\nend");
+            $zip->addFromString('story/main.txt', "label start\nscene pier\nsound bell\n> Hello\nchoice Which?\n* Home -> home\nlabel home\n> Done\nend");
             $zip->close();
             $raw = file_get_contents($file);
             unlink($file);
@@ -59,7 +59,10 @@ class PlayerTest extends TestCase
         $this->postJson($api.'approve', ['key' => hash('sha256', $device)])->assertOk();
         $this->withToken($device)->postJson($api.'device/hello')->assertJsonPath('first', true);
         $this->postJson($api.'device/hello')->assertJsonPath('first', false);
-        $sync = $this->postJson($api.'device/sync')->assertJsonPath('mods.0.story.nodes.1.choices.0.target', 3);
+        $sync = $this->postJson($api.'device/sync')
+            ->assertJsonPath('mods.0.story.nodes.0.scene', 'pier')
+            ->assertJsonPath('mods.0.story.nodes.0.effect', 'bell')
+            ->assertJsonPath('mods.0.story.nodes.1.choices.0.target', 3);
         $this->postJson($api.'device/sync', ['revision' => $sync->json('revision')])->assertJsonMissingPath('mods');
         $upload($owner, 2)->assertOk();
         $this->postJson($api.'device/sync', ['revision' => $sync->json('revision')])->assertJsonPath('mods.0.version', '2');
