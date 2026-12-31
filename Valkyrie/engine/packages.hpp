@@ -15,8 +15,7 @@ inline bool packagePath(const string &path) {
 
 // VEP1 stores already compressed media contiguously. Derive offsets in order
 // so entries cannot overlap or address the header.
-inline void mountMedia(const Files &files, MediaIndex &index, const string &path, const string &prefix) {
-    check(packagePath(path) && path.ends_with(".vep"), "Invalid VEP path");
+inline void indexMedia(const Files &files, MediaIndex &index, const string &path, const string &prefix) {
     auto source = std::make_shared<const fs::path>(files.localPath(path));
     std::ifstream in(*source, std::ios::binary);
     char magic[4];
@@ -56,6 +55,11 @@ inline void mountMedia(const Files &files, MediaIndex &index, const string &path
     }
     check(offset == total, path + ": unexpected VEP data");
     index.merge(pending);
+}
+
+inline void mountMedia(const Files &files, MediaIndex &index, const string &path, const string &prefix) {
+    check(packagePath(path) && path.ends_with(".vep"), "Invalid VEP path");
+    indexMedia(files, index, path, prefix);
 }
 
 inline void mountContent(Files &files, const Json &config, bool strict) {

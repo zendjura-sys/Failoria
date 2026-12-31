@@ -4,7 +4,7 @@
 #include <future>
 namespace valkyrie {
 inline void validateMedia(const Files &candidate, const Json &config) {
-    for (auto &[name, blob] : candidate.overrides) {
+    auto validate = [&](const string &name) {
         if (name.ends_with(".webp")) {
             auto data = candidate.read(name, 16 << 20);
             auto p = reinterpret_cast<const unsigned char *>(data.data());
@@ -30,7 +30,12 @@ inline void validateMedia(const Files &candidate, const Json &config) {
         } else {
             Image image(candidate, name);
         }
-    }
+    };
+    for (const auto &entry : candidate.overrides)
+        validate(entry.first);
+    if (candidate.patch)
+        for (const auto &entry : *candidate.patch)
+            validate(entry.first);
     Audio audio;
     audio.load(candidate, config);
 }
@@ -119,7 +124,7 @@ inline bool launchUpdates(SDL_Renderer *r, Files &files, const Json &config, Aud
         auto next = worker.get();
         if (quit)
             return false;
-        if (!next.overrides.empty()) {
+        if (next.patch || !next.overrides.empty()) {
             Audio fresh;
             fresh.load(next, config);
             audio = std::move(fresh);

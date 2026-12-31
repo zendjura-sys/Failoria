@@ -55,9 +55,9 @@ def check(tmp):
     server.socket = context.wrap_socket(server.socket, server_side=True)
     threading.Thread(target=server.serve_forever, daemon=True).start()
 
-    def release(version):
+    def release(version, *options):
         data = subprocess.check_output([sys.executable, root/"tools/assets.py", game, changes,
-                                        site, key, "--revision", str(version)])
+                                        site, key, "--revision", str(version), *options])
         url = f"https://127.0.0.1:{server.server_port}"
         (game/"updates.json").write_text(json.dumps(dict(url=url, publicKey=json.loads(data)["publicKey"])))
 
@@ -125,17 +125,47 @@ def check(tmp):
     release(3)
     # Simulate an unwritable destination for the pending asset.
     directory = next((tmp/"home").rglob("update.lock")).parent
+    abandoned = directory/("0"*64+".partial")
+    abandoned.write_bytes(b"incomplete")
+    unrelated = directory/"other.partial"
+    unrelated.write_bytes(b"keep")
     blocked = directory/(blob.name+".partial")
     blocked.mkdir()
     (blocked/"keep").touch()
     launch(1, "Asset write failed")
+    assert not abandoned.exists() and unrelated.read_bytes() == b"keep"
     (blocked/"keep").unlink()
     blocked.rmdir()
     launch(3)
     manifest.write_bytes(previous)
     launch(3)
+    if "--packed" in sys.argv[3:]:
+        # Compare identical inputs. A damaged download must preserve revision 3.
+        release(4)
+        loose = json.loads(manifest.read_bytes()[64:])["files"]
+        release(4, "--bundle")
+        package, = json.loads(manifest.read_bytes()[64:])["files"]
+        print("Individual bytes", sum(f["size"] for f in loose), "VEP bytes", package["size"])
+        obj = site/"objects"/package["sha256"]
+        obj.write_bytes(b"short")
+        launch(3, "Corrupt download")
+        assert not (directory/(obj.name+".partial")).exists()
+        image.write_bytes(b"invalid")
+        release(4, "--bundle")
+        launch(3, "invalid image")
+        shutil.copyfile(project/"images/bg meadow.jpg", image)
+        release(4, "--bundle")
+        launch(4)
+        assert requests == ["/manifest.bin", "/objects/"+obj.name], requests
+        launch(4)
+        assert requests == ["/manifest.bin"], requests
     server.shutdown()
     server.server_close()
+    if "--packed" in sys.argv[3:]:
+        launch(4, "Keeping installed")
+        (directory/obj.name).write_bytes(b"broken")
+        launch(3, "Skipping invalid cache")
+        return
     launch(3, "Keeping installed")
     cached = next((tmp/"home").rglob(blob.name))
     cached.write_bytes(b"broken")

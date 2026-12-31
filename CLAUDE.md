@@ -143,4 +143,7 @@ VEP містить лише медіа. VEA описує виключно DLC. �
 failoria/check.py build/valkyrie --packed та
 tests/updates.py build/valkyrie build-failoria --packed (з VALKYRIE_UPDATES).
 Android stage.py failoria --pack вмикає пакування за вибором.
-Розповсюдження цілих пакетів і права на DLC залишаються окремою задачею.
+G50.9 підтримує підписані пакети оновлень VEP через tools/assets.py
+з --bundle. Типовий канал окремих файлів v1 працює далі. Дивись
+[Valkyrie/docs/UPDATES.md](Valkyrie/docs/UPDATES.md). Доставка DLC
+та перевірка прав на них залишаються в G50.10.

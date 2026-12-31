@@ -113,7 +113,9 @@ failoria/anchors.py. Не перегенеровуй failoria/positions-v1.tsv.
 
 Див. [G50.9](UPDATES.md) і [схему updates.json](../schemas/updates.json).
 Ресурси читаються через Files::read. Не відкривай шлях із маніфесту напряму.
-Для перевірки пакета використовуй build із VALKYRIE_UPDATES та tests/updates.py.
+Для підписаного VEP використовуй tools/assets.py з --bundle (маніфест v2).
+З VALKYRIE_UPDATES запусти tests/updates.py build/valkyrie build-failoria
+двічі, без параметрів та з --packed. VEA через цей канал не надсилай.
 
 ### Заставка
 

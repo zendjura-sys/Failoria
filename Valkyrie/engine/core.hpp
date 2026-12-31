@@ -55,7 +55,7 @@ struct MediaEntry {
 };
 using MediaIndex = std::map<string, MediaEntry>;
 struct Files {
-    std::shared_ptr<const MediaIndex> media;
+    std::shared_ptr<const MediaIndex> media, patch;
     bool packed(const string &file) const { return media && media->contains(file); }
     fs::path root;
     std::map<string, fs::path> overrides;
@@ -71,8 +71,9 @@ struct Files {
         return p;
     }
     string read(const string &file, size_t limit = 4194304) const {
-        if (packed(file) && !overrides.contains(file)) {
-            const auto &entry = media->at(file);
+        const auto &index = patch && patch->contains(file) ? patch : media;
+        if (index && index->contains(file) && !overrides.contains(file)) {
+            const auto &entry = index->at(file);
             check(entry.bytes <= limit, file + ": invalid size");
             std::ifstream in(*entry.source, std::ios::binary);
             string bytes(entry.bytes, ' ');

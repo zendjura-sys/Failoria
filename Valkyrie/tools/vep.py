@@ -22,6 +22,17 @@ def read_index(package):
         return json.loads(stream.read(size))
 
 
+def write_archive(path, entries, data):
+    index = json.dumps(entries, ensure_ascii=False, separators=(',', ':')).encode()
+    if not entries or len(index) > 1048576:
+        raise ValueError('Empty or oversized VEP index')
+    with path.open('wb') as out:
+        out.write(struct.pack('<4sI', b'VEP1', len(index)))
+        out.write(index)
+        data.seek(0)
+        shutil.copyfileobj(data, out)
+
+
 def build(source, output, dlc=None, game=None):
     source, output = source.resolve(strict=True), output.resolve()
     if output.exists() or output.is_relative_to(source):
@@ -60,14 +71,7 @@ def build(source, output, dlc=None, game=None):
                 elif key not in ('game.veg', 'valkyrie.json', 'asgard.json'):
                     (stage/rel).parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(f, stage/rel)
-            index = json.dumps(entries, ensure_ascii=False, separators=(',', ':')).encode()
-            if not entries or len(index) > 1048576:
-                raise ValueError('Empty or oversized VEP index')
-            with (stage/name).open('wb') as out:
-                out.write(struct.pack('<4sI', b'VEP1', len(index)))
-                out.write(index)
-                data.seek(0)
-                shutil.copyfileobj(data, out)
+            write_archive(stage/name, entries, data)
         if dlc is not None:
             manifest = dict(format='Valkyrie DLC', version=1, game=game, id=dlc, package=name)
             entry = dlc+'.vea'
