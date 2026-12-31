@@ -397,4 +397,126 @@ class PortalRedesignTest extends TestCase
             \Illuminate\Support\Facades\Cache::flush();
         }
     }
+
+    public function test_creator_monsory_rbac_email_broadcasts_and_audit_log(): void
+    {
+        $this->migrateMemory();
+        \Illuminate\Support\Facades\Cache::flush();
+
+        $admin = 'https://admin.'.parse_url(config('app.url'), PHP_URL_HOST);
+        $api = config('app.url').'/api/failoria/';
+
+        // Empty admin_ids — UID #1 Monsory still gets Creator rights automatically!
+        config(['services.admin_ids' => []]);
+
+        $creatorToken = $this->postJson($api.'auth/register', [
+            'login' => 'Monsory',
+            'password' => 'creator-monsory-pass',
+            'email' => 'monsory@failoria.sbs',
+        ])->assertOk()->json('token');
+
+        $modToken = $this->postJson($api.'auth/register', [
+            'login' => 'TeamMod',
+            'password' => 'moderator-secret-123',
+            'email' => 'mod@failoria.sbs',
+        ])->assertOk()->json('token');
+
+        $playerToken = $this->postJson($api.'auth/register', [
+            'login' => 'RegularPlayer',
+            'password' => 'player-secret-1234',
+        ])->assertOk()->json('token');
+
+        $creatorMe = $this->withToken($creatorToken)->getJson($api.'me')->assertOk();
+        $creatorMe->assertJsonPath('role', 'creator')->assertJsonPath('email', 'monsory@failoria.sbs');
+        $creatorId = (int) $creatorMe->json('id');
+        $modId = (int) $this->withToken($modToken)->getJson($api.'me')->json('id');
+        $playerId = (int) $this->withToken($playerToken)->getJson($api.'me')->json('id');
+
+        // Player updates email & subscription preference via PUT /api/failoria/profile
+        $this->withToken($playerToken)->putJson($api.'profile', [
+            'email' => 'player@failoria.sbs',
+            'marketing_opt_in' => true,
+        ])->assertOk()->assertJsonPath('email', 'player@failoria.sbs');
+
+        // One-click unsubscribe link turns marketing_opt_in off
+        $unsubToken = DB::table('users')->where('id', $playerId)->value('unsubscribe_token');
+        $this->assertNotEmpty($unsubToken);
+        $this->get('/unsubscribe/'.$unsubToken)->assertOk()->assertSee('Failoria');
+        $this->assertFalse((bool) DB::table('users')->where('id', $playerId)->value('marketing_opt_in'));
+
+        // Creator UID #1 Monsory enters admin panel with is_creator=true
+        $this->withToken($creatorToken)->getJson($admin.'/overview')
+            ->assertOk()
+            ->assertJsonPath('access.role', 'creator')
+            ->assertJsonPath('access.is_creator', true);
+
+        // Regular player gets 403 on admin panel
+        $this->withToken($playerToken)->getJson($admin.'/overview')->assertForbidden();
+
+        // Creator cannot be demoted even by themselves (403)
+        $this->withToken($creatorToken)->putJson($admin.'/users/'.$creatorId.'/access', [
+            'role' => 'player',
+        ])->assertForbidden();
+
+        // Creator promotes TeamMod to moderator (overview + mods + users only)
+        $this->withToken($creatorToken)->putJson($admin.'/users/'.$modId.'/access', [
+            'role' => 'moderator',
+            'permissions' => ['overview', 'mods', 'users'],
+        ])->assertOk()->assertJsonPath('role', 'moderator');
+
+        // Moderator can view /overview and /users, but gets 403 on /mail, /settings, and /users/{id}/access
+        $this->withToken($modToken)->getJson($admin.'/overview')->assertOk()->assertJsonPath('access.role', 'moderator');
+        $this->withToken($modToken)->getJson($admin.'/users')->assertOk();
+        $this->withToken($modToken)->getJson($admin.'/mail')->assertForbidden();
+        $this->withToken($modToken)->putJson($admin.'/settings', ['site_name' => 'Nope'])->assertForbidden();
+        $this->withToken($modToken)->putJson($admin.'/users/'.$playerId.'/access', ['role' => 'admin'])->assertForbidden();
+
+        // Creator saves encrypted SMTP settings without .env
+        $this->withToken($creatorToken)->putJson($admin.'/settings', [
+            'mail_mailer' => 'log',
+            'mail_host' => 'smtp.example.test',
+            'mail_port' => 587,
+            'mail_encryption' => 'tls',
+            'mail_username' => 'noreply@failoria.sbs',
+            'mail_password' => 'smtp-pass-9876',
+            'mail_from_address' => 'noreply@failoria.sbs',
+            'mail_from_name' => 'Failoria',
+        ])->assertOk()
+            ->assertJsonPath('mail_password', '')
+            ->assertJsonPath('has_mail_password', true)
+            ->assertJsonPath('mail_password_hint', '••••••9876');
+
+        $mailRow = DB::table('portal_settings')->where('key', 'mail_password')->first();
+        $this->assertTrue((bool) $mailRow->encrypted);
+        $this->assertNotSame('smtp-pass-9876', $mailRow->value);
+
+        // Send test email & broadcast (using log mailer; player unsubscribed so only 2 subscribed: Monsory + TeamMod)
+        $this->withToken($creatorToken)->postJson($admin.'/mail/test', [
+            'to' => 'monsory@failoria.sbs',
+        ])->assertOk()->assertJsonPath('ok', true);
+
+        $this->withToken($creatorToken)->postJson($admin.'/mail/broadcast', [
+            'subject' => 'Failoria Update v0.22',
+            'body' => 'Welcome to the new Failoria portal and Mod Library!',
+            'audience' => 'subscribed',
+        ])->assertOk()
+            ->assertJsonPath('status', 'sent')
+            ->assertJsonPath('recipients_total', 2)
+            ->assertJsonPath('sent_count', 2)
+            ->assertJsonPath('failed_count', 0);
+
+        // Mail history & Audit log both recorded the events
+        $this->withToken($creatorToken)->getJson($admin.'/mail')
+            ->assertOk()
+            ->assertJsonPath('counts.all_email', 3)
+            ->assertJsonPath('counts.subscribed', 2)
+            ->assertJsonPath('history.0.subject', 'Failoria Update v0.22');
+
+        $auditActions = collect($this->withToken($creatorToken)->getJson($admin.'/audit')->assertOk()->json('logs'))
+            ->pluck('action')->all();
+        $this->assertContains('user.access.updated', $auditActions);
+        $this->assertContains('mail.broadcast', $auditActions);
+
+        \Illuminate\Support\Facades\Cache::flush();
+    }
 }

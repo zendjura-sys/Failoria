@@ -1,22 +1,27 @@
 <?php
 
+use App\Http\Controllers\AdminUserController;
+use App\Http\Controllers\MailBroadcastController;
 use App\Http\Controllers\ModController;
 use App\Http\Controllers\ReleaseController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\SiteUpdateController;
 use App\Http\Middleware\PortalAdmin;
+use App\Services\AdminAccess;
 use App\Services\PortalSettings;
 use App\Services\ReleaseCatalog;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
 
 Route::view('/', 'welcome', ['page' => 'admin']);
 
-Route::middleware(['throttle:30,1', PortalAdmin::class])->group(function () {
-    Route::get('/overview', function (ReleaseCatalog $catalog, PortalSettings $portalSettings) {
+Route::middleware(['throttle:60,1', PortalAdmin::class])->group(function () {
+    Route::get('/overview', function (Request $request, ReleaseCatalog $catalog, PortalSettings $portalSettings) {
         $stats = [
             'users' => 0,
+            'users_email' => 0,
             'devices' => 0,
             'mods_active' => 0,
             'mods_hidden' => 0,
@@ -25,6 +30,7 @@ Route::middleware(['throttle:30,1', PortalAdmin::class])->group(function () {
         $mods = [];
         if (Schema::hasTable('users')) {
             $stats['users'] = DB::table('users')->count();
+            $stats['users_email'] = DB::table('users')->whereNotNull('email')->where('email', '!=', '')->count();
         }
         if (Schema::hasTable('game_devices')) {
             $stats['devices'] = DB::table('game_devices')->where('expires_at', '>', now())->count();
@@ -58,6 +64,11 @@ Route::middleware(['throttle:30,1', PortalAdmin::class])->group(function () {
             })->all();
         }
 
+        $canSettings = (bool) $request->attributes->get('portal_is_creator')
+            || in_array('settings', (array) $request->attributes->get('portal_permissions', []), true)
+            || in_array('integrations', (array) $request->attributes->get('portal_permissions', []), true)
+            || in_array('mail', (array) $request->attributes->get('portal_permissions', []), true);
+
         return response()->json([
             'release' => $catalog->catalog(),
             'mod' => is_file(public_path('lantern.zip')),
@@ -65,22 +76,43 @@ Route::middleware(['throttle:30,1', PortalAdmin::class])->group(function () {
             'site' => config('app.url'),
             'stats' => $stats,
             'mods' => $mods,
-            'settings' => $portalSettings->forAdmin(),
+            'settings' => $canSettings ? $portalSettings->forAdmin() : null,
+            'access' => [
+                'uid' => (string) $request->attributes->get('portal_uid', ''),
+                'role' => (string) $request->attributes->get('portal_role', 'admin'),
+                'is_creator' => (bool) $request->attributes->get('portal_is_creator', false),
+                'permissions' => (array) $request->attributes->get('portal_permissions', AdminAccess::PERMISSIONS),
+            ],
         ]);
     });
+
+    Route::get('/audit', [AdminUserController::class, 'audit']);
     Route::get('/settings', [SettingsController::class, 'show']);
-    Route::get('/update', [SiteUpdateController::class, 'show']);
+    Route::get('/users', [AdminUserController::class, 'index'])->middleware(PortalAdmin::class.':users');
+    Route::get('/mail', [MailBroadcastController::class, 'index'])->middleware(PortalAdmin::class.':mail');
+    Route::get('/update', [SiteUpdateController::class, 'show'])->middleware(PortalAdmin::class.':deploy');
 });
 
 Route::middleware(['throttle:400,1', PortalAdmin::class])->group(function () {
-    Route::get('/update/status', [SiteUpdateController::class, 'status']);
-    Route::post('/update', [SiteUpdateController::class, 'trigger']);
+    Route::get('/update/status', [SiteUpdateController::class, 'status'])->middleware(PortalAdmin::class.':deploy');
+    Route::post('/update', [SiteUpdateController::class, 'trigger'])->middleware(PortalAdmin::class.':deploy');
+
     Route::put('/settings', [SettingsController::class, 'update']);
-    Route::put('/releases', [ReleaseController::class, 'settings']);
+    Route::put('/users/{id}/access', [AdminUserController::class, 'updateAccess'])->whereNumber('id')->middleware(PortalAdmin::class.':roles');
+    Route::delete('/users/{id}/devices', [AdminUserController::class, 'revokeDevices'])->whereNumber('id')->middleware(PortalAdmin::class.':users');
+
+    Route::post('/mail/test', [MailBroadcastController::class, 'test'])->middleware(PortalAdmin::class.':mail');
+    Route::post('/mail/broadcast', [MailBroadcastController::class, 'send'])->middleware(PortalAdmin::class.':mail');
+
+    Route::put('/releases', [ReleaseController::class, 'settings'])->middleware(PortalAdmin::class.':releases');
     Route::post('/releases/{platform}', [ReleaseController::class, 'upload'])
-        ->whereIn('platform', array_keys(ReleaseCatalog::FILES));
+        ->whereIn('platform', array_keys(ReleaseCatalog::FILES))
+        ->middleware(PortalAdmin::class.':releases');
     Route::delete('/releases/{platform}/{sha}', [ReleaseController::class, 'remove'])
-        ->whereIn('platform', array_keys(ReleaseCatalog::FILES))->where('sha', '[a-f0-9]{64}');
+        ->whereIn('platform', array_keys(ReleaseCatalog::FILES))->where('sha', '[a-f0-9]{64}')
+        ->middleware(PortalAdmin::class.':releases');
+
     Route::post('/mods/{slug}/toggle', [ModController::class, 'toggleListing'])
-        ->where('slug', '[a-z0-9][a-z0-9_-]{0,39}');
+        ->where('slug', '[a-z0-9][a-z0-9_-]{0,39}')
+        ->middleware(PortalAdmin::class.':mods');
 });

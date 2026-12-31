@@ -255,6 +255,17 @@ export function useAccount(t, lang) {
                             autoComplete={signup ? 'new-password' : 'current-password'}
                         />
                     </label>
+                    {signup && !admin && (
+                        <label>
+                            {l('E-mail (необов’язково — для новин і відновлення)', 'E-mail (необязательно — для новостей и связи)', 'E-mail (optional — for updates)')}
+                            <input
+                                name="email"
+                                type="email"
+                                autoComplete="email"
+                                placeholder="player@example.com"
+                            />
+                        </label>
+                    )}
                     <button className="btn gold full" disabled={busy}>
                         {signup ? l('Створити акаунт', 'Создать аккаунт', 'Create account') : t.login}
                     </button>
@@ -322,6 +333,7 @@ export function useAccount(t, lang) {
         approveKey,
         dismiss,
         revokeAllDevices,
+        refresh: identify,
         logout,
     };
 }
@@ -332,10 +344,15 @@ export function AccountPage({ account, lang, t }) {
     const [devices, setDevices] = useState([]);
     const [library, setLibrary] = useState([]);
     const [show18, setShow18] = useState(readNsfwPref);
+    const [emailDraft, setEmailDraft] = useState(user?.email || '');
+    const [optIn, setOptIn] = useState(user?.marketing_opt_in !== false);
+    const [savingProfile, setSavingProfile] = useState(false);
     const [localMsg, setLocalMsg] = useState('');
 
     useEffect(() => {
         if (!user) return;
+        setEmailDraft(user.email || '');
+        setOptIn(user.marketing_opt_in !== false);
         let active = true;
         api('devices')
             .then((list) => active && setDevices(list))
@@ -347,6 +364,29 @@ export function AccountPage({ account, lang, t }) {
             active = false;
         };
     }, [user]);
+
+    async function saveProfile(e) {
+        e.preventDefault();
+        if (savingProfile) return;
+        setSavingProfile(true);
+        setLocalMsg('');
+        try {
+            await api('profile', 'PUT', {
+                email: emailDraft.trim() || null,
+                marketing_opt_in: optIn,
+            });
+            await account.refresh?.();
+            setLocalMsg(l('Пошту та налаштування сповіщень збережено.', 'Почта и настройки уведомлений сохранены.', 'Email and notification preferences saved.'));
+        } catch (err) {
+            setLocalMsg(
+                err.message === '409'
+                    ? l('Цей e-mail вже прив’язано до іншого акаунту.', 'Этот e-mail уже привязан к другому аккаунту.', 'This e-mail is already used by another account.')
+                    : t.error,
+            );
+        } finally {
+            setSavingProfile(false);
+        }
+    }
 
     if (!user) {
         return (
@@ -593,11 +633,40 @@ export function AccountPage({ account, lang, t }) {
                         </div>
                     </section>
 
-                    {/* Preferences & 18+ Filter */}
+                    {/* Preferences, E-mail & 18+ Filter */}
                     <section className="surface-card">
                         <div className="card-head">
-                            <h3>{l('Безпека та налаштування', 'Безопасность и настройки', 'Safety & preferences')}</h3>
+                            <h3>{l('Електронна пошта та налаштування', 'Электронная почта и настройки', 'Email & preferences')}</h3>
                         </div>
+                        <form className="adm-form spaced-bottom" onSubmit={saveProfile}>
+                            <label>
+                                {l('Електронна пошта (для новин та важливих сповіщень)', 'Электронная почта (для новостей и важных уведомлений)', 'E-mail address (for updates & important notices)')}
+                                <input
+                                    type="email"
+                                    value={emailDraft}
+                                    onChange={(e) => setEmailDraft(e.target.value)}
+                                    placeholder="player@example.com"
+                                />
+                            </label>
+                            <label className="toggle-row">
+                                <div>
+                                    <strong>{l('Отримувати розсилку новин Failoria', 'Получать рассылку новостей Failoria', 'Receive Failoria news & release emails')}</strong>
+                                    <span>
+                                        {l('Анонси нових глав, патчів та подій. Можна вимкнути у будь-який момент.', 'Анонсы новых глав, патчей и событий. Можно отключить в любой момент.', 'New chapters, patches, and events. Unsubscribe anytime.')}
+                                    </span>
+                                </div>
+                                <input
+                                    type="checkbox"
+                                    className="switch-input cyan"
+                                    checked={optIn}
+                                    onChange={(e) => setOptIn(e.target.checked)}
+                                />
+                            </label>
+                            <button type="submit" className="btn gold sm" disabled={savingProfile}>
+                                <Check size={15} />
+                                {l('Зберегти e-mail', 'Сохранить e-mail', 'Save e-mail')}
+                            </button>
+                        </form>
                         {allowNsfw ? (
                             <label className="toggle-row">
                                 <div>

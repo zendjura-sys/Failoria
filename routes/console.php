@@ -64,9 +64,9 @@ Artisan::command('failoria:owner {user}', function () {
 
         return 1;
     }
-    $admins = array_filter(array_map('trim', (array) config('services.admin_ids', [])));
-    if ($admins !== [] && ! in_array((string) $row->id, $admins, true)) {
-        $this->error("User #{$row->id} ({$row->name}) is not in admin_ids.");
+    $resolved = app(\App\Services\AdminAccess::class)->resolve((string) $row->id);
+    if (! $resolved['allowed']) {
+        $this->error("User #{$row->id} ({$row->name}) does not have admin/creator access.");
 
         return 1;
     }

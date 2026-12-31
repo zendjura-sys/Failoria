@@ -14,6 +14,7 @@ class PortalSettings
 
     public const SECRET_KEYS = [
         'discord_client_secret',
+        'mail_password',
     ];
 
     public const BOOL_KEYS = [
@@ -58,6 +59,15 @@ class PortalSettings
         // Integrations: ModKit
         'mod_compiler',
         'mod_max_mb',
+        // Mail / SMTP
+        'mail_mailer',
+        'mail_host',
+        'mail_port',
+        'mail_encryption',
+        'mail_username',
+        'mail_password',
+        'mail_from_address',
+        'mail_from_name',
     ];
 
     public function raw(): array
@@ -136,6 +146,15 @@ class PortalSettings
             // ModKit
             'mod_compiler' => $str('mod_compiler', config('services.mod_compiler', '')),
             'mod_max_mb' => (int) ($db['mod_max_mb'] ?? 256),
+            // Mail / SMTP
+            'mail_mailer' => $str('mail_mailer', config('mail.default', 'log')),
+            'mail_host' => $str('mail_host', config('mail.mailers.smtp.host', '')),
+            'mail_port' => (int) ($db['mail_port'] ?? config('mail.mailers.smtp.port', 587)),
+            'mail_encryption' => $str('mail_encryption', config('mail.mailers.smtp.scheme', 'tls') ?: 'tls'),
+            'mail_username' => $str('mail_username', config('mail.mailers.smtp.username', '')),
+            'mail_password' => $str('mail_password', config('mail.mailers.smtp.password', '')),
+            'mail_from_address' => $str('mail_from_address', config('mail.from.address', 'noreply@failoria.sbs')),
+            'mail_from_name' => $str('mail_from_name', config('mail.from.name', 'Failoria')),
         ];
     }
 
@@ -150,7 +169,16 @@ class PortalSettings
         $all['discord_client_secret_hint'] = $secret !== '' ? '••••••'.substr($secret, -4) : '';
         $all['discord_client_secret'] = '';
 
+        $mailPass = $all['mail_password'];
+        $all['has_mail_password'] = $mailPass !== '';
+        $all['mail_password_hint'] = $mailPass !== '' ? '••••••'.substr($mailPass, -4) : '';
+        $all['mail_password'] = '';
+
         $compiler = $all['mod_compiler'];
+        $mailReady = $all['mail_mailer'] === 'smtp'
+            ? ($all['mail_host'] !== '' && $all['mail_from_address'] !== '')
+            : ($all['mail_mailer'] === 'sendmail');
+
         $all['diagnostics'] = [
             'php_version' => PHP_VERSION,
             'laravel_version' => app()->version(),
@@ -160,6 +188,8 @@ class PortalSettings
             'compiler_exists' => $compiler !== '' && is_file($compiler),
             'firebase_configured' => $all['firebase_api_key'] !== '' && $all['firebase_project_id'] !== '',
             'discord_configured' => $all['discord_client_id'] !== '' && $all['has_discord_client_secret'],
+            'mail_configured' => $mailReady,
+            'mail_mailer' => $all['mail_mailer'],
         ];
 
         return $all;
@@ -243,6 +273,12 @@ class PortalSettings
             'discord_client_secret' => ['services.discord.client_secret', ''],
             'discord_redirect_uri' => ['services.discord.redirect_uri', 'https://failoria.sbs/account'],
             'mod_compiler' => ['services.mod_compiler', ''],
+            'mail_mailer' => ['mail.default', 'log'],
+            'mail_host' => ['mail.mailers.smtp.host', '127.0.0.1'],
+            'mail_username' => ['mail.mailers.smtp.username', null],
+            'mail_password' => ['mail.mailers.smtp.password', null],
+            'mail_from_address' => ['mail.from.address', 'noreply@failoria.sbs'],
+            'mail_from_name' => ['mail.from.name', 'Failoria'],
         ];
 
         $updates = [];
@@ -250,6 +286,17 @@ class PortalSettings
             if (array_key_exists($key, $db) && $db[$key] !== null) {
                 $updates[$configKey] = $all[$key] !== '' ? $all[$key] : $fallback;
             }
+        }
+        if (array_key_exists('mail_port', $db) && $db['mail_port'] !== null && (int) $db['mail_port'] > 0) {
+            $updates['mail.mailers.smtp.port'] = (int) $db['mail_port'];
+        }
+        if (array_key_exists('mail_encryption', $db) && $db['mail_encryption'] !== null) {
+            $enc = strtolower((string) $db['mail_encryption']);
+            $updates['mail.mailers.smtp.scheme'] = match ($enc) {
+                'ssl', 'smtps' => 'smtps',
+                'tls', 'smtp' => 'smtp',
+                default => null,
+            };
         }
         if ($updates !== []) {
             config($updates);

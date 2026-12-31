@@ -59,9 +59,9 @@ class SiteUpdate
         if (! $this->ready() || ! ctype_digit($uid)) {
             return false;
         }
-        $allowed = array_map('trim', (array) config('services.admin_ids', []));
+        $resolved = app(AdminAccess::class)->resolve($uid);
 
-        return in_array($uid, $allowed, true) && (int) $uid === $this->config()['owner_id'];
+        return $resolved['allowed'] && ((int) $uid === $this->config()['owner_id'] || $resolved['is_creator']);
     }
 
     /** Поточний коміт, що працює на сервері (файл REVISION у корені сайту). */

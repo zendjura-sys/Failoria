@@ -36,8 +36,12 @@ class AccountController
 
     public function password(Request $request, string $action): array
     {
-        $request->validate(['login' => ['required', 'regex:/^[A-Za-z0-9_-]{3,32}$/D'],
-            'password' => ['required', 'string', 'min:10', 'max:72']]);
+        $request->validate([
+            'login' => ['required', 'regex:/^[A-Za-z0-9_-]{3,32}$/D'],
+            'password' => ['required', 'string', 'min:10', 'max:72'],
+            'email' => ['sometimes', 'nullable', 'email', 'max:160'],
+            'marketing_opt_in' => ['sometimes', 'boolean'],
+        ]);
         abort_if(strlen($request->password) > 72, 422);
         $login = strtolower($request->login);
         $key = 'auth:'.$login;
@@ -49,6 +53,16 @@ class AccountController
             $user = new User;
             $user->login = $login;
             $user->name = $request->login;
+            $email = trim((string) $request->input('email', ''));
+            if ($email !== '') {
+                $user->email = strtolower($email);
+            }
+            if (\Illuminate\Support\Facades\Schema::hasColumn('users', 'marketing_opt_in')) {
+                $user->marketing_opt_in = $request->has('marketing_opt_in') ? (bool) $request->boolean('marketing_opt_in') : true;
+            }
+            if (\Illuminate\Support\Facades\Schema::hasColumn('users', 'unsubscribe_token')) {
+                $user->unsubscribe_token = Str::random(48);
+            }
             $user->password = Hash::make($request->password);
             try {
                 $user->save();
@@ -62,6 +76,69 @@ class AccountController
         RateLimiter::clear($key);
 
         return $this->session($user);
+    }
+
+    public function updateProfile(Request $request): array
+    {
+        $player = self::player($request);
+        $data = $request->validate([
+            'name' => ['sometimes', 'string', 'min:2', 'max:32'],
+            'email' => ['sometimes', 'nullable', 'email', 'max:160'],
+            'marketing_opt_in' => ['sometimes', 'boolean'],
+        ]);
+
+        if (array_key_exists('name', $data)) {
+            $player->name = trim($data['name']);
+        }
+        if (array_key_exists('email', $data)) {
+            $email = trim((string) ($data['email'] ?? ''));
+            $player->email = $email !== '' ? strtolower($email) : null;
+        }
+        if (array_key_exists('marketing_opt_in', $data) && \Illuminate\Support\Facades\Schema::hasColumn('users', 'marketing_opt_in')) {
+            $player->marketing_opt_in = (bool) $data['marketing_opt_in'];
+        }
+        if (\Illuminate\Support\Facades\Schema::hasColumn('users', 'unsubscribe_token') && empty($player->unsubscribe_token)) {
+            $player->unsubscribe_token = Str::random(48);
+        }
+
+        try {
+            $player->save();
+        } catch (UniqueConstraintViolationException) {
+            abort(409);
+        }
+
+        return [
+            'id' => $player->id,
+            'name' => $player->name,
+            'email' => $player->email,
+            'marketing_opt_in' => (bool) ($player->marketing_opt_in ?? true),
+        ];
+    }
+
+    public function unsubscribe(string $token)
+    {
+        $found = false;
+        if (\Illuminate\Support\Facades\Schema::hasColumn('users', 'unsubscribe_token')) {
+            $updated = DB::table('users')
+                ->where('unsubscribe_token', $token)
+                ->update(['marketing_opt_in' => false, 'updated_at' => now()]);
+            $found = $updated > 0;
+        }
+        $title = $found ? 'Ви відписалися від розсилки Failoria' : 'Посилання недійсне або вже використано';
+        $siteUrl = rtrim((string) config('app.url', 'https://failoria.sbs'), '/');
+
+        return response(
+            '<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            .'<title>Failoria</title></head><body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0E1022;color:#F3F2EC;font-family:sans-serif;padding:24px;">'
+            .'<div style="max-width:460px;background:#171933;border:1px solid rgba(217,184,108,0.35);border-radius:12px;padding:28px;text-align:center;">'
+            .'<div style="color:#56CCF2;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px;">FAILORIA ◆ EMAIL</div>'
+            .'<h1 style="margin:0 0 12px;font-size:20px;color:#D9B86C;">'.e($title).'</h1>'
+            .'<p style="color:#9A9BB8;font-size:14px;line-height:1.6;">Ви завжди можете змінити налаштування сповіщень у своєму профілі на порталі.</p>'
+            .'<a href="'.e($siteUrl).'/account" style="display:inline-block;margin-top:14px;padding:10px 18px;border-radius:8px;background:#D9B86C;color:#0E1022;font-weight:700;text-decoration:none;">Перейти на failoria.sbs</a>'
+            .'</div></body></html>',
+            200,
+            ['Content-Type' => 'text/html; charset=UTF-8'],
+        );
     }
 
     public function discord(Request $r): array

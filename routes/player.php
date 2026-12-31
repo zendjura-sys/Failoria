@@ -13,14 +13,19 @@ Route::prefix('api/failoria')->middleware('throttle:150,1')->group(function () {
     Route::post('auth/firebase', [Account::class, 'firebase'])->middleware('throttle:15,1,firebase');
     Route::get('me', function (Request $r) {
         $player = Account::player($r);
+        $isCreator = \App\Services\AdminAccess::isCreatorAccount($player, (string) $player->id);
 
         return [
             'name' => $player->name,
             'id' => $player->id,
+            'email' => $player->email,
+            'marketing_opt_in' => (bool) ($player->marketing_opt_in ?? true),
+            'role' => $isCreator ? 'creator' : ((string) ($player->role ?? 'player')),
             'discord' => (bool) $player->discord_id,
             'firebase' => (bool) ($player->firebase_uid ?? false),
         ];
     });
+    Route::put('profile', [Account::class, 'updateProfile']);
     Route::post('auth/logout', function (Request $r) {
         Account::player($r)->currentAccessToken()->delete();
 

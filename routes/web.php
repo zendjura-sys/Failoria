@@ -28,3 +28,6 @@ Route::get('/app', fn (ReleaseCatalog $catalog) => view('welcome', [
 
 Route::get('/app/files/{platform}/{sha}', [ReleaseController::class, 'download'])
     ->whereIn('platform', array_keys(ReleaseCatalog::FILES))->where('sha', '[a-f0-9]{64}');
+
+Route::get('/unsubscribe/{token}', [\App\Http\Controllers\AccountController::class, 'unsubscribe'])
+    ->where('token', '[A-Za-z0-9]{24,64}');

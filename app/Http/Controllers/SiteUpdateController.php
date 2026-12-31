@@ -62,6 +62,7 @@ class SiteUpdateController extends Controller
             'by' => $uid,
             'from' => $this->update->current(),
         ]);
+        app(\App\Services\AdminAccess::class)->log($uid, 'site.'.$data['action'], $this->update->current());
 
         return $this->update->status($uid);
     }

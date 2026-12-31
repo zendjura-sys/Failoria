@@ -4,6 +4,7 @@ import {
     BookOpen,
     Check,
     Cpu,
+    Crown,
     Eye,
     EyeOff,
     Flame,
@@ -11,6 +12,7 @@ import {
     LayoutDashboard,
     Link2,
     LogOut,
+    Mail,
     MoreHorizontal,
     Package,
     Plug,
@@ -29,6 +31,8 @@ import {
 } from 'lucide-react';
 import { ReleaseEditor } from './releases';
 import { SiteUpdatePanel } from './admin-update';
+import { AdminUsersPanel, roleLabels } from './admin-users';
+import { AdminMailPanel } from './admin-mail';
 
 const pick = (lang) => (uk, ru, en) => [uk, ru, en][lang];
 
@@ -159,21 +163,34 @@ export function Admin({ account, t, lang, changeLang }) {
         setSettingsErr('');
     };
 
-    const navItems = [
-        { id: 'overview', icon: LayoutDashboard, label: l('Огляд', 'Обзор', 'Overview') },
-        { id: 'releases', icon: Package, label: l('Релізи та збірки', 'Релизы и сборки', 'Releases & builds') },
+    const access = data?.access || { role: 'admin', is_creator: false, permissions: [] };
+    const hasPerm = (p) => !data || access.is_creator || (access.permissions || []).includes(p);
+    const rolesText = roleLabels(lang);
+
+    const allNavItems = [
+        { id: 'overview', perm: 'overview', icon: LayoutDashboard, label: l('Огляд', 'Обзор', 'Overview') },
+        { id: 'releases', perm: 'releases', icon: Package, label: l('Релізи та збірки', 'Релизы и сборки', 'Releases & builds') },
         {
             id: 'mods',
+            perm: 'mods',
             icon: BookOpen,
             label: l('Бібліотека модів', 'Библиотека модов', 'Mod library'),
             badge: data ? (data.stats?.mods_active ?? 0) + (data.stats?.mods_hidden ?? 0) : 0,
         },
-        { id: 'integrations', icon: Plug, label: l('Інтеграції', 'Интеграции', 'Integrations') },
-        { id: 'deploy', icon: Rocket, label: l('Оновлення сайту', 'Обновление сайта', 'Site deploy') },
-        { id: 'accounts', icon: Users, label: l('Акаунти і пристрої', 'Аккаунты и устройства', 'Accounts & devices') },
-        { id: 'vep', icon: Radio, label: l('Канал VEP і DLC', 'Канал VEP и DLC', 'VEP & DLC channel') },
-        { id: 'settings', icon: Settings, label: l('Налаштування системи', 'Настройки системы', 'System settings') },
+        { id: 'accounts', perm: 'users', icon: Users, label: l('Акаунти і права', 'Аккаунты и права', 'Accounts & roles') },
+        { id: 'mail', perm: 'mail', icon: Mail, label: l('Пошта та розсилки', 'Почта и рассылки', 'Mail & broadcasts') },
+        { id: 'integrations', perm: 'integrations', icon: Plug, label: l('Інтеграції', 'Интеграции', 'Integrations') },
+        { id: 'deploy', perm: 'deploy', icon: Rocket, label: l('Оновлення сайту', 'Обновление сайта', 'Site deploy') },
+        { id: 'vep', perm: 'overview', icon: Radio, label: l('Канал VEP і DLC', 'Канал VEP и DLC', 'VEP & DLC channel') },
+        { id: 'settings', perm: 'settings', icon: Settings, label: l('Налаштування системи', 'Настройки системы', 'System settings') },
     ];
+    const navItems = allNavItems.filter((item) => hasPerm(item.perm));
+
+    useEffect(() => {
+        if (data && navItems.length > 0 && !navItems.some((x) => x.id === tab)) {
+            setTab(navItems[0].id);
+        }
+    }, [data, tab]);
 
     const filteredMods = (data?.mods || []).filter((m) => {
         if (modFilter === 'active' && !m.listed) return false;
@@ -210,7 +227,9 @@ export function Admin({ account, t, lang, changeLang }) {
                 <div className="adm-side-top">
                     <div className="adm-brand-row">
                         <img src="/art/logo.webp" alt="Failoria" className="adm-logo" />
-                        <span className="adm-badge cyan">ADMIN</span>
+                        <span className={'adm-badge ' + (access.is_creator ? 'gold' : 'cyan')}>
+                            {access.is_creator ? rolesText.creator : rolesText[access.role] || 'ADMIN'}
+                        </span>
                     </div>
                     <div className="adm-host">admin.failoria.sbs</div>
                 </div>
@@ -244,11 +263,14 @@ export function Admin({ account, t, lang, changeLang }) {
                             <i className={'dot ' + (diag.firebase_configured ? 'cyan' : 'gold')} /> Firebase ·{' '}
                             {diag.firebase_configured ? 'ON' : 'ENV/UI'}
                         </span>
-                        <span><i className="dot gold" /> Valkyrie v{engineVer}</span>
+                        <span>
+                            <i className={'dot ' + (diag.mail_configured ? 'cyan' : 'gold')} /> Mail ·{' '}
+                            {diag.mail_mailer || 'log'}
+                        </span>
                     </div>
                     <div className="adm-user-row">
                         <span className="adm-user-name">
-                            <Shield size={14} /> {user.name} #{user.id}
+                            {access.is_creator ? <Crown size={14} className="gold-ico" /> : <Shield size={14} />} {user.name} #{user.id}
                         </span>
                         <button type="button" className="adm-icon-btn" onClick={account.logout} title={t.logout}>
                             <LogOut size={15} />
@@ -826,25 +848,22 @@ export function Admin({ account, t, lang, changeLang }) {
                                 </section>
                             )}
 
-                            {/* Accounts & Devices Info */}
-                            {tab === 'accounts' && (
-                                <section className="adm-panel">
-                                    <div className="adm-panel-head">
-                                        <h3>{l('Акаунти MariaDB та ігрові пристрої', 'Аккаунты MariaDB и игровые устройства', 'MariaDB accounts & game devices')}</h3>
-                                    </div>
-                                    <div className="adm-info-grid">
-                                        <div className="adm-info-tile">
-                                            <span>{l('Усього користувачів', 'Всего пользователей', 'Total users')}</span>
-                                            <strong>{data.stats?.users ?? 0}</strong>
-                                            <p>{l('Авторизація за паролем, Discord OAuth2 та Firebase Auth (Sanctum 24 год).', 'Вход по паролю, Discord OAuth2 и Firebase Auth (Sanctum 24 ч).', 'Password, Discord OAuth2 & Firebase Auth (24h Sanctum tokens).')}</p>
-                                        </div>
-                                        <div className="adm-info-tile">
-                                            <span>{l('Активні сесії лаунчера', 'Активные сессии лаунчера', 'Active launcher sessions')}</span>
-                                            <strong>{data.stats?.devices ?? 0}</strong>
-                                            <p>{l('Токени пристроїв Valkyrie чинні 30 днів; користувач може відкликати їх у профілі.', 'Токены устройств Valkyrie действуют 30 дней; пользователь может отозвать их в профиле.', 'Valkyrie device tokens last 30 days and can be revoked from /account.')}</p>
-                                        </div>
-                                    </div>
-                                </section>
+                            {/* Accounts, Roles & Audit Log */}
+                            {tab === 'accounts' && hasPerm('users') && (
+                                <AdminUsersPanel user={user} access={access} lang={lang} t={t} />
+                            )}
+
+                            {/* Email & Broadcasts */}
+                            {tab === 'mail' && hasPerm('mail') && (
+                                <AdminMailPanel
+                                    user={user}
+                                    settingsDraft={settingsDraft}
+                                    updateDraft={updateDraft}
+                                    saveSettings={saveSettings}
+                                    savingSettings={savingSettings}
+                                    lang={lang}
+                                    t={t}
+                                />
                             )}
 
                             {/* VEP & DLC Channel */}
@@ -1160,36 +1179,54 @@ export function Admin({ account, t, lang, changeLang }) {
                             </button>
                         </div>
                         <div className="sheet-list">
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    setTab('deploy');
-                                    setSheetOpen(false);
-                                }}
-                            >
-                                <Rocket size={17} />
-                                <span>{l('Оновлення сайту (Деплой)', 'Обновление сайта (Деплой)', 'Site deploy')}</span>
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    setTab('settings');
-                                    setSheetOpen(false);
-                                }}
-                            >
-                                <Settings size={17} />
-                                <span>{l('Налаштування системи', 'Настройки системы', 'System settings')}</span>
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    setTab('accounts');
-                                    setSheetOpen(false);
-                                }}
-                            >
-                                <Users size={17} />
-                                <span>{l('Акаунти і пристрої', 'Аккаунты и устройства', 'Accounts & devices')}</span>
-                            </button>
+                            {hasPerm('mail') && (
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setTab('mail');
+                                        setSheetOpen(false);
+                                    }}
+                                >
+                                    <Mail size={17} />
+                                    <span>{l('Пошта та розсилки', 'Почта и рассылки', 'Mail & broadcasts')}</span>
+                                </button>
+                            )}
+                            {hasPerm('deploy') && (
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setTab('deploy');
+                                        setSheetOpen(false);
+                                    }}
+                                >
+                                    <Rocket size={17} />
+                                    <span>{l('Оновлення сайту (Деплой)', 'Обновление сайта (Деплой)', 'Site deploy')}</span>
+                                </button>
+                            )}
+                            {hasPerm('settings') && (
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setTab('settings');
+                                        setSheetOpen(false);
+                                    }}
+                                >
+                                    <Settings size={17} />
+                                    <span>{l('Налаштування системи', 'Настройки системы', 'System settings')}</span>
+                                </button>
+                            )}
+                            {hasPerm('users') && (
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setTab('accounts');
+                                        setSheetOpen(false);
+                                    }}
+                                >
+                                    <Users size={17} />
+                                    <span>{l('Акаунти і права', 'Аккаунты и права', 'Accounts & roles')}</span>
+                                </button>
+                            )}
                             <button
                                 type="button"
                                 onClick={() => {
