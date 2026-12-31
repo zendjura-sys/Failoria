@@ -41,7 +41,7 @@ class ReleaseController extends Controller
 
         // Sequential, resumable appends. Never expose an unfinished build.
         $disk = Storage::disk('local');
-        $id = hash('sha256', implode('|', [$request->attributes->get('firebase_uid'), $platform,
+        $id = hash('sha256', implode('|', [$request->attributes->get('portal_uid'), $platform,
             $input['upload_id'], $input['name'], $input['total']]));
         $part = "release-parts/$id";
         $index = (int) $input['index'];

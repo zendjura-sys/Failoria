@@ -1,3 +1,5 @@
+import {Catalog} from './player';
+export {useAccount} from './player';
 import { DownloadPage, ReleaseEditor } from './releases';
 import { useEffect, useState } from 'react';
 import {
@@ -16,8 +18,6 @@ import {
 import skills from './skills.json';
 
 export const page = document.getElementById('app').dataset.page;
-const firebase = JSON.parse(document.getElementById('app').dataset.firebase);
-const enabled = Boolean(firebase?.appId && firebase.apiKey && firebase.projectId && firebase.authDomain);
 const strings = {
     admin: ['Керування Failoria', 'Управление Failoria', 'Failoria administration'],
     denied: [
@@ -41,11 +41,6 @@ const strings = {
     login: ['Увійти', 'Войти', 'Sign in'],
     logout: ['Вийти', 'Выйти', 'Sign out'],
     guest: ['Гостьовий режим', 'Гостевой режим', 'Guest mode'],
-    offline: [
-        'Вхід через Google ще не підключено. Завантаження, моди та Вікі доступні без акаунта.',
-        'Вход через Google пока не подключён. Загрузки, моды и Вики доступны без аккаунта.',
-        'Google sign-in is not yet connected. Downloads, mods and the Wiki are open to guests.',
-    ],
     error: [
         'Не вдалося під’єднатися. Спробуй ще раз.',
         'Не удалось подключиться. Попробуй ещё раз.',
@@ -70,9 +65,9 @@ const strings = {
     ],
     create: ['Створення мода', 'Создание мода', 'Create a mod'],
     steps: [
-        'Розпакуй приклад. У mod.json зміни id, name та author. Збережи game = wrong-system і format = 1.|У story/01-lantern.txt почни з label start. Напиши репліки трьома мовами через ¦ або залиш одну мову. Ілюстрації додай до images/.|Запакуй вміст так, щоб mod.json був у корені ZIP. Перевір обидва фінали в меню «Моди».',
-        'Распакуй пример. В mod.json измени id, name и author. Сохрани game = wrong-system и format = 1.|В story/01-lantern.txt начни с label start. Напиши реплики на трёх языках через ¦ или оставь один язык. Иллюстрации добавь в images/.|Упакуй содержимое так, чтобы mod.json был в корне ZIP. Проверь оба финала в меню «Моды».',
-        'Unzip the sample. Change id, name and author in mod.json. Keep game = wrong-system and format = 1.|Begin story/01-lantern.txt with label start. Separate translations with ¦ or use a single language. Add artwork to images/.|Zip the contents with mod.json at the archive root. Test both endings from the Mods menu.',
+        'Вкажіть у mod.json власний id, назву, опис, сюжет і сценарії. Збільшуйте цілий номер version з кожним оновленням.|У story/main.txt доступні репліки, choice та end. До трьох варіантів вибору. Без коду й медіа.|Завантажте ZIP до 512 КіБ у каталозі. Вкажіть ID залежностей у requires, несумісних модів у conflicts і перевірених у compatible.',
+        'Укажите в mod.json свой id, название, описание, сюжет и сценарии. Увеличивайте целое число version с каждым обновлением.|В story/main.txt доступны реплики, choice и end. До трёх вариантов выбора. Без кода и медиа.|Загрузите ZIP до 512 КиБ в каталоге. Укажите ID зависимостей в requires, несовместимых модов в conflicts и проверенных в compatible.',
+        'Set a unique id, name, description, plot and scenarios in mod.json. Increment the integer version for each update.|Use dialogue, choice and end in story/main.txt. Up to three choices. No scripts or media.|Publish a ZIP up to 512 KiB in the catalog. List dependencies in requires, incompatible IDs in conflicts and tested IDs in compatible.',
     ],
     conduct: [
         'Позначай спойлери. Поважай інших гравців і не публікуй чужі особисті дані. Поширюй лише моди, на які маєш права. Не додавай до архівів виконуваних файлів.',
@@ -108,73 +103,6 @@ function LegalDocument({ lang, t }) {
             </div>
         </article>
     );
-}
-
-export function useAccount(t) {
-    const [session, set] = useState({});
-    const [busy, wait] = useState(enabled);
-    const [error, fail] = useState(false);
-    useEffect(() => {
-        if (!enabled) return;
-        let disposed = false,
-            unsubscribe;
-        Promise.all([
-            import(/* @vite-ignore */ 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),
-            import(/* @vite-ignore */ 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js'),
-        ])
-            .then(async ([app, sdk]) => {
-                if (disposed) return;
-                const auth = sdk.getAuth(app.initializeApp(firebase));
-                if (page === 'admin') await sdk.setPersistence(auth, sdk.browserSessionPersistence);
-                if (disposed) return;
-                unsubscribe = sdk.onAuthStateChanged(auth, (user) => {
-                    set({ user, auth, sdk });
-                    wait(false);
-                });
-            })
-            .catch(() => {
-                fail(true);
-                wait(false);
-            });
-        return () => {
-            disposed = true;
-            unsubscribe?.();
-        };
-    }, []);
-    const { user, auth, sdk } = session;
-    async function change() {
-        wait(true);
-        fail(false);
-        try {
-            if (user) await sdk.signOut(auth);
-            else await sdk.signInWithPopup(auth, new sdk.GoogleAuthProvider());
-        } catch (e) {
-            if (e.code !== 'auth/popup-closed-by-user') fail(true);
-        } finally {
-            wait(false);
-        }
-    }
-    return {
-        user,
-        control: (
-            <div className="account">
-                <UserRound />
-                <h3>{user?.displayName || (enabled ? t.account : t.guest)}</h3>
-                {!enabled && <p>{t.offline}</p>}
-                {enabled && auth && (
-                    <button disabled={busy} className="btn gold" onClick={change}>
-                        {user ? t.logout : t.login + ' · Google'}
-                    </button>
-                )}
-                {error && <p role="alert">{t.error}</p>}
-                {['privacy', 'terms'].map((id) => (
-                    <a key={id} href={(page === 'admin' ? 'https://failoria.sbs' : '') + '/' + id}>
-                        {t[id]}
-                    </a>
-                ))}
-            </div>
-        ),
-    };
 }
 
 function Skills({ t, lang }) {
@@ -263,22 +191,14 @@ function Skills({ t, lang }) {
     );
 }
 
-export function Portal({ t, lang, account, mod }) {
+export function Portal({ t, lang, account, user }) {
     return (
         <main className="wrap subpage">
             <a href="/">{t.nav[0]}</a> / {t[page]}
             <h1>{t[page]}</h1>
             {page === 'app' && <DownloadPage t={t} lang={lang} />}
-            {page === 'account' && account}
-            {page === 'mods' && (
-                <>
-                    {mod}
-                    <a className="btn" href="/developers">
-                        <Code2 />
-                        {t.create}
-                    </a>
-                </>
-            )}
+            {page === 'account' && <div className="player-gate">{account}<img src="/art/cover.jpg" alt="" /></div>}
+            {page === 'mods' && <Catalog user={user} lang={lang} t={t}/>}
             {page === 'developers' && (
                 <>
                     <h3>{t.create}</h3>
@@ -288,9 +208,9 @@ export function Portal({ t, lang, account, mod }) {
                         ))}
                     </ol>
                     <pre>
-                        label start{'\n'}scene pier dissolve{'\n'}&gt; {t.mod}
+                        label start{'\n'}&gt; {t.mod}{'\n'}end
                     </pre>
-                    <a className="btn gold" download href="/lantern.zip">
+                    <a className="btn gold" download href="/example-mod.zip">
                         {t.download} ZIP
                     </a>
                 </>

@@ -18,27 +18,27 @@ return [
         ],
     ],
     [
-        ['Вхід через Google', 'Вход через Google', 'Google sign-in'],
+        ['Вхід і моди', 'Вход и моды', 'Sign-in and mods'],
         [
-            'Завантаження гри, Вікі та моди доступні без реєстрації. Коли вхід увімкнено, сайт завантажує модулі Google Firebase Authentication для перевірки сеансу. Під час входу Google надає ідентифікатор користувача, ім’я профілю, email і статус його підтвердження. Пароль Google нам не передається. Сервер адмінпанелі перевіряє токен Firebase та звіряє UID зі списком адміністраторів.',
-            'Загрузка игры, Вики и моды доступны без регистрации. Когда вход включён, сайт загружает модули Google Firebase Authentication для проверки сеанса. При входе Google предоставляет идентификатор пользователя, имя профиля, email и статус его подтверждения. Пароль Google нам не передаётся. Сервер админки проверяет токен Firebase и сверяет UID со списком администраторов.',
-            'Game downloads, the Wiki and mods are available without registration. When sign-in is enabled, the site loads Google Firebase Authentication modules to check your session. Signing in provides a user ID, profile name, email and verification status. We do not receive your Google password. The admin server verifies the Firebase token and checks the UID against an administrator list.',
+            'Для входу ми зберігаємо логін і хеш пароля або ідентифікатор та ім’я Discord. Після підтвердження пристрою гра отримує доступ до вашої бібліотеки. Публікації видимі всім. Зняття з публікації зберігає копії в бібліотеках гравців.',
+            'Для входа мы храним логин и хеш пароля либо идентификатор и имя Discord. После подтверждения устройства игра получает доступ к вашей библиотеке. Публикации видны всем. Снятие с публикации сохраняет копии в библиотеках игроков.',
+            'We store a username and password hash or a Discord identifier and display name. Approving a device gives the game access to your library. Published mods are public. Unpublishing preserves copies in existing player libraries.',
         ],
     ],
     [
         ['Підстави та отримувачі', 'Основания и получатели', 'Legal grounds and recipients'],
         [
-            'Ми обробляємо дані для надання запитаних функцій, захисту сайту в межах законного інтересу та виконання вимог закону. Де потрібна згода, її можна відкликати. Хостинг обробляє запити, а Google надає засоби входу. Обробка може відбуватися за межами вашої країни з передбаченими законом гарантіями. Дані можуть надаватися органам влади на законну вимогу.',
-            'Мы обрабатываем данные для предоставления запрошенных функций, защиты сайта в рамках законного интереса и выполнения требований закона. Где требуется согласие, его можно отозвать. Хостинг обрабатывает запросы, а Google предоставляет средства входа. Обработка может происходить за пределами вашей страны с предусмотренными законом гарантиями. Данные могут передаваться органам власти по законному требованию.',
-            'We process data to provide requested features, pursue our legitimate interest in site security and comply with the law. Where consent is required, you may withdraw it. Our hosting provider processes requests and Google provides sign-in services. Processing may take place outside your country subject to legally required safeguards. We may disclose data to authorities when legally required.',
+            'Ми обробляємо дані для надання запитаних функцій, захисту сайту в межах законного інтересу та виконання вимог закону. Де потрібна згода, її можна відкликати. Хостинг обробляє запити, а Discord надає засоби входу. Обробка може відбуватися за межами вашої країни з передбаченими законом гарантіями. Дані можуть надаватися органам влади на законну вимогу.',
+            'Мы обрабатываем данные для предоставления запрошенных функций, защиты сайта в рамках законного интереса и выполнения требований закона. Где требуется согласие, его можно отозвать. Хостинг обрабатывает запросы, а Discord предоставляет средства входа. Обработка может происходить за пределами вашей страны с предусмотренными законом гарантиями. Данные могут передаваться органам власти по законному требованию.',
+            'We process data to provide requested features, pursue our legitimate interest in site security and comply with the law. Where consent is required, you may withdraw it. Our hosting provider processes requests and Discord provides sign-in services. Processing may take place outside your country subject to legally required safeguards. We may disclose data to authorities when legally required.',
         ],
     ],
     [
         ['Строки зберігання', 'Сроки хранения', 'Retention'],
         [
-            'Технічний сеанс завершується після періоду бездіяльності. Журнали зберігаються на час діагностики та розслідування інцидентів. Сеанс Firebase на сайті може зберігатися між відвідуваннями, в адмінпанелі — до закриття вкладки. Вихід завершує сеанс, але дані акаунта залишаються до його видалення. Частину даних може бути збережено довше, якщо цього вимагає закон.',
-            'Технический сеанс завершается после периода бездействия. Журналы хранятся на время диагностики и расследования инцидентов. Сеанс Firebase на сайте может сохраняться между посещениями, в админке — до закрытия вкладки. Выход завершает сеанс, но данные аккаунта остаются до его удаления. Часть данных может храниться дольше, если этого требует закон.',
-            'The technical session expires after inactivity. Logs are retained for troubleshooting and incident investigations. Firebase sign-in may persist between visits on the public site and until the tab closes on the admin site. Signing out ends the session. Account records remain until deletion, subject to any longer retention required by law.',
+            'Токен сайту діє до доби, підключення гри до 30 днів. Вихід завершує вебсеанс. У профілі можна відкликати доступ пристроїв. Перевірка потребує мережі. Локальні копії можуть залишатися на відключених пристроях.',
+            'Токен сайта действует до суток, подключение игры до 30 дней. Выход завершает веб-сеанс. В профиле можно отозвать доступ устройств. Проверка требует сети. Локальные копии могут оставаться на отключённых устройствах.',
+            'Website access lasts up to one day and device access up to 30 days. Signing out ends the web session. You can revoke device access in your account. Checks require a connection. Offline devices may retain cached copies.',
         ],
     ],
     [

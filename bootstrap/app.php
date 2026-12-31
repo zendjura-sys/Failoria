@@ -13,6 +13,10 @@ return Application::configure(basePath: dirname(__DIR__))
         then: function () {
             $domain = parse_url(config('app.url'), PHP_URL_HOST) ?: 'failoria.sbs';
 
+            foreach ([$domain, 'admin.'.$domain] as $host) {
+                Route::middleware('api')->domain($host)->group(base_path('routes/player.php'));
+            }
+
             Route::middleware('api')
                 ->domain('api.'.$domain)
                 ->group(base_path('routes/api.php'));

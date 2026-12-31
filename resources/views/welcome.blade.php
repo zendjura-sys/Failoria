@@ -36,7 +36,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
 </head>
 <body>
-    <div id="app" data-page="{{ $page }}" data-firebase="{{ json_encode(config('services.firebase')) }}" data-release="{{ json_encode($release ?? null) }}">
+    <div id="app" data-page="{{ $page }}" data-release="{{ json_encode($release ?? null) }}">
         @if ($legal)
             <article id="legal" class="wrap subpage legal" data-sections="{{ json_encode($legal, JSON_UNESCAPED_UNICODE) }}"
                      data-operator="{{ config('legal.operator') }}" data-email="{{ config('legal.email') }}">

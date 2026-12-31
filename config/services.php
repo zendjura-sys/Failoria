@@ -1,13 +1,13 @@
 <?php
 
 return [
-    'firebase' => [
-        'apiKey' => env('FIREBASE_WEB_API_KEY'),
-        'authDomain' => env('FIREBASE_AUTH_DOMAIN'),
-        'projectId' => env('FIREBASE_PROJECT_ID'),
-        'appId' => env('FIREBASE_WEB_APP_ID'),
+    'discord'=>[
+        'client_id'=>env('DISCORD_CLIENT_ID'),
+        'client_secret'=>env('DISCORD_CLIENT_SECRET'),
+        'redirect_uri'=>env('DISCORD_REDIRECT_URI','https://failoria.sbs/account'),
     ],
-    'firebase_admin_uids' => explode(',', env('FIREBASE_ADMIN_UIDS', '')),
+    'admin_ids'=>array_map('trim',explode(',',env('FAILORIA_ADMIN_IDS',''))),
+    'mod_compiler'=>env('FAILORIA_MOD_COMPILER'),
     /*
     |--------------------------------------------------------------------------
     | Third Party Services

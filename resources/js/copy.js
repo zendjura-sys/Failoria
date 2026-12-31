@@ -52,9 +52,9 @@ export const copy = {
     ],
     mod: ['Ліхтар на причалі', 'Фонарь на причале', 'The Lantern on the Pier'],
     install: [
-        'Коротка історія з двома фіналами. У меню гри відкрий «Моди» й вибери завантажений ZIP без розпакування.',
-        'Короткая история с двумя финалами. В меню игры открой «Моды» и выбери скачанный ZIP без распаковки.',
-        'A short story with two endings. Open Mods in the game and select the downloaded ZIP without unpacking it.',
+        'Відкрийте каталог і виберіть мод. Після входу гра завантажить його автоматично.',
+        'Выберите мод в каталоге. После входа игра загрузит его автоматически.',
+        'Select a mod in the catalog. Sign in to download it automatically in game.',
     ],
     menu: ['Меню', 'Меню', 'Menu'],
 };

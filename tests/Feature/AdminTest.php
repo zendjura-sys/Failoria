@@ -2,16 +2,16 @@
 
 namespace Tests\Feature;
 
-use App\Services\FirebaseIdentity;
+use App\Services\PortalIdentity;
 use Tests\TestCase;
 
 class AdminTest extends TestCase
 {
-    public function test_admin_data_requires_an_allowed_firebase_uid_on_every_request(): void
+    public function test_admin_data_requires_an_allowed_portal_uid_on_every_request(): void
     {
         $admin = 'https://admin.'.parse_url(config('app.url'), PHP_URL_HOST);
-        config(['services.firebase_admin_uids' => ['admin-user']]);
-        $this->mock(FirebaseIdentity::class, function ($mock) {
+        config(['services.admin_ids' => ['admin-user']]);
+        $this->mock(PortalIdentity::class, function ($mock) {
             $mock->shouldReceive('verifiedUid')->with('invalid')->andReturn(null);
             $mock->shouldReceive('verifiedUid')->with('member')->andReturn('normal-user');
             $mock->shouldReceive('verifiedUid')->with('admin')->andReturn('admin-user');
@@ -22,7 +22,7 @@ class AdminTest extends TestCase
         $this->withToken('member')->getJson($admin.'/overview')->assertForbidden();
         $this->withToken('admin')->getJson($admin.'/overview')->assertOk()
             ->assertJsonPath('wiki', 19)->assertHeader('Cache-Control', 'no-store, private');
-        config(['services.firebase_admin_uids' => []]);
+        config(['services.admin_ids' => []]);
         $this->withToken('admin')->getJson($admin.'/overview')->assertForbidden();
         $this->getJson(config('app.url').'/overview')->assertNotFound();
     }

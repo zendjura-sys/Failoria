@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Services\FirebaseIdentity;
+use App\Services\PortalIdentity;
 use App\Services\ReleaseCatalog;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -16,10 +16,10 @@ class ReleaseTest extends TestCase
         Storage::fake('local');
         $admin = 'https://admin.'.parse_url(config('app.url'), PHP_URL_HOST).'/releases';
         $site = config('app.url').'/app';
-        config(['services.firebase_admin_uids' => ['publisher'], 'app.android_url' => null]);
+        config(['services.admin_ids' => ['publisher'], 'app.android_url' => null]);
         $this->get($site)->assertOk()->assertViewHas('release');
         $this->putJson($admin, [])->assertUnauthorized();
-        $this->mock(FirebaseIdentity::class)->shouldReceive('verifiedUid')->andReturn('publisher');
+        $this->mock(PortalIdentity::class)->shouldReceive('verifiedUid')->andReturn('publisher');
         $this->withToken('test');
         $this->putJson($admin, ['links' => ['apk' => 'javascript:test']])->assertUnprocessable();
         $this->putJson($admin, ['links' => ['windows' => 'https://example.org/file.zip'], 'version' => '0.22'])->assertOk();

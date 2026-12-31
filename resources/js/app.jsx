@@ -89,7 +89,7 @@ function App() {
         Object.entries(copy).map(([k, v]) => [k, v[lang].includes('|') ? v[lang].split('|') : v[lang]]),
     );
     Object.assign(t, portalCopy(lang), { mods: t.nav[3] });
-    const account = useAccount(t);
+    const account = useAccount(t,lang);
     const downloadLink = (
         <a className="btn gold" href="/app">
             <Download size={19} />
@@ -142,9 +142,9 @@ function App() {
             <div>
                 <h3>{t.mod}</h3>
                 <p>{t.install}</p>
-                <a className="btn" href="/lantern.zip" download>
+                <a className="btn" href="/mods">
                     <Download size={18} />
-                    {t.download} ZIP
+                    {t.mods}
                 </a>
             </div>
         </article>
@@ -243,7 +243,7 @@ function App() {
                 </div>
             </header>
             {page !== 'home' ? (
-                <Portal t={t} lang={lang} account={account.control} mod={mod} />
+                <Portal t={t} lang={lang} account={account.control} user={account.user} />
             ) : (
                 <main>
                     <section id="home" {...swipe}>
