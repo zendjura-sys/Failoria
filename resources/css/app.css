@@ -3799,6 +3799,21 @@ button.skill-tile:hover:not(:disabled) {
     }
 }
 
+.skip-link {
+    position: fixed;
+    top: -100px;
+    left: 14px;
+    z-index: 9999;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--accent-gold);
+    color: var(--bg-base);
+    font-weight: 700;
+    font-size: 13px;
+}
+.skip-link:focus {
+    top: 14px;
+}
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,

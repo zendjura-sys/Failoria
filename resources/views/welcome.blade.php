@@ -70,7 +70,7 @@
     <meta name="twitter:description" content="{{ $metaDesc }}">
     <meta name="twitter:image" content="https://failoria.sbs/art/cover.jpg">
     @if ($page === 'home')
-    <link rel="preload" href="/art/cover.jpg" as="image">
+    <link rel="preload" href="/art/cover.webp" as="image" type="image/webp">
     <script type="application/ld+json">{!! json_encode([
         '@context' => 'https://schema.org',
         '@type' => 'VideoGame',

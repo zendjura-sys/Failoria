@@ -14,7 +14,7 @@ PREV="${FAILORIA_PREV:-/root/failoria-prev}"
 OWNER="$(stat -c %U "$APP" 2>/dev/null || echo www-data)"
 echo "→ Повертаю попередню версію: $(cat "$PREV/REVISION" 2>/dev/null || echo 'попередній реліз')"
 
-(cd "$APP" && php artisan down --retry=5 >/dev/null 2>&1) || true
+(cd "$APP" && { php artisan down --render=errors.503 --retry=5 || php artisan down --retry=5; } >/dev/null 2>&1) || true
 trap '(cd "$APP" && php artisan up >/dev/null 2>&1) || true' EXIT
 
 rsync -a --delete-after \

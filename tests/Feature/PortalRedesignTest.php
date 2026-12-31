@@ -681,4 +681,29 @@ class PortalRedesignTest extends TestCase
 
         $this->withToken($creatorToken)->deleteJson($admin.'/news/'.$newsId)->assertOk();
     }
+
+    public function test_seo_sitemap_security_headers_and_404(): void
+    {
+        $this->withoutVite()->get('/')
+            ->assertOk()
+            ->assertHeader('X-Content-Type-Options', 'nosniff')
+            ->assertHeader('X-Frame-Options', 'SAMEORIGIN')
+            ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
+            ->assertSee('og:title', false)
+            ->assertSee('application/ld+json', false)
+            ->assertSee('VideoGame', false)
+            ->assertSee('/art/cover.webp', false);
+
+        $this->get('/sitemap.xml')
+            ->assertOk()
+            ->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
+            ->assertSee('<urlset', false)
+            ->assertSee('/mods</loc>', false)
+            ->assertSee('/wiki</loc>', false);
+
+        $this->get('/non-existent-page-xyz')
+            ->assertNotFound()
+            ->assertSee('404', false)
+            ->assertSee('Failoria', false);
+    }
 }

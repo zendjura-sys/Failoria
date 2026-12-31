@@ -84,7 +84,7 @@ echo "$BACKUP" > "$PREV/.db-backup"
 
 # 4. Коротка заміна коду та міграції
 STARTED="$(date +%s)"
-(cd "$APP" && php artisan down --retry=5 >/dev/null 2>&1) || true
+(cd "$APP" && { php artisan down --render=errors.503 --retry=5 || php artisan down --retry=5; } >/dev/null 2>&1) || true
 
 printf '%s\n' "$REV" > "$SRC/REVISION"
 rsync -a --delete "${CODE_EXCLUDES[@]}" --exclude='/public/build/assets/' "$SRC/" "$APP/"

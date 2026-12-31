@@ -23,10 +23,11 @@ import {
     X,
 } from 'lucide-react';
 import { copy, heroEmotions, heroMarks, heroRoles, heroes, languages } from './copy';
-import { Portal, page, portalCopy, releaseInfo, useAccount } from './portal';
+import { page, portalCopy, releaseInfo, useAccount } from './portal-core';
 import { initAnalytics, trackEvent } from './firebase';
 
 const Admin = lazy(() => import('./admin').then((m) => ({ default: m.Admin })));
+const Portal = lazy(() => import('./portal').then((m) => ({ default: m.Portal })));
 
 const root = document.getElementById('app');
 const portalSettings = (() => {
@@ -36,9 +37,9 @@ const portalSettings = (() => {
         return {};
     }
 })();
-const landscapes = ['cover.jpg', 'luntatta.webp', 'guild.webp', 'mountains.webp'];
+const landscapes = ['cover.webp', 'luntatta.webp', 'guild.webp', 'mountains.webp'];
 const newsCovers = {
-    cover: '/art/cover.jpg',
+    cover: '/art/cover.webp',
     luntatta: '/art/luntatta.webp',
     guild: '/art/guild.webp',
     tavern: '/art/tavern.webp',
@@ -173,6 +174,9 @@ function App() {
 
     return (
         <>
+            <a className="skip-link" href="#main-content">
+                {lang === 2 ? 'Skip to content' : lang === 1 ? 'Перейти к содержимому' : 'Перейти до вмісту'}
+            </a>
             {/* Clean Player-Only Top Navigation Bar */}
             <header className={'site-header ' + (scrolled || page !== 'home' ? 'solid' : '')}>
                 <div className="header-inner">
@@ -237,9 +241,13 @@ function App() {
             </header>
 
             {page !== 'home' ? (
-                <Portal t={t} lang={lang} account={account} user={account.user} />
+                <div id="main-content">
+                    <Suspense fallback={<main className="subpage-shell"><div className="adm-loading">{t.check}</div></main>}>
+                        <Portal t={t} lang={lang} account={account} user={account.user} />
+                    </Suspense>
+                </div>
             ) : (
-                <main className="home-main">
+                <main id="main-content" className="home-main">
                     {/* 1. Edge-to-Edge Cinematic Hero (NO launcher connect button!) */}
                     <section id="home" className="hero-stage">
                         {landscapes.map((file, i) => (
