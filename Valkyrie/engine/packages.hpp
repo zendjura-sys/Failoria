@@ -19,7 +19,7 @@ inline void indexMedia(const Files &files, MediaIndex &index, const string &path
     auto source = std::make_shared<const fs::path>(files.localPath(path));
     std::ifstream in(*source, std::ios::binary);
     char magic[4];
-    Uint32 length;
+    Uint32 length = 0;
     check(in.read(magic, 4) && string(magic, 4) == "VEP1" &&
               in.read(reinterpret_cast<char *>(&length), 4), path + ": invalid VEP header");
     length = SDL_Swap32LE(length);

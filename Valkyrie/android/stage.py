@@ -113,7 +113,18 @@ if args.demo == "failoria":
         "</adaptive-icon>\n",
         encoding="utf8",
     )
-    # Dark launch backdrop + shortEdges display cutout support on Android 9+ (API 28+).
+    # Dark launch backdrop on API 26+ and shortEdges display cutout support on API 28+.
+    values = res / "values"
+    values.mkdir(exist_ok=True)
+    (values / "styles.xml").write_text(
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        "<resources>\n"
+        '    <style name="AppTheme" parent="android:Theme.NoTitleBar.Fullscreen">\n'
+        '        <item name="android:windowBackground">@android:color/black</item>\n'
+        "    </style>\n"
+        "</resources>\n",
+        encoding="utf8",
+    )
     values_v28 = res / "values-v28"
     values_v28.mkdir(exist_ok=True)
     (values_v28 / "styles.xml").write_text(
@@ -129,6 +140,7 @@ if args.demo == "failoria":
 activity = manifest.find("application/activity")
 activity.set(ns + "name", "org.libsdl.app.SDLActivity")
 activity.set(ns + "screenOrientation", "sensorLandscape")
+activity.set(ns + "windowSoftInputMode", "adjustPan")
 tree.write(m, encoding="utf-8", xml_declaration=True)
 deps_prefix = (root / "build-android-deps").resolve().as_posix()
 (app / "jni/CMakeLists.txt").write_text(
