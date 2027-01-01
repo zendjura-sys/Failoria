@@ -134,6 +134,9 @@ struct Application {
             if (!intro.play())
                 return 0;
         }
+        world.intro = true;
+        if (!world.app.empty())
+            world.clear = "000000"; // The same bars beside the picture as in the splash.
 #ifdef VALKYRIE_UPDATES
         if (!launchUpdates(r, files, config, world.audio))
             return 0;
@@ -274,7 +277,9 @@ struct Application {
                 error.clear();
                 noticeUntil = 0;
             }
-            display.draw(world, error);
+            // Before the first step there is nothing to show yet: keep the picture of the opening.
+            if (world.app.empty() || !world.layers.empty() || !error.empty())
+                display.draw(world, error);
             SDL_Delay(8);
         }
     }

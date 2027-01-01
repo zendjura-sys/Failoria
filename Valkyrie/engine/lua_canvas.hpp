@@ -92,6 +92,7 @@ inline void addCanvas(sol::state &lua, sol::table api, World &w, Input &in, cons
         return std::make_tuple(w.online.value("phase",""),w.online.value("name",""),
             w.online.value("first",false),w.online.value("code",""),w.online.value("revision",""));
     });
+    api.set_function("intro", [&w]() { return w.intro; });
     api.set_function("hasDlc", [&w](const string &id) {
         if (w.online.contains("disabledDlc"))
             for (const auto &off : w.online.at("disabledDlc"))

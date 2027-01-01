@@ -267,6 +267,7 @@ testsuite routes:
 
     # Поразка перемотує бій і повертає витрачене зілля.
     testcase defeat:
+        pause until screen "main_menu" timeout 20
         $ _preferences.text_cps = 0
         $ _preferences.transitions = 0
         $ _preferences.skip_unseen = True
@@ -368,6 +369,7 @@ testsuite routes:
     testcase mods:
         parameter lang = [None, "russian", "english"]
         parameter way = [0, 1]
+        pause until screen "main_menu" timeout 20
         $ _preferences.text_cps = 0
         $ _preferences.transitions = 0
         $ _preferences.skip_unseen = True

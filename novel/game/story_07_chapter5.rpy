@@ -225,7 +225,7 @@ label capital:
 # Вечір перед боєм: головні особисті сцени. Освідчення — від 71 довіри.
 label capital_evening:
     play music evening_theme fadein 2.0
-    scene bg capital_gate with turn("clock")
+    scene bg capital_gate_night with turn("clock")
     "Вечір перед дорогою. Столиця запалює ліхтарі. На столику в готелі лежить пошта: три листи."
     menu:
         "Кому віддаси цей вечір?"

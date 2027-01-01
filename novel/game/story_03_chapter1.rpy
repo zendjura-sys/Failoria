@@ -241,11 +241,13 @@ label breakfast:
                 cook cry "Скоринка… сік… Майстре! Візьміть мене в учні! Мені лише п’ятдесят!"
             else:
                 me proud "Трохи підгоріло. На моїй батьківщині це зветься «з димком» і коштує вдвічі дорожче."
+                cook laugh "З димком! Запишу! Ні, викарбую!"
             call awaken("chef")
             $ bond("kaede")
         "Зачекати за столом разом із Тору":
             toru thoughtful "Знаєш, я роками їв сам. Або стоячи, або на бігу."
             me smile "Звикай. Тепер у нас є стіл."
+            cook love "Стіл мій. Але для вас — ваш."
             $ bond("toru")
 
     hide cook
@@ -362,8 +364,11 @@ label smithy:
     show toru sad at right with dissolve
     show smith angry at left with dissolve
     smith rage "Він просто МАХНУВ! Моїм найважчим дворучником! Меч навпіл, ятка в сусідньому кварталі!"
+    show smith shock
     me shy "Скільки за ремонт? І за вивіску. І за… це була шафа?"
     $ pay(5000)
+    smith sad "Це була шафа моєї бабусі… Вона її теж не любила. Беру!"
+    show smith laugh
     toru gloomy "Він просив не підходити до ятки ближче, ніж на гарматний постріл."
     hide smith
     show kaede thoughtful at center behind toru with dissolve

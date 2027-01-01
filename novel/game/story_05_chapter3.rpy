@@ -189,7 +189,7 @@ label collapse:
     show kaede scared at right
     show marianna scared at left
     with dissolve
-    "Площа провалюється. З ями вистрілюють довгі бірюзові щупальця: хапають ліхтар, вивіску, трьох торговців… і Маріанну."
+    "Площа провалюється. З ями вистрілюють довгі сині щупальця: хапають ліхтар, вивіску, трьох торговців… і Маріанну."
     marianna scared "Я ЗА ФОНТАНОМ! Не так я це уявля-а-а!.."
     hide marianna with moveoutbottom
     show urara rage
@@ -265,7 +265,7 @@ label bomber_hall:
     scene bg demon_hall with turn("flame")
     show demon smug at center
     with dissolve
-    "Чорні прапори. Бочки. На стінах плани з написом «ГЕНІАЛЬНО». За спиною офіцера булькає гора бірюзового желе. З неї визирають містяни й дуже сердита Маріанна."
+    "Чорні прапори. Бочки. На стінах плани з написом «ГЕНІАЛЬНО». За спиною офіцера булькає гора синього желе. З неї визирають містяни й дуже сердита Маріанна."
     show marianna angry at left behind demon with dissolve
     marianna angry "Він уже годину розповідає про себе! Рятуйте не мене, рятуйте мої вуха!"
     bomber smug "Тремтіть! Перед вами командир саперів Армії Короля Демонів! Рівень… СІМДЕСЯТ!"
@@ -393,7 +393,7 @@ label feast:
 # Вечір в особняку: до кого підеш. Глибша сцена — від 46 довіри.
 label evening_guests:
     play music evening_theme fadein 2.0
-    scene bg roan_house with Dissolve(1.0)
+    scene bg roan_house_night with Dissolve(1.0)
     menu:
         "Вечір пахне трояндами. Особняк затихає. Куди підеш?"
         "На балкон, де світиться рожева стрічка":

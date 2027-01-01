@@ -53,7 +53,7 @@
 
 ### Меню Valkyrie
 
-У Valkyrie/failoria/title шість піктограм continue, new, load, mods, settings,
+У Valkyrie/failoria/title файл valkyrie.png — зменшений знак рушія з Valkyrie/branding у світлому кольорі. Там само шість піктограм continue, new, load, mods, settings,
 quit створено для Failoria за наданим власником макетом за допомогою OpenAI
 ImageGen. Використання за умовами OpenAI і правами власника на вихідний матеріал.
 Орнамент filigree, відблиск glint та панель account — власна графіка проєкту

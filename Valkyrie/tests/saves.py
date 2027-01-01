@@ -48,17 +48,19 @@ def verify(tmp):
                 raise AssertionError(proc.communicate()[0][-1600:]) from None
             assert proc.returncode == 0 and 'save-test-ok' in output, output
 
+    # Slot 1 stands after five replies added to chapter 1 since the v1 samples were taken.
+    added = 5
     first = compile_story(1)
-    run(first, """
+    run(first, f"local ADDED={{{added},0,0,0}}" + """
 for i=1,4 do
  local before=A.restore(i)
  local p=assert(readSave(i),'v1 slot '..i)
- assert(p.current==before.current+1 and p.pc==before.pc+1 and p.screen==before.screen)
+ assert(p.current==before.current+1+ADDED[i] and p.pc==before.pc+1+ADDED[i] and p.screen==before.screen)
  assert(p.hero==before.hero and p.xp==before.xp and p.coins==before.coins)
  for item,n in pairs(before.bag) do assert(p.bag[item]==n) end
 end
 restore(1)
-assert(S.stack[1]==798 and S.xp==495)
+assert(S.stack[1]==798+ADDED[1] and S.xp==495)
 save(5)
 restore(2)
 assert(S.current==29 and S.last==28 and S.options[2][2]==33)
@@ -73,9 +75,9 @@ render()
     assert data['sversion']==2 and 'spc' not in data and 'scurrent' not in data
     assert isinstance(data['sstack']['n1'], str)
     second = compile_story(2)
-    run(second, """
+    run(second, f"local ADDED={{{added}}}" + """
 restore(5)
-assert(S.current==806 and S.stack[1]==799 and S.bag.amulet==1)
+assert(S.current==806+ADDED[1] and S.stack[1]==799+ADDED[1] and S.bag.amulet==1)
 for i=1,25 do if #S.stack==0 then break end;proceed() end
 assert(#S.stack==0)
 restore(6)
@@ -90,7 +92,7 @@ for i=1,3 do
  action('save');action('slot2')
 end
 """)
-    run(second, """
+    run(second, f"local ADDED={{{added}}}" + """
 assert(options.active==3)
 for i=1,3 do
  action('profile'..i)
@@ -106,7 +108,7 @@ end
     protected[3] = json.dumps(data).encode()
     for i, raw in protected.items():
         (saves/f'save-{i}.json').write_bytes(raw)
-    run(second, """
+    run(second, f"local ADDED={{{added}}}" + """
 action('profile1')
 action('new')
 for i=0,3 do
@@ -129,7 +131,7 @@ action('home')
     run(second, "assert(options.active==2)")
     settings.write_bytes(b'{"sactive":3}')
     snapshot = {f.name: f.read_bytes() for f in saves.iterdir()}
-    run(second, """
+    run(second, f"local ADDED={{{added}}}" + """
 assert(settingsProtected and readSave(5)==false)
 action('new')
 save(5)

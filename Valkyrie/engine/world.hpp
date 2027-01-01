@@ -55,6 +55,7 @@ struct World {
     Json online = Json::object();
     string portalCommand;
     bool typing = false, testing = false;
+    bool intro = false; // A real start in a window: the script plays the opening after the splash.
     std::map<int, string> slots;
     Physics physics;
     Audio audio;

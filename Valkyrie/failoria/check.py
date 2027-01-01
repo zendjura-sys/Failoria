@@ -47,12 +47,12 @@ with tempfile.TemporaryDirectory(dir=src.parent / 'build') as temp:
     replay([dict(key="back", press=True, x=201, y=376)], "settings:0")
     replay([(201,580),(650,501),(0,0),(0,0)], "title:0")
     down, up, enter = dict(key="down"), dict(key="up"), dict(press=True)
-    replay([(201,512), down, enter], "chapter:2359")
+    replay([(201,512), down, enter], "chapter:2364")
     replay([(201,580), up, enter], "help:0")
     replay([(1120,651), down, down, enter], "rename:0")
     replay([(201,443), down, up, enter], "title:0")
     replay([(201,443)], "load:0")
-    replay([(201,512),(641,561)], "chapter:2359")
+    replay([(201,512),(641,561)], "chapter:2364")
     replay([(201,306)], "title:0")
     replay([(201,376),(0,0),(627,569),(201,306)], "say:2")
     replay([(201,580),(650,501)], "updates:0")
@@ -96,6 +96,42 @@ end
 """
     (project/'game.lua').write_text(game+'\n'+welcome,encoding='utf8')
     assert run(2)=='welcome-ok'
+    # Opening: banner, then the sign-in window or a greeting, then the menu. Nothing is skipped or shown twice.
+    opening = """
+local tick,drawLayer,event,frame,shown,order=update,A.draw,A.event,0,{},{}
+local now,name='guest',''
+local function saw(text) if not shown[text] then shown[text]=frame;order[#order+1]=text end end
+options.lang=2
+A.draw=function(layer)
+ local t=layer[2]
+ if t=='Загрузка' or t=='Проверка аккаунта' or t=='Проверка модов и DLC' or t=='Добро пожаловать!' or t=='С возвращением, Марко!' or t=='ПРОДОЛЖИТЬ' then saw(t) end
+ drawLayer(layer)
+end
+A.portal=function() return now,name,false,'','' end
+A.intro=function() return true end
+function update(dt)
+ frame=frame+1
+ if CASE=='known' then
+  now=frame<200 and 'checking' or frame<310 and 'welcome' or frame<320 and 'loading' or 'ready'
+  name=frame<200 and '' or 'Марко'
+ elseif CASE=='local' then now=''
+ elseif frame==250 then selected='guest';A.event=function() return false,true,0,0,0,'','' end
+ elseif frame==251 then A.event=event end
+ tick(dt)
+ local expected=({guest={'Загрузка','Добро пожаловать!','ПРОДОЛЖИТЬ'},
+  known={'Загрузка','Проверка аккаунта','С возвращением, Марко!','Проверка модов и DLC','ПРОДОЛЖИТЬ'},
+  ['local']={'Загрузка','ПРОДОЛЖИТЬ'}})[CASE]
+ if frame==600 then
+  assert(#order==#expected,table.concat(order,' > '))
+  for i,v in ipairs(expected) do assert(order[i]==v,table.concat(order,' > ')) end
+  assert(not intro and not menuSince)
+  A.mode('opening-'..CASE,false)
+ end
+end
+"""
+    for case in ('guest', 'known', 'local'):
+        (project/'game.lua').write_text(game+"\nlocal CASE='"+case+"'\n"+opening,encoding='utf8')
+        assert run(600)=='opening-'+case
     # Feed a private library through the same menu entry points used by SDL.
     workshop = """
 local onlineVersion='1'

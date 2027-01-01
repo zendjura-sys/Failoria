@@ -200,26 +200,138 @@ local function action(id)
  elseif k=='grab' then S._return=math.abs(S.marker-.5)<=S.width;proceed()
  elseif id=='next' then proceed() end
 end
+-- Opening. The splash and the launcher have shown the marks and checked for updates; then go
+-- load → poster → auth (account, sign-in window, greeting) → mods → out → menu.
+-- intro.at is the start of the stage. What is on screen changes only after the previous thing has faded away.
+local intro,menuSince
+local hold={load=66,poster=84,mods=54,out=36}
+local function curtain(value)
+ if options.motion and value<1 then box(0,0,1280,720,math.floor(255*(1-math.max(0,value))+.5)) end
+end
+local pictures={marks={0x0000008f,274,126,732,245},poster={0x0000001e,274,126,732,245},
+ window={0x09092299,350,62,580,194},greeting={0x09092299,350,133,580,194}}
+local function picture(name,opacity,bare)
+ local p=pictures[name]
+ veil=opacity
+ img('images/cover.jpg',0,0,1280,720)
+ box(0,0,1280,720,p[1])
+ if not bare then img('gui/title/failoria.png',p[2],p[3],p[4],p[5]) end
+ if name=='marks' then
+  img('gui/title/valkyrie.png',411,395,193,193)
+  img('gui/title/gcdev.png',653,371,241,241)
+ end
+ veil=1
+end
+local function line(text,y,size)
+ return function()
+  txt(text,121,y+3,1040,160,size,0x100b22cc,'menuText')
+  txt(text,120,y,1040,160,size,0xfffbf6ff,'menuText')
+ end
+end
+local function signIn()
+ local pair,code=phase=='pair',pairCode
+ return function()
+  panel(330,284,620,366)
+  txt(tr('Ласкаво просимо!','Добро пожаловать!','Welcome!'),350,306,580,80,46,gold,'menuText')
+  txt(pair and tr('Звірте код у браузері й на екрані','Сверьте код в браузере и на экране','Match the code in your browser')
+   or tr('Увійдіть, щоб ваші моди й DLC були на кожному пристрої','Войдите, чтобы ваши моды и DLC были на каждом устройстве','Sign in to have your mods and DLC on every device'),
+   390,386,500,62,22,cream)
+  if pair then
+   txt(code,390,448,500,76,54,gold,'title')
+   button('disconnect',tr('Скасувати','Отменить','Cancel'),465,548,350,66)
+  else
+   button('login',tr('Увійти','Войти','Sign in')..' · Failoria / Discord',390,464,500,70)
+   button('guest',tr('Грати без акаунта','Играть без аккаунта','Play without an account'),390,550,500,66)
+  end
+ end
+end
+local function greeting()
+ return (firstLogin and tr('Вітаємо','Добро пожаловать','Welcome') or tr('З поверненням','С возвращением','Welcome back'))..', '..accountName..'!'
+end
+local function opening(touch,press,x,y,key)
+ local busy=phase=='welcome' or phase=='checking' or phase=='loading'
+ if not intro then
+  if not busy then return false end
+  -- Signed in from the menu: the greeting plays over it in the same way.
+  intro={stage='auth',at=ticks,view='greeting',turned=-60,fade=0}
+ end
+ local function go(stage) intro.stage=stage;intro.at=ticks end
+ local stage=intro.stage
+ local age=ticks-intro.at
+ local waiting=phase=='guest' or phase=='pair'
+ local ended=hold[stage] and (age>=hold[stage] or touch and stage~='out')
+ if stage=='load' and ended then go('poster')
+ elseif stage=='poster' and ended then go('auth')
+ elseif stage=='auth' then
+  if phase=='welcome' then intro.hello=greeting();intro.said=intro.said or ticks
+  elseif phase=='checking' or waiting then intro.hello=nil
+  elseif not intro.said or ticks-intro.said>=96 then go((phase=='loading' or phase=='ready' and intro.said) and 'mods' or 'out') end
+ elseif stage=='mods' and age>=hold.mods and phase~='loading' then go('out')
+ elseif stage=='out' and ended then
+  intro=nil;controls={};selected=nil;menuSince=ticks
+  return false
+ end
+ stage=intro.stage
+
+ local face,view,paint
+ if stage=='load' then
+  face,view,paint='load','marks',line(tr('Завантаження','Загрузка','Loading'),570,42)
+ elseif stage=='poster' then view='poster'
+ elseif stage=='mods' then
+  face,view='mods','greeting'
+  local title=line(tr('Перевірка модів і DLC','Проверка модов и DLC','Checking mods and DLC'),351,44)
+  paint=function() title();if dlActive then drawProgressBar(240,520,800,34) end end
+ elseif stage=='auth' and waiting then face,view,paint=phase,'window',signIn()
+ elseif stage=='auth' and intro.hello then face,view,paint='hello','greeting',line(intro.hello,351,62)
+ elseif stage=='auth' and phase=='checking' then
+  face,view,paint='check','greeting',line(tr('Перевірка акаунта','Проверка аккаунта','Checking account'),351,44)
+ elseif stage=='out' then face,view,paint=intro.key,intro.view,intro.paint end
+
+ -- Background: one picture melts into another.
+ view=view or intro.view
+ if view~=intro.view then intro.before,intro.view,intro.turned=intro.view,view,ticks end
+ local turn=options.motion and math.min(1,(ticks-intro.turned)/30) or 1
+ if turn<1 and intro.before then
+  picture(intro.before,1,true);picture(view,turn,true)
+  -- The title itself glides to its new place.
+  local a,b,t=pictures[intro.before],pictures[view],turn*turn*(3-2*turn)
+  img('gui/title/failoria.png',a[2]+(b[2]-a[2])*t,a[3]+(b[3]-a[3])*t,a[4]+(b[4]-a[4])*t,a[5]+(b[5]-a[5])*t)
+ else picture(view,1) end
+ -- Texts and windows: the old one fades out, then the new one fades in.
+ if face==intro.key then
+  intro.paint=paint
+  -- The window waits below until the title has moved up.
+  if view~='window' or turn>=.7 then intro.fade=math.min(1,intro.fade+1/18) end
+ else
+  intro.fade=intro.fade-1/12
+  if intro.fade<=0 or not intro.key or not options.motion then intro.key,intro.paint,intro.fade=face,paint,0;selected=nil end
+ end
+ controls={}
+ if intro.paint then
+  veil=options.motion and math.max(0,intro.fade) or 1
+  intro.paint()
+  veil=1
+ end
+ if stage=='auth' and waiting and face==intro.key then
+  if x~=mx or y~=my then mx,my=x,y;selected=underPointer(x,y) end
+  if key=='up' or key=='down' then
+   local other=selected==controls[1][1] and controls[2] or controls[1]
+   selected=other[1]
+  end
+  local id=touch and underPointer(x,y) or press and not touch and (selected or controls[1][1]) or nil
+  if key=='back' then id=phase=='pair' and 'disconnect' or 'guest' end
+  if id=='guest' then go('out') elseif id then action(id) end
+ else controls={} end
+ if intro.stage=='out' then curtain(1-(ticks-intro.at)/30) end
+ A.tracks(options.sound and 'menu_theme' or '','')
+ return true
+end
 function update(dt)
  ticks=ticks+1
  local touch,press,choice,x,y,entry,key=A.event()
  readPortal()
- if phase=='welcome' or phase=='checking' or phase=='loading' then
-  controls={}
-  img('images/cover.jpg',0,0,1280,720)
-  box(0,0,1280,720,0x09092299)
-  img('gui/title/failoria.png',350,133,580,194)
-  local title=phase=='checking' and tr('Перевірка акаунта','Проверка аккаунта','Checking account') or
-   tr('Перевірка модів','Проверка модов','Checking mods')
-  if phase=='welcome' then
-   title=(firstLogin and tr('Вітаємо','Добро пожаловать','Welcome') or tr('З поверненням','С возвращением','Welcome back'))..', '..accountName..'!'
-  end
-  txt(title,121,355,1040,160,62,0x100b22cc,'menuText')
-  txt(title,120,351,1040,160,62,0xfffbf6ff,'menuText')
-  if phase=='loading' and dlActive then drawProgressBar(240,520,800,34) end
-  A.mode('title:0',false)
-  return
- end
+ if ticks==1 and A.intro and A.intro() then intro={stage='load',at=1,view='marks',turned=-60,fade=0} end
+ if opening(touch,press,x,y,key) then A.mode('title:0',false);return end
  if S.screen=='quit' then A.mode('quit',false);return end
  local k=S.screen
  local id
@@ -270,6 +382,10 @@ function update(dt)
  if previous~=overlay or k~=S.screen or touch or id=='prev' or id=='more' then selected=nil end
  if S.screen=='chapter' and k~='chapter' and writeSave(0,snapshot()) then resume=true end
  if S.screen~='quit' then render() end
+ if menuSince then
+  curtain((ticks-menuSince)/42)
+  if ticks-menuSince>=42 then menuSince=nil end
+ end
  A.mode((overlay or S.screen)..':'..(S.current or 0),(S.screen=='name' and not overlay) or overlay=='rename')
  A.tracks(options.sound and (S.screen=='title' and 'menu_theme' or S.music or '') or '',options.sound and (S.ambience or '') or '')
 end

@@ -78,6 +78,7 @@ class Canvas {
             if (l.type == "frame" || l.type == "plate") {
                 auto t = get(l.data);
                 if (!t) continue;
+                SDL_SetTextureAlphaMod(t, l.color.a);
                 const bool plate = l.type == "plate";
                 float sw = plate ? 80 : 100, sh = plate ? 40 : 100;
                 float dw = std::min(dest.w / 2, sw * .66f), dh = std::min(dest.h / 2, sh * .66f);

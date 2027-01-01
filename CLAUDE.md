@@ -16,6 +16,19 @@ DLC до story.media. Для ZIP до 256 МіБ потрібні нові compi
 
 # Valkyrie · передача роботи між Codex і Claude
 
+## Останній стан · гілка game-g50-launch
+
+Зроблено поверх game-g50-antigravity, це найновіша гілка гри. Почни з неї, поки її не злито.
+
+- Запуск іде за порядком власника, [опис](Valkyrie/docs/PLAYER.md#порядок-запуску). Логотип на екрані завжди один: він рухається,
+  а не замінюється копією. Не повертай вікно входу поверх нерухомого логотипа.
+- Додано 18 фонів, два вечірні, емоції кухаря й коваля (cry, laugh, love, shock / laugh, rage, sad, shock).
+- novel/tools/check.py звіряє переклади та емоції в novel/story. Після зміни story запусти novel/tools/story.py із SDK Ren’Py.
+- Вставка репліки зсуває номери команд. Онови ADDED у Valkyrie/tests/saves.py та номер chapter у failoria/check.py,
+  але спершу переконайся, що зразки v1 відкриваються на тій самій репліці.
+- GitHub Actions падали на actions/checkout: репозиторій використовує SHA-256. Тому код завантажує звичайний git.
+- Немає трьох значків намірів ворога, запити в novel/art/chapters-1-5.md.
+
 **Почни з гілки game-g50 у zendjura-sys/Failoria.** База game — ae34f56.
 Перевір git status та git log, прочитай AGENTS.md, docs/plan.md, docs/backlog.md,
 Valkyrie/AGENTS.md і Valkyrie/docs/AI_GUIDE.md. Сайт живе окремо у main.
@@ -65,7 +78,7 @@ Linux, CTest 5/5. Шість маршрутів з різними рішення
 
 1. Порівняти бої, ефекти навичок, нагороди, інвентар і розгалуження з
    novel/game та novel/story. Автопроходження не доводить тотожності балансу.
-2. Звірити пози й фони. Для частини локацій у репозиторії є тільки заміни.
+2. Звірити пози й фони.
    Для двох вечірніх виборів постановку задано за макетом у screens.lua.
 3. Окремо перевірити Windows, Android, GPU, аудіопристрій та слоти на цих платформах.
    G50.1 перевірено на Linux. Для v1 збережи незмінними positions-v1.tsv
@@ -134,17 +147,8 @@ G50.3 відкладено до підготовки збірки Android за �
 novel/game/chapters.rpy, system.rpy і screens.rpy. Дані проходження не
 підганяли під приклад. Точне розчинення за маскою Ren’Py ще не перенесене.
 
-У novel/game/images бракує 18 окремих фонів. Відповідники PLACES з look.rpy
-нижче. Для вечірнього запрошення в roan_house тимчасово показуємо mansion.
-З появою власних bg roan_house.jpg та bg capital_gate.jpg сцени виберуть їх.
-
-- road для mountain_road та camp_forest
-- meadow для roan_house, mansion для guest_room та roan_office
-- market для einark та einark_pit
-- dungeon для ruins, ruins_bridge, demon_hall, mushroom_hall та ant_nest
-- temple_hall для treasury та throne
-- tavern inside для dining, gate для capital_gate, guild для rockbell_office
-- road для ant_forest
+Усі місця мають власні фони. Вечірні roan_house_night та capital_gate_night зроблено
+з денних скриптом novel/tools/night.py. PLACES з look.rpy лишається запасним варіантом.
 
 ## Контракти файлів Valkyrie
 
@@ -170,6 +174,4 @@ G50.9 підтримує підписані пакети оновлень VEP ч
 використано одноразовий ключ і локальний HTTPS. Постійний ключ та публікація
 на хості залишаються окремими кроками. Не поширюйте тестовий updates.json.
 Компілятор перевіряє переходи, три мови реплік і варіантів, аудіо та іконки.
-17 локацій використовують наявні фони через PLACES. Подивіться перелік
-Shared backgrounds після compile.py. Насамперед варто розглянути власні
-ілюстрації для ant_nest, throne, ruins_bridge, demon_hall та einark_pit.
+Спільних фонів більше немає: рядок Shared backgrounds після compile.py має бути порожнім.

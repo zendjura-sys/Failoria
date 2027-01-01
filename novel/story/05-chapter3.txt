@@ -187,7 +187,7 @@ label collapse:
     show kaede scared at right
     show marianna scared at left
     with dissolve
-    "Площа провалюється. З ями вистрілюють довгі бірюзові щупальця: хапають ліхтар, вивіску, трьох торговців… і Маріанну.¦Площадь проваливается. Из ямы выстреливают длинные бирюзовые щупальца: хватают фонарь, вывеску, трёх торговцев… и Марианну.¦The square caves in. Long teal tentacles shoot from the pit and grab a lantern, a shop sign, three merchants… and Marianna."
+    "Площа провалюється. З ями вистрілюють довгі сині щупальця: хапають ліхтар, вивіску, трьох торговців… і Маріанну.¦Площадь проваливается. Из ямы выстреливают длинные синие щупальца: хватают фонарь, вывеску, трёх торговцев… и Марианну.¦The square caves in. Long blue tentacles shoot from the pit and grab a lantern, a shop sign, three merchants… and Marianna."
     marianna scared "Я ЗА ФОНТАНОМ! Не так я це уявля-а-а!..¦Я ЗА ФОНТАНОМ! Не так я это представля-а-а!..¦I'M BEYOND THE FOUNTAIN! Not how I pictured i-i-it!.."
     hide marianna with moveoutbottom
     show urara rage
@@ -263,7 +263,7 @@ label bomber_hall:
     scene bg demon_hall with turn("flame")
     show demon smug at center
     with dissolve
-    "Чорні прапори. Бочки. На стінах плани з написом «ГЕНІАЛЬНО». За спиною офіцера булькає гора бірюзового желе. З неї визирають містяни й дуже сердита Маріанна.¦Чёрные флаги. Бочки. На стенах планы с надписью «ГЕНИАЛЬНО». За спиной офицера булькает гора бирюзового желе. Из неё выглядывают горожане и очень сердитая Марианна.¦Black banners. Barrels. Plans on the walls marked “GENIUS”. Behind the officer burbles a mountain of teal jelly. Townsfolk peek out of it, along with a very cross Marianna."
+    "Чорні прапори. Бочки. На стінах плани з написом «ГЕНІАЛЬНО». За спиною офіцера булькає гора синього желе. З неї визирають містяни й дуже сердита Маріанна.¦Чёрные флаги. Бочки. На стенах планы с надписью «ГЕНИАЛЬНО». За спиной офицера булькает гора синего желе. Из неё выглядывают горожане и очень сердитая Марианна.¦Black banners. Barrels. Plans on the walls marked “GENIUS”. Behind the officer burbles a mountain of blue jelly. Townsfolk peek out of it, along with a very cross Marianna."
     show marianna angry at left behind demon with dissolve
     marianna angry "Він уже годину розповідає про себе! Рятуйте не мене, рятуйте мої вуха!¦Он уже час рассказывает о себе! Спасайте не меня, спасайте мои уши!¦He's been talking about himself for an hour! Never mind me, save my ears!"
     bomber smug "Тремтіть! Перед вами командир саперів Армії Короля Демонів! Рівень… СІМДЕСЯТ!¦Трепещите! Перед вами командир сапёров Армии Короля Демонов! Уровень… СЕМЬДЕСЯТ!¦Tremble! Before you stands the commander of sappers in the Demon King's Army! Level… SEVENTY!"
@@ -391,7 +391,7 @@ label feast:
 # Вечір в особняку: до кого підеш. Глибша сцена — від 46 довіри.
 label evening_guests:
     play music evening_theme fadein 2.0
-    scene bg roan_house with Dissolve(1.0)
+    scene bg roan_house_night with Dissolve(1.0)
     menu:
         "Вечір пахне трояндами. Особняк затихає. Куди підеш?¦Вечер пахнет розами. Особняк затихает. Куда пойдёшь?¦The evening smells of roses. The mansion grows quiet. Where will you go?"
         "На балкон, де світиться рожева стрічка¦На балкон, где светится розовая лента¦To the balcony with the pink ribbon":

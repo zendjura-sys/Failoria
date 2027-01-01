@@ -104,7 +104,7 @@ int main(int argc, char **argv) {
             check(bool(renderer), SDL_GetError());
             if (args.mode == "--capture-splash") {
                 check(bool(app.splash), "Project has no splash logo");
-                Splash(renderer.get(), *app.splash, app.world.app=="failoria"?&app.files:nullptr).draw(1.f);
+                Splash(renderer.get(), *app.splash, app.world.app=="failoria"?&app.files:nullptr).draw(app.world.app == "failoria" ? 3.f : 1.f);
             } else {
                 SDL3Renderer display(renderer.get(), app.files, app.config, app.world);
                 display.draw(app.world, "");

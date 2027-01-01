@@ -22,8 +22,11 @@ local function navigate(key)
  end
  return ids[1+(current-1+(key=='up' and -1 or 1))%#ids]
 end
+local veil=1 -- how visible everything drawn now is; the opening fades its texts, windows and buttons with it
 local function draw(typ,value,x,y,w,h,c,size)
- A.draw{typ,value or '',x,y,w,h,c or 0xffffffff,size or 22}
+ c=c or 0xffffffff
+ if veil<1 then c=(c&0xffffff00)+math.floor((c&255)*veil) end
+ A.draw{typ,value or '',x,y,w,h,c,size or 22}
 end
 local function img(file,x,y,w,h,opacity)
  draw('image',file,x,y,w,h,0xffffff00+(opacity or 255))
@@ -81,7 +84,8 @@ local function stage()
   local location=garden and 'roan_house' or 'capital_gate'
   local file='bg '..location..'.jpg'
   if not images[file] then file=garden and 'bg mansion.jpg' or 'bg gate.jpg' end
-  draw('image','images/'..file,0,0,1280,720,0x7881caff)
+  local night='bg '..location..'_night.jpg'
+  draw('image','images/'..(images[night] and night or file),0,0,1280,720,images[night] and 0xffffffff or 0x7881caff)
   if garden then actor('marianna','love',640,720,710)
   else actor('kaede','joy',308,720,620);actor('toru','thoughtful',966,720,710) end
   return

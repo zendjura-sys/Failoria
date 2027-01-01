@@ -239,11 +239,13 @@ label breakfast:
                 cook cry "Скоринка… сік… Майстре! Візьміть мене в учні! Мені лише п’ятдесят!¦Корочка… сок… Мастер! Возьмите меня в ученики! Мне всего пятьдесят!¦That crust… those juices… Master! Take me as your apprentice! I'm only fifty!"
             else:
                 me proud "Трохи підгоріло. На моїй батьківщині це зветься «з димком» і коштує вдвічі дорожче.¦Немного подгорело. На моей родине это называется «с дымком» и стоит вдвое дороже.¦Slightly burnt. Where I come from it's called “smoky” and costs twice as much."
+                cook laugh "З димком! Запишу! Ні, викарбую!¦С дымком! Запишу! Нет, выгравирую!¦“Smoky”! I'll write that down! No, I'll engrave it!"
             call awaken("chef")
             $ bond("kaede")
         "Зачекати за столом разом із Тору¦Подождать за столом вместе с Тору¦Wait at the table with Toru":
             toru thoughtful "Знаєш, я роками їв сам. Або стоячи, або на бігу.¦Знаешь, я годами ел один. Или стоя, или на бегу.¦You know, I ate alone for years. Standing up, or on the run."
             me smile "Звикай. Тепер у нас є стіл.¦Привыкай. Теперь у нас есть стол.¦Get used to it. We have a table now."
+            cook love "Стіл мій. Але для вас — ваш.¦Стол мой. Но для вас — ваш.¦It's my table. But for you, it's yours."
             $ bond("toru")
 
     hide cook
@@ -360,8 +362,11 @@ label smithy:
     show toru sad at right with dissolve
     show smith angry at left with dissolve
     smith rage "Він просто МАХНУВ! Моїм найважчим дворучником! Меч навпіл, ятка в сусідньому кварталі!¦Он просто ВЗМАХНУЛ! Моим самым тяжёлым двуручником! Меч пополам, лавка в соседнем квартале!¦He just SWUNG it! My heaviest greatsword! The sword's in half and my stall is in the next street!"
+    show smith shock
     me shy "Скільки за ремонт? І за вивіску. І за… це була шафа?¦Сколько за ремонт? И за вывеску. И за… это был шкаф?¦How much for the repairs? And the sign. And… was that a wardrobe?"
     $ pay(5000)
+    smith sad "Це була шафа моєї бабусі… Вона її теж не любила. Беру!¦Это был шкаф моей бабушки… Она его тоже не любила. Беру!¦That was my grandmother's wardrobe… She never liked it either. Deal!"
+    show smith laugh
     toru gloomy "Він просив не підходити до ятки ближче, ніж на гарматний постріл.¦Он просил не подходить к лавке ближе, чем на пушечный выстрел.¦He asked me not to come within cannon range of his stall."
     hide smith
     show kaede thoughtful at center behind toru with dissolve

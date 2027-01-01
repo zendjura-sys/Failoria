@@ -276,10 +276,10 @@ translate english collapse_9d56c854:
     "The paving shudders. The statue of the great-grandfather sways as if it's remembered something."
 
 # game/story_05_chapter3.rpy:192
-translate english collapse_e8d47e77:
+translate english collapse_5502de89:
 
-    # "Площа провалюється. З ями вистрілюють довгі бірюзові щупальця: хапають ліхтар, вивіску, трьох торговців… і Маріанну."
-    "The square caves in. Long teal tentacles shoot from the pit and grab a lantern, a shop sign, three merchants… and Marianna."
+    # "Площа провалюється. З ями вистрілюють довгі сині щупальця: хапають ліхтар, вивіску, трьох торговців… і Маріанну."
+    "The square caves in. Long blue tentacles shoot from the pit and grab a lantern, a shop sign, three merchants… and Marianna."
 
 # game/story_05_chapter3.rpy:193
 translate english collapse_bb778241:
@@ -396,10 +396,10 @@ translate english collapse_784048df:
     toru calm "Slippery floors. It's what we do."
 
 # game/story_05_chapter3.rpy:268
-translate english bomber_hall_53427b91:
+translate english bomber_hall_a2a136ae:
 
-    # "Чорні прапори. Бочки. На стінах плани з написом «ГЕНІАЛЬНО». За спиною офіцера булькає гора бірюзового желе. З неї визирають містяни й дуже сердита Маріанна."
-    "Black banners. Barrels. Plans on the walls marked “GENIUS”. Behind the officer burbles a mountain of teal jelly. Townsfolk peek out of it, along with a very cross Marianna."
+    # "Чорні прапори. Бочки. На стінах плани з написом «ГЕНІАЛЬНО». За спиною офіцера булькає гора синього желе. З неї визирають містяни й дуже сердита Маріанна."
+    "Black banners. Barrels. Plans on the walls marked “GENIUS”. Behind the officer burbles a mountain of blue jelly. Townsfolk peek out of it, along with a very cross Marianna."
 
 # game/story_05_chapter3.rpy:270
 translate english bomber_hall_87bab46b:

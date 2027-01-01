@@ -44,7 +44,7 @@ inline void validateMedia(const Files &candidate, const Json &config, Progress &
 }
 
 inline void paintUpdate(SDL_Renderer *r, Canvas &canvas, Font &font, const Progress &progress,
-                        int lang, bool thin, bool failed = false) {
+                        int lang, bool thin, bool failed = false, float light = 1, bool quiet = false) {
     const SDL_Color white{255, 255, 255, 255}, gold{255, 222, 157, 255};
     size_t total = progress.total, done = progress.received;
     const char *checking[] = {"Перевірка оновлень", "Проверка обновлений", "Checking for updates"};
@@ -101,6 +101,20 @@ inline void paintUpdate(SDL_Renderer *r, Canvas &canvas, Font &font, const Progr
         layers.push_back({"plate", "gui/sys/plate_idle.png", {78, 478, 258, 60}, white, 20});
         layers.push_back({"text", action, {78, 478, 258, 60}, gold, 24});
     }
+    // The splash picture with one line of text; the panel rises over it when there is something to decide or download.
+    std::vector<Layer> picture = {{"image", "images/cover.jpg", {0, 0, 1280, 720}, white, 20},
+                                  {"box", "", {0, 0, 1280, 720}, {0, 0, 0, 143}, 20},
+                                  {"image", "gui/title/failoria.png", {274, 126, 732, 245}, white, 20},
+                                  {"image", "gui/title/valkyrie.png", {411, 395, 193, 193}, white, 20},
+                                  {"image", "gui/title/gcdev.png", {653, 371, 241, 241}, white, 20}};
+    if (quiet)
+        layers = {{"menuText", label, {121, 573, 1040, 160}, {16, 11, 34, 204}, 42},
+                  {"menuText", label, {120, 570, 1040, 160}, {255, 251, 246, 255}, 42}};
+    for (auto &layer : layers) {
+        layer.color.a = Uint8(layer.color.a * light);
+        picture.push_back(layer);
+    }
+    layers = std::move(picture);
     SDL_SetRenderDrawColor(r, 0, 0, 0, 255);
     SDL_RenderClear(r);
     canvas.draw(font, layers);
@@ -134,6 +148,11 @@ inline bool launchUpdates(SDL_Renderer *r, Files &files, const Json &config, Aud
         Font font(r, files.read(config.at("font"), 8 << 20));
         const bool thin = settings.contains("required");
         Files next = files;
+        // The check often ends at once; let the poster appear calmly first.
+        const auto opened = SDL_GetTicks();
+        auto turned = opened;
+        bool quiet = true;
+        constexpr Uint64 settle = 1200;
         for (;;) {
             Progress progress;
             auto worker = std::async(std::launch::async, [&] {
@@ -181,12 +200,21 @@ inline bool launchUpdates(SDL_Renderer *r, Files &files, const Json &config, Aud
                     return false;
                 if (retry)
                     break;
-                paintUpdate(r, canvas, font, progress, lang, thin, failed);
+                const auto prompt = progress.prompt.load();
+                const bool line = !failed && prompt != Prompt::install && prompt != Prompt::update &&
+                                  !progress.total && !progress.verifying.load();
+                if (line != quiet) {
+                    quiet = line;
+                    turned = SDL_GetTicks();
+                }
+                paintUpdate(r, canvas, font, progress, lang, thin, failed,
+                            std::min(1.f, float(SDL_GetTicks() - turned) / 400), quiet);
                 if (failed) {
                     SDL_Delay(16);
                     continue;
                 }
-                if (worker.wait_for(std::chrono::milliseconds(16)) != std::future_status::ready)
+                if (worker.wait_for(std::chrono::milliseconds(16)) != std::future_status::ready ||
+                    (!progress.cancel && SDL_GetTicks() - opened < settle))
                     continue;
                 next = worker.get();
                 if (!thin || next.patch)

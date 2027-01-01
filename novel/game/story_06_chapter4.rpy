@@ -280,7 +280,7 @@ label sale:
 # Другий вечір в особняку: продовження особистих історій.
 label quiet_night:
     play music evening_theme fadein 2.0
-    scene bg roan_house with turn("clock")
+    scene bg roan_house_night with turn("clock")
     menu:
         "П’ятсот мільйонів лежать під ліжком. Заснути не виходить. Куди підеш?"
         "Знайти Маріанну біля портрета прадіда":

@@ -15,7 +15,7 @@ from vep import read_index
 
 BOOT = ('game.veg', 'game.lua', 'scene.json', 'portal.json', 'valkyrie.png',
         'images/cover.jpg', 'gui/shade.png', 'gui/title/failoria.png',
-        'gui/title/gcdev.png', 'gui/sys/panel.png', 'gui/sys/plate_idle.png')
+        'gui/title/gcdev.png', 'gui/title/valkyrie.png', 'gui/sys/panel.png', 'gui/sys/plate_idle.png')
 
 
 def release_version(version, bump=None):
