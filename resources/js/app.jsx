@@ -730,7 +730,7 @@ function App() {
                                 {newsItems.length > 0 ? (
                                     newsItems.slice(0, 4).map((item) => (
                                         <article className="news-item" key={item.id}>
-                                            <img src={newsCovers[item.cover] || '/art/guild.webp'} alt="" loading="lazy" />
+                                            <img src={item.cover_url || newsCovers[item.cover] || '/art/guild.webp'} alt="" loading="lazy" />
                                             <div>
                                                 <span className="news-tag">{item.tag}</span>
                                                 <h3>{item.title[lang] || item.title[0]}</h3>

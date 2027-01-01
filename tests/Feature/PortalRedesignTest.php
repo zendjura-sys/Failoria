@@ -673,23 +673,61 @@ class PortalRedesignTest extends TestCase
             @unlink("{$dlcDir}/{$vepHash}.vep");
         }
 
-        // 8. Admin News CMS -> Public /api/failoria/news
-        $newsId = $this->withToken($creatorToken)->postJson($admin.'/news', [
-            'tag' => 'Failoria v0.22',
-            'cover' => 'guild',
-            'title_uk' => 'Хмарні збереження готові',
-            'title_ru' => 'Облачные сохранения готовы',
-            'title_en' => 'Cloud Saves are live',
-            'body_uk' => 'Синхронізація між ПК та Android із захистом від конфліктів.',
-            'published' => true,
-            'pinned' => true,
-        ])->assertOk()->json('id');
+        // 8. Admin News CMS + Custom Cover Upload -> Public /api/failoria/news
+        $fakeBad = \Illuminate\Http\UploadedFile::fake()->createWithContent('evil.txt', 'not-an-image');
+        $this->withToken($creatorToken)->post($admin.'/news/cover', ['image' => $fakeBad], ['Accept' => 'application/json'])
+            ->assertStatus(422);
 
-        $this->getJson($api.'news')
+        $pngBytes = file_get_contents(public_path('art/valkyrie-gold.png'));
+        $uploadFile = \Illuminate\Http\UploadedFile::fake()->createWithContent('banner.png', $pngBytes);
+        $uploaded = $this->withToken($creatorToken)->post($admin.'/news/cover', ['image' => $uploadFile], ['Accept' => 'application/json'])
             ->assertOk()
-            ->assertJsonPath('0.title.2', 'Cloud Saves are live');
+            ->json();
+        $customCover = $uploaded['cover'];
+        $this->assertMatchesRegularExpression('/^u-[a-f0-9]{16}\.png$/', $customCover);
+        $this->assertSame('/api/failoria/news/cover/'.$customCover, $uploaded['cover_url']);
 
-        $this->withToken($creatorToken)->deleteJson($admin.'/news/'.$newsId)->assertOk();
+        try {
+            // Nonexistent custom cover ID is rejected
+            $this->withToken($creatorToken)->postJson($admin.'/news', [
+                'tag' => 'Failoria v0.22',
+                'cover' => 'u-0000000000000000.png',
+                'title_uk' => 'Неіснуюча обкладинка',
+                'body_uk' => 'Тест відхилення неіснуючого файлу.',
+            ])->assertStatus(422);
+
+            $newsId = $this->withToken($creatorToken)->postJson($admin.'/news', [
+                'tag' => 'Failoria v0.22',
+                'cover' => $customCover,
+                'title_uk' => 'Хмарні збереження готові',
+                'title_ru' => 'Облачные сохранения готовы',
+                'title_en' => 'Cloud Saves are live',
+                'body_uk' => 'Синхронізація між ПК та Android із захистом від конфліктів.',
+                'published' => true,
+                'pinned' => true,
+            ])->assertOk()
+                ->assertJsonPath('cover', $customCover)
+                ->assertJsonPath('cover_url', '/api/failoria/news/cover/'.$customCover)
+                ->json('id');
+
+            $this->getJson($api.'news')
+                ->assertOk()
+                ->assertJsonPath('0.title.2', 'Cloud Saves are live')
+                ->assertJsonPath('0.cover_url', '/api/failoria/news/cover/'.$customCover);
+
+            $this->get($api.'news/cover/'.$customCover)
+                ->assertOk()
+                ->assertHeader('Content-Type', 'image/png')
+                ->assertHeader('X-Content-Type-Options', 'nosniff');
+
+            $this->withToken($creatorToken)->getJson($admin.'/news')
+                ->assertOk()
+                ->assertSee($customCover);
+
+            $this->withToken($creatorToken)->deleteJson($admin.'/news/'.$newsId)->assertOk();
+        } finally {
+            @unlink(\App\Http\Controllers\NewsController::coverDir().DIRECTORY_SEPARATOR.$customCover);
+        }
     }
 
     public function test_seo_sitemap_security_headers_and_404(): void

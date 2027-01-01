@@ -113,6 +113,7 @@ Route::middleware(['throttle:400,1', PortalAdmin::class])->group(function () {
         ->whereNumber('userId')->where('slug', '[a-z0-9_-]{1,48}')
         ->middleware(PortalAdmin::class.':releases');
 
+    Route::post('/news/cover', [NewsController::class, 'uploadCover'])->middleware(PortalAdmin::class.':mods');
     Route::post('/news', [NewsController::class, 'store'])->middleware(PortalAdmin::class.':mods');
     Route::put('/news/{id}', [NewsController::class, 'update'])->whereNumber('id')->middleware(PortalAdmin::class.':mods');
     Route::delete('/news/{id}', [NewsController::class, 'destroy'])->whereNumber('id')->middleware(PortalAdmin::class.':mods');

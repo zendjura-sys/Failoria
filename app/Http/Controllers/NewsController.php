@@ -13,15 +13,86 @@ class NewsController extends Controller
 {
     public const COVERS = ['cover', 'luntatta', 'guild', 'tavern', 'hall', 'mountains', 'lantern'];
 
+    public const COVER_URLS = [
+        'cover' => '/art/cover.webp',
+        'luntatta' => '/art/luntatta.webp',
+        'guild' => '/art/guild.webp',
+        'tavern' => '/art/tavern.webp',
+        'hall' => '/art/hall.webp',
+        'mountains' => '/art/mountains.webp',
+        'lantern' => '/art/lantern.jpg',
+    ];
+
+    public const CUSTOM_COVER_PATTERN = '/^u-[a-f0-9]{16}\.(jpg|png|webp|gif)$/';
+
     public function __construct(private AdminAccess $access) {}
+
+    public static function coverDir(): string
+    {
+        return storage_path('app/private/news-covers');
+    }
+
+    public static function isCustomCover(string $cover): bool
+    {
+        return (bool) preg_match(self::CUSTOM_COVER_PATTERN, $cover);
+    }
+
+    public static function coverUrl(string $cover): string
+    {
+        if (isset(self::COVER_URLS[$cover])) {
+            return self::COVER_URLS[$cover];
+        }
+        if (self::isCustomCover($cover)) {
+            return '/api/failoria/news/cover/'.$cover;
+        }
+
+        return self::COVER_URLS['cover'];
+    }
+
+    /**
+     * @return array<int, array{id: string, url: string}>
+     */
+    private function listCustomCovers(): array
+    {
+        $dir = self::coverDir();
+        if (! is_dir($dir)) {
+            return [];
+        }
+
+        $found = [];
+        foreach (scandir($dir) ?: [] as $entry) {
+            if (! self::isCustomCover($entry)) {
+                continue;
+            }
+            $full = $dir.DIRECTORY_SEPARATOR.$entry;
+            if (! is_file($full)) {
+                continue;
+            }
+            $found[] = [
+                'id' => $entry,
+                'url' => '/api/failoria/news/cover/'.$entry,
+                'mtime' => (int) (@filemtime($full) ?: 0),
+            ];
+        }
+
+        usort($found, fn ($a, $b) => $b['mtime'] <=> $a['mtime']);
+
+        return array_map(
+            fn ($item) => ['id' => $item['id'], 'url' => $item['url']],
+            array_slice($found, 0, 24),
+        );
+    }
 
     private function format(object $row): array
     {
+        $cover = (string) $row->cover;
+
         return [
             'id' => (int) $row->id,
             'slug' => (string) $row->slug,
             'tag' => (string) $row->tag,
-            'cover' => (string) $row->cover,
+            'cover' => $cover,
+            'cover_url' => self::coverUrl($cover),
             'title' => [
                 (string) $row->title_uk,
                 (string) ($row->title_ru ?: $row->title_uk),
@@ -64,7 +135,7 @@ class NewsController extends Controller
     public function adminIndex(): array
     {
         if (! Schema::hasTable('portal_news')) {
-            return ['items' => []];
+            return ['items' => [], 'covers' => self::COVERS, 'custom_covers' => []];
         }
 
         $items = DB::table('portal_news')
@@ -75,7 +146,72 @@ class NewsController extends Controller
             ->map(fn ($r) => $this->format($r))
             ->all();
 
-        return ['items' => $items, 'covers' => self::COVERS];
+        return [
+            'items' => $items,
+            'covers' => self::COVERS,
+            'custom_covers' => $this->listCustomCovers(),
+        ];
+    }
+
+    public function uploadCover(Request $request): array
+    {
+        $actorUid = (string) ($request->attributes->get('portal_uid') ?? '');
+        $request->validate([
+            'image' => ['required', 'file', 'max:5120', 'mimes:jpg,jpeg,png,webp,gif'],
+        ]);
+
+        $file = $request->file('image');
+        $realPath = $file?->getRealPath();
+        $info = $realPath ? @getimagesize($realPath) : false;
+        if (! is_array($info) || ($info[0] ?? 0) < 16 || ($info[1] ?? 0) < 16 || ($info[0] ?? 0) > 6000 || ($info[1] ?? 0) > 6000) {
+            abort(422, 'Unsupported or invalid image file.');
+        }
+
+        $extMap = [
+            IMAGETYPE_JPEG => 'jpg',
+            IMAGETYPE_PNG => 'png',
+            IMAGETYPE_WEBP => 'webp',
+            IMAGETYPE_GIF => 'gif',
+        ];
+        $ext = $extMap[$info[2] ?? 0] ?? null;
+        if (! $ext) {
+            abort(422, 'Only JPG, PNG, WebP, and GIF images are supported.');
+        }
+
+        $dir = self::coverDir();
+        if (! is_dir($dir)) {
+            @mkdir($dir, 0775, true);
+        }
+
+        $filename = 'u-'.bin2hex(random_bytes(8)).'.'.$ext;
+        $file->move($dir, $filename);
+
+        $this->access->log($actorUid, 'news.cover_uploaded', $filename);
+
+        return [
+            'cover' => $filename,
+            'cover_url' => '/api/failoria/news/cover/'.$filename,
+        ];
+    }
+
+    public function showCover(string $file)
+    {
+        abort_unless(self::isCustomCover($file), 404);
+        $path = self::coverDir().DIRECTORY_SEPARATOR.$file;
+        abort_unless(is_file($path), 404);
+
+        $mime = match (pathinfo($file, PATHINFO_EXTENSION)) {
+            'png' => 'image/png',
+            'webp' => 'image/webp',
+            'gif' => 'image/gif',
+            default => 'image/jpeg',
+        };
+
+        return response()->file($path, [
+            'Content-Type' => $mime,
+            'Cache-Control' => 'public, max-age=31536000, immutable',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
     }
 
     public function store(Request $request): array
@@ -149,7 +285,21 @@ class NewsController extends Controller
     {
         return $request->validate([
             'tag' => ['sometimes', 'nullable', 'string', 'max:48'],
-            'cover' => ['sometimes', 'string', Rule::in(self::COVERS)],
+            'cover' => [
+                'sometimes',
+                'string',
+                'max:32',
+                function (string $attribute, mixed $value, \Closure $fail) {
+                    $v = (string) $value;
+                    if (in_array($v, self::COVERS, true)) {
+                        return;
+                    }
+                    if (self::isCustomCover($v) && is_file(self::coverDir().DIRECTORY_SEPARATOR.$v)) {
+                        return;
+                    }
+                    $fail('The selected cover artwork is invalid.');
+                },
+            ],
             'title_uk' => ['required', 'string', 'min:3', 'max:160'],
             'title_ru' => ['sometimes', 'nullable', 'string', 'max:160'],
             'title_en' => ['sometimes', 'nullable', 'string', 'max:160'],

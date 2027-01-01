@@ -1,7 +1,26 @@
-import { useEffect, useState } from 'react';
-import { Newspaper, Pin, Plus, Save, Trash2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Check, ImagePlus, Newspaper, Pin, Plus, Save, Trash2, Upload } from 'lucide-react';
 
 const pick = (lang) => (uk, ru, en) => [uk, ru, en][lang];
+
+const presetCoverUrls = {
+    cover: '/art/cover.webp',
+    luntatta: '/art/luntatta.webp',
+    guild: '/art/guild.webp',
+    tavern: '/art/tavern.webp',
+    hall: '/art/hall.webp',
+    mountains: '/art/mountains.webp',
+    lantern: '/art/lantern.jpg',
+};
+
+const resolveCoverUrl = (cover) => {
+    if (!cover) return presetCoverUrls.cover;
+    if (presetCoverUrls[cover]) return presetCoverUrls[cover];
+    if (/^u-[a-f0-9]{16}\.(jpg|png|webp|gif)$/.test(cover)) {
+        return '/api/failoria/news/cover/' + cover;
+    }
+    return presetCoverUrls.cover;
+};
 
 const emptyForm = {
     id: null,
@@ -21,10 +40,13 @@ export function AdminNewsPanel({ user, lang, t }) {
     const l = pick(lang);
     const [items, setItems] = useState([]);
     const [covers, setCovers] = useState(['cover', 'luntatta', 'guild', 'tavern', 'hall', 'mountains', 'lantern']);
+    const [customCovers, setCustomCovers] = useState([]);
     const [form, setForm] = useState(emptyForm);
     const [saving, setSaving] = useState(false);
+    const [uploadingCover, setUploadingCover] = useState(false);
     const [msg, setMsg] = useState('');
     const [err, setErr] = useState('');
+    const fileInputRef = useRef(null);
 
     async function load() {
         try {
@@ -37,6 +59,7 @@ export function AdminNewsPanel({ user, lang, t }) {
                 const data = await res.json();
                 setItems(data.items || []);
                 if (data.covers?.length) setCovers(data.covers);
+                if (Array.isArray(data.custom_covers)) setCustomCovers(data.custom_covers);
             }
         } catch {
             /* ignore */
@@ -46,6 +69,45 @@ export function AdminNewsPanel({ user, lang, t }) {
     useEffect(() => {
         if (user) load();
     }, [user]);
+
+    async function handleCoverUpload(e) {
+        const file = e.target.files?.[0];
+        e.target.value = '';
+        if (!file || uploadingCover) return;
+        if (file.size > 5 * 1024 * 1024) {
+            setErr(l('Файл завеликий. Максимум — 5 МБ.', 'Файл слишком большой. Максимум — 5 МБ.', 'File is too large. Max 5 MB.'));
+            return;
+        }
+        setUploadingCover(true);
+        setMsg('');
+        setErr('');
+        try {
+            const token = await user.getIdToken();
+            const body = new FormData();
+            body.append('image', file);
+            const res = await fetch('/news/cover', {
+                method: 'POST',
+                headers: {
+                    Accept: 'application/json',
+                    Authorization: 'Bearer ' + token,
+                    'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]')?.content || '',
+                },
+                body,
+            });
+            const data = await res.json().catch(() => null);
+            if (!res.ok) throw new Error(data?.message || String(res.status));
+            setCustomCovers((prev) => [
+                { id: data.cover, url: data.cover_url },
+                ...prev.filter((c) => c.id !== data.cover),
+            ]);
+            setForm((prev) => ({ ...prev, cover: data.cover }));
+            setMsg(l('Власну обкладинку завантажено й обрано.', 'Собственная обложка загружена и выбрана.', 'Custom cover uploaded and selected.'));
+        } catch (ex) {
+            setErr(ex?.message || t.error);
+        } finally {
+            setUploadingCover(false);
+        }
+    }
 
     async function handleSubmit(e) {
         e.preventDefault();
@@ -110,6 +172,9 @@ export function AdminNewsPanel({ user, lang, t }) {
         }
     }
 
+    const activeCoverUrl = resolveCoverUrl(form.cover);
+    const isCustomSelected = !presetCoverUrls[form.cover];
+
     return (
         <div className="adm-stack">
             {msg && (
@@ -142,25 +207,106 @@ export function AdminNewsPanel({ user, lang, t }) {
                         )}
                     </div>
 
-                    <div className="adm-field-pair">
-                        <label>
-                            {l('Тег / Версія', 'Тег / Версия', 'Tag / Version')}
+                    <label>
+                        {l('Тег / Версія', 'Тег / Версия', 'Tag / Version')}
+                        <input
+                            value={form.tag}
+                            onChange={(e) => setForm({ ...form, tag: e.target.value })}
+                            placeholder="Failoria v0.22"
+                        />
+                    </label>
+
+                    {/* Cover Artwork Picker + Custom Image Upload */}
+                    <div className="adm-cover-picker">
+                        <div className="adm-cover-picker-head">
+                            <span>{l('Обкладинка / Ілюстрація', 'Обложка / Иллюстрация', 'Cover artwork')}</span>
                             <input
-                                value={form.tag}
-                                onChange={(e) => setForm({ ...form, tag: e.target.value })}
-                                placeholder="Failoria v0.22 · Valkyrie v1.0"
+                                ref={fileInputRef}
+                                type="file"
+                                accept="image/png,image/jpeg,image/webp,image/gif"
+                                onChange={handleCoverUpload}
+                                hidden
                             />
-                        </label>
-                        <label>
-                            {l('Ілюстрація', 'Иллюстрация', 'Cover artwork')}
-                            <select value={form.cover} onChange={(e) => setForm({ ...form, cover: e.target.value })}>
-                                {covers.map((c) => (
-                                    <option key={c} value={c}>
-                                        {c}
-                                    </option>
-                                ))}
-                            </select>
-                        </label>
+                            <button
+                                type="button"
+                                className="btn outline xs"
+                                disabled={uploadingCover}
+                                onClick={() => fileInputRef.current?.click()}
+                            >
+                                <Upload size={13} />
+                                {uploadingCover
+                                    ? l('Завантаження…', 'Загрузка…', 'Uploading…')
+                                    : l('Завантажити свою обкладинку', 'Загрузить свою обложку', 'Upload custom cover')}
+                            </button>
+                        </div>
+
+                        <div className="adm-cover-preview">
+                            <img src={activeCoverUrl} alt="" />
+                            <div className="adm-cover-preview-meta">
+                                <span className={'adm-badge ' + (isCustomSelected ? 'cyan' : 'gold')}>
+                                    {isCustomSelected
+                                        ? l('Власна обкладинка', 'Своя обложка', 'Custom cover')
+                                        : form.cover}
+                                </span>
+                                <small>{l('JPG, PNG, WebP або GIF · до 5 МБ', 'JPG, PNG, WebP или GIF · до 5 МБ', 'JPG, PNG, WebP or GIF · max 5 MB')}</small>
+                            </div>
+                        </div>
+
+                        <div className="adm-cover-grid" role="radiogroup" aria-label={l('Вибір обкладинки', 'Выбор обложки', 'Choose cover')}>
+                            {customCovers.map((c) => {
+                                const selected = form.cover === c.id;
+                                return (
+                                    <button
+                                        type="button"
+                                        key={c.id}
+                                        role="radio"
+                                        aria-checked={selected}
+                                        className={'adm-cover-tile ' + (selected ? 'active' : '')}
+                                        onClick={() => setForm({ ...form, cover: c.id })}
+                                        title={c.id}
+                                    >
+                                        <img src={c.url} alt="" loading="lazy" />
+                                        <span className="adm-cover-tile-tag">{l('Своя', 'Своя', 'Custom')}</span>
+                                        {selected && (
+                                            <span className="adm-cover-tile-check" aria-hidden="true">
+                                                <Check size={12} />
+                                            </span>
+                                        )}
+                                    </button>
+                                );
+                            })}
+                            {covers.map((c) => {
+                                const selected = form.cover === c;
+                                return (
+                                    <button
+                                        type="button"
+                                        key={c}
+                                        role="radio"
+                                        aria-checked={selected}
+                                        className={'adm-cover-tile ' + (selected ? 'active' : '')}
+                                        onClick={() => setForm({ ...form, cover: c })}
+                                        title={c}
+                                    >
+                                        <img src={resolveCoverUrl(c)} alt={c} loading="lazy" />
+                                        <span className="adm-cover-tile-tag">{c}</span>
+                                        {selected && (
+                                            <span className="adm-cover-tile-check" aria-hidden="true">
+                                                <Check size={12} />
+                                            </span>
+                                        )}
+                                    </button>
+                                );
+                            })}
+                            <button
+                                type="button"
+                                className="adm-cover-tile adm-cover-upload-tile"
+                                disabled={uploadingCover}
+                                onClick={() => fileInputRef.current?.click()}
+                            >
+                                <ImagePlus size={18} />
+                                <span>{l('Своє фото', 'Своё фото', 'Upload')}</span>
+                            </button>
+                        </div>
                     </div>
 
                     <label>
@@ -252,7 +398,7 @@ export function AdminNewsPanel({ user, lang, t }) {
                         <span className="muted-copy small">
                             {l('Якщо RU/EN порожні — автоматично показується UA.', 'Если RU/EN пусты — автоматически показывается UA.', 'Falls back to UK if RU/EN are blank.')}
                         </span>
-                        <button type="submit" className="btn gold sm" disabled={saving}>
+                        <button type="submit" className="btn gold sm" disabled={saving || uploadingCover}>
                             <Save size={15} />
                             {form.id ? l('Зберегти зміни', 'Сохранить изменения', 'Save changes') : l('Опублікувати', 'Опубликовать', 'Publish')}
                         </button>
@@ -276,8 +422,14 @@ export function AdminNewsPanel({ user, lang, t }) {
                     ) : (
                         <div className="adm-stack">
                             {items.map((item) => (
-                                <div className="adm-toggle-card" key={item.id} style={{ cursor: 'default' }}>
-                                    <div>
+                                <div className="adm-toggle-card adm-news-list-row" key={item.id}>
+                                    <img
+                                        className="adm-news-row-thumb"
+                                        src={item.cover_url || resolveCoverUrl(item.cover)}
+                                        alt=""
+                                        loading="lazy"
+                                    />
+                                    <div className="adm-news-row-body">
                                         <div className="adm-deploy-badges">
                                             <span className="adm-badge gold">{item.tag}</span>
                                             {item.pinned && (

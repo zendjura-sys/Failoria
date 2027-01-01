@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('api/failoria')->middleware('throttle:150,1')->group(function () {
     Route::get('news', [News::class, 'publicIndex']);
+    Route::get('news/cover/{file}', [News::class, 'showCover'])->where('file', 'u-[a-f0-9]{16}\.(jpg|png|webp|gif)');
     Route::post('auth/{action}', [Account::class, 'password'])->whereIn('action', ['register', 'login'])->middleware('throttle:12,1,password');
     Route::post('auth/discord', [Account::class, 'discord']);
     Route::post('auth/callback', [Account::class, 'callback']);
