@@ -48,10 +48,19 @@ local function format(n)
  local s=tostring(math.floor(n))
  return s:reverse():gsub('(%d%d%d)','%1 '):reverse():gsub('^ ','')
 end
+local function belovedName()
+ local best,top=nil,70
+ for _,who in ipairs(D.LOVES) do
+  local pts=S.trust[who] or 0
+  if pts>top then top=pts;best=who end
+ end
+ return best and lang(D.FRIENDS[best]) or ''
+end
 local function text(t)
  local vars={oil=S.oil,hero=S.hero,chance=S.chance,['level()']=1+S.xp//60,['len(awakened)']=#S.awakened,
  ['thousands(coins)']=format(S.coins),['party!t']=lang(S.party),['panta_name!t']=lang(S.panta_name)}
- return (lang(t):gsub('%[(.-)%]',vars):gsub('{.-}',''))
+ local s=lang(t):gsub('%[__%(FRIENDS%[beloved%(%)%[0%]%]%)%]',belovedName())
+ return (s:gsub('%[(.-)%]',vars):gsub('{.-}',''))
 end
 local function alert(t) message=t;expiry=ticks+120 end
 local function sound(key) if options.sound then A.sound(key) end end
@@ -73,7 +82,10 @@ local function bond(who,n)
  S.trust[who]=math.min(100,(S.trust[who] or 0)+n)
  alert(lang(D.FRIENDS[who])..'   +'..n)
 end
-local function give(key,n) S.bag[key]=math.max(0,(S.bag[key] or 0)+n) end
+local function give(key,n)
+ if not D.ITEMS[key] then return end
+ S.bag[key]=math.max(0,(S.bag[key] or 0)+n)
+end
 local function drink()
  if (S.bag.potion or 0)>0 then give('potion',-1);S.health=math.min(100,S.health+(own('chef') and 60 or 40));sound('splash') end
 end
@@ -94,7 +106,7 @@ local function test(c)
  if c:find('^loadout') then
    local ranks={}
    for _,key in ipairs(S.skills) do ranks[D.SKILLS[key][1]]=true end
-   return (ranks.ex and ranks.sss and 'both' or ranks.ex and 'ex' or 'sss')==k
+   return (ranks.ex and ranks.sss and 'both' or ranks.ex and 'ex' or ranks.sss and 'sss' or 'none')==k
  end
  if c:find('^goblin_way in') then return S.goblin_way=='talk' or S.goblin_way=='bucket' end
  if k then return S[c:match('^%w[%w_]*')]==k end
@@ -124,7 +136,9 @@ local function set(line)
  elseif fn=='drop' then give(item,-1)
  elseif fn=='wear' then S.worn[item]=true
  elseif line:find('^pay') then S.coins=math.max(0,S.coins-tonumber(line:match('%d+')))
- elseif key=='chance' then S.chance=10+(own('dragon') and 10 or 0)+(own('language') and 5 or 0)+(own('charm') and 5 or 0)+(S.dragon_spark and 10 or 0)+(v:find('15') and 15 or 0)
+ elseif key=='chance' then
+  local pct=10+(own('dragon') and 10 or 0)+(own('language') and 5 or 0)+(own('charm') and 5 or 0)+(S.dragon_spark and 10 or 0)+(v:find('15') and 15 or 0)
+  S.chance=v:find('95') and math.min(95,pct) or pct
  elseif key=='tamed' then S.tamed=math.random(100)<=S.chance
  elseif key=='offer' then deal()
  elseif key=='skills' then S.skills={}

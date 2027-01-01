@@ -258,7 +258,7 @@ local function skills()
   hot('pick'..i,x,y,292,143)
  end
  txt(lang(D.SKILLS[S.highlight or S.offer[1]][3]),100,532,1080,83,23)
- button('confirm',tr('Підтвердити','Подтвердить','Confirm'),450,623,380,73,#S.skills==6)
+ button('confirm',tr('Підтвердити','Подтвердить','Confirm'),450,623,380,73,#S.skills>=1)
 end
 local function bag()
  panel(96,54,1088,622)
@@ -276,9 +276,10 @@ local function bag()
   hot('item:'..k,x,y,84,84)
  end
  local item=D.ITEMS[S.item]
- if item then txt(lang(item[1])..' · '..lang(item[2]),150,447,980,70,24) end
+ if item then txt(lang(item[1])..' · '..lang(item[2]),150,447,980,70,24)
+ elseif S.screen=='sys_menu' and not S.worn.sword then txt(tr('Торкнися меча двічі й візьми його в руки. Зілля поверне здоров’я.','Коснись меча дважды и возьми его в руки. Зелье вернёт здоровье.','Tap the sword twice to equip it. Potions restore health.'),150,447,980,70,24) end
  if S.quest then txt(lang(D.QUESTS[S.quest+1][1]),155,514,965,43,24,gold) end
- button('leave',tr('Далі','Далее','Continue'),480,575,320,63)
+ button('leave',S.screen=='sys_menu' and tr('У дорогу','В дорогу','Onward') or tr('Далі','Далее','Continue'),480,575,320,63,S.screen~='sys_menu' or S.worn.sword)
 end
 local function pageButtons(total)
  if page>1 then button('prev','‹',189,565,112,65) end
@@ -450,7 +451,7 @@ local function render()
   elseif k=='grab' then
    panel(160,132,960,415)
    txt(text(o[3]),238,168,804,113,27)
-   local tries=S.tries or 0
+   local tries=o[5]:find('tries') and (S.tries or 0) or 0
    local slow=tonumber(o[5]:match('[%d.]+'))+tries*.3+(o[5]:find('dash') and own('dash') and .3 or 0)
    S.marker=.5-.5*math.cos(elapsed*math.pi/(slow*60))
    S.width=tonumber(o[5]:match(', ([%d.]+)'))+.05*tries
@@ -459,10 +460,24 @@ local function render()
    img(o[2],250+700*S.marker,296,80,80)
    button('catch',text(o[4]),435,420,410,65)
   elseif k=='chase_goblin' then
-   panel(170,160,940,370)
-   txt(text(D.TRACKS[S.track][1]),225,187,830,153,27)
-   button('left',tr('Ліворуч','Налево','Left'),300,366,305,75,own('detector') and D.TRACKS[S.track][2]==0)
-   button('right',tr('Праворуч','Направо','Right'),676,366,305,75,own('detector') and D.TRACKS[S.track][2]==1)
+   if S.track<=3 then
+    panel(170,160,940,370)
+    txt(text(D.TRACKS[S.track][1]),225,187,830,153,27)
+    button('left',tr('Ліворуч','Налево','Left'),300,366,305,75,own('detector') and D.TRACKS[S.track][2]==0)
+    button('right',tr('Праворуч','Направо','Right'),676,366,305,75,own('detector') and D.TRACKS[S.track][2]==1)
+   else
+    actor('goblin','',640,720,483)
+    panel(160,132,960,415)
+    txt(tr('Перехопи, коли мішок буде в золотому полі!','Перехвати, когда мешок будет в золотом поле!','Catch it when the sack is in the golden zone!'),238,168,804,113,27)
+    local tries=S.tries or 0
+    local slow=1.1+tries*.3+((S.misses or 0)==0 and .2 or 0)
+    S.marker=.5-.5*math.cos(elapsed*math.pi/(slow*60))
+    S.width=.09+.05*tries
+    box(290,327,700,22,0x080719ff)
+    box(640-S.width*700,300,S.width*1400,76,0xffc96caa)
+    img('images/item/bag.png',250+700*S.marker,296,80,80)
+    button('catch',tr('Хапай!','Хватай!','Grab!'),435,420,410,65)
+   end
   elseif k~='pause' then
    panel(159,111,962,510)
    local header,detail='',''

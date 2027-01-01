@@ -2,9 +2,19 @@ local function beginFight(op)
  local key=op[2]
  local pack=key=='Duel' and {{'dragon',170}} or key=='Fight' and {{'dog',40},{'dog',40},{'dog',40}} or D.FOES[key].pack
  local target=#pack==1 and 1 or 2
- S.fight={key=key,pack=clone(pack),max=pack,team=op[3],rewind=op[4],attacker=target,target=target,intent='leap',
+ S.fight={key=key,pack=clone(pack),max=pack,team=op[3],rewind=op[4],attacker=target,target=target,intent='leap',last='leap',
  turn=0,used={},wait={},open={},bag=clone(S.bag)}
  S.health=100;history={}
+end
+local function findMate(team)
+ local best,top=nil,45
+ for _,s in ipairs(team) do
+  local raw=s:match('[%w_]+')
+  local who=(D.TEAM_KEYS and D.TEAM_KEYS[raw]) or raw
+  local pts=S.trust[who] or 0
+  if pts>top then top=pts;best=who end
+ end
+ return best
 end
 local function fightText(b)
  local words=D.FOES[b.key] and D.FOES[b.key].words or b.key=='Duel' and D.DUEL or D.BATTLE
@@ -14,11 +24,14 @@ end
 local function move(action)
  local b=S.fight
  local t=b.target
+ if b.pack[t][2]<=0 then
+  for i,f in ipairs(b.pack) do if f[2]>0 then t=i;b.target=i;break end end
+ end
  local a=b.attacker
  local boss=#b.pack==1
  local stunned=b.open[t]
  local slash=action~='dodge' and action~='tea' and action~='potion'
- local interrupt=boss and b.intent=='leap' and slash and action~='strike'
+ local interrupt=boss and b.intent=='leap' and (action=='blade' or action=='dash' or action=='flurry')
  local function harm(i,dmg)
    local f=b.pack[i]
    f[2]=math.max(0,f[2]-dmg*(b.open[i] and 2 or 1));b.open[i]=nil
@@ -32,17 +45,20 @@ local function move(action)
  if action=='strike' then harm(t,math.random(14,18))
  elseif action=='blade' then harm(t,34)
  elseif action=='dash' then b.open[t]=true;harm(t,14)
- elseif action=='flurry' then for i in ipairs(b.pack) do harm(i,18) end
+ elseif action=='flurry' then for i,f in ipairs(b.pack) do if f[2]>0 then harm(i,18) end end
  elseif action=='tea' then S.health=math.min(100,S.health+45)
  elseif action=='potion' then drink() end
  sound(slash and 'blade' or action=='dodge' and 'swing' or 'chime')
- if slash and boss then harm(t,(stunned and 30 or 0)+(own('sync') and 10 or 0)) end
- if slash and b.turn%3==2 then
-    for _,s in ipairs(b.team) do local name=s:match('%w+');if near(name) then harm(t,15);break end end
+ if slash and b.turn%3==2 and b.pack[t][2]>0 and findMate(b.team) then
+   b.pack[t][2]=math.max(0,b.pack[t][2]-15)
  end
- if own('oath') and b.turn%2==0 then for _,f in ipairs(b.pack) do f[2]=math.max(0,f[2]-10) end end
- if b.pack[a][2]>0 and b.intent~='rest' then
-   if interrupt then b.open[a]=true
+ if own('oath') and b.turn%2==0 then for _,f in ipairs(b.pack) do if f[2]>0 then f[2]=math.max(0,f[2]-10) end end end
+ if slash and boss and (stunned or own('sync')) then
+   local extra=(stunned and 30 or 0)+(own('sync') and 10 or 0)
+   b.pack[t][2]=math.max(0,b.pack[t][2]-extra)
+ end
+ if b.pack[a][2]>0 then
+   if boss and (interrupt or b.intent=='rest') then b.open[a]=interrupt and true or nil
    elseif once('magnet') then alert(lang(D.SKILLS.magnet[2]))
    elseif action=='dodge' and b.intent=='leap' then b.open[a]=true
    elseif once('luck') then harm(a,15)
@@ -68,8 +84,13 @@ local function move(action)
  if #ready==0 then ready=live end
  b.turn=b.turn+1
  b.attacker=ready[1+b.turn%#ready]
- b.intent=boss and b.open[1] and 'rest' or b.turn%2==0 and 'leap' or 'bite'
- b.target=b.attacker
+ if boss then
+  if b.open[1] then b.intent='rest'
+  else b.last=(b.last or 'leap')=='leap' and 'bite' or 'leap';b.intent=b.last end
+ else
+  b.intent=b.turn%2==0 and 'leap' or 'bite'
+ end
+ if b.pack[b.target][2]<=0 then b.target=b.attacker end
  for _,i in ipairs(live) do if b.open[i] then b.target=i;break end end
 end
 local function step()
@@ -85,7 +106,7 @@ local function step()
    S.pc=labels[v]
   elseif k=='return' then
    local target=table.remove(S.stack)
-   if target then S.pc=target else start();S.screen='title' end
+   if target then S.pc=(P[target-1] and P[target-1][1]=='battle') and (target-1) or target else start();S.screen='title' end
   elseif k=='goto' then S.pc=v
   elseif k=='when' then if not test(v) then S.pc=op[3] end
   elseif k=='set' then set(v)
@@ -116,7 +137,7 @@ local function step()
     for _,o in ipairs(v) do if test(o[3]) then table.insert(S.options,o) end end
     S.screen=k
   elseif k=='name' then S.edit='';S.screen=k
-  elseif k=='chase_goblin' then S.track=1;S.screen=k
+  elseif k=='chase_goblin' then S.track=1;S.misses=0;S.tries=0;S.screen=k
   elseif k=='search' then S.found={};S.screen=k
   else S.screen=k end
  end

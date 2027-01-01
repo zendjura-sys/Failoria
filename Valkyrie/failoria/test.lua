@@ -33,7 +33,7 @@ function update(dt)
    if not clickId then for i,a in ipairs(S.offer) do if not own(a) then clickId='pick'..i;break end end end
   end
  elseif k=='search' then clickId='find:'..({'bag','sword','ring'})[#S.found+1]
- elseif k=='sys_menu' then clickId='leave'
+ elseif k=='sys_menu' then clickId=S.worn.sword and 'leave' or 'item:sword'
  elseif k=='battle' then
   local b=S.fight
   local function ready(key)return own(key) and (b.wait[key] or 0)==0 end
@@ -44,7 +44,9 @@ function update(dt)
   elseif b.intent=='leap' then clickId='dodge'
   elseif ready('dash') then clickId='dash'
   else clickId='strike' end
- elseif k=='chase_goblin' then clickId=D.TRACKS[S.track][2]==0 and 'left' or 'right'
+ elseif k=='chase_goblin' then
+  if S.track<=3 then clickId=D.TRACKS[S.track][2]==0 and 'left' or 'right'
+  elseif math.abs(S.marker-.5)<=S.width then clickId='catch' end
  elseif k=='grab' then if math.abs(S.marker-.5)<=S.width then clickId='catch' end
  else
   if k=='chapter_card' then checkpoints=checkpoints+1 end
