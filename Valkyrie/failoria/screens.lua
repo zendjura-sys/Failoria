@@ -182,7 +182,7 @@ local library,dlcItems,episode,node,episodeBg={},{},nil,nil,nil
 local modsTab,modNotice='mods',''
 local dlActive,dlDone,dlTotal,dlItemsDone,dlItemsTotal,dlItem=false,0,0,0,0,''
 local cloud,lastCloudStatus={},''
-local GAME_VERSION,ENGINE_VERSION='0.25','1.0.0'
+local GAME_VERSION,ENGINE_VERSION='0.26','1.0.0'
 local syncedDlcCsv=nil
 local function disabledDlcCsv()
  local ids={}
@@ -467,6 +467,8 @@ local function light(k,speaks)
  local c=math.floor(140+115*lit[k]+.5)
  return c*0x1000000+c*0x10000+math.min(255,c+14)*0x100+255
 end
+-- A whole painted scene fills the screen, with everybody already in it.
+local function painted() return S.bg:sub(1,3)=='cg_' and images['bg '..S.bg..'.jpg'] end
 local function stage()
  local prompt=(S.screen=='say' or S.screen=='menu') and P[S.last]
  local cue=prompt and prompt[5]
@@ -483,7 +485,7 @@ local function stage()
   return
  end
  backdrop(S.bg)
- if S.bg:sub(1,3)=='cg_' and images['bg '..S.bg..'.jpg'] then motes(10,0);return end -- Everybody is already in the picture.
+ if painted() then motes(10,0);return end -- Everybody is already in the picture.
  if S.screen=='chapter_card' then motes(20,0);return end
  if sky[S.bg] then motes(9,0) end
  local people,speaker=0,prompt and tags[prompt[2]]
@@ -654,7 +656,8 @@ local function choices()
  local n=#S.options
  local step=math.min(86,338//n)
  local h=step-12
- local y=math.max(92,258-n*step/2)
+ -- Over a painted scene the answers stand lower, so they do not hide the faces.
+ local y=painted() and 430-n*step or math.max(92,258-n*step/2)
  for i,m in ipairs(S.options) do
   local id='choice'..i
   local t=text(m[1])

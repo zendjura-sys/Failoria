@@ -222,11 +222,14 @@ data['CREDITS']=[
   "OpenGameArt: Bobjt, TinyWorlds, rubberduck, Kenney.",
   "Записи зібрано в наборі FSD50K, E. Fonseca, X. Favory, J. Pons, F. Font, X. Serra. CC BY 4.0.¦Записи собраны в наборе FSD50K, E. Fonseca, X. Favory, J. Pons, F. Font, X. Serra. CC BY 4.0.¦The recordings come from the dataset FSD50K, E. Fonseca, X. Favory, J. Pons, F. Font, X. Serra. CC BY 4.0."]]
 # What came with this engine only; the older game does not have it.
-data['updates'].insert(0,['0.25',"Гра заговорила звуками¦Игра заговорила звуками¦The game finds its voice",[
+data['updates'].insert(0,['0.26',"Побачення намальовані¦Свидания нарисованы¦The dates are painted",[
+  "Десять великих картин: по дві з Мією, Маріанною, Урарою, Фламірою та Елією.¦Десять больших картин: по две с Мией, Марианной, Урарой, Фламирой и Элией.¦Ten full paintings: two each with Mia, Marianna, Urara, Flamira and Elia.",
+  "На картинах відповіді стоять нижче й не закривають облич.¦На картинах ответы стоят ниже и не закрывают лица.¦Over the paintings the answers stand lower and leave the faces in view."]])
+data['updates'].insert(1,['0.25',"Гра заговорила звуками¦Игра заговорила звуками¦The game finds its voice",[
   "Понад тридцять живих звуків: вантажівка й удар, вовки, гобліни, дракон, ярмарок, багаття, нічні цвіркуни.¦Больше тридцати живых звуков: грузовик и удар, волки, гоблины, дракон, ярмарка, костёр, ночные сверчки.¦Over thirty real sounds: the truck and the crash, wolves, goblins, the dragon, the market, campfires and night crickets.",
   "Чотири нові мелодії: вальс для балу, тема побачень, бій із Королевою та весела погоня.¦Четыре новые мелодии: вальс для бала, тема свиданий, бой с Королевой и весёлая погоня.¦Four new tunes: a waltz for the ball, a theme for dates, the battle with the Queen and a merry chase.",
   "У боях вороги подають голос. Автори записів — у вікні «Про гру».¦В боях враги подают голос. Авторы записей — в окне «Об игре».¦Foes have voices in battle. The authors are listed under About."]])
-data['updates'].insert(1,['0.24',"Романтика й ранги навичок¦Романтика и ранги навыков¦Romance and skill ranks",[
+data['updates'].insert(2,['0.24',"Романтика й ранги навичок¦Романтика и ранги навыков¦Romance and skill ranks",[
   "Вільні дні, десять побачень і Бал Героїв: освідчення, танець і книга «Близькі» з ваших спогадів.¦Свободные дни, десять свиданий и Бал Героев: признание, танец и книга «Близкие» с вашими воспоминаниями.¦Free days, ten dates and the Heroes' Ball: a confession, a dance and a book of your memories.",
   "Навички мають десять рангів: від F до EX. Прості трапляються часто, найсильніші — рідко.¦У навыков десять рангов: от F до EX. Простые попадаются часто, сильнейшие — редко.¦Skills have ten ranks, from F to EX. Simple ones are common, the strongest are rare.",
   "Двадцять чотири нові навички, і кожна справді допомагає: у бою, у гаманці чи в дружбі.¦Двадцать четыре новых навыка, и каждый правда помогает: в бою, в кошельке или в дружбе.¦Twenty-four new skills, and each one truly helps: in battle, with money or with friends."]])

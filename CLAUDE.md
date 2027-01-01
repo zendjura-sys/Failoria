@@ -127,7 +127,7 @@ Android: activity — android/java/…/GameActivity.java, вона ховає с
 Звуки складає `novel/tools/sound_pack.py`. Новий файл — рядок у `docs/licenses.md`; умова CC BY — ще й рядок у `CREDITS` (failoria/compile.py),
 його показує «Про гру» → «Автори звуків і музики». Вставив `play` у розділ — номери в tests/saves.py і failoria/check.py зсуваються.
 
-Стан: G50.14–G50.19 готові; G50.13 і вхід чекають перевірки на телефоні власника (Redmi Note 14).
+Стан: G50.14–G50.20 готові; G50.13 і вхід чекають перевірки на телефоні власника (Redmi Note 14).
 
 ### Оновлення гри · G50.15
 
