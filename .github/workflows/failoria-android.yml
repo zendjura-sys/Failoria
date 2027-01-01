@@ -70,6 +70,36 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Prepare signing keystore outside repository (release channels)
+        if: env.CHANNEL == 'direct' || env.CHANNEL == 'play'
+        env:
+          UPLOAD_KEYSTORE_B64: ${{ secrets.FAILORIA_UPLOAD_KEYSTORE_B64 }}
+          UPLOAD_STORE_PASSWORD: ${{ secrets.FAILORIA_UPLOAD_STORE_PASSWORD }}
+          UPLOAD_KEY_ALIAS: ${{ secrets.FAILORIA_UPLOAD_KEY_ALIAS }}
+          UPLOAD_KEY_PASSWORD: ${{ secrets.FAILORIA_UPLOAD_KEY_PASSWORD }}
+          APP_KEYSTORE_B64: ${{ secrets.FAILORIA_APP_KEYSTORE_B64 }}
+          APP_STORE_PASSWORD: ${{ secrets.FAILORIA_APP_STORE_PASSWORD }}
+          APP_KEY_ALIAS: ${{ secrets.FAILORIA_APP_KEY_ALIAS }}
+          APP_KEY_PASSWORD: ${{ secrets.FAILORIA_APP_KEY_PASSWORD }}
+        run: |
+          bash Valkyrie/android/check_keys.sh "$([ "$CHANNEL" = play ] && echo UPLOAD || echo APP)"
+          KEY_FILE="$RUNNER_TEMP/failoria-${CHANNEL}.jks"
+          if [ "$CHANNEL" = "play" ]; then
+            if [ -z "$UPLOAD_KEYSTORE_B64" ] || [ -z "$UPLOAD_STORE_PASSWORD" ] || [ -z "$UPLOAD_KEY_ALIAS" ] || [ -z "$UPLOAD_KEY_PASSWORD" ]; then
+              echo "::error::Missing Play signing secrets (FAILORIA_UPLOAD_KEYSTORE_B64, FAILORIA_UPLOAD_STORE_PASSWORD, FAILORIA_UPLOAD_KEY_ALIAS, FAILORIA_UPLOAD_KEY_PASSWORD)."
+              exit 1
+            fi
+            printf '%s' "$UPLOAD_KEYSTORE_B64" | base64 -d > "$KEY_FILE"
+          else
+            if [ -z "$APP_KEYSTORE_B64" ] || [ -z "$APP_STORE_PASSWORD" ] || [ -z "$APP_KEY_ALIAS" ] || [ -z "$APP_KEY_PASSWORD" ]; then
+              echo "::error::Missing Direct APK signing secrets (FAILORIA_APP_KEYSTORE_B64, FAILORIA_APP_STORE_PASSWORD, FAILORIA_APP_KEY_ALIAS, FAILORIA_APP_KEY_PASSWORD)."
+              exit 1
+            fi
+            printf '%s' "$APP_KEYSTORE_B64" | base64 -d > "$KEY_FILE"
+          fi
+          chmod 600 "$KEY_FILE"
+          echo "KEYSTORE_PATH=$KEY_FILE" >> "$GITHUB_ENV"
+
       - name: Install Linux build dependencies
         run: |
           sudo apt-get update
@@ -121,35 +151,6 @@ jobs:
 
       - name: Stage packed Failoria Android project
         run: python3 Valkyrie/android/stage.py failoria --pack --cmake-version "${SDK_CMAKE_VERSION}"
-
-      - name: Prepare signing keystore outside repository (release channels)
-        if: env.CHANNEL == 'direct' || env.CHANNEL == 'play'
-        env:
-          UPLOAD_KEYSTORE_B64: ${{ secrets.FAILORIA_UPLOAD_KEYSTORE_B64 }}
-          UPLOAD_STORE_PASSWORD: ${{ secrets.FAILORIA_UPLOAD_STORE_PASSWORD }}
-          UPLOAD_KEY_ALIAS: ${{ secrets.FAILORIA_UPLOAD_KEY_ALIAS }}
-          UPLOAD_KEY_PASSWORD: ${{ secrets.FAILORIA_UPLOAD_KEY_PASSWORD }}
-          APP_KEYSTORE_B64: ${{ secrets.FAILORIA_APP_KEYSTORE_B64 }}
-          APP_STORE_PASSWORD: ${{ secrets.FAILORIA_APP_STORE_PASSWORD }}
-          APP_KEY_ALIAS: ${{ secrets.FAILORIA_APP_KEY_ALIAS }}
-          APP_KEY_PASSWORD: ${{ secrets.FAILORIA_APP_KEY_PASSWORD }}
-        run: |
-          KEY_FILE="$RUNNER_TEMP/failoria-${CHANNEL}.jks"
-          if [ "$CHANNEL" = "play" ]; then
-            if [ -z "$UPLOAD_KEYSTORE_B64" ] || [ -z "$UPLOAD_STORE_PASSWORD" ] || [ -z "$UPLOAD_KEY_ALIAS" ] || [ -z "$UPLOAD_KEY_PASSWORD" ]; then
-              echo "::error::Missing Play signing secrets (FAILORIA_UPLOAD_KEYSTORE_B64, FAILORIA_UPLOAD_STORE_PASSWORD, FAILORIA_UPLOAD_KEY_ALIAS, FAILORIA_UPLOAD_KEY_PASSWORD)."
-              exit 1
-            fi
-            printf '%s' "$UPLOAD_KEYSTORE_B64" | base64 -d > "$KEY_FILE"
-          else
-            if [ -z "$APP_KEYSTORE_B64" ] || [ -z "$APP_STORE_PASSWORD" ] || [ -z "$APP_KEY_ALIAS" ] || [ -z "$APP_KEY_PASSWORD" ]; then
-              echo "::error::Missing Direct APK signing secrets (FAILORIA_APP_KEYSTORE_B64, FAILORIA_APP_STORE_PASSWORD, FAILORIA_APP_KEY_ALIAS, FAILORIA_APP_KEY_PASSWORD)."
-              exit 1
-            fi
-            printf '%s' "$APP_KEYSTORE_B64" | base64 -d > "$KEY_FILE"
-          fi
-          chmod 600 "$KEY_FILE"
-          echo "KEYSTORE_PATH=$KEY_FILE" >> "$GITHUB_ENV"
 
       - name: Build Android artifact (${{ inputs.channel || 'debug' }})
         env:
