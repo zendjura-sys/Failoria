@@ -109,6 +109,51 @@ failoria/anchors.py. Не перегенеровуй failoria/positions-v1.tsv.
 ширину напису та висоту від верхньої межі до базової лінії. Шрифт
 масштабується по горизонталі, золотий градієнт формується в кеші гліфів.
 
+## Сцена 2D і 2.5D
+
+Працює в грі з полем `canvas`. Живий приклад усього — `examples/demo_stage`.
+Час рахуємо кроками (60 за секунду), кути — градусами, клітинки мапи — від 1.
+
+Шар `Valkyrie.draw{вид, дані, x, y, w, h, колір, кегль, ...}` має додаткові поля:
+
+| Поле | Значення |
+|---|---|
+| `z` | Глибина. Шар стоїть у світі перед камерою: далі — більше, 0 — у фокусі. Без `z` шар належить інтерфейсу й лежить зверху |
+| `order` | Власний порядок замість порядку за глибиною |
+| `src={x,y,w,h}` | Частина картинки, у її пікселях |
+| `blend` | `'add'` або `'multiply'` |
+| `angle`, `flipX` | Поворот і віддзеркалення |
+| `reveal` | Скільки літер уже видно (вид `rich`) |
+
+Види шарів: `image`, `actor` (x, y — точка між стопами), `box`, `line`, `text`,
+`rich` і `richLeft` (позначки `{b}` `{i}` `{u}` `{wave}` `{shake}` `{color=ffdc95}`
+`{size=40}`, дужка — `{{`), `particles`, `tilemap`, `mesh`, `lights`.
+До шляху картинки можна додати фільтр: `hero.webp|gray`, також `sepia`, `shade`,
+`light`, `negative`, `blur`. Фільтр рахується один раз під час відкриття.
+
+| Функція | Що робить |
+|---|---|
+| `camera(x, y, zoom, angle, focus)` | Ставить камеру й повертає її стан. Пропущене не змінює |
+| `project(x, y, z)`, `unproject(x, y, z)` | Зі світу на екран і назад |
+| `ambient(колір)`, `light{x=,y=,z=,radius=,color=,power=}` | Світло цього кроку. Його видно там, де намальовано шар `{'lights'}` |
+| `emitter(ім’я, {...})`, `burst(ім’я, скільки)` | Частинки: `image, x, y, w, h, life, speed, angle, size, spin, gravity, wind, drag, shrink, sway, rate, limit, from, to, add, warm`. Проміжок — `{від, до}`. Без таблиці — прибрати |
+| `tilemap(ім’я, {...})` | `image, shape ('square', 'isometric', 'hexagon'), columns, rows, tileW, tileH, cellW, cellH, perRow, margin, spacing, cells` |
+| `tile(мапа, c, r, число)`, `cell(мапа, c, r)`, `pick(мапа, x, y)` | Прочитати чи змінити клітинку, її середина, клітинка під точкою |
+| `path(мапа, c1, r1, c2, r2, {[тайл]=true}, навскіс)` | Найкоротший шлях повз стіни |
+| `transition('iris')` або `transition{kind=, frames=, angle=, soft=, color=, reverse=}` | Стара картинка поступається новій. Виклич у кроці, де сцена змінилася. Види: dissolve, wipe, iris, blinds, clock, noise, push, zoom, fade, pixels |
+| `body(ім’я, {kind=, shape=, x=, y=, w=, h=, sensor=, bounce=, friction=, density=, upright=})` | Тіло: `dynamic`, `static`, `kinematic`; `box`, `circle`, `capsule`. x, y — середина |
+| `position`, `velocity`, `push`, `gravity`, `raycast`, `overlap`, `contacts` | Рух тіл, промінь, область, події `touch`, `leave`, `enter`, `exit` |
+| `effect{'chime', volume=, pan=, pitch=}` | Звук із гучністю, боком і висотою. Одночасно — до десяти |
+| `voice(файл)`, `speaking()`, `volume(канал, число)` | Голос; музика тим часом тихішає. Канали: music, ambience, voice, sound |
+| `touches()`, `stick()`, `json(файл)`, `stats()`, `quality()` | Усі пальці, стік геймпада, дані, лічильники, сила пристрою 0–2 |
+
+Готові частини підключає `local ease = Valkyrie.use('ease')`: `ease` (рух),
+`tasks` (сценарії з очікуванням), `states`, `animator`, `follow` (камера), `scene`
+(шаблони й вкладення), `behaviour`, `abilities`, `actions` (ввід), `layout`,
+`typewriter`, `i18n`, `rollback`, `rig` (кістки), `tiled`. Приклад — на початку
+кожного файла в `engine/lib/`. Нова частина: файл у цій папці та перевірка в
+`tests/stage.lua`. Бюджет інструкцій спільний для кроку та всіх його корутин.
+
 ## Оновлення медіа
 
 Див. [G50.9](UPDATES.md) і [схему updates.json](../schemas/updates.json).

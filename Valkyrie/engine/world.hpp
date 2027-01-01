@@ -1,5 +1,6 @@
 #pragma once
 #include "systems.hpp"
+#include "stage.hpp"
 #include "mobile_input.hpp"
 #include <entt/entity/registry.hpp>
 #include <map>
@@ -50,10 +51,19 @@ struct Layer {
     int size;
     bool flipX = false;
     float angle = 0;
+    SDL_FRect source{};              // A part of the picture, in its own pixels. Empty is all of it.
+    enum Blend : Uint8 { normal, add, multiply } blend = normal;
+    int order = 0;                   // Sorting: lower is further away. Equal keeps the order of drawing.
+    int reveal = -1;                 // How many letters of a rich text are already seen.
+    float phase = 0;                 // Time of moving letters, particles and light.
+    std::shared_ptr<const Mesh> mesh{};
+    string ref{};                      // The emitter or the map; data is its picture.
     bool operator==(const Layer &o) const {
-        return type == o.type && data == o.data && SDL_RectsEqualFloat(&box, &o.box) &&
+        return type == o.type && data == o.data && ref == o.ref && SDL_RectsEqualFloat(&box, &o.box) &&
                SDL_memcmp(&color, &o.color, sizeof color) == 0 && size == o.size &&
-               flipX == o.flipX && angle == o.angle;
+               flipX == o.flipX && angle == o.angle &&
+               SDL_RectsEqualFloat(&source, &o.source) && blend == o.blend && order == o.order &&
+               reveal == o.reveal && phase == o.phase && mesh == o.mesh;
     }
 };
 struct World {
@@ -61,18 +71,29 @@ struct World {
     std::vector<string> preload; // Pictures the script will need soon.
     int quality = 2;             // 0 weak, 1 medium, 2 strong.
     string music, ambience;
+    string voice;      // The line being spoken; a new number starts it again.
+    int voiceTurn = 0;
+    bool speaking = false;
+    float volumeMusic = 1, volumeAmbience = 1, volumeVoice = 1;
+    std::map<Sint64, SDL_FPoint> fingers;
+    size_t lastLayers = 0;
+    float frameMs = 0;
     string app, status;
     Json online = Json::object();
     string portalCommand;
     bool typing = false, testing = false;
     bool intro = false; // A real start in a window: the script plays the opening after the splash.
     std::map<int, string> slots;
+    Stage stage;
     Physics physics;
+    Bodies bodies;
     Audio audio;
     entt::registry registry;
     void simulate() {
+        stage.step();
         if (B2_IS_NON_NULL(physics.id)) {
             b2World_Step(physics.id, 1.f / 60, 4);
+            bodies.collect(physics);
             for (auto e : registry.view<Collider>()) {
                 auto p = b2Body_GetPosition(registry.get<Collider>(e).body);
                 auto &s = registry.get<Sprite>(e);

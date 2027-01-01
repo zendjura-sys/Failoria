@@ -46,6 +46,20 @@ int main() {
         resume.sync(in, last, pending);
         VERIFY(in.touch)
     }
+    {
+        valkyrie::Gamepads pads;
+        SDL_Event button{};
+        button.type = SDL_EVENT_GAMEPAD_BUTTON_DOWN;
+        in = {};
+        button.gbutton.button = SDL_GAMEPAD_BUTTON_SOUTH;
+        VERIFY(pads.take(button, in) && in.pressed)
+        for (auto [which, key] : {std::pair{SDL_GAMEPAD_BUTTON_EAST, "back"}, {SDL_GAMEPAD_BUTTON_DPAD_DOWN, "down"},
+                                  {SDL_GAMEPAD_BUTTON_DPAD_UP, "up"}, {SDL_GAMEPAD_BUTTON_WEST, "pad2"}}) {
+            button.gbutton.button = Uint8(which);
+            VERIFY(pads.take(button, in) && in.key == key)
+        }
+        VERIFY(!pads.take(tap, in) && pads.axis(SDL_GAMEPAD_AXIS_LEFTX) == 0)
+    }
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     SDL_Quit();

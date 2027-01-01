@@ -1,0 +1,10 @@
+{
+  "format": "Valkyrie Engine Game",
+  "version": 1,
+  "name": "Valkyrie — сцена",
+  "canvas": "demo_stage",
+  "scene": "scene.json",
+  "font": "art/text.ttf",
+  "script": "play.lua",
+  "sounds": {"chime": "art/chime.ogg"}
+}

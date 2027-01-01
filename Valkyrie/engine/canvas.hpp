@@ -17,6 +17,69 @@ struct Picture {
 };
 // Icons and window frames stay as they are; only large art is fitted to the screen.
 inline float fitting(int w, int h, float scale) { return std::min(w, h) < 500 ? 1.f : scale; }
+// A filter is written after the name: "images/bg hall.jpg|blur". It is applied once, while the picture
+// is decoded, so it works on any graphics chip and costs nothing later.
+inline void filterPicture(Picture &p, const string &filter) {
+    auto s = p.surface.get();
+    auto each = [&](auto change) {
+        for (int y = 0; y < s->h; ++y) {
+            auto px = static_cast<Uint8 *>(s->pixels) + y * s->pitch;
+            for (int x = 0; x < s->w; ++x, px += 4) change(px);
+        }
+    };
+    auto grey = [](const Uint8 *c) { return (c[0] * 54 + c[1] * 183 + c[2] * 19) >> 8; };
+    if (filter == "gray")
+        each([&](Uint8 *c) { c[0] = c[1] = c[2] = Uint8(grey(c)); });
+    else if (filter == "sepia")
+        each([&](Uint8 *c) {
+            const int g = grey(c);
+            c[0] = Uint8(std::min(255, g * 112 / 100 + 12));
+            c[1] = Uint8(g * 94 / 100);
+            c[2] = Uint8(g * 72 / 100);
+        });
+    else if (filter == "shade") // A black figure, for a stranger or a shadow.
+        each([](Uint8 *c) { c[0] = c[1] = c[2] = 0; });
+    else if (filter == "light")
+        each([](Uint8 *c) { c[0] = c[1] = c[2] = 255; });
+    else if (filter == "negative")
+        each([](Uint8 *c) { c[0] = 255 - c[0]; c[1] = 255 - c[1]; c[2] = 255 - c[2]; });
+    else if (filter == "blur") {
+        // A small copy, smoothed twice; the graphics chip stretches it back softly.
+        const int w = std::max(8, s->w / 16), h = std::max(8, s->h / 16);
+        std::unique_ptr<SDL_Surface, decltype(&SDL_DestroySurface)> small(
+            SDL_CreateSurface(w, h, SDL_PIXELFORMAT_RGBA32), SDL_DestroySurface);
+        check(bool(small), SDL_GetError());
+        std::vector<int> sum(size_t(w) * h * 5);
+        for (int y = 0; y < s->h; ++y) {
+            auto px = static_cast<Uint8 *>(s->pixels) + y * s->pitch;
+            for (int x = 0; x < s->w; ++x, px += 4) {
+                auto to = &sum[(size_t(y * h / s->h) * w + x * w / s->w) * 5];
+                for (int i = 0; i < 4; ++i) to[i] += px[i];
+                ++to[4];
+            }
+        }
+        for (size_t i = 0; i < sum.size(); i += 5)
+            for (int k = 0; k < 4; ++k) sum[i + k] /= std::max(1, sum[i + 4]);
+        for (int pass = 0; pass < 2; ++pass) {
+            auto copy = sum;
+            for (int y = 0; y < h; ++y)
+                for (int x = 0; x < w; ++x)
+                    for (int k = 0; k < 4; ++k) {
+                        int total = 0;
+                        for (int dy = -1; dy <= 1; ++dy)
+                            for (int dx = -1; dx <= 1; ++dx)
+                                total += copy[(size_t(std::clamp(y + dy, 0, h - 1)) * w + std::clamp(x + dx, 0, w - 1)) * 5 + k];
+                        sum[(size_t(y) * w + x) * 5 + k] = total / 9;
+                    }
+        }
+        for (int y = 0; y < h; ++y)
+            for (int x = 0; x < w; ++x)
+                for (int k = 0; k < 4; ++k)
+                    static_cast<Uint8 *>(small->pixels)[y * small->pitch + x * 4 + k] = Uint8(sum[(size_t(y) * w + x) * 5 + k]);
+        p.surface = std::move(small);
+    } else
+        check(false, "Unknown picture filter " + filter);
+}
 inline std::shared_ptr<Picture> decodePicture(const string &path, const string &data, bool embedded, float scale) {
     auto picture = std::make_shared<Picture>();
     auto bytes = reinterpret_cast<const uint8_t *>(data.data());
@@ -133,14 +196,19 @@ class Canvas {
     std::unique_ptr<PictureLoader> loader;
 
     static bool pictured(const Layer &l) {
-        return l.type == "image" || l.type == "actor" || l.type == "frame" || l.type == "plate";
+        return !l.data.empty() && (l.type == "image" || l.type == "actor" || l.type == "frame" || l.type == "plate" ||
+                                   l.type == "particles" || l.type == "tilemap" || l.type == "mesh");
     }
     auto request(const string &path, bool urgent) {
         if (!loader) loader = std::make_unique<PictureLoader>(workers);
         return loading.emplace(path, loader->add([path, from = shared, k = scale] {
             const bool embedded = path.starts_with("webp:");
-            return decodePicture(path, embedded ? mediaBytes(std::string_view(path).substr(5))
-                                                : from->read(path, 16 << 20), embedded, k);
+            const auto cut = embedded ? string::npos : path.find('|');
+            const auto file = path.substr(0, cut);
+            auto picture = decodePicture(file, embedded ? mediaBytes(std::string_view(path).substr(5))
+                                                        : from->read(file, 16 << 20), embedded, k);
+            if (cut != string::npos) filterPicture(*picture, path.substr(cut + 1));
+            return picture;
         }, urgent)).first;
     }
     Cached *get(const string &path) {
@@ -174,6 +242,99 @@ class Canvas {
         used += item.bytes;
         cache.push_front(std::move(item));
         return known.emplace(path, cache.begin()).first;
+    }
+    // ---- light: a small map of brightness, multiplied over the scene.
+    Texture glow{nullptr, SDL_DestroyTexture}, lightmap{nullptr, SDL_DestroyTexture};
+    void prepareLight(const Stage &stage) {
+        constexpr int side = 128;
+        if (!glow) {
+            std::vector<Uint8> px(side * side * 4, 255);
+            for (int y = 0; y < side; ++y)
+                for (int x = 0; x < side; ++x) {
+                    const float d = std::hypot(x - side / 2 + .5f, y - side / 2 + .5f) / (side / 2);
+                    const float v = std::max(0.f, 1 - d * d);
+                    px[(y * side + x) * 4 + 3] = Uint8(255 * v * v);
+                }
+            glow = makeTexture(r, side, side, px.data());
+            SDL_SetTextureBlendMode(glow.get(), SDL_BLENDMODE_ADD);
+        }
+        if (!lightmap) {
+            lightmap.reset(SDL_CreateTexture(r, SDL_PIXELFORMAT_RGBX32, SDL_TEXTUREACCESS_TARGET, 320, 180));
+            if (!lightmap) return;
+            SDL_SetTextureBlendMode(lightmap.get(), SDL_BLENDMODE_MOD);
+        }
+        auto home = SDL_GetRenderTarget(r);
+        SDL_SetRenderTarget(r, lightmap.get());
+        SDL_SetRenderDrawColorFloat(r, stage.ambient[0], stage.ambient[1], stage.ambient[2], 1);
+        SDL_RenderClear(r);
+        for (const auto &l : stage.lights) {
+            SDL_SetTextureColorModFloat(glow.get(), l.r, l.g, l.b);
+            const SDL_FRect at{(l.x - l.radius) / 4, (l.y - l.radius) / 4, l.radius / 2, l.radius / 2};
+            SDL_RenderTexture(r, glow.get(), nullptr, &at);
+        }
+        SDL_SetRenderTarget(r, home);
+    }
+    std::vector<SDL_Vertex> points;
+    std::vector<int> order;
+    void quad(const SDL_FPoint (&p)[4], const SDL_FRect &uv, SDL_FColor c) {
+        const int n = int(points.size());
+        points.push_back({p[0], c, {uv.x, uv.y}});
+        points.push_back({p[1], c, {uv.x + uv.w, uv.y}});
+        points.push_back({p[2], c, {uv.x + uv.w, uv.y + uv.h}});
+        points.push_back({p[3], c, {uv.x, uv.y + uv.h}});
+        for (int i : {0, 1, 2, 0, 2, 3}) order.push_back(n + i);
+    }
+    void flush(SDL_Texture *t) {
+        if (!order.empty())
+            SDL_RenderGeometry(r, t, points.data(), int(points.size()), order.data(), int(order.size()));
+        points.clear();
+        order.clear();
+    }
+    void grains(const Layer &l, const Emitter &e, SDL_Texture *t) {
+        const float s = l.box.w;
+        for (const auto &g : e.grains) {
+            const float k = g.age / g.life, half = g.size * (1 - e.shrink * k) * s / 2;
+            SDL_FColor c{e.from[0] + (e.to[0] - e.from[0]) * k, e.from[1] + (e.to[1] - e.from[1]) * k,
+                         e.from[2] + (e.to[2] - e.from[2]) * k, (e.from[3] + (e.to[3] - e.from[3]) * k) * l.color.a / 255.f};
+            const float a = g.turn * SDL_PI_F / 180, cs = std::cos(a) * half, sn = std::sin(a) * half;
+            const float x = l.box.x + g.x * s, y = l.box.y + g.y * s;
+            quad({{x - cs + sn, y - sn - cs}, {x + cs + sn, y + sn - cs}, {x + cs - sn, y + sn + cs}, {x - cs - sn, y - sn + cs}},
+                 {0, 0, 1, 1}, c);
+        }
+        flush(t);
+    }
+    void tiles(const Layer &l, const TileMap &m, const Cached &item) {
+        const float s = l.box.w;
+        SDL_FColor c{l.color.r / 255.f, l.color.g / 255.f, l.color.b / 255.f, l.color.a / 255.f};
+        const float w = m.tileW * s, h = m.tileH * s;
+        // Only the rows and columns that can be on the screen.
+        int top = 0, bottom = m.rows - 1, first = 0, last = m.columns - 1;
+        if (m.shape != TileMap::isometric) {
+            const float step = m.shape == TileMap::hexagon ? .75f : 1.f;
+            top = std::max(0, int((-l.box.y - h) / (m.cellH * step * s)));
+            bottom = std::min(bottom, int((stageH - l.box.y + h) / (m.cellH * step * s)) + 1);
+            first = std::max(0, int((-l.box.x - w) / (m.cellW * s)) - 1);
+            last = std::min(last, int((stageW - l.box.x + w) / (m.cellW * s)) + 1);
+        }
+        const float half = .5f; // Keeps neighbours of the tile set out of the edges.
+        for (int row = top; row <= bottom; ++row)
+            for (int col = first; col <= last; ++col) {
+                const int tile = m.at(col, row);
+                if (!tile) continue;
+                const auto p = m.place(col, row);
+                // Tall tiles stand on their cell.
+                const float x = l.box.x + p.x * s, y = l.box.y + (p.y + m.cellH) * s - h;
+                if (x > stageW || y > stageH || x + w < 0 || y + h < 0) continue;
+                const int i = tile - 1;
+                const SDL_FRect uv{(m.margin + i % m.perRow * (m.tileW + m.spacing) + half) / item.w,
+                                   (m.margin + i / m.perRow * (m.tileH + m.spacing) + half) / item.h,
+                                   (m.tileW - 2 * half) / item.w, (m.tileH - 2 * half) / item.h};
+                quad({{x, y}, {x + w, y}, {x + w, y + h}, {x, y + h}}, uv, c);
+            }
+        flush(item.texture.get());
+    }
+    static SDL_BlendMode mode(Layer::Blend b) {
+        return b == Layer::add ? SDL_BLENDMODE_ADD : b == Layer::multiply ? SDL_BLENDMODE_MUL : SDL_BLENDMODE_BLEND;
     }
     void drop(std::list<Cached>::iterator it) {
         used -= it->bytes;
@@ -250,7 +411,38 @@ class Canvas {
         }
         return all;
     }
-    void draw(Font &font, const std::vector<Layer> &layers) {
+    // The blurred picture of the scene for the sides of a screen wider than 16:9. Never waited for.
+    SDL_Texture *surroundings(const std::vector<Layer> &layers) {
+        for (const auto &l : layers) {
+            if (l.type != "image" || l.data.starts_with("webp:") || (l.data.find('|') != string::npos && !l.data.ends_with("|blur")) ||
+                l.box.x > 0 || l.box.y > 0 || l.box.w < stageW || l.box.h < stageH || l.color.a < 255)
+                continue;
+            const auto key = l.data.ends_with("|blur") ? l.data : l.data + "|blur";
+            if (known.contains(key)) {
+                auto item = get(key);
+                side = key;
+                return item ? item->texture.get() : nullptr;
+            }
+            preload1(key);
+            break;
+        }
+        return known.contains(side) ? known.at(side)->texture.get() : nullptr;
+    }
+    string side;
+    void preload1(const string &path) {
+        if (!loading.contains(path)) request(path, false);
+    }
+    void draw(Font &font, const std::vector<Layer> &given, const Stage &stage = {}) {
+        const std::vector<Layer> *chosen = &given;
+        std::vector<Layer> sorted;
+        if (std::any_of(given.begin(), given.end(), [](auto &l) { return l.order != 0; })) {
+            sorted = given;
+            std::stable_sort(sorted.begin(), sorted.end(), [](auto &a, auto &b) { return a.order < b.order; });
+            chosen = &sorted;
+        }
+        const auto &layers = *chosen;
+        if (std::any_of(layers.begin(), layers.end(), [](auto &l) { return l.type == "lights"; }))
+            prepareLight(stage);
         ++frame;
         ready(layers); // Decode everything that is missing at the same time.
         for (auto &l : layers) {
@@ -278,25 +470,70 @@ class Canvas {
                 auto t = item->texture.get();
                 SDL_SetTextureColorMod(t, l.color.r, l.color.g, l.color.b);
                 SDL_SetTextureAlphaMod(t, l.color.a);
+                SDL_SetTextureBlendMode(t, mode(l.blend));
+                SDL_FRect part{};
+                const bool cut = l.source.w > 0 && l.source.h > 0;
+                if (cut) {
+                    const float kx = t->w / item->w, ky = t->h / item->h;
+                    part = {l.source.x * kx, l.source.y * ky, l.source.w * kx, l.source.h * ky};
+                }
+                const float iw = cut ? l.source.w : item->w, ih = cut ? l.source.h : item->h;
                 if (l.type == "actor") {
                     // A positive width limits the sprite without stretching the image.
                     if (dest.w > 0)
-                        dest.h = std::min(dest.h, dest.w * item->h / item->w);
-                    dest.w = item->w * dest.h / item->h;
+                        dest.h = std::min(dest.h, dest.w * ih / iw);
+                    dest.w = iw * dest.h / ih;
                     dest.x -= dest.w / 2;
                     dest.y -= dest.h;
                 }
                 if (l.flipX || l.angle != 0)
-                    SDL_RenderTextureRotated(r, t, nullptr, &dest, l.angle, nullptr,
+                    SDL_RenderTextureRotated(r, t, cut ? &part : nullptr, &dest, l.angle, nullptr,
                                              l.flipX ? SDL_FLIP_HORIZONTAL : SDL_FLIP_NONE);
                 else
-                    SDL_RenderTexture(r, t, nullptr, &dest);
+                    SDL_RenderTexture(r, t, cut ? &part : nullptr, &dest);
             } else if (l.type == "box" || l.type == "line") {
+                SDL_SetRenderDrawBlendMode(r, mode(l.blend));
                 SDL_SetRenderDrawColor(r, l.color.r, l.color.g, l.color.b, l.color.a);
                 if (l.type == "box")
                     SDL_RenderFillRect(r, &dest);
                 else
                     SDL_RenderRect(r, &dest);
+                SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
+            } else if (l.type == "particles") {
+                auto it = stage.emitters.find(l.ref);
+                if (it == stage.emitters.end()) continue;
+                auto item = l.data.empty() ? nullptr : get(l.data);
+                if (item) {
+                    SDL_SetTextureColorMod(item->texture.get(), 255, 255, 255);
+                    SDL_SetTextureAlphaMod(item->texture.get(), 255);
+                    SDL_SetTextureBlendMode(item->texture.get(), mode(it->second.additive ? Layer::add : Layer::normal));
+                } else
+                    SDL_SetRenderDrawBlendMode(r, mode(it->second.additive ? Layer::add : Layer::normal));
+                grains(l, it->second, item ? item->texture.get() : nullptr);
+                SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
+            } else if (l.type == "tilemap") {
+                auto it = stage.maps.find(l.ref);
+                auto item = it == stage.maps.end() ? nullptr : get(l.data);
+                if (!item) continue;
+                SDL_SetTextureColorMod(item->texture.get(), 255, 255, 255);
+                SDL_SetTextureAlphaMod(item->texture.get(), 255);
+                SDL_SetTextureBlendMode(item->texture.get(), SDL_BLENDMODE_BLEND);
+                tiles(l, it->second, *item);
+            } else if (l.type == "mesh") {
+                auto item = l.data.empty() ? nullptr : get(l.data);
+                if (!l.mesh || (!item && !l.data.empty())) continue;
+                if (item) {
+                    SDL_SetTextureColorMod(item->texture.get(), 255, 255, 255);
+                    SDL_SetTextureAlphaMod(item->texture.get(), 255);
+                    SDL_SetTextureBlendMode(item->texture.get(), mode(l.blend));
+                }
+                SDL_RenderGeometry(r, item ? item->texture.get() : nullptr, l.mesh->points.data(), int(l.mesh->points.size()),
+                                   l.mesh->order.data(), int(l.mesh->order.size()));
+            } else if (l.type == "lights") {
+                const SDL_FRect whole{0, 0, stageW, stageH};
+                if (lightmap) SDL_RenderTexture(r, lightmap.get(), nullptr, &whole);
+            } else if (l.type.starts_with("rich")) {
+                font.rich(l.data, dest, l.size, l.color, l.type != "richLeft", l.reveal, l.phase);
             } else {
                 if (menu && l.type == "inscription") {
                     menu->inscription(l.data, dest, l.size, l.color);

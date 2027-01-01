@@ -61,24 +61,19 @@ inline sol::object libraryObject(sol::state &vm,const Json &value) {
     }
     return table;
 }
+} // namespace valkyrie
+#include "lua_stage.hpp"
+namespace valkyrie {
 inline void addCanvas(sol::state &lua, sol::table api, World &w, Input &in, const string &app) {
-    lua.open_libraries(sol::lib::base, sol::lib::string, sol::lib::table, sol::lib::utf8);
+    lua.open_libraries(sol::lib::base, sol::lib::string, sol::lib::table, sol::lib::utf8,
+                       sol::lib::coroutine);
     for (auto key :
          {"load", "loadfile", "dofile", "collectgarbage", "pcall", "xpcall", "print", "warn"})
         lua[key] = sol::nil;
     lua["string"]["dump"] = sol::nil;
     api.set_function("draw", [&w](sol::table t) {
-        check(w.layers.size() < 512, "Layer limit");
-        auto c = t.get<unsigned>(7);
-        int size = t.get<int>(8);
-        check(size >= 8 && size <= 96, "Bad font size");
-        const float angle = t.get_or("angle", 0.f);
-        check(std::isfinite(angle), "Invalid layer angle");
-        w.layers.push_back({t.get<string>(1),
-                            t.get<string>(2),
-                            {t.get<float>(3), t.get<float>(4), t.get<float>(5), t.get<float>(6)},
-                            {Uint8(c >> 24), Uint8(c >> 16), Uint8(c >> 8), Uint8(c)},
-                            size, t.get_or("flipX", false), angle});
+        check(w.layers.size() < 2048, "Layer limit");
+        w.layers.push_back(readLayer(t, w));
     });
     // Optional: pictures of the next lines, decoded in advance.
     api.set_function("preload", [&w](sol::table list) {

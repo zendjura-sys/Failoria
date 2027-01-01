@@ -1,6 +1,7 @@
 #pragma once
 #include "device.hpp"
-#include "systems.hpp"
+#include "world.hpp"
+#include <atomic>
 #include <condition_variable>
 #include <mutex>
 #include <thread>
@@ -18,8 +19,10 @@ class Track {
     // Two seconds are ready in advance, so a busy moment of the game is not heard.
     static constexpr int seconds = 2;
 
-    Track(const Files &f, const string &key, SDL_AudioDeviceID speaker) {
-        bytes = f.read("audio/" + key + ".ogg", 32 << 20);
+    bool loop, ended = false;
+    bool silent() const { return ended && SDL_GetAudioStreamQueued(stream.get()) <= 0; }
+    Track(const Files &f, const string &key, SDL_AudioDeviceID speaker, bool repeat = true) : loop(repeat) {
+        bytes = f.read(key.ends_with(".ogg") ? key : "audio/" + key + ".ogg", 32 << 20);
         int error = 0;
         decoder.reset(stb_vorbis_open_memory((const unsigned char *)bytes.data(), int(bytes.size()),
                                              &error, nullptr));
@@ -39,8 +42,13 @@ class Track {
         short chunk[8192];
         const int enough = seconds * rate * channels * 2;
         bool rewound = false;
-        while (SDL_GetAudioStreamQueued(stream.get()) < enough) {
+        while (!ended && SDL_GetAudioStreamQueued(stream.get()) < enough) {
             int count = stb_vorbis_get_samples_short_interleaved(decoder.get(), channels, chunk, 8192);
+            if (count == 0 && !loop) {
+                ended = true;
+                SDL_FlushAudioStream(stream.get());
+                return;
+            }
             if (count == 0) {
                 if (rewound || !stb_vorbis_seek_start(decoder.get())) return;
                 rewound = true;
@@ -60,55 +68,75 @@ class Track {
     }
 };
 
-// Music and ambience on their own thread: reading, decoding and fades never wait for a frame.
+// Music, ambience and voice on their own thread: reading, decoding and fades never wait for a frame.
 class Jukebox {
-    struct Channel {
-        string wanted, name;
-        float gain;
-        std::unique_ptr<Track> now;
-        std::vector<std::unique_ptr<Track>> leaving;
+    struct Wish {
+        string music, ambience, voice;
+        int turn = 0;
+        float volumes[3] = {1, 1, 1};
+        bool operator==(const Wish &) const = default;
     };
-    Channel channels[2] = {{{}, {}, .45f, nullptr, {}}, {{}, {}, .24f, nullptr, {}}};
+    struct Channel {
+        float gain;
+        bool loop;
+        string name{};
+        int turn = 0;
+        std::unique_ptr<Track> now{};
+        std::vector<std::unique_ptr<Track>> leaving{};
+    };
+    Channel channels[3] = {{.45f, true}, {.24f, true}, {1, false}};
     SDL_AudioDeviceID speaker;
     std::mutex mutex;
     std::condition_variable wake;
     std::shared_ptr<const Files> files;
+    Wish wish, last;
     bool stop = false;
+    std::atomic<bool> speech{false};
     std::thread worker;
 
+    bool serve(Channel &c, const string &wanted, int turn, float volume) {
+        if (wanted != c.name || turn != c.turn) {
+            c.name = wanted;
+            c.turn = turn;
+            if (c.now) {
+                c.now->goal = 0;
+                c.leaving.push_back(std::move(c.now));
+            }
+            if (!wanted.empty())
+                try {
+                    c.now = std::make_unique<Track>(*files, wanted, speaker, c.loop);
+                    if (!c.loop) SDL_SetAudioStreamGain(c.now->stream.get(), c.now->gain = c.gain * volume);
+                } catch (const std::exception &e) {
+                    SDL_Log("%s", e.what());
+                }
+        }
+        const float step = c.gain / 20;
+        bool moving = false;
+        if (c.now) {
+            c.now->goal = c.gain * volume;
+            c.now->fill();
+            c.now->fade(step);
+            moving = c.now->gain != c.now->goal;
+            if (c.now->silent()) c.now.reset();
+        }
+        std::erase_if(c.leaving, [&](auto &t) { return !t->fade(step); });
+        return moving || !c.leaving.empty();
+    }
     void run() {
         SDL_SetCurrentThreadPriority(SDL_THREAD_PRIORITY_HIGH);
         std::unique_lock lock(mutex);
         while (!stop) {
-            bool moving = false;
-            for (auto &c : channels) {
-                const auto wanted = c.wanted;
-                const auto source = files;
-                lock.unlock();
-                if (wanted != c.name) {
-                    c.name = wanted;
-                    if (c.now) {
-                        c.now->goal = 0;
-                        c.leaving.push_back(std::move(c.now));
-                    }
-                    if (!wanted.empty())
-                        try {
-                            c.now = std::make_unique<Track>(*source, wanted, speaker);
-                            c.now->goal = c.gain;
-                        } catch (const std::exception &e) {
-                            SDL_Log("%s", e.what());
-                        }
-                }
-                if (c.now) {
-                    c.now->fill();
-                    c.now->fade(c.gain / 20);
-                    moving = moving || c.now->gain != c.now->goal;
-                }
-                std::erase_if(c.leaving, [&](auto &t) { return !t->fade(c.gain / 20); });
-                moving = moving || !c.leaving.empty();
-                lock.lock();
-            }
-            wake.wait_for(lock, std::chrono::milliseconds(moving ? 20 : 200));
+            const auto now = wish;
+            lock.unlock();
+            bool moving = serve(channels[2], now.voice, now.turn, now.volumes[2]);
+            speech = bool(channels[2].now);
+            // Music steps back while somebody is speaking.
+            const float room = speech ? .35f : 1.f;
+            moving |= serve(channels[0], now.music, 0, now.volumes[0] * room);
+            moving |= serve(channels[1], now.ambience, 0, now.volumes[1] * room);
+            lock.lock();
+            if (now == wish)
+                wake.wait_for(lock, std::chrono::milliseconds(moving ? 20 : speech ? 60 : 200));
         }
     }
 
@@ -126,12 +154,17 @@ class Jukebox {
         wake.notify_all();
         if (worker.joinable()) worker.join();
     }
-    void play(const string &music, const string &ambience) {
+    void sync(World &w) {
         if (!worker.joinable()) return;
-        std::lock_guard lock(mutex);
-        if (channels[0].wanted == music && channels[1].wanted == ambience) return;
-        channels[0].wanted = music;
-        channels[1].wanted = ambience;
+        Wish next{w.music, w.ambience, w.voice, w.voiceTurn, {w.volumeMusic, w.volumeAmbience, w.volumeVoice}};
+        const bool changed = !(next == last);
+        w.speaking = speech || (changed && next.turn != last.turn && !next.voice.empty());
+        if (!changed) return;
+        last = next;
+        {
+            std::lock_guard lock(mutex);
+            wish = std::move(next);
+        }
         wake.notify_all();
     }
 };

@@ -67,6 +67,12 @@ https://github.com/google/fonts/tree/main/ofl/elmessiri. Статичне нак
 отримане через fontTools varLib.instancer з параметром wght=700.
 Текст ліцензії в Valkyrie/failoria/fonts/El-OFL.txt.
 
+### Приклад сцени Valkyrie
+
+Valkyrie/examples/demo_stage/pictures — тайли, монета та іскра. Намальовані нашим
+скриптом Valkyrie/tools/demo_pictures.py, власна робота. Решту картинок прикладу
+CMake копіює з новели під час збірки.
+
 ### Логотип Valkyrie Game Engine
 
 Valkyrie/branding/valkyrie.png — оригінал 1798701000590.png з Pictures.zip,

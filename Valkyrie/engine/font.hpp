@@ -129,6 +129,132 @@ struct Font {
             x += g.advance * scale;
         }
     }
+    // Text with marks: {b} {i} {u} {color=ffcc66} {size=+6} {wave} {shake}, each closed by {/…}.
+    // `reveal` letters are seen, the rest wait for their turn: the lines do not jump while it types.
+    struct Letter {
+        int code, size;
+        SDL_Color color;
+        Uint8 style; // 1 bold, 2 italic, 4 underlined, 8 wave, 16 shake
+    };
+    static std::vector<Letter> parse(const string &text, int size, SDL_Color color) {
+        std::vector<Letter> out;
+        std::vector<Letter> saved;
+        Letter now{0, size, color, 0};
+        const char *p = text.c_str();
+        while (*p) {
+            if (*p == '{' && p[1] == '{') ++p; // {{ is a brace itself.
+            else if (*p == '{') {
+                const char *end = SDL_strchr(p, '}');
+                if (!end) break;
+                string tag(p + 1, end);
+                p = end + 1;
+                if (tag.starts_with('/')) {
+                    if (!saved.empty()) now = saved.back(), saved.pop_back();
+                    continue;
+                }
+                const auto cut = tag.find('=');
+                const string name = tag.substr(0, cut), value = cut == string::npos ? "" : tag.substr(cut + 1);
+                auto next = now;
+                if (name == "b") next.style |= 1;
+                else if (name == "i") next.style |= 2;
+                else if (name == "u") next.style |= 4;
+                else if (name == "wave") next.style |= 8;
+                else if (name == "shake") next.style |= 16;
+                else if (name == "color" && value.size() == 6 && value.find_first_not_of("0123456789abcdefABCDEF") == string::npos) {
+                    const auto rgb = std::stoul(value, nullptr, 16);
+                    next.color = {Uint8(rgb >> 16), Uint8(rgb >> 8), Uint8(rgb), color.a};
+                } else if (name == "size" && !value.empty()) {
+                    const int n = SDL_atoi(value.c_str());
+                    next.size = std::clamp(value[0] == '+' || value[0] == '-' ? now.size + n : n, 8, 96);
+                } else
+                    continue; // Marks for the script, such as a pause.
+                saved.push_back(now);
+                now = next;
+                continue;
+            }
+            now.code = int(SDL_StepUTF8(&p, nullptr));
+            out.push_back(now);
+        }
+        return out;
+    }
+    static int letters(const string &text) { return int(parse(text, 22, {}).size()); }
+    void rich(const string &text, SDL_FRect box, int size, SDL_Color color, bool center, int reveal, float phase) {
+        const auto all = parse(text, size, color);
+        struct Line {
+            size_t from, to;
+            int width, height;
+        };
+        std::vector<Line> lines;
+        size_t start = 0, space = string::npos;
+        int width = 0, before = 0, tall = size;
+        for (size_t i = 0; i <= all.size(); ++i) {
+            if (i == all.size() || all[i].code == '\n') {
+                lines.push_back({start, i, width, tall});
+                start = i + 1;
+                width = 0;
+                tall = size;
+                space = string::npos;
+                continue;
+            }
+            if (all[i].code == ' ') space = i, before = width;
+            width += glyph(all[i].code, all[i].size).advance;
+            tall = std::max(tall, all[i].size);
+            if (width > box.w && space != string::npos && space >= start) {
+                lines.push_back({start, space, before, tall});
+                i = space;
+                start = space + 1;
+                width = 0;
+                tall = size;
+                space = string::npos;
+            }
+        }
+        float y = box.y;
+        if (center) {
+            float total = 0;
+            for (auto &l : lines) total += l.height * 1.24f;
+            y += std::max(0.f, (box.h - total) / 2);
+        }
+        for (const auto &line : lines) {
+            float x = box.x + (center ? (box.w - line.width) / 2 : 0);
+            y += line.height * .92f;
+            for (size_t i = line.from; i < line.to; ++i) {
+                const auto &l = all[i];
+                if (reveal >= 0 && int(i) >= reveal) return;
+                const auto &g = glyph(l.code, l.size);
+                float dx = 0, dy = 0;
+                if (l.style & 8) dy = std::sin(phase * .12f + i * .55f) * l.size * .12f;
+                if (l.style & 16) {
+                    dx = std::sin(phase * 1.9f + i * 12.9f) * l.size * .05f;
+                    dy = std::cos(phase * 2.3f + i * 7.3f) * l.size * .05f;
+                }
+                if (g.ink) {
+                    const SDL_FRect at{x + g.x + dx, y + g.y + dy, g.w, g.h};
+                    if (l.style & 2) {
+                        const float lean = .2f;
+                        const SDL_FColor c{l.color.r / 255.f, l.color.g / 255.f, l.color.b / 255.f, l.color.a / 255.f};
+                        const float u = g.source.x / side, v = g.source.y / side, uw = g.source.w / side, vh = g.source.h / side;
+                        const float top = -(g.y) * lean, bottom = -(g.y + g.h) * lean;
+                        SDL_SetTextureColorMod(g.ink, 255, 255, 255);
+                        SDL_SetTextureAlphaMod(g.ink, 255);
+                        const SDL_Vertex q[4] = {{{at.x + top, at.y}, c, {u, v}}, {{at.x + at.w + top, at.y}, c, {u + uw, v}},
+                                                 {{at.x + at.w + bottom, at.y + at.h}, c, {u + uw, v + vh}},
+                                                 {{at.x + bottom, at.y + at.h}, c, {u, v + vh}}};
+                        const int order[6] = {0, 1, 2, 0, 2, 3};
+                        SDL_RenderGeometry(r, g.ink, q, 4, order, 6);
+                    } else
+                        stamp(g, at, l.color);
+                    if (l.style & 1) stamp(g, {at.x + std::max(.6f, l.size * .035f), at.y, at.w, at.h}, l.color);
+                }
+                if (l.style & 4) {
+                    SDL_SetRenderDrawColor(r, l.color.r, l.color.g, l.color.b, l.color.a);
+                    const SDL_FRect under{x, y + l.size * .12f, float(g.advance), std::max(1.f, l.size * .06f)};
+                    SDL_RenderFillRect(r, &under);
+                }
+                x += g.advance;
+            }
+            y += line.height * .32f;
+        }
+    }
     void print(const string &str, SDL_FRect box, int size, SDL_Color color, bool center = true, bool top = false) {
         std::vector<string> lines(1);
         int x = 0;

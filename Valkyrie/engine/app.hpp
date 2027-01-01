@@ -77,7 +77,9 @@ struct Application {
         reload();
     }
     void step() {
+        world.lastLayers = world.layers.size();
         world.layers.clear();
+        world.stage.lights.clear();
         if (input.touch && world.app.empty()) {
             SDL_FPoint point{input.x, input.y};
             for (size_t i = 0; i < world.choices.size(); i++) {
@@ -93,6 +95,8 @@ struct Application {
             story->tick(input, script.get());
         if (script && script->has("update"))
             script->call("update");
+        for (auto &l : world.layers)
+            if (l.type == "lights") l.phase = world.stage.glow();
         input.text.clear();
         input.key.clear();
         input.touch = false;
@@ -161,10 +165,7 @@ struct Application {
             SDL_AudioDeviceID id;
             ~Speaker() { SDL_CloseAudioDevice(id); }
         } speaker{openSpeaker()};
-        const SDL_AudioSpec spec{SDL_AUDIO_S16, 2, 48000};
-        std::unique_ptr<SDL_AudioStream, decltype(&SDL_DestroyAudioStream)> stream(
-            speaker.id ? SDL_CreateAudioStream(&spec, nullptr) : nullptr, SDL_DestroyAudioStream);
-        if (stream && !SDL_BindAudioStream(speaker.id, stream.get())) stream.reset();
+        SoundPool effects(speaker.id);
         Jukebox jukebox(speaker.id, files);
         Uint64 noticeUntil = 0;
         auto checkpoint = [&](bool save) {
@@ -180,6 +181,7 @@ struct Application {
             }
             noticeUntil = SDL_GetTicks() + 2000;
         };
+        Gamepads pads;
         ResumeWatch resume;
         check(resume.install(), SDL_GetError());
         auto last = SDL_GetTicksNS();
@@ -208,6 +210,14 @@ struct Application {
                 if ((ev.type >= SDL_EVENT_WINDOW_FIRST && ev.type <= SDL_EVENT_WINDOW_LAST) ||
                     ev.type == SDL_EVENT_DID_ENTER_FOREGROUND || ev.type == SDL_EVENT_RENDER_TARGETS_RESET)
                     redraw = true;
+                if (ev.type == SDL_EVENT_FINGER_DOWN || ev.type == SDL_EVENT_FINGER_MOTION) {
+                    SDL_Event at = ev;
+                    if (SDL_ConvertEventToRenderCoordinates(r, &at))
+                        world.fingers[Sint64(ev.tfinger.fingerID)] = {at.tfinger.x, at.tfinger.y};
+                }
+                if (ev.type == SDL_EVENT_FINGER_UP || ev.type == SDL_EVENT_FINGER_CANCELED)
+                    world.fingers.erase(Sint64(ev.tfinger.fingerID));
+                if (pads.take(ev, input)) continue;
                 if (ev.type == SDL_EVENT_TEXT_INPUT && world.typing)
                     input.text += ev.text.text;
                 if (ev.type == SDL_EVENT_KEY_DOWN && !ev.key.repeat) {
@@ -267,8 +277,10 @@ struct Application {
             }
             resume.sync(input, last, pending);
             auto keys = SDL_GetKeyboardState(nullptr);
-            input.left = keys[SDL_SCANCODE_LEFT];
-            input.right = keys[SDL_SCANCODE_RIGHT];
+            input.left = keys[SDL_SCANCODE_LEFT] || pads.axis(SDL_GAMEPAD_AXIS_LEFTX) < -.35f;
+            input.right = keys[SDL_SCANCODE_RIGHT] || pads.axis(SDL_GAMEPAD_AXIS_LEFTX) > .35f;
+            input.stickX = pads.axis(SDL_GAMEPAD_AXIS_LEFTX);
+            input.stickY = pads.axis(SDL_GAMEPAD_AXIS_LEFTY);
 #ifdef VALKYRIE_UPDATES
             portal.tick(world.online,world.portalCommand,world.status.empty() || world.status.starts_with("title:") ||
                 world.status.starts_with("mods:") || world.status.starts_with("accounts:"));
@@ -287,6 +299,7 @@ struct Application {
             const bool held = dirty && !display.canvas.ready(world.layers);
             if (held) pending = 0;
             while (pending >= tick * .999) {
+                world.frameMs = float(passed * 1000);
                 pending = std::max(0., pending - tick);
                 dirty = true;
                 ++pace.steps;
@@ -307,8 +320,8 @@ struct Application {
                 else
                     SDL_StopTextInput(window.get());
             }
-            jukebox.play(world.music, world.ambience);
-            world.audio.flush(stream.get());
+            jukebox.sync(world);
+            effects.flush(world.audio);
             if (!paused && noticeUntil && SDL_GetTicks() > noticeUntil) {
                 error.clear();
                 noticeUntil = 0;

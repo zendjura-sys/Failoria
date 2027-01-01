@@ -326,6 +326,20 @@ local function opening(touch,press,x,y,key)
  A.tracks(options.sound and 'menu_theme' or '','')
  return true
 end
+-- A new place, a new pose or the start of a battle replaces the old picture softly.
+local seenPlace,seenCast,seenScreen
+local function blend()
+ local place=S.screen=='title' and 'title' or S.bg
+ local cast=''
+ for _,name in ipairs(S.order or {}) do cast=cast..name..':'..((S.actors[name] or {}).mood or '')..' ' end
+ if seenPlace and options.motion and not overlay and not skip and not menuSince then
+  if S.screen=='battle' and seenScreen~='battle' then A.transition{kind='iris',frames=34,soft=.35,reverse=true}
+  elseif place~=seenPlace then
+   A.transition{kind=(place=='title' or seenPlace=='title' or place=='black') and 'fade' or 'dissolve',frames=40}
+  elseif cast~=seenCast then A.transition{kind='dissolve',frames=14} end
+ end
+ seenPlace,seenCast,seenScreen=place,cast,S.screen
+end
 function update(dt)
  ticks=ticks+1
  local touch,press,choice,x,y,entry,key=A.event()
@@ -381,7 +395,7 @@ function update(dt)
  if id then action(id) end
  if previous~=overlay or k~=S.screen or touch or id=='prev' or id=='more' then selected=nil end
  if S.screen=='chapter' and k~='chapter' and writeSave(0,snapshot()) then resume=true end
- if S.screen~='quit' then render();foresee() end
+ if S.screen~='quit' then blend();render();foresee() end
  if menuSince then
   curtain((ticks-menuSince)/42)
   if ticks-menuSince>=42 then menuSince=nil end

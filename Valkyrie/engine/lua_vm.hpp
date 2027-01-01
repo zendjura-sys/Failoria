@@ -4,6 +4,7 @@
 #include "world.hpp"
 #include <cmath>
 #include "lua_canvas.hpp"
+#include "libraries.hpp" // Made by CMake from engine/lib.
 namespace valkyrie {
 class LuaVM {
     World &w;
@@ -11,11 +12,27 @@ class LuaVM {
     bool ready = false;
     sol::state lua;
     string path;
+    // One budget for a step, whatever number of coroutines spends it.
+    static constexpr int portion = 10000;
+    static inline thread_local int left = 0;
     static void timeout(lua_State *L, lua_Debug *) {
-        luaL_error(L, "Lua instruction budget exceeded");
+        if ((left -= portion) <= 0) luaL_error(L, "Lua instruction budget exceeded");
     }
     void budget() {
-        lua_sethook(lua.lua_state(), timeout, LUA_MASKCOUNT, w.app.empty() ? 100000 : 500000);
+        left = w.app.empty() ? 100000 : 500000;
+        lua_sethook(lua.lua_state(), timeout, LUA_MASKCOUNT, portion);
+    }
+    std::map<string, sol::object> libraries;
+    sol::object use(const string &name) {
+        if (auto it = libraries.find(name); it != libraries.end()) return it->second;
+        const auto *code = embeddedLibrary(name);
+        check(code != nullptr, "Unknown library " + name);
+        sol::load_result chunk = lua.load(code, "valkyrie:" + name, sol::load_mode::text);
+        check(chunk.valid(), "Library " + name);
+        sol::protected_function fn = chunk;
+        auto r = fn();
+        verify(r, "valkyrie:" + name);
+        return libraries.emplace(name, r.get<sol::object>()).first->second;
     }
     void writable() { check(ready, "Use a callback to change the world"); }
     static void verify(sol::protected_function_result &r, const string &file) {
@@ -89,8 +106,13 @@ class LuaVM {
             w.score = score;
         });
         api.set_function("log", [](string line) { std::cerr << line << '\n'; });
-        if (!w.app.empty())
+        if (!w.app.empty()) {
+            w.stage = {}; // A reloaded script builds its stage again.
+            w.bodies.clear();
             addCanvas(lua, api, w, input, w.app);
+            addStage(lua, api, w, input, files);
+            api.set_function("use", [this](string name) { return use(name); });
+        }
         auto code = files.read(path, w.app.empty() ? 262144 : 4194304);
         budget();
         auto r = lua.safe_script(code, sol::script_pass_on_error, path, sol::load_mode::text);
