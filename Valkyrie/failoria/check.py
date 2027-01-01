@@ -104,7 +104,7 @@ local function saw(text) if not shown[text] then shown[text]=frame;order[#order+
 options.lang=2
 A.draw=function(layer)
  local t=layer[2]
- if t=='Загрузка' or t=='Проверка аккаунта' or t=='Проверка модов и DLC' or t=='Добро пожаловать!' or t=='С возвращением, Марко!' or t=='ПРОДОЛЖИТЬ' then saw(t) end
+ if t=='Загрузка' or t=='Проверка аккаунта' or t=='Проверка модов и DLC' or t=='Стой, путник! Покажи пропуск.' or t=='С возвращением, Марко!' or t=='ПРОДОЛЖИТЬ' then saw(t) end
  drawLayer(layer)
 end
 A.portal=function() return now,name,false,'','' end
@@ -118,7 +118,7 @@ function update(dt)
  elseif frame==250 then selected='guest';A.event=function() return false,true,0,0,0,'','' end
  elseif frame==251 then A.event=event end
  tick(dt)
- local expected=({guest={'Загрузка','Добро пожаловать!','ПРОДОЛЖИТЬ'},
+ local expected=({guest={'Загрузка','Стой, путник! Покажи пропуск.','ПРОДОЛЖИТЬ'},
   known={'Загрузка','Проверка аккаунта','С возвращением, Марко!','Проверка модов и DLC','ПРОДОЛЖИТЬ'},
   ['local']={'Загрузка','ПРОДОЛЖИТЬ'}})[CASE]
  if frame==600 then
@@ -132,6 +132,67 @@ end
     for case in ('guest', 'known', 'local'):
         (project/'game.lua').write_text(game+"\nlocal CASE='"+case+"'\n"+opening,encoding='utf8')
         assert run(600)=='opening-'+case
+    # The gate: typing, mistakes, a new account, sending once, a refusal, success.
+    (project/'game.lua').write_text(game+"""
+local now,note,sent,words='guest','',{},{}
+local queue={}
+options.lang=2
+A.draw=function(layer) words[layer[2]]=true end
+A.portal=function(command) if command~='' then sent[#sent+1]=command end;return now,now=='welcome' and 'Марко' or '',false,note,'' end
+A.enter=function(form) sent[#sent+1]=form;now='signing';note='' end
+A.ways=function() return {google=true,registration=true} end
+A.intro=function() return true end
+A.keyboard=function() return KEYS end
+local mode=A.mode
+local typing,kind
+A.mode=function(s,t,k) typing,kind=t,k;mode(s,t,k) end
+A.event=function()
+ local e=table.remove(queue,1) or {}
+ return e.touch or false,e.press or false,0,e.x or 0,e.y or 0,e.text or '',e.key or ''
+end
+local tick=update
+local function go(n) for _=1,n or 1 do words={};tick(1/60);coroutine.yield() end end
+local function tap(id)
+ for _,b in ipairs(controls) do
+  if b[1]==id then queue[1]={touch=true,press=true,x=b[2]+b[4]/2,y=b[3]+b[5]/2};go(2);return end
+ end
+ error('No '..id)
+end
+local function put(text) queue[1]={text=text};go(2) end
+local play=coroutine.wrap(function()
+ KEYS=false
+ go(300)
+ assert(words['Стой, путник! Покажи пропуск.'] and not typing)
+ tap('enter');assert(words['А кто идёт? Напиши логин.'] and gate.field=='login' and typing and kind=='name')
+ put('mar ko1\b2я');assert(gate.login=='marko2',gate.login)
+ queue[1]={key='down'};go(2);assert(gate.field=='password' and kind=='password')
+ put('secret\b');assert(gate.password=='secre' and words['•••••'] or words['•••••|'])
+ tap('show');assert(words['secre'] or words['secre|'])
+ tap('fresh');assert(gate.fresh)
+ tap('enter');assert(words['Слишком короткий пароль. Нужно не меньше 10 знаков.'] and #sent==0)
+ put('t-word');
+ KEYS=true;go(1);assert(#controls==3,'only the field on top of the keyboard')
+ queue[1]={press=true};go(2);assert(gate.field=='email' and kind=='email')
+ queue[1]={key='hidden'};go(2);assert(not typing and not gate.field)
+ KEYS=false;go(1)
+ tap('field:email');put('odd');tap('enter');assert(gate.note=='bad email')
+ put('\b\b\bm@k.ua');tap('enter')
+ assert(#sent==1 and sent[1].new and sent[1].login=='marko2' and sent[1].password=='secret-word' and sent[1].email=='m@k.ua')
+ assert(gate.password=='' and words['Минутку, сверяю печать…'])
+ now='guest';note='taken';go(2);assert(words['Такой герой или почта уже есть в книге. Выбери другое.'])
+ tap('old');assert(words['Стой, путник! Покажи пропуск.'])
+ tap('login');assert(sent[2]=='login')
+ now='browser';note='';go(2);assert(words['Открыть ещё раз'])
+ now='welcome';go(3);assert(words['С возвращением, Марко! Проходи!'])
+ now='ready';go(400);assert(not intro and not typing and words['ПРОДОЛЖИТЬ'])
+ now='guest';action('gate');go(60);assert(intro and words['Войти в ворота'])
+ queue[1]={key='back'};go(120);assert(not intro and #sent==2)
+ while true do mode('gate-ok',false);coroutine.yield() end
+end)
+function update() play() end
+""",encoding='utf8')
+    assert run(1200)=='gate-ok'
+    print('Gate: typing, mistakes, new account, refusal, browser and success work')
     # Foes with their own strong move show its icon and words.
     (project/'game.lua').write_text(game+"""
 function update(dt)

@@ -1,5 +1,6 @@
 #include "portal.hpp"
 #include "inline_media.hpp"
+#include <ctime>
 #include <iostream>
 using namespace valkyrie;
 
@@ -19,19 +20,24 @@ int main(int argc, char **argv) {
     check(slice.read(p.home)=="cde","wrong media slice");
     p.origin="https://invalid.local";
     p.pending=string(64,'a');
-    p.expiry=SDL_GetTicks()+60000;
-    Json view={{"phase","pair"}};
+    p.expiry=std::time(nullptr)+600;
+    Json view={{"phase","browser"}}, form;
     string action;
     auto reply=[&](string op,Json result,bool menu=true) {
         std::promise<Json> promise;
         p.request=op;
         p.worker=promise.get_future();
         promise.set_value(result);
-        p.tick(view,action,menu);
+        p.tick(view,action,form,menu);
     };
     reply("hello",{{"first",true},{"name","Player"}});
     check(view.at("phase")=="welcome" && view.at("first")==true,"first login");
     check(Files(p.home).read("device.token")==p.token,"device");
+    check(!fs::exists(p.home/"device.pending"),"finished link");
+    form={{"login","x"},{"password","y"}};
+    p.next=SDL_GetTicks()+60000;
+    p.tick(view,action,form,true);
+    check(form.is_null() && !p.worker.valid(),"a password was kept or sent after the sign-in");
     Json snapshot=Json::parse(R"({"mods":[{"id":"quest","name":"Story","version":"1","blocked":false,
         "story":{"start":1,"nodes":[{"text":"Start","choices":[{"text":"Done","target":2}]},{"text":"End","next":0}]}}]})");
     snapshot["revision"]=string(64,'b');
@@ -84,12 +90,12 @@ int main(int argc, char **argv) {
     check(p.dlc && p.dlc->contains("dlc/bonus/images/banner.png"),"dlc mounted");
     check(fs::exists(p.home/"mod-packs"/dlcHash),"dlc pack cached");
     action="dlc_off:bonus";
-    p.tick(view,action,true);
+    p.tick(view,action,form,true);
     check(action.empty() && p.dlc && !p.dlc->contains("dlc/bonus/images/banner.png"),"dlc disabled");
     check(view.at("disabledDlc").size()==1 && view.at("disabledDlc")[0]=="bonus","disabledDlc view");
     check(fs::exists(p.home/"mod-packs"/dlcHash),"dlc cache kept when disabled");
     action="dlc_off:";
-    p.tick(view,action,true);
+    p.tick(view,action,form,true);
     check(p.dlc && p.dlc->contains("dlc/bonus/images/banner.png") && view.at("disabledDlc").empty(),"dlc re-enabled from cache");
     p.progress->done.store(512,std::memory_order_relaxed);
     p.progress->total.store(1024,std::memory_order_relaxed);
@@ -97,7 +103,7 @@ int main(int argc, char **argv) {
     p.progress->itemsTotal.store(2,std::memory_order_relaxed);
     p.progress->setItem("bonus");
     p.progress->active.store(true,std::memory_order_relaxed);
-    p.tick(view,action,true);
+    p.tick(view,action,form,true);
     check(view.at("progress").at("active")==true && view.at("progress").at("done")==512 &&
           view.at("progress").at("total")==1024 && view.at("progress").at("item")=="bonus","progress view");
     p.progress->active.store(false,std::memory_order_relaxed);
@@ -112,11 +118,11 @@ int main(int argc, char **argv) {
             {"server",{{"revision",2},{"chapter","Chapter 2"},{"progress_pct",60}}},
             {"client",{{"base_revision",1},{"chapter","Chapter 1"},{"progress_pct",35}}},
         });
-        p.tick(view,action,false);
+        p.tick(view,action,form,false);
         check(view.contains("cloud") && view.at("cloud").at("status")=="conflict" &&
               p.cloudPending.is_object() && p.cloudPending.at("server").at("revision")==2,"cloud conflict in gameplay");
         action="cloud_dismiss";
-        p.tick(view,action,false);
+        p.tick(view,action,form,false);
         check(action.empty() && !view.contains("cloud") && p.cloudPending.is_null(),"cloud dismiss");
         bool badRejected=false;
         try {
@@ -126,7 +132,7 @@ int main(int argc, char **argv) {
     }
     reply("sync",{{"revision",string(64,'c')},{"mods",Json::array()}},false);
     check(view.at("mods").size()==1,"gameplay changed");
-    p.tick(view,action,true);
+    p.tick(view,action,form,true);
     check(view.at("mods").empty(),"library removal");
     reply("hello",{{"first",false},{"name","Player"}});
     check(view.at("first")==false,"return");

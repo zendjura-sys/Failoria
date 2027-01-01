@@ -333,6 +333,28 @@ class Canvas {
             }
         flush(item.texture.get());
     }
+    // A filled box with round corners and a soft edge, one pixel wide.
+    void rounded(const SDL_FRect &b, float radius, SDL_Color color) {
+        radius = std::min({radius, b.w / 2, b.h / 2});
+        const SDL_FColor c{color.r / 255.f, color.g / 255.f, color.b / 255.f, color.a / 255.f}, none{c.r, c.g, c.b, 0};
+        constexpr int steps = 8, count = 4 * (steps + 1);
+        points.push_back({{b.x + b.w / 2, b.y + b.h / 2}, c, {}});
+        for (int i = 0; i < count; ++i) {
+            const int corner = i / (steps + 1);
+            const float a = (corner + float(i % (steps + 1)) / steps) * SDL_PI_F / 2;
+            const float x = corner == 0 || corner == 3 ? b.x + b.w - radius : b.x + radius;
+            const float y = corner < 2 ? b.y + b.h - radius : b.y + radius;
+            for (bool outer : {false, true}) {
+                const float k = radius + (outer ? .4f : -.4f);
+                points.push_back({{x + std::cos(a) * k, y + std::sin(a) * k}, outer ? none : c, {}});
+            }
+        }
+        for (int i = 0; i < count; ++i) {
+            const int p = 1 + i * 2, n = 1 + (i + 1) % count * 2;
+            for (int v : {0, p, n, p, p + 1, n + 1, p, n + 1, n}) order.push_back(v);
+        }
+        flush(nullptr);
+    }
     static SDL_BlendMode mode(Layer::Blend b) {
         return b == Layer::add ? SDL_BLENDMODE_ADD : b == Layer::multiply ? SDL_BLENDMODE_MUL : SDL_BLENDMODE_BLEND;
     }
@@ -499,6 +521,8 @@ class Canvas {
                 else
                     SDL_RenderRect(r, &dest);
                 SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
+            } else if (l.type == "round") {
+                rounded(dest, float(l.size), l.color);
             } else if (l.type == "particles") {
                 auto it = stage.emitters.find(l.ref);
                 if (it == stage.emitters.end()) continue;

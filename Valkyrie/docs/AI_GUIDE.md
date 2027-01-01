@@ -125,7 +125,7 @@ failoria/anchors.py. Не перегенеровуй failoria/positions-v1.tsv.
 | `angle`, `flipX` | Поворот і віддзеркалення |
 | `reveal` | Скільки літер уже видно (вид `rich`) |
 
-Види шарів: `image`, `actor` (x, y — точка між стопами), `box`, `line`, `text`,
+Види шарів: `image`, `actor` (x, y — точка між стопами), `box`, `round` (круглі кути, розмір — радіус), `line`, `text`,
 `rich` і `richLeft` (позначки `{b}` `{i}` `{u}` `{wave}` `{shake}` `{color=ffdc95}`
 `{size=40}`, дужка — `{{`), `particles`, `tilemap`, `mesh`, `lights`.
 До шляху картинки можна додати фільтр: `hero.webp|gray`, також `sepia`, `shade`,

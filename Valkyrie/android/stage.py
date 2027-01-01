@@ -145,9 +145,17 @@ if args.demo == "failoria":
         encoding="utf8",
     )
 activity = manifest.find("application/activity")
-activity.set(ns + "name", "org.libsdl.app.SDLActivity")
+activity.set(ns + "name", "studio.gcdev.valkyrie.GameActivity")
+shutil.copytree(root / "android/java", main / "java", dirs_exist_ok=True)
 activity.set(ns + "screenOrientation", "sensorLandscape")
 activity.set(ns + "windowSoftInputMode", "adjustPan")
+if args.demo == "failoria":
+    # The page of the site has a button back to the game: failoria://open. It only brings the game to the front.
+    link = ET.SubElement(activity, "intent-filter")
+    ET.SubElement(link, "action", {ns + "name": "android.intent.action.VIEW"})
+    for category in ("DEFAULT", "BROWSABLE"):
+        ET.SubElement(link, "category", {ns + "name": f"android.intent.category.{category}"})
+    ET.SubElement(link, "data", {ns + "scheme": "failoria", ns + "host": "open"})
 tree.write(m, encoding="utf-8", xml_declaration=True)
 deps_prefix = (root / "build-android-deps").resolve().as_posix()
 (app / "jni/CMakeLists.txt").write_text(

@@ -450,9 +450,39 @@ Json cloudSyncRequest(const string &origin, const string &token, const string &c
     };
 }
 
+// Sign in or register, then give this device its own key. The password goes to the site once, over
+// HTTPS, and is not kept: afterwards the game knows only the key, which the player can revoke.
+Json enterRequest(string origin, Json form, string device, string ca) {
+    const bool fresh = form.value("new", false);
+    Json body = {{"login", form.at("login")}, {"password", form.at("password")}};
+    if (fresh && !form.value("email", "").empty()) body["email"] = form.at("email");
+    const string base = origin + "/api/failoria/";
+    auto [status, reply] = httpJson("POST", base + (fresh ? "auth/register" : "auth/login"), "", body.dump(), ca);
+    if (status != 200)
+        return {{"note", status == 401   ? "wrong"
+                         : status == 403 ? (reply.value("message", "") == "banned" ? "banned" : "closed")
+                         : status == 409 ? "taken"
+                         : status == 422 ? "bad"
+                         : status == 429 ? "many"
+                                         : "down"}};
+    const string session = reply.at("token");
+    auto [approved, ignored] = httpJson("POST", base + "approve", session, Json{{"key", deviceKey(device)}}.dump(), ca);
+    check(approved == 200, "Device was not accepted");
+    auto greeting = post(base + "device/hello", device, "{}", ca);
+    check(greeting.contains("name"), "Device was not recognised");
+    httpJson("POST", base + "auth/logout", session, "{}", ca); // Only the key of the device stays.
+    greeting["device"] = device;
+    return greeting;
+}
+string newDevice() {
+    unsigned char bytes[32];
+    check(RAND_bytes(bytes, 32) == 1, "Device random");
+    return hex(bytes);
+}
+
 void PlayerPortal::rebuildDlc(Json &view) {
     auto index=std::make_shared<MediaIndex>();
-    if (view.contains("dlc") && view.at("dlc").is_array()) {
+    if (view.contains("dlc") && view.at("dlc").is_array() && !view.at("dlc").empty()) {
         Files cache(home/"mod-packs");
         for (const auto &item : view.at("dlc")) {
             const string id=item.at("id").get<string>();
@@ -470,7 +500,8 @@ void PlayerPortal::start(const Files &files,Json &view) {
     if (!fs::exists(files.root/"portal.json")) return;
     try {
         auto url=files.json("portal.json").at("origin").get<string>();
-        check(url=="https://failoria.sbs","Unexpected account service");
+        // portal.json comes only with the application. The second address is for tests on this machine.
+        check(url=="https://failoria.sbs" || url.starts_with("https://127.0.0.1:"),"Unexpected account service");
         std::unique_ptr<char,decltype(&SDL_free)> path(SDL_GetPrefPath("GCDEV","failoria"),SDL_free);
         check(bool(path),"No local profile");
         home=utf8Path(path.get());
@@ -481,10 +512,25 @@ void PlayerPortal::start(const Files &files,Json &view) {
         }
         origin=url;
         view={{"phase",token.empty()?"guest":"checking"}};
+        // The browser was open when the phone closed the game: go on waiting for it.
+        if (token.empty() && fs::exists(home/"device.pending")) {
+            std::ifstream in(home/"device.pending");
+            string key;
+            int64_t until=0;
+            in>>key>>until;
+            if (validKey(key) && until>std::time(nullptr) && until<std::time(nullptr)+3600) {
+                pending=key;
+                expiry=until;
+                view={{"phase","browser"}};
+            } else {
+                in.close();
+                fs::remove(home/"device.pending");
+            }
+        }
     } catch (const std::exception &e) { SDL_Log("Account configuration: %s",e.what()); }
 }
 
-void PlayerPortal::tick(Json &view,string &command,bool inMenu) {
+void PlayerPortal::tick(Json &view,string &command,Json &entry,bool inMenu) {
     if (origin.empty()) return;
     const auto now=SDL_GetTicks();
     if (progress) {
@@ -566,7 +612,10 @@ void PlayerPortal::tick(Json &view,string &command,bool inMenu) {
         token.clear();
         pending.clear();
         cloudPending=Json();
+        const auto ways=view.value("ways",Json());
         view={{"phase","guest"}};
+        if (ways.is_object()) view["ways"]=ways;
+        fs::remove(home/"device.pending");
         fs::remove(home/"device.token");
         fs::remove(home/"library.json");
         prunePacks(home,view);
@@ -590,23 +639,47 @@ void PlayerPortal::tick(Json &view,string &command,bool inMenu) {
             view["disabledDlc"]=std::move(off);
         }
     }
-    bool actionFailed=false;
+    if (waysWorker.valid() && waysWorker.wait_for(std::chrono::milliseconds(0))==std::future_status::ready) {
+        try {
+            auto ways=waysWorker.get();
+            if (ways.is_object() && !ways.empty()) view["ways"]=std::move(ways);
+        } catch (const std::exception &e) { SDL_Log("Ways in: %s",e.what()); }
+    }
+    if (token.empty() && !view.contains("ways") && !waysWorker.valid() && now>=askWays) {
+        askWays=now+20000;
+        waysWorker=std::async(std::launch::async,[url=origin+"/api/failoria/auth/methods",key=ca] {
+            auto [status,reply]=httpJson("GET",url,"","",key);
+            return status==200 ? reply : Json::object();
+        });
+    }
+    if (command.starts_with("page:")) SDL_OpenURL((origin+"/"+std::exchange(command,{}).substr(5)).c_str());
+    auto keep=[&](const string &device) {
+        fs::remove(home/"library.json");
+        store(home/"device.token",device);
+        fs::remove(home/"device.pending");
+        token=device;
+        pending.clear();
+    };
     try {
         if (worker.valid()) {
             if (worker.wait_for(std::chrono::milliseconds(0))!=std::future_status::ready) return;
             auto reply=worker.get();
             next=now+4000;
             if (request=="logout") return;
+            if (request=="enter") {
+                if (reply.contains("note")) {
+                    view["phase"]="guest";
+                    view["note"]=reply.at("note");
+                    return;
+                }
+                keep(reply.at("device"));
+                request="hello";
+            }
             if (reply.value("expired",false)) {
                 if (pending.empty()) clear();
                 else next=now+1800;
             } else if (request=="hello") {
-                if (!pending.empty()) {
-                    fs::remove(home/"library.json");
-                    store(home/"device.token",pending);
-                    token=pending;
-                    pending.clear();
-                }
+                if (!pending.empty()) keep(pending);
                 view={{"phase","welcome"},{"name",reply.at("name").get<string>()},{"first",reply.at("first").get<bool>()}};
                 next=now+1800;
                 return;
@@ -626,6 +699,7 @@ void PlayerPortal::tick(Json &view,string &command,bool inMenu) {
                 view["phase"]="ready";
             }
         }
+        if (!token.empty()) entry=Json();
         auto action=std::exchange(command,{});
         if (action=="logout") {
             auto previous=token;
@@ -634,18 +708,35 @@ void PlayerPortal::tick(Json &view,string &command,bool inMenu) {
             return;
         }
         if (action=="catalog") SDL_OpenURL((origin+"/mods").c_str());
-        if (action=="login" && token.empty()) {
-            unsigned char bytes[32];
-            check(RAND_bytes(bytes,32)==1,"Device random");
-            pending=hex(bytes);
-            auto key=deviceKey(pending);
-            view={{"phase","pair"},{"code",key.substr(0,8)}};
-            expiry=now+180000;
-            next=now+1500;
-            actionFailed=!SDL_OpenURL((origin+"/account#device="+key).c_str());
-            check(!actionFailed,"Open browser");
+        if (entry.is_object() && token.empty()) {
+            auto form=std::exchange(entry,Json());
+            pending.clear();
+            fs::remove(home/"device.pending");
+            request="enter";
+            worker=std::async(std::launch::async,enterRequest,origin,std::move(form),newDevice(),ca);
+            return;
         }
-        if (!pending.empty() && now>=expiry) {clear();return;}
+        if (action=="login" && token.empty()) {
+            // A second press opens the same page again, and the first one keeps working.
+            if (pending.empty()) pending=newDevice();
+            auto key=deviceKey(pending);
+            expiry=std::time(nullptr)+900;
+            store(home/"device.pending",pending+" "+std::to_string(expiry));
+            view["phase"]="browser";
+            view.erase("note");
+            next=now+1500;
+            // The site lets this device in without a question only from the network it was announced from.
+            beginWorker=std::async(std::launch::async,[url=origin+"/api/failoria/auth/begin",body=Json{{"key",key}}.dump(),cert=ca] {
+                try { httpJson("POST",url,"",body,cert); } catch (const std::exception &e) { SDL_Log("Device: %s",e.what()); }
+            });
+            if (!SDL_OpenURL((origin+"/account#device="+key).c_str())) {
+                SDL_Log("Browser: %s",SDL_GetError());
+                clear();
+                view["note"]="browser";
+                return;
+            }
+        }
+        if (!pending.empty() && std::time(nullptr)>=expiry) {clear();view["note"]="late";return;}
         if (now<next) return;
         if (!pending.empty()) submit("hello",pending);
         else if (!token.empty()) {
@@ -659,8 +750,15 @@ void PlayerPortal::tick(Json &view,string &command,bool inMenu) {
     } catch (const std::exception &e) {
         SDL_Log("Portal: %s",e.what());
         next=now+12000;
+        if (token.empty() && pending.empty()) {
+            view["phase"]="guest";
+            view["note"]="offline";
+            next=now+1000;
+            return;
+        }
         if (!pending.empty()) {
-            if (now>=expiry || actionFailed) clear();
+            next=now+2500;
+            if (std::time(nullptr)>=expiry) clear();
             return;
         }
         if (dlc) {

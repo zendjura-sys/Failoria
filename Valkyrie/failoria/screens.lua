@@ -138,7 +138,7 @@ end
 local resume=readSave(0) and true or false
 local slotLabels={}
 local focus,mx,my=nil,0,0
-local phase,accountName,firstLogin,pairCode,revision
+local phase,accountName,firstLogin,portalNote,revision
 local library,dlcItems,episode,node,episodeBg={},{},nil,nil,nil
 local modsTab,modNotice='mods',''
 local dlActive,dlDone,dlTotal,dlItemsDone,dlItemsTotal,dlItem=false,0,0,0,0,''
@@ -288,7 +288,7 @@ local function evaluateMod(m)
 end
 local function readPortal()
  local old,prev=revision,phase
- phase,accountName,firstLogin,pairCode,revision=A.portal('')
+ phase,accountName,firstLogin,portalNote,revision=A.portal('')
  if A.portalProgress then
   dlActive,dlDone,dlTotal,dlItemsDone,dlItemsTotal,dlItem=A.portalProgress()
  end
@@ -541,10 +541,8 @@ local function popup()
    end
   end
   button('rename',tr('Змінити ім’я','Изменить имя','Rename'),390,485,500,68)
-  if phase=='pair' then
-   button('disconnect',tr('Звірте код','Сверьте код','Match code')..' · '..pairCode..'  ×',290,560,700,64)
-  elseif phase=='guest' then
-   button('login',tr('Увійти','Войти','Sign in')..' · Failoria / Discord',290,560,700,64)
+  if phase=='guest' or phase=='browser' or phase=='signing' then
+   button('gate',tr('Увійти в акаунт','Войти в аккаунт','Sign in'),290,560,700,64)
   elseif phase~='' then
    local syncLabel=cloud.status=='conflict'
     and tr('Конфлікт збережень!','Конфликт сохранений!','Save conflict!')

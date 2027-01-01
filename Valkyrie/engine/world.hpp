@@ -81,7 +81,9 @@ struct World {
     string app, status;
     Json online = Json::object();
     string portalCommand;
-    bool typing = false, testing = false;
+    Json entry;      // What the player typed at the gate. Taken by the account at once, never stored.
+    string typingKind = "text"; // text, name, email or password: the kind of the keyboard
+    bool typing = false, testing = false, keyboard = false;
     bool intro = false; // A real start in a window: the script plays the opening after the splash.
     std::map<int, string> slots;
     Stage stage;

@@ -70,6 +70,10 @@ Workflow [`.github/workflows/failoria-android.yml`](../../.github/workflows/fail
 - **Debug APK (без секретів):** запускається автоматично на `push` у `game-g50` / `game-g50-antigravity` або вручну з `channel: debug`. Артефакт `failoria-<ver>-arm64-debug.apk` доступний у вкладці **Actions → Artifacts**.
 - **Ключі.** Власник запускає `bash Valkyrie/android/make_keys.sh` у себе. Скрипт створює обидва сховища й вісім файлів,
   назва кожного — назва секрету, вміст — значення. Тека з ключами не потрапляє в Git, чат чи артефакти.
+  Перед збіркою `check_keys.sh` перевіряє всі ключі й каже, який секрет невірний. Зайві переноси рядків у секретах
+  прибираються самі.
+- **Оновлення без APK (`channel: content`):** пакує й підписує нові файли гри. Потрібен секрет `FAILORIA_UPDATE_KEY`
+  (Ed25519), докладно в [UPDATES.md](UPDATES.md).
 - **Прямий релізний APK (`channel: direct`):** додайте у *Settings → Secrets and variables → Actions*:
   - `FAILORIA_APP_KEYSTORE_B64` (`base64 -w0 app-release.jks`)
   - `FAILORIA_APP_STORE_PASSWORD`

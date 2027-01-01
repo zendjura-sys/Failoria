@@ -336,6 +336,6 @@ bundle['anchors'] = positions(script, labels)
 with (out/'game.lua').open('w',encoding='utf8') as f:
     for k,v in bundle.items():
         f.write('local '+k+'='+lua(v)+'\n')
-    for part in ['state','battle','saves','screens','play']:
+    for part in ['state','battle','saves','screens','gate','play']:
         f.write((here/(part+'.lua')).read_text(encoding='utf8')+'\n')
 print(len(labels),'labels,',len(script),'commands,',len(images),'assets')

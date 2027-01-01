@@ -168,6 +168,22 @@ struct Application {
 #endif
         return run(window.get(), r, device);
     }
+    // The phone shows a fitting keyboard, and its dictionary does not learn names and passwords.
+    static void startTyping(SDL_Window *window, const string &kind) {
+        const auto props = SDL_CreateProperties();
+        SDL_SetNumberProperty(props, SDL_PROP_TEXTINPUT_TYPE_NUMBER,
+                              kind == "password" ? SDL_TEXTINPUT_TYPE_TEXT_PASSWORD_HIDDEN
+                              : kind == "email"  ? SDL_TEXTINPUT_TYPE_TEXT_EMAIL
+                              : kind == "name"   ? SDL_TEXTINPUT_TYPE_TEXT_USERNAME
+                                                 : SDL_TEXTINPUT_TYPE_TEXT);
+        if (kind != "text") {
+            SDL_SetNumberProperty(props, SDL_PROP_TEXTINPUT_CAPITALIZATION_NUMBER, SDL_CAPITALIZE_NONE);
+            SDL_SetBooleanProperty(props, SDL_PROP_TEXTINPUT_AUTOCORRECT_BOOLEAN, false);
+        }
+        SDL_SetBooleanProperty(props, SDL_PROP_TEXTINPUT_MULTILINE_BOOLEAN, false);
+        if (!SDL_StartTextInputWithProperties(window, props)) SDL_Log("Keyboard: %s", SDL_GetError());
+        SDL_DestroyProperties(props);
+    }
 #ifdef VALKYRIE_UPDATES
     // Plays the beginning of a new version out of sight. An error here never reaches the player.
     static void prove(const Files &candidate, Progress &progress) {
@@ -186,6 +202,7 @@ struct Application {
     int run(SDL_Window *window, SDL_Renderer *r, const Device &device) {
 #endif
         splash.reset();
+        string typingKind;
         world.intro = true;
         if (!world.app.empty())
             world.clear = "000000"; // The same bars beside the picture as in the splash.
@@ -259,6 +276,22 @@ struct Application {
                 if (pads.take(ev, input)) continue;
                 if (ev.type == SDL_EVENT_TEXT_INPUT && world.typing)
                     input.text += ev.text.text;
+                if (ev.type == SDL_EVENT_KEY_DOWN && world.typing) {
+                    if (ev.key.key == SDLK_V && (ev.key.mod & (SDL_KMOD_CTRL | SDL_KMOD_GUI))) {
+                        std::unique_ptr<char, decltype(&SDL_free)> pasted(SDL_GetClipboardText(), SDL_free);
+                        if (pasted) input.text += string(pasted.get()).substr(0, 256);
+                        continue;
+                    }
+                    if (ev.key.key == SDLK_TAB) {
+                        input.key = ev.key.mod & SDL_KMOD_SHIFT ? "up" : "down";
+                        continue;
+                    }
+                    // A phone keyboard sends several of these together with new letters: their order matters.
+                    if (ev.key.key == SDLK_BACKSPACE) {
+                        input.text += '\b';
+                        continue;
+                    }
+                }
                 if (ev.type == SDL_EVENT_KEY_DOWN && !ev.key.repeat) {
                     auto key = ev.key.key;
 #ifndef __ANDROID__
@@ -321,7 +354,7 @@ struct Application {
             input.stickX = pads.axis(SDL_GAMEPAD_AXIS_LEFTX);
             input.stickY = pads.axis(SDL_GAMEPAD_AXIS_LEFTY);
 #ifdef VALKYRIE_UPDATES
-            portal.tick(world.online,world.portalCommand,world.status.empty() || world.status.starts_with("title:") ||
+            portal.tick(world.online,world.portalCommand,world.entry,world.status.empty() || world.status.starts_with("title:") ||
                 world.status.starts_with("mods:") || world.status.starts_with("accounts:"));
             display.canvas.setDlc(portal.dlc);
 #endif
@@ -362,12 +395,19 @@ struct Application {
 #endif
             if (world.status == "quit")
                 return 0;
-            if (world.typing != SDL_TextInputActive(window)) {
-                if (world.typing)
-                    SDL_StartTextInput(window);
-                else
-                    SDL_StopTextInput(window);
+            // The Back gesture of the phone hides the keyboard: it stays hidden until the next touch.
+            if (!typingKind.empty() && world.typing && !SDL_TextInputActive(window)) {
+                if (typingKind != "hidden") input.key = typingKind = "hidden";
+                if (input.touch) typingKind.clear();
             }
+            if (!world.typing && !typingKind.empty()) {
+                SDL_StopTextInput(window);
+                typingKind.clear();
+            } else if (world.typing && typingKind != "hidden" && typingKind != world.typingKind) {
+                if (SDL_TextInputActive(window)) SDL_StopTextInput(window);
+                startTyping(window, typingKind = world.typingKind);
+            }
+            world.keyboard = world.typing && (SDL_ScreenKeyboardShown(window) || SDL_GetHintBoolean("VALKYRIE_KEYBOARD", false));
             jukebox.sync(world);
             effects.flush(world.audio);
             if (!paused && noticeUntil && SDL_GetTicks() > noticeUntil) {

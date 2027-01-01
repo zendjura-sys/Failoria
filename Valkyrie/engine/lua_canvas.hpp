@@ -91,7 +91,26 @@ inline void addCanvas(sol::state &lua, sol::table api, World &w, Input &in, cons
     api.set_function("portal", [&w](string command) {
         if (!command.empty() && !w.testing) w.portalCommand=command;
         return std::make_tuple(w.online.value("phase",""),w.online.value("name",""),
-            w.online.value("first",false),w.online.value("code",""),w.online.value("revision",""));
+            w.online.value("first",false),w.online.value("note",""),w.online.value("revision",""));
+    });
+    // Sign in or register inside the game: {new=false, login=, password=, email=}.
+    api.set_function("enter", [&w](sol::table form) {
+        if (w.testing) return;
+        w.entry = {{"new", form.get_or("new", false)}, {"login", form.get_or<string>("login", "")},
+                   {"password", form.get_or<string>("password", "")}, {"email", form.get_or<string>("email", "")}};
+        w.online["phase"] = "signing";
+        w.online.erase("note");
+    });
+    // Which other ways in the site has now. Empty until the site has answered.
+    api.set_function("ways", [&w, &lua]() -> sol::object {
+        if (!w.online.contains("ways")) return lua.create_table();
+        return libraryObject(lua, w.online.at("ways"));
+    });
+    // The keyboard of the phone covers the lower half of the screen.
+    api.set_function("keyboard", [&w]() { return w.keyboard; });
+    api.set_function("browse", [&w](const string &page) {
+        check(page.size() < 64 && page.find_first_not_of("abcdefghijklmnopqrstuvwxyz/#-") == string::npos, "Page");
+        if (!w.testing) w.portalCommand = "page:" + page;
     });
     api.set_function("intro", [&w]() { return w.intro; });
     api.set_function("hasDlc", [&w](const string &id) {
@@ -127,9 +146,10 @@ inline void addCanvas(sol::state &lua, sol::table api, World &w, Input &in, cons
         if (!w.online.contains("cloud") || !w.online.at("cloud").is_object()) return lua.create_table();
         return libraryObject(lua,w.online.at("cloud"));
     });
-    api.set_function("mode", [&w](string state, bool typing) {
+    api.set_function("mode", [&w](string state, bool typing, sol::optional<string> kind) {
         w.status = state;
         w.typing = typing;
+        w.typingKind = kind.value_or("text");
     });
     api.set_function("store", [&w, app](int slot, sol::object data) {
         check(slot >= 0 && slot <= 29, "Invalid slot");

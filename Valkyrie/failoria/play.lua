@@ -34,11 +34,12 @@ local function enterNode(index)
  if type(clip)=='string' and clip:sub(1,4)=='pcm:' then sound(clip)
  elseif effects[node.effect] then sound(node.effect) end
 end
+local gateCalled
 local function action(id)
  local k=S.screen
  local n=tonumber(id:match('%d+$'))
  if id=='accounts' then overlay='accounts'
- elseif id=='login' then A.portal('login')
+ elseif id=='gate' then overlay=nil;gateCalled=true
  elseif id=='disconnect' then A.portal('logout')
  elseif id=='catalog' then A.portal('catalog')
  elseif id=='cloudConflict' then overlay='cloud_conflict'
@@ -209,12 +210,15 @@ local function curtain(value)
  if options.motion and value<1 then box(0,0,1280,720,math.floor(255*(1-math.max(0,value))+.5)) end
 end
 local pictures={marks={0x0000008f,274,126,732,245},poster={0x0000001e,274,126,732,245},
- window={0x09092299,350,62,580,194},greeting={0x09092299,350,133,580,194}}
+ gate={0,759,14,300,100},greeting={0x09092299,350,133,580,194}}
 local function picture(name,opacity,bare)
  local p=pictures[name]
  veil=opacity
- img('images/cover.jpg',0,0,1280,720)
- box(0,0,1280,720,p[1])
+ if name=='gate' then gate.picture()
+ else
+  img('images/cover.jpg',0,0,1280,720)
+  box(0,0,1280,720,p[1])
+ end
  if not bare then img('gui/title/failoria.png',p[2],p[3],p[4],p[5]) end
  if name=='marks' then
   img('gui/title/valkyrie.png',411,395,193,193)
@@ -228,47 +232,34 @@ local function line(text,y,size)
   txt(text,120,y,1040,160,size,0xfffbf6ff,'menuText')
  end
 end
-local function signIn()
- local pair,code=phase=='pair',pairCode
- return function()
-  panel(330,284,620,366)
-  txt(tr('Ласкаво просимо!','Добро пожаловать!','Welcome!'),350,306,580,80,46,gold,'menuText')
-  txt(pair and tr('Звірте код у браузері й на екрані','Сверьте код в браузере и на экране','Match the code in your browser')
-   or tr('Увійдіть, щоб ваші моди й DLC були на кожному пристрої','Войдите, чтобы ваши моды и DLC были на каждом устройстве','Sign in to have your mods and DLC on every device'),
-   390,386,500,62,22,cream)
-  if pair then
-   txt(code,390,448,500,76,54,gold,'title')
-   button('disconnect',tr('Скасувати','Отменить','Cancel'),465,548,350,66)
-  else
-   button('login',tr('Увійти','Войти','Sign in')..' · Failoria / Discord',390,464,500,70)
-   button('guest',tr('Грати без акаунта','Играть без аккаунта','Play without an account'),390,550,500,66)
-  end
- end
-end
 local function greeting()
  return (firstLogin and tr('Вітаємо','Добро пожаловать','Welcome') or tr('З поверненням','С возвращением','Welcome back'))..', '..accountName..'!'
 end
-local function opening(touch,press,x,y,key)
+local function opening(touch,press,x,y,entry,key)
  local busy=phase=='welcome' or phase=='checking' or phase=='loading'
  if not intro then
-  if not busy then return false end
-  -- Signed in from the menu: the greeting plays over it in the same way.
-  intro={stage='auth',at=ticks,view='greeting',turned=-60,fade=0}
+  if gateCalled and phase~='' then
+   intro={stage='auth',at=ticks,view='gate',turned=-60,fade=0}
+  elseif busy then
+   -- The account answered while the menu was open: the greeting plays over it in the same way.
+   intro={stage='auth',at=ticks,view='greeting',turned=-60,fade=0}
+  else return false end
+  gateCalled=nil
  end
  local function go(stage) intro.stage=stage;intro.at=ticks end
  local stage=intro.stage
  local age=ticks-intro.at
- local waiting=phase=='guest' or phase=='pair'
+ local waiting=phase=='guest' or phase=='browser' or phase=='signing'
  local ended=hold[stage] and (age>=hold[stage] or touch and stage~='out')
  if stage=='load' and ended then go('poster')
  elseif stage=='poster' and ended then go('auth')
  elseif stage=='auth' then
-  if phase=='welcome' then intro.hello=greeting();intro.said=intro.said or ticks
-  elseif phase=='checking' or waiting then intro.hello=nil
+  if phase=='welcome' then intro.hello=greeting();gate.hello=intro.view=='gate' and intro.hello or nil;intro.said=intro.said or ticks
+  elseif phase=='checking' or waiting then intro.hello=nil;gate.hello=nil
   elseif not intro.said or ticks-intro.said>=96 then go((phase=='loading' or phase=='ready' and intro.said) and 'mods' or 'out') end
  elseif stage=='mods' and age>=hold.mods and phase~='loading' then go('out')
  elseif stage=='out' and ended then
-  intro=nil;controls={};selected=nil;menuSince=ticks
+  intro=nil;gate.hello=nil;controls={};selected=nil;menuSince=ticks
   return false
  end
  stage=intro.stage
@@ -281,7 +272,8 @@ local function opening(touch,press,x,y,key)
   face,view='mods','greeting'
   local title=line(tr('Перевірка модів і DLC','Проверка модов и DLC','Checking mods and DLC'),351,44)
   paint=function() title();if dlActive then drawProgressBar(240,520,800,34) end end
- elseif stage=='auth' and waiting then face,view,paint=phase,'window',signIn()
+ elseif stage=='auth' and waiting then face,view,paint='gate','gate',gate.card
+ elseif stage=='auth' and gate.hello then face,view,paint='passed','gate',nil
  elseif stage=='auth' and intro.hello then face,view,paint='hello','greeting',line(intro.hello,351,62)
  elseif stage=='auth' and phase=='checking' then
   face,view,paint='check','greeting',line(tr('Перевірка акаунта','Проверка аккаунта','Checking account'),351,44)
@@ -301,7 +293,7 @@ local function opening(touch,press,x,y,key)
  if face==intro.key then
   intro.paint=paint
   -- The window waits below until the title has moved up.
-  if view~='window' or turn>=.7 then intro.fade=math.min(1,intro.fade+1/18) end
+  if view~='gate' or turn>=.7 then intro.fade=math.min(1,intro.fade+1/18) end
  else
   intro.fade=intro.fade-1/12
   if intro.fade<=0 or not intro.key or not options.motion then intro.key,intro.paint,intro.fade=face,paint,0;selected=nil end
@@ -313,14 +305,7 @@ local function opening(touch,press,x,y,key)
   veil=1
  end
  if stage=='auth' and waiting and face==intro.key then
-  if x~=mx or y~=my then mx,my=x,y;selected=underPointer(x,y) end
-  if key=='up' or key=='down' then
-   local other=selected==controls[1][1] and controls[2] or controls[1]
-   selected=other[1]
-  end
-  local id=touch and underPointer(x,y) or press and not touch and (selected or controls[1][1]) or nil
-  if key=='back' then id=phase=='pair' and 'disconnect' or 'guest' end
-  if id=='guest' then go('out') elseif id then action(id) end
+  if gate.input(touch,press,x,y,entry,key)=='guest' then go('out') end
  else controls={} end
  if intro.stage=='out' then curtain(1-(ticks-intro.at)/30) end
  A.tracks(options.sound and 'menu_theme' or '','')
@@ -345,7 +330,7 @@ function update(dt)
  local touch,press,choice,x,y,entry,key=A.event()
  readPortal()
  if ticks==1 and A.intro and A.intro() then intro={stage='load',at=1,view='marks',turned=-60,fade=0} end
- if opening(touch,press,x,y,key) then A.mode('title:0',false);return end
+ if opening(touch,press,x,y,entry,key) then if intro and intro.stage=='auth' and intro.view=='gate' then gate.mode() else A.mode('title:0',false) end;return end
  if S.screen=='quit' then A.mode('quit',false);return end
  local k=S.screen
  local id
@@ -380,7 +365,8 @@ function update(dt)
   if overlay=='rename' and press and not touch and not id then id='apply' end
   if key=='delete' then S.edit=S.edit:sub(1,(utf8.offset(S.edit,-1) or 1)-1) end
   for _,v in utf8.codes(entry) do
-   if utf8.len(S.edit)<16 and (v>=65 and v<=90 or v>=97 and v<=122 or v>=1024 and v<=1327 or v==32 or v==39 or v==45 or v==8217) then S.edit=S.edit..utf8.char(v) end
+   if v==8 then S.edit=S.edit:sub(1,(utf8.offset(S.edit,-1) or 1)-1)
+   elseif utf8.len(S.edit)<16 and (v>=65 and v<=90 or v>=97 and v<=122 or v>=1024 and v<=1327 or v==32 or v==39 or v==45 or v==8217) then S.edit=S.edit..utf8.char(v) end
   end
  end
  if touch then id=underPointer(x,y) end
