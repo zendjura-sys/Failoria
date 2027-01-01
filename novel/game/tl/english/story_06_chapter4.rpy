@@ -317,265 +317,265 @@ translate english lessons_golems_fee975e6:
     # "Друге яйце не тріскає. Але коли ти береш його в руки, муркотіння стає гучнішим. Ніби воно спросоння каже: «Ще п’ять хвилинок»."
     "The second egg doesn't crack. But when you pick it up, the purring gets louder, as if it were mumbling in its sleep: “Five more minutes.”"
 
-# game/story_06_chapter4.rpy:204
+# game/story_06_chapter4.rpy:205
 translate english again_golems_de41be08:
 
     # elia thoughtful "Тебе вдарив камінь, якому три тисячі років. У суді ти б програв: він тут прописаний."
     elia thoughtful "You were hit by a three-thousand-year-old rock. You'd lose in court: it's the legal resident."
 
-# game/story_06_chapter4.rpy:205
+# game/story_06_chapter4.rpy:206
 translate english again_golems_b1a26bc8:
 
     # elia proud "Перемотую! Великий кулак — ухиляйся, малий гриб — не чіпай!"
     elia proud "Rewinding! Big fist: dodge. Small mushroom: leave it alone!"
 
-# game/story_06_chapter4.rpy:217
+# game/story_06_chapter4.rpy:218
 translate english sale_c78a9209:
 
     # "Ви викладаєте на стіл графа зайвий антикваріат. Стіл закінчується. Потім закінчується підлога."
     "You lay the spare antiques on the count's desk. The desk runs out. Then the floor runs out."
 
-# game/story_06_chapter4.rpy:218
+# game/story_06_chapter4.rpy:219
 translate english sale_199a2667:
 
     # roan shock "Це ваза… Такої немає в короля. Це дзеркало… Такого немає НІДЕ. Чотириста… ні. П’ятсот мільйонів."
     roan shock "This vase… the king doesn't have one like it. This mirror… NOBODY has one like it. Four hundred… no. Five hundred million."
 
-# game/story_06_chapter4.rpy:219
+# game/story_06_chapter4.rpy:220
 translate english sale_2dd59b28:
 
     # toru confused "Мідяків?"
     toru confused "Coppers?"
 
-# game/story_06_chapter4.rpy:221
+# game/story_06_chapter4.rpy:222
 translate english sale_71b65f1e:
 
     # roan smile "Монетами з білого золота. Мідяків у світі стільки немає."
     roan smile "In white-gold coins. There aren't that many coppers in the world."
 
-# game/story_06_chapter4.rpy:223
+# game/story_06_chapter4.rpy:224
 translate english sale_c180532d:
 
     # "Тору сідає на вазу. На щастя, на нашу."
     "Toru sits down on a vase. Luckily, one of ours."
 
-# game/story_06_chapter4.rpy:232
+# game/story_06_chapter4.rpy:233
 translate english sale_5bf7a247:
 
     # "Ранок. Граф саме каже: «Моя донька — взірець спокою й гідності»…"
     "Morning. The count is just saying: “My daughter is a model of calm and dignity”…"
 
-# game/story_06_chapter4.rpy:236
+# game/story_06_chapter4.rpy:237
 translate english sale_4e857989:
 
     # panta soap "КЮЇ-Ї-Ї-Ї!!"
     panta soap "KYU-I-I-I-I!!"
 
-# game/story_06_chapter4.rpy:237
+# game/story_06_chapter4.rpy:238
 translate english sale_41f21cd7:
 
     # "Крізь двері пролітає мокра намилена подушка з качкою з піни на голові. Хтось порушив найважливіше правило."
     "A wet, soapy pillow shoots through the door with a foam duck on its head. Somebody has broken the most important rule."
 
-# game/story_06_chapter4.rpy:239
+# game/story_06_chapter4.rpy:240
 translate english sale_1c328d11:
 
     # marianna angry "СТІЙ! Ще вушка не змиті! Прадавній шампунь щипає в о… Тату?"
     marianna angry "STOP! Your ears aren't rinsed! Ancient shampoo stings your ey… Father?"
 
-# game/story_06_chapter4.rpy:241
+# game/story_06_chapter4.rpy:242
 translate english sale_5d8b0e20:
 
     # "Маріанна стоїть у величезному теплому халаті до п’ят. На голові вежа з піни заввишки з капелюх Себаса. У руці щітка, наче меч. Стійка, до речі, ідеальна."
     "Marianna stands there in a huge warm robe down to her heels. On her head, a tower of foam as tall as Sebas's hat. In her hand, a brush held like a sword. Her stance, by the way, is perfect."
 
-# game/story_06_chapter4.rpy:242
+# game/story_06_chapter4.rpy:243
 translate english sale_aa741ab0:
 
     # "Тиша. Граф повільно повертається до тебе."
     "Silence. The count slowly turns to you."
 
-# game/story_06_chapter4.rpy:246
+# game/story_06_chapter4.rpy:247
 translate english sale_5685052f:
 
     # me proud "Рівень тридцять шість, пане графе. Противник слизький, видимість нуль. Подивіться на стійку!"
     me proud "Level thirty-six, my lord. Slippery opponent, zero visibility. Just look at that stance!"
 
-# game/story_06_chapter4.rpy:248
+# game/story_06_chapter4.rpy:249
 translate english sale_259eaefa:
 
     # "Граф дивиться на стійку. Очі в нього вологі, і це не піна."
     "The count looks at the stance. His eyes are wet, and it isn't the foam."
 
-# game/story_06_chapter4.rpy:249
+# game/story_06_chapter4.rpy:250
 translate english sale_3a5711d9:
 
     # roan smile "Точнісінько як у прадіда на портреті. Тільки в нього був ліхтар."
     roan smile "Exactly like great-grandfather in the portrait. Only he had a lantern."
 
-# game/story_06_chapter4.rpy:253
+# game/story_06_chapter4.rpy:254
 translate english sale_1f34198a:
 
     # "Капелюх летить через кімнату сам, підстрибує й сідає просто на вазу за два мільйони. Замість вази дзвенить лише Тору."
     "The hat flies across the room by itself, bounces and lands on a two-million vase. The only thing that rattles is Toru."
 
-# game/story_06_chapter4.rpy:255
+# game/story_06_chapter4.rpy:256
 translate english sale_b77b2ade:
 
     # roan joy "Я нічого не бачив. Себасе, ми нічого не бачили!"
     roan joy "I saw nothing. Sebas, we saw nothing!"
 
-# game/story_06_chapter4.rpy:266
+# game/story_06_chapter4.rpy:267
 translate english sale_towel_34640ea9:
 
     # "Втікач проскакує між ніг у дворецького. Себас не ворухнувся. Лише ноги стали чистіші."
     "The fugitive shoots between the butler's legs. Sebas doesn't move. His shoes are merely cleaner."
 
-# game/story_06_chapter4.rpy:270
+# game/story_06_chapter4.rpy:271
 translate english sale_towel_8aa1407c:
 
     # "Загорнута в рушник подушка ображено сопе… і засинає. Вона чиста, і їй це подобається. Але вона нікому не скаже."
     "Wrapped in a towel, the pillow sniffles in protest… and falls asleep. It's clean, and it likes it. But it will never tell."
 
-# game/story_06_chapter4.rpy:288
+# game/story_06_chapter4.rpy:289
 translate english quiet_night_dcf6a161:
 
     # marianna thoughtful "Я завжди думала, що він сумний на цьому портреті. А він просто втомлений. Він же щоночі ходив на мур."
     marianna thoughtful "I always thought he looked sad in this portrait. But he's only tired. He went up to the wall every night."
 
-# game/story_06_chapter4.rpy:290
+# game/story_06_chapter4.rpy:291
 translate english quiet_night_5e708603:
 
     # "Вона дістає з шафи старий ліхтар. Скло тріснуте. «Допоможеш? Я хочу, щоб він знову горів»."
     "She takes an old lantern from a cupboard. Its glass is cracked. “Will you help? I want it to shine again.”"
 
-# game/story_06_chapter4.rpy:292
+# game/story_06_chapter4.rpy:293
 translate english quiet_night_c02ca9bb:
 
     # "Ви лагодите його до світанку, перемазані сажею. На мурі спалахує вогник. Десь на дорозі хтось махає у відповідь."
     "You fix it until dawn, both covered in soot. A light flares on the wall. Somewhere on the road someone waves back."
 
-# game/story_06_chapter4.rpy:294
+# game/story_06_chapter4.rpy:295
 translate english quiet_night_720d5e13:
 
     # marianna love "Тепер я знаю, що таке герой. Це той, хто тримає викрутку й не питає навіщо."
     marianna love "Now I know what a hero is. It's someone who holds the screwdriver and doesn't ask why."
 
-# game/story_06_chapter4.rpy:297
+# game/story_06_chapter4.rpy:298
 translate english quiet_night_50ed9261:
 
     # me smile "То й ти відпочинь. Завтра ще сто колон не зрушено."
     me smile "Then you rest as well. There are a hundred more columns to nudge tomorrow."
 
-# game/story_06_chapter4.rpy:301
+# game/story_06_chapter4.rpy:302
 translate english quiet_night_1e80f530:
 
     # urara indifferent "Не спиться. Я рахую не овець, а влучання. Триста дванадцять."
     urara indifferent "I can't sleep. I don't count sheep, I count hits. Three hundred and twelve."
 
-# game/story_06_chapter4.rpy:304
+# game/story_06_chapter4.rpy:305
 translate english quiet_night_e9df3b4d:
 
     # urara sad "Того разу, три роки тому… Він вижив. Мій напарник. Він пише мені щовесни. А я не відповідаю."
     urara sad "That time, three years ago… He survived. My partner. He writes to me every spring. And I never answer."
 
-# game/story_06_chapter4.rpy:305
+# game/story_06_chapter4.rpy:306
 translate english quiet_night_f1625afd:
 
     # me thoughtful "Папір є? Я потримаю каламар."
     me thoughtful "Do you have paper? I'll hold the inkwell."
 
-# game/story_06_chapter4.rpy:307
+# game/story_06_chapter4.rpy:308
 translate english quiet_night_ffd59b54:
 
     # "Лист виходить на пів сторінки. Останній рядок: «Я більше не запізнююся. Мені допомагають»."
     "The letter comes to half a page. The last line reads: “I'm not late any more. I have help.”"
 
-# game/story_06_chapter4.rpy:310
+# game/story_06_chapter4.rpy:311
 translate english quiet_night_91fa60a1:
 
     # me smile "Навчиш? Обіцяю влучати хоча б у сад."
     me smile "Will you teach me? I promise to hit the garden, at least."
 
-# game/story_06_chapter4.rpy:311
+# game/story_06_chapter4.rpy:312
 translate english quiet_night_1036c670:
 
     # "Ти влучаєш у сад. Троянда вижила. Урара каже, що це талант."
     "You hit the garden. The rose survives. Urara calls it talent."
 
-# game/story_06_chapter4.rpy:315
+# game/story_06_chapter4.rpy:316
 translate english quiet_night_7dc4325b:
 
     # flamira gloomy "Під твоїм ліжком п’ятсот мільйонів. Я дракон. Я ЧУЮ їх крізь підлогу. Це жорстоко."
     flamira gloomy "There's five hundred million under your bed. I'm a dragon. I can HEAR it through the floor. This is cruel."
 
-# game/story_06_chapter4.rpy:317
+# game/story_06_chapter4.rpy:318
 translate english quiet_night_307ab0dc:
 
     # me smile "Хочеш полежати на них? П’ять хвилин."
     me smile "Want to lie on it? Five minutes."
 
-# game/story_06_chapter4.rpy:319
+# game/story_06_chapter4.rpy:320
 translate english quiet_night_407f0b1c:
 
     # flamira love "…Ти щойно запропонував драконові свій скарб. У нас після цього знайомлять із мамою."
     flamira love "…You have just offered a dragon your hoard. Where I come from, that's when you meet the parents."
 
-# game/story_06_chapter4.rpy:320
+# game/story_06_chapter4.rpy:321
 translate english quiet_night_8b4fa28e:
 
     # "Вона бере одну монету. Одну. І кладе туди, де в людей серце."
     "She takes one coin. Just one. And puts it where humans keep their hearts."
 
-# game/story_06_chapter4.rpy:323
+# game/story_06_chapter4.rpy:324
 translate english quiet_night_860df445:
 
     # me laugh "Не дивися вниз. Дивися на зорі: їх більше, і їх не вкрадуть."
     me laugh "Don't look down. Look at the stars: there are more of them and no one can steal them."
 
-# game/story_06_chapter4.rpy:327
+# game/story_06_chapter4.rpy:328
 translate english quiet_night_e0207b0c:
 
     # toru confused "Воно лоскоче. І, здається, мінотавр попросив вимкнути світло."
     toru confused "It tickles. And I think the minotaur asked me to turn off the light."
 
-# game/story_06_chapter4.rpy:328
+# game/story_06_chapter4.rpy:329
 translate english quiet_night_7d150077:
 
     # "Ви зашиваєте кишеню вдвох. Криво, зате міцно. На ниточку Панта вішає свою шерстинку. Від крадіїв."
     "You sew up the pocket together. Crooked but sturdy. The pillow ties one of its hairs to the thread. Against thieves."
 
-# game/story_06_chapter4.rpy:330
+# game/story_06_chapter4.rpy:331
 translate english quiet_night_4bcac8cf:
 
     # toru thoughtful "Якщо моя Система колись забере все назад… ти лишишся?"
     toru thoughtful "If my System takes it all back one day… will you stay?"
 
-# game/story_06_chapter4.rpy:331
+# game/story_06_chapter4.rpy:332
 translate english quiet_night_e8f9effe:
 
     # me smile "Я дружу не з рівнем. Рівень храпить гірше."
     me smile "It's not the level I'm friends with. The level snores worse."
 
-# game/story_06_chapter4.rpy:335
+# game/story_06_chapter4.rpy:336
 translate english quiet_night_94fb065c:
 
     # mind thoughtful "Я перерила всі листівки! Завиток на «Д»… Він є лише на одній. «З тисячоліттям, моя дівчинко. Не бійся помилятися»."
     mind thoughtful "I've been through every card! That curl on the “F”… It's only on one of them. “Happy millennium, my girl. Don't be afraid of mistakes.”"
 
-# game/story_06_chapter4.rpy:336
+# game/story_06_chapter4.rpy:337
 translate english quiet_night_2d6fd2c9:
 
     # me thoughtful "Від кого вона?"
     me thoughtful "Who is it from?"
 
-# game/story_06_chapter4.rpy:337
+# game/story_06_chapter4.rpy:338
 translate english quiet_night_c29eeca7:
 
     # mind shy "Підпису немає. Я завжди думала, що це від бухгалтерії."
     mind shy "It isn't signed. I always assumed it was from accounting."
 
-# game/story_06_chapter4.rpy:339
+# game/story_06_chapter4.rpy:340
 translate english quiet_night_ef048127:
 
     # mind love "Знаєш, я не боюся помилятися. Одна моя помилка зараз лежить на траві й питає, як я."
@@ -663,51 +663,51 @@ translate english strings:
     old "Як назвемо?"
     new "What shall we call it?"
 
-    # game/story_06_chapter4.rpy:243
+    # game/story_06_chapter4.rpy:244
     old "Треба щось сказати. Швидко."
     new "You need to say something. Fast."
 
-    # game/story_06_chapter4.rpy:245
+    # game/story_06_chapter4.rpy:246
     old "«Навчальна тривога! Відпрацьовуємо втікачів!»"
     new "“It's a drill! We're practising runaways!”"
 
-    # game/story_06_chapter4.rpy:251
+    # game/story_06_chapter4.rpy:252
     old "Мовчки накрити намилену подушку капелюхом"
     new "Silently cover the soapy pillow with a hat"
 
-    # game/story_06_chapter4.rpy:262
+    # game/story_06_chapter4.rpy:263
     old "Втікач у піні! Лови рушником у золотому полі!"
     new "A foamy fugitive! Catch it with a towel in the golden zone!"
 
-    # game/story_06_chapter4.rpy:262
+    # game/story_06_chapter4.rpy:263
     old "Лови!"
     new "Catch!"
 
-    # game/story_06_chapter4.rpy:276
+    # game/story_06_chapter4.rpy:277
     old "Кінець розділу 4"
     new "End of Chapter 4"
 
-    # game/story_06_chapter4.rpy:284
+    # game/story_06_chapter4.rpy:285
     old "П’ятсот мільйонів лежать під ліжком. Заснути не виходить. Куди підеш?"
     new "Five hundred million is lying under the bed. You can't sleep. Where will you go?"
 
-    # game/story_06_chapter4.rpy:286
+    # game/story_06_chapter4.rpy:287
     old "Знайти Маріанну біля портрета прадіда"
     new "Find Marianna by the great-grandfather's portrait"
 
-    # game/story_06_chapter4.rpy:299
+    # game/story_06_chapter4.rpy:300
     old "Перевірити, чому в саду свистять голки"
     new "See why needles are whistling in the garden"
 
-    # game/story_06_chapter4.rpy:313
+    # game/story_06_chapter4.rpy:314
     old "Піти на запах диму: Фламіра знову на даху"
     new "Follow the smoke: Flamira's on the roof again"
 
-    # game/story_06_chapter4.rpy:325
+    # game/story_06_chapter4.rpy:326
     old "Допомогти Тору сховати підземелля в кишені"
     new "Help Toru hide the dungeon in his pocket"
 
-    # game/story_06_chapter4.rpy:334
+    # game/story_06_chapter4.rpy:335
     old "Розпитати Елію про круглий почерк"
     new "Ask Elia about the round handwriting"
 

@@ -163,6 +163,7 @@ label big_tail:
     kaede smile "Я не диван… Але якщо комусь холодно, можна притулитися спиною. Хазяїнові й тобі — безплатно.¦Я не диван… Но если кому-то холодно, можно прислониться спиной. Хозяину и тебе — бесплатно.¦I'm not a sofa… But if anyone's cold, you may lean your back on it. Free of charge for Master and you."
     $ bond("kaede")
     call quest_close(10)
+    call day_luntatta
     jump deeper
 
 

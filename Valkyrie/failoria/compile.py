@@ -11,12 +11,20 @@ novel = here.parents[1] / 'novel'
 game = novel / 'game'
 out = here.parent / 'build-failoria'
 out.mkdir(exist_ok=True)
-sources = sorted((novel / 'story').glob('0[134567]*.txt'))
+sources = sorted((novel / 'story').glob('0[1345678]*.txt'))
 people, tags, labels, script = {}, {}, {}, []
 sounds, music = set(), set()
 data = {}
 places = set()
 warnings = set()
+
+
+RENAMED = [ # label, who speaks, old Ukrainian line, the beginning of the new one
+    ('start', 'elia', 'Ображаєш! Лише ранги EX і SSS! Найрідкісніші, зламані, до абсурду сильні! Обереш цілих шість!', 'Не смійся! Є там'),
+    ('start', 'soul', 'Шість навичок найвищого рангу. І в чому каверза?', 'Шість навичок, і серед них'),
+    ('start', 'elia', 'Маленький технічний нюанс… Через кривий призов сховище трохи збоїть. Навичок вісімнадцять, а покаже воно лише дванадцять. Випадкових.', 'Маленький технічний нюанс… Навичок сорок дві'),
+    ('start', 'elia', 'Не зовсім! Система пам’ятає все. Утнеш щось божевільне в потрібну мить — і навичка пробудиться сама! А Системний Огляд буде з тобою завжди.', 'Не зовсім! Система пам’ятає все. Утнеш щось божевільне в потрібну мить — і навичка може'),
+]
 
 
 def literal(node):
@@ -38,6 +46,9 @@ def definitions(path, keys=None):
 definitions(novel/'story/02-skills.txt')
 definitions(game/'system.rpy',{'STAND_IN'})
 definitions(game/'look.rpy',{'FACES_AT','CALM','PLACES','HERO_AT'})
+definitions(novel/'story/08-romance.txt',{'ROMANCE'})
+data['SKILLS'] |= data.pop('EXTRA_SKILLS')
+data['CHANCES'] = {rank: [card, stay] for rank, card, stay in data['RANK_ODDS']}
 definitions(sources[0],{'FANGS','TORU_ROWS','TORU_TALENTS'})
 
 
@@ -197,7 +208,11 @@ for entry in data['updates']:
     entry[1]=localized(entry[1])
     entry[2]=list(map(localized,entry[2]))
 # What came with this engine only; the older game does not have it.
-data['updates'].insert(0,['0.23',"Гра в новому вигляді¦Игра в новом виде¦A new look for the game",[
+data['updates'].insert(0,['0.24',"Романтика й ранги навичок¦Романтика и ранги навыков¦Romance and skill ranks",[
+  "Вільні дні, десять побачень і Бал Героїв: освідчення, танець і книга «Близькі» з ваших спогадів.¦Свободные дни, десять свиданий и Бал Героев: признание, танец и книга «Близкие» с вашими воспоминаниями.¦Free days, ten dates and the Heroes' Ball: a confession, a dance and a book of your memories.",
+  "Навички мають десять рангів: від F до EX. Прості трапляються часто, найсильніші — рідко.¦У навыков десять рангов: от F до EX. Простые попадаются часто, сильнейшие — редко.¦Skills have ten ranks, from F to EX. Simple ones are common, the strongest are rare.",
+  "Двадцять чотири нові навички, і кожна справді допомагає: у бою, у гаманці чи в дружбі.¦Двадцать четыре новых навыка, и каждый правда помогает: в бою, в кошельке или в дружбе.¦Twenty-four new skills, and each one truly helps: in battle, with money or with friends."]])
+data['updates'].insert(1,['0.23',"Гра в новому вигляді¦Игра в новом виде¦A new look for the game",[
   "Усі екрани стали світлими й скляними: меню, розмови, бій, сумка, збереження. Літери й кнопки більші.¦Все экраны стали светлыми и стеклянными: меню, разговоры, бой, сумка, сохранения. Буквы и кнопки крупнее.¦Every screen is bright glass now: menu, talks, battle, bag and saves. Letters and buttons are larger.",
   "Окрема гучність для музики, природи й ефектів, швидкість і розмір тексту.¦Отдельная громкость для музыки, природы и эффектов, скорость и размер текста.¦Separate volume for music, ambience and effects, and text speed and size.",
   "Збереження показують місце, розділ і час. З’явилися нагороди.¦Сохранения показывают место, главу и время. Появились награды.¦Saves show the place, chapter and time. Awards are here.",
@@ -239,7 +254,7 @@ for icon in (here/'title').glob('*.png'):
 # Compile the bundled, versioned mod only. Never execute code supplied by archives.
 import sys
 sys.dont_write_bytecode = True
-from anchors import positions
+from anchors import positions, token
 sys.path.insert(0, str(game))
 from modkit import Mod
 
@@ -334,6 +349,12 @@ def validate_story():
     for item in data['ITEMS']:
         if f'item/{item}.webp' not in images and data['STAND_IN'].get(item, '')+'.webp' not in images:
             raise ValueError(f'Missing item image: {item}')
+    for skill, spec in data['SKILLS'].items():
+        if f'skill/{skill}.webp' not in images or spec[0] not in data['CHANCES']:
+            raise ValueError(f'Skill without a drawing or a rank: {skill}')
+    for skill in data['SKILL_EFFECTS']:
+        if skill not in data['SKILLS']:
+            raise ValueError(f'Effect of an unknown skill: {skill}')
     print('Shared backgrounds:', ', '.join(sorted(backgrounds)))
 
 
@@ -349,6 +370,11 @@ bundle={'D':data,'P':script,'labels':labels,'names':people,'tags':tags,'images':
 bundle['legacy'] = {int(pc): key for pc, key in
                     (row.split() for row in (here/'positions-v1.tsv').read_text().splitlines())}
 bundle['anchors'] = positions(script, labels)
+# Lines that got new words: a save that stood on the old ones opens on the new ones.
+bundle['renamed'] = {}
+for label, who, old, new in RENAMED:
+    pc = next(pc for pc, op in enumerate(script, 1) if op[0]=='say' and op[1]==who and op[3].startswith(new))
+    bundle['renamed'][token([label, 'say', [who, old]])] = bundle['anchors'][pc]
 with (out/'game.lua').open('w',encoding='utf8') as f:
     for k,v in bundle.items():
         f.write('local '+k+'='+lua(v)+'\n')

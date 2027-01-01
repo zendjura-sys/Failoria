@@ -97,6 +97,12 @@ local function index(t,v)
  for i,x in ipairs(t) do if v==x then return i end end
 end
 local function own(key) return index(S.skills,key) or index(S.awakened,key) end
+-- What the ordinary skills add together: kinds are in SKILL_EFFECTS.
+local function bonus(kind)
+ local sum=0
+ for key,e in pairs(D.SKILL_EFFECTS) do if e[1]==kind and own(key) then sum=sum+e[2] end end
+ return sum
+end
 local function near(key,n) return (S.trust[key] or 0)>=(n or 46) end
 local function beloved(n)
  for _,who in ipairs(D.LOVES) do if near(who,n or 71) then return true end end
@@ -104,15 +110,16 @@ local function beloved(n)
 end
 local function bond(who,n)
  if own('magnet') and index(D.LOVES,who) then n=n*3 end
+ n=n+bonus('trust')+(index(D.LOVES,who) and 0 or bonus('friends'))
  S.trust[who]=math.min(100,(S.trust[who] or 0)+n)
- alert(lang(D.FRIENDS[who])..'   +'..n)
+ alert(lang(D.FRIENDS[who])..'   +'..n,'heart')
 end
 local function give(key,n)
  if not D.ITEMS[key] then return end
  S.bag[key]=math.max(0,(S.bag[key] or 0)+n)
 end
 local function drink()
- if (S.bag.potion or 0)>0 then give('potion',-1);S.health=math.min(100,S.health+(own('chef') and 60 or 40));sound('splash') end
+ if (S.bag.potion or 0)>0 then give('potion',-1);S.health=math.min(100,S.health+(own('chef') and 60 or 40)+bonus('potion'));sound('splash') end
 end
 local function test(c)
  if type(c)=='table' then
@@ -123,15 +130,19 @@ local function test(c)
  end
  if not c or c=='' then return true end
  if c=='not _return and tries < 2' then return not S._return and S.tries<2 end
- if c:sub(1,4)=='not ' then return not test(c:sub(5)) end
  if c:find(' or ') then return test(c:match('^(.-) or ')) or test(c:match(' or (.*)$')) end
+ if c:find(' and ') then return test(c:match('^(.-) and ')) and test(c:match(' and (.*)$')) end
+ if c:sub(1,4)=='not ' then return not test(c:sub(5)) end
+ if c:find('== ""$') then return (S[c:match('^[%w_]+')] or '')=='' end
  local k=c:match('"([^"]+)"')
  if c:find('^owns') then return own(k) end
  if c:find('^near') then return near(k,tonumber(c:match('%d+'))) end
  if c:find('^loadout') then
    local ranks={}
    for _,key in ipairs(S.skills) do ranks[D.SKILLS[key][1]]=true end
-   return (ranks.ex and ranks.sss and 'both' or ranks.ex and 'ex' or ranks.sss and 'sss' or 'none')==k
+   -- «ex» and «sss» mean that there is nothing else in the hand.
+   local only=next(ranks,next(ranks))==nil
+   return (ranks.ex and ranks.sss and 'both' or only and (ranks.ex and 'ex' or ranks.sss and 'sss') or 'none')==k
  end
  if c:find('^goblin_way in') then return S.goblin_way=='talk' or S.goblin_way=='bucket' end
  if k then return S[c:match('^%w[%w_]*')]==k end
@@ -140,16 +151,48 @@ local function test(c)
  if c=='awakened' then return #S.awakened>0 end
  return S[c] and S[c]~=''
 end
+-- Ranks from the simplest to the rarest; D.CHANCES[rank] = {cards in a hundred, chance to keep it after a wonder}.
+local rankOrder={'f','e','d','c','b','a','s','ss','sss','ex'}
+local sure={oath=true,spirit=true} -- The story itself gives these two.
+local function rankOf(key) return index(rankOrder,D.SKILLS[key][1]) end
+-- One card: first the rank by its chance, then any skill of that rank. `free` tells which skills may come.
+local function draw(free,top)
+ local pool,sum={},0
+ for i,rank in ipairs(rankOrder) do
+  local list={}
+  for _,key in ipairs(skillOrder) do if D.SKILLS[key][1]==rank and free(key) then list[#list+1]=key end end
+  if #list>0 and i<=(top or 10) then pool[#pool+1]={list,D.CHANCES[rank][1]};sum=sum+D.CHANCES[rank][1] end
+ end
+ if sum==0 then return end
+ local at=math.random(sum)
+ for _,p in ipairs(pool) do
+  at=at-p[2]
+  if at<=0 then return p[1][math.random(#p[1])] end
+ end
+end
 local function deal()
- local hand={}
+ local hand
  repeat
   hand={}
-  local available=clone(skillOrder)
-  table.remove(available,index(available,'oath'))
-  for i=1,12 do hand[i]=table.remove(available,math.random(#available)) end
-  table.sort(hand,function(a,b)return index(skillOrder,a)<index(skillOrder,b) end)
- until D.SKILLS[hand[1]][1]~=D.SKILLS[hand[12]][1]
+  local best=0
+  for i=1,12 do
+   hand[i]=draw(function(key) return key~='oath' and not index(hand,key) end)
+   best=math.max(best,rankOf(hand[i]))
+  end
+ until best>=7 -- The goddess is sorry: one of the twelve is always S or better.
+ table.sort(hand,function(a,b) local x,y=rankOf(a),rankOf(b);if x==y then return index(skillOrder,a)<index(skillOrder,b) end return x>y end)
  S.offer=hand
+end
+-- A wonder of the story may leave the skill or only flash. Every miss makes the next chance better.
+local function awaken(key)
+ local chance=sure[key] and 100 or math.min(100,D.CHANCES[D.SKILLS[key][1]][2]+(S.spark or 0))
+ S.roll={key,chance}
+ if math.random(100)<=chance then S.got=key;if not sure[key] then S.spark=0 end
+ else
+  S.spark=(S.spark or 0)+15
+  S.got=draw(function(k) return not own(k) end,8)
+ end
+ if S.got then table.insert(S.awakened,S.got) end
 end
 local function set(line)
  local key,v=line:match('^(%w[%w_]*) = (.*)$')
@@ -162,7 +205,7 @@ local function set(line)
  elseif fn=='wear' then S.worn[item]=true
  elseif line:find('^pay') then S.coins=math.max(0,S.coins-tonumber(line:match('%d+')))
  elseif key=='chance' then
-  local pct=10+(own('dragon') and 10 or 0)+(own('language') and 5 or 0)+(own('charm') and 5 or 0)+(S.dragon_spark and 10 or 0)+(v:find('15') and 15 or 0)
+  local pct=10+(own('dragon') and 10 or 0)+(own('language') and 5 or 0)+(own('charm') and 5 or 0)+bonus('tame')+(S.dragon_spark and 10 or 0)+(v:find('15') and 15 or 0)
   S.chance=v:find('95') and math.min(95,pct) or pct
  elseif key=='tamed' then S.tamed=math.random(100)<=S.chance
  elseif key=='offer' then deal()
@@ -194,6 +237,8 @@ local function finish(i)
  local xp=q[4]*(q[6] and own('double') and 2 or 1)
  local coins=q[5]
  if own('charm') and coins<1000000 then coins=coins*13//10 end
+ if coins<1000000 then coins=coins*(100+bonus('coins'))//100 end
+ xp=xp*(100+bonus('xp'))//100
  S.xp=S.xp+xp;S.coins=S.coins+coins;S.reward={xp,coins}
  for _,drop in ipairs(q[3]) do if (S.bag[drop[1]] or 0)==0 then give(drop[1],1) end end
  S.quest=nil;sound('name_glow');history={}

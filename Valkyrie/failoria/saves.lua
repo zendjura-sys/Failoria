@@ -2,6 +2,7 @@
 -- that suspended execution, and the call sites that pushed return addresses.
 local address={}
 for pc,key in pairs(anchors) do address[key]=pc end
+for old,new in pairs(renamed) do address[old]=address[old] or address[new] end
 
 local function array(t)
  if type(t)~='table' then return false end
@@ -38,6 +39,9 @@ local function validState(p)
    for _,id in ipairs(p[key]) do if not D.SKILLS[id] then return false end end
   end
  end
+ if p.got~=nil and not D.SKILLS[p.got] then return false end
+ if p.spark~=nil and math.type(p.spark)~='integer' then return false end
+ if p.roll~=nil and (not array(p.roll) or not D.SKILLS[p.roll[1]] or math.type(p.roll[2])~='integer') then return false end
  local k=p.screen
  if k=='battle' then
   local b=p.fight

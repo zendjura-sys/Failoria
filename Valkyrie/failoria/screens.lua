@@ -119,6 +119,8 @@ local function motes(count,petals,from)
 end
 local function portrait(name,mood)
  if (name=='kaede' and S.travel) or (name=='marianna' and S.trousers) then name=name..'_travel' end
+ -- Festive clothes come by themselves as soon as their pictures are in the game.
+ if images[name..'_ball.webp'] and S.current and S.current>=labels.hero_ball and S.current<labels.lantern_start then name=name..'_ball' end
  local path='pose/'..name..'/'..(mood or '')..'.webp'
  local alt=({angry='smug',confused='scared',calm='indifferent'})[mood]
  if not images[path] and alt then path='pose/'..name..'/'..alt..'.webp' end
@@ -164,13 +166,14 @@ end
 local resume=readSave(0) and true or false
 local mx,my=0,0
 local settingsTab='sound'
+local bookTab,bookWho='people',nil
 -- What lies in the save slots: read from the disk only when a list of them opens.
 local slots={}
 local chapterAt
 local function refreshSlots()
  for i=0,6 do
   local p=readSave(i)
-  slots[i]=p and {hero=p.hero~='' and p.hero or tr('Герой','Герой','Hero'),level=p.xp//60+1,place=p.bg,chapter=chapterAt(p.current),saved=p.saved or ''} or p
+  slots[i]=p and {hero=p.hero~='' and p.hero or tr('Герой','Герой','Hero'),level=p.xp//60+1,place=p.bg,chapter=chapterAt(p.current,p.stack),saved=p.saved or ''} or p
  end
  resume=slots[0] and true or false
 end
@@ -422,7 +425,7 @@ local function backdrop(bg,zoom)
  local pad=(shake~=0 and 6 or 0)+640*((zoom or 1)-1)
  local dy=360*((zoom or 1)-1)
  draw('image','images/'..key,shake-pad,-dy,1280+pad*2,720+dy*2,color)
- if sky[bg] then evening(1) end
+ if sky[bg] or not images['bg '..bg..'.jpg'] and D.PLACES[bg] and sky[D.PLACES[bg][1]] then evening(1) end
 end
 -- How much of the picture above the head is empty, and who is drawn larger than the others.
 local empty={ant=.285,demon_soldier=.144,dog=.08,dragonling=.145,foxfire=.04,mimic=.38,mushroom=.065,owl=.09,panta=.094,rat=.09,slime=.43,spirit=.08,rozuke=.055}
@@ -440,7 +443,11 @@ end
 -- ---- the scene ------------------------------------------------------------
 -- The chapter that is going on at this instruction.
 local chapterPages={}
-function chapterAt(pc)
+function chapterAt(pc,stack)
+ -- Dates and the ball are called from different chapters: the call site knows which one it is.
+ if pc>=labels.day_luntatta and pc<labels.lantern_start and stack and #stack>0 then
+  pc=stack[1]-1
+ end
  local known=chapterPages[pc]
  if known==nil then
   known=false
@@ -476,6 +483,7 @@ local function stage()
   return
  end
  backdrop(S.bg)
+ if S.bg:sub(1,3)=='cg_' and images['bg '..S.bg..'.jpg'] then motes(10,0);return end -- Everybody is already in the picture.
  if S.screen=='chapter_card' then motes(20,0);return end
  if sky[S.bg] then motes(9,0) end
  local people,speaker=0,prompt and tags[prompt[2]]
@@ -504,7 +512,7 @@ local function stage()
    h=math.min(h,(y-78)/(1-(empty[a.key] or 0))) -- Large beasts keep their heads on the screen.
   end
   local bob=options.motion and 2*math.sin(ticks*.021+i) or 0
-  actor(a.key,a.mood,x,y+bob,h,nil,a.flip,light(k,not prompt or speaker==k))
+  actor(a.key,a.mood,x,y+bob,h,nil,a.flip,light(k,not prompt or speaker==k or S.bg:sub(1,3)=='cg_'))
  end
  if sky[S.bg] then motes(0,5) end
  if S.sparks then motes(26,0) end
@@ -592,14 +600,17 @@ function typed(length)
 end
 local function header()
  shade(-10,-10,1300,128,0x10164ab4,0x10164a00)
- local op=S.current and chapterAt(S.current)
+ local op=S.current and chapterAt(S.current,S.stack)
  if op then
   local t=lang(op[2])..'  //  '..lang(op[3])
   txt(t,41,24,760,46,25,0x10164ab0,'textLeft');txt(t,40,22,760,46,25,white,'textLeft')
  end
  local x=1186
  button('pause','',x,18,58,58,false,'menu',26,'round')
- if S.hud_on then button('bag','',x-72,18,58,58,false,'bag',26,'round') end
+ if S.hud_on then
+  button('bag','',x-72,18,58,58,false,'bag',26,'round')
+  button('people','',x-144,18,58,58,false,'heart',26,'round')
+ end
 end
 local function dialogue()
  local o=P[S.last];if not o then return end
@@ -657,7 +668,17 @@ local function choices()
  end
 end
 -- ---- chapters and the summary --------------------------------------------
-local ranks={ex={0xb07a1eff,'EX'},sss={0x7a4fd0ff,'SSS'}}
+local ranks={ex={0xc98a12ff,'EX'},sss={0xa24be0ff,'SSS'},ss={0xe0457fff,'SS'},s={0xe2682aff,'S'},a={0xd23f3fff,'A'},
+ b={0x2f74e0ff,'B'},c={0x1f9a9cff,'C'},d={0x2f9e5bff,'D'},e={0x6f7f9cff,'E'},f={0x8d8672ff,'F'}}
+-- The mark of a rank: a coloured tag with white letters.
+local function badge(rank,x,y,h)
+ local r=ranks[rank]
+ local size=math.floor(h*.68)
+ local w=math.floor(math.max(h*1.25,wide(r[2],size,'bold')+h*.7))
+ plate(x,y,w,h,h/2,r[1],0xffffffd0)
+ txt(r[2],x,y,w,h,size,white,'bold')
+ return w
+end
 local function divider(x,y,w,c)
  box(x,y,w/2-26,1.5,c);box(x+w/2+26,y,w/2-26,1.5,c)
  icon('star',x+w/2-9,y-8,18,c)
@@ -836,20 +857,39 @@ end
 -- ---- skills and the bag ---------------------------------------------------
 local function skills()
  melt()
- txt(tr('Обери шість навичок','Выбери шесть навыков','Choose six skills'),60,14,860,62,34,navy,'boldLeft')
- txt(#S.skills..' / 6',1060,14,160,62,34,navy,'bold')
+ txt(tr('Обери шість навичок','Выбери шесть навыков','Choose six skills'),60,10,560,62,34,navy,'boldLeft')
+ txt(#S.skills..' / 6',1096,10,130,62,34,navy,'bold')
+ -- How often every rank comes.
+ local x=640
+ for i=10,1,-1 do
+  local rank=rankOrder[i]
+  badge(rank,x,20,24)
+  txt(D.CHANCES[rank][1]..'%',x-6,45,46,24,16,navy,'bold')
+  x=x+45
+ end
+ local age=options.motion and ticks-(S.start or 0) or 1000
  for i,key in ipairs(S.offer) do
   local data=D.SKILLS[key]
   local x=48+((i-1)%4)*300;local y=84+((i-1)//4)*142
   local on=index(S.skills,key)
-  local tone=ranks[data[1]] or ranks.ex
+  -- The simplest card opens first, the best one last.
+  local open=math.max(0,math.min(1,(age-(12-i)*5)/14))
+  local rare=index(rankOrder,data[1])>=7
   glass(x,y,286,130,20,on and 'strong' or 'light',on and 1 or 1.1)
+  if rare then plate(x,y,286,130,20,fade(ranks[data[1]][1],.14),fade(ranks[data[1]][1],.9)) end
   if on then plate(x,y,286,130,20,0x3f62d800,blue) end
   focusRing('pick'..i,x,y,286,130,20)
+  local was=veil
+  veil=was*open
+  if rare and options.motion then
+   local pulse=6*math.sin(ticks*.06+i)
+   draw('image','gui/icon/glow.svg',x-8-pulse/2,y+6-pulse/2,118+pulse,118+pulse,ranks[data[1]][1])
+  end
   img('images/skill/'..key..'.webp',x+14,y+28,74,74)
-  txt(tone[2],x+100,y+12,120,24,17,tone[1],'boldLeft')
-  txt(lang(data[2]),x+100,y+36,176,82,21,navy,'textLeft')
+  badge(data[1],x+100,y+12,24)
+  txt(lang(data[2]),x+100,y+38,176,82,21,navy,'textLeft')
   if on then plate(x+244,y+12,30,30,15,blue);icon('check',x+249,y+17,20,white) end
+  veil=was
   hot('pick'..i,x,y,286,130)
  end
  glass(48,516,1186,92,20,'strong')
@@ -1208,10 +1248,103 @@ local function episodeView()
   for i,c in ipairs(node.choices) do button('branch'..i,lang(c.text),104+(i-1)*width,604,width-14,70,false,nil,23) end
  else button('advance',node.next==0 and tr('Завершити','Завершить','Finish') or tr('Далі','Далее','Next'),470,604,340,70,true,nil,25) end
 end
+-- The book of the people who are near, and of everything the hero can do.
+local function stageOf(who)
+ local p=S.trust[who] or 0
+ local step=p>=90 and 5 or p>=71 and 4 or p>=46 and 3 or p>=21 and 2 or 1
+ if S['heart_'..who] then return 5,tr('Кохані','Возлюбленные','Sweethearts') end
+ return step,lang((index(D.LOVES,who) and D.LOVE_RANKS or D.FRIEND_RANKS)[step])
+end
+local function memory(who,name)
+ if name:find('_two$') then return S[name:gsub('_two$','')]=='two' end
+ local v=S[name];return v and v~=''
+end
+local function advice(who)
+ if not index(D.LOVES,who) then
+  return (S.trust[who] or 0)>=46 and tr('Справжній друг: у бою б’є разом із тобою.','Настоящий друг: в бою бьёт вместе с тобой.','A true friend: strikes together with you in battle.')
+   or tr('Від 46 довіри битиме в бою разом із тобою.','С 46 доверия будет бить в бою вместе с тобой.','From 46 trust strikes together with you in battle.')
+ end
+ if S['heart_'..who] then return tr('Ви разом. Це головний спогад вашої історії.','Вы вместе. Это главное воспоминание вашей истории.','You are together. This is the heart of your story.') end
+ local date=S['date_'..who] or ''
+ if date=='' then return tr('У вільний день запроси на прогулянку.','В свободный день пригласи на прогулку.','Invite her for a walk on a free day.') end
+ if (S.trust[who] or 0)<46 then return tr('Для танцю на балу треба 46 довіри.','Для танца на балу нужно 46 доверия.','A dance at the ball needs 46 trust.') end
+ return tr('На Балу Героїв простягни їй руку.','На Балу Героев протяни ей руку.','Offer her your hand at the Heroes’ Ball.')
+end
+local function peopleWindow()
+ window(70,34,1140,652)
+ segment({{'bookTab:people',tr('Близькі','Близкие','Close ones')},{'bookTab:skills',tr('Навички','Навыки','Skills')}},110,54,440,54,'bookTab:'..bookTab,23)
+ cross(1132,52)
+ if bookTab=='skills' then
+  local all=clone(S.skills);for _,k in ipairs(S.awakened) do all[#all+1]=k end
+  table.sort(all,function(a,b) local x,y=rankOf(a),rankOf(b);if x==y then return a<b end return x>y end)
+  if #all==0 then txt(tr('Тут з’являться твої навички.','Здесь появятся твои навыки.','Your skills will appear here.'),110,300,1060,60,25,soft) end
+  local total=math.max(1,math.ceil(#all/8));page=math.max(1,math.min(page,total))
+  for i=1,8 do
+   local key=all[i+(page-1)*8]
+   if key then
+    local data=D.SKILLS[key]
+    local x,y=108+(i-1)%2*536,126+((i-1)//2)*118
+    plate(x,y,524,108,18,0xffffff90,0xffffffd0)
+    img('images/skill/'..key..'.webp',x+12,y+17,74,74)
+    local w=badge(data[1],x+98,y+10,24)
+    txt(lang(data[2]),x+108+w,y+6,404-w,32,19,navy,'boldLeft')
+    local words,size=lang(data[3]),17
+    while size>13 do local _,_,n=A.measure(words,size,412);if n*size*1.2<=64 then break end;size=size-1 end
+    para(words,x+98,y+39,412,size,soft)
+   end
+  end
+  pageButtons(total,640,612)
+  return
+ end
+ local met={}
+ for _,k in ipairs(friends) do if S.trust[k] then met[#met+1]=k end end
+ if #met==0 then txt(tr('Тут з’являться ті, хто стане тобі близьким.','Здесь появятся те, кто станет тебе близок.','Those who grow close to you will appear here.'),110,300,1060,60,25,soft);return end
+ if not index(met,bookWho) then
+  bookWho=met[1]
+  for _,k in ipairs(met) do if (S.trust[k] or 0)>S.trust[bookWho] then bookWho=k end end
+ end
+ for i,k in ipairs(met) do
+  local y=124+(i-1)*76
+  local on=bookWho==k
+  plate(108,y,440,68,18,on and 0xffffffff or 0xffffff78,on and blue or 0xffffffc8,on and 8 or 0)
+  focusRing('who:'..k,108,y,440,68,18)
+  face(D.ROMANCE[k][1],nil,120,y+7,54)
+  txt(lang(D.FRIENDS[k]),190,y+4,170,34,22,navy,'boldLeft')
+  local step,word=stageOf(k)
+  txt(word,190,y+35,210,26,17,soft,'textLeft')
+  for n=1,5 do icon('heart',402+(n-1)*27,y+22,23,n<=step and (index(D.LOVES,k) and 0xe0567eff or blue) or 0x434b7440) end
+  hot('who:'..k,108,y,440,70)
+ end
+ local who=bookWho
+ local spec=D.ROMANCE[who]
+ local love=index(D.LOVES,who)
+ plate(572,124,600,536,22,0xffffff90,0xffffffd0)
+ local path=portrait(spec[1],love and (S.trust[who]>=46 and 'love' or 'joy') or 'joy')
+ if path then actor(spec[1],love and S.trust[who]>=46 and 'love' or 'joy',1040,658,510,300) end
+ txt(lang(D.FRIENDS[who]),600,138,340,46,32,navy,'boldLeft')
+ local _,word=stageOf(who)
+ txt(word,600,182,340,30,20,love and 0xc23b66ff or blue,'boldLeft')
+ bar(600,222,300,20,S.trust[who]/100,love and 0xe0567eff or blue)
+ txt(S.trust[who]..' / 100',600,246,300,26,17,soft,'textLeft')
+ local y=286
+ txt(tr('Любить','Любит','Likes'),600,y,300,26,18,blue,'boldLeft')
+ y=y+28+para(lang(spec[2]),600,y+28,310,20,navy)+10
+ if #spec[3]>0 then
+  txt(tr('Спогади','Воспоминания','Memories'),600,y,300,26,18,blue,'boldLeft');y=y+32
+  for _,m in ipairs(spec[3]) do
+   local have=memory(who,m[1])
+   icon(have and 'heart' or 'lock',600,y+3,20,have and 0xe0567eff or 0x434b7480)
+   y=y+math.max(28,para(have and lang(m[2]) or tr('ще попереду','ещё впереди','still ahead'),630,y,290,19,have and navy or soft)+4)
+  end
+ end
+ plate(590,586,350,64,16,0xffffffc0,0xffffffe0)
+ txt(advice(who),604,588,322,60,17,navy,'textLeft')
+end
 local function popup()
  if overlay=='episode' and episodeBg then episodeView();return end
  if overlay=='bag' then bag();return end
  melt()
+ if overlay=='people' then peopleWindow();return end
  if overlay=='accounts' then players()
  elseif overlay=='cloud_conflict' then conflictWindow()
  elseif overlay=='rename' then nameWindow(tr('Ім’я гравця','Имя игрока','Player name'),'apply',tr('Зберегти','Сохранить','Save'))
@@ -1242,11 +1375,17 @@ end
 -- ---- windows of the System: as large as their contents --------------------
 local function systemWindow(o,k)
  melt()
- local head,rows,pic='',{},nil
+ local head,rows,pic,mark='',{},nil,nil
  local w,size=820,25
  if k=='awaken' then
-  local sk=D.SKILLS[o[2]]
-  head=lang(sk[2]);rows={lang(sk[3])};pic={'images/skill/'..o[2]..'.webp'}
+  -- S.got is what stayed; S.roll is what flashed and its chance.
+  local key=S.got or o[2]
+  local sk=D.SKILLS[key]
+  head=lang(sk[2]);rows={lang(sk[3])};pic={'images/skill/'..key..'.webp'};mark=sk[1]
+  if S.roll and S.got and S.roll[1]~=S.got then
+   local lost=D.SKILLS[S.roll[1]]
+   rows[2]={'quick',tr('«%s» (%s) спалахнула й згасла: шанс був %d%%. Наступне диво матиме +%d%%.','«%s» (%s) вспыхнул и погас: шанс был %d%%. У следующего чуда будет +%d%%.','“%s” (%s) flashed and faded: the chance was %d%%. The next wonder gets +%d%%.'):format(lang(lost[2]),ranks[lost[1]][2],S.roll[2],S.spark)}
+  elseif S.roll and S.got and S.roll[2]<100 then rows[2]={'star',tr('Удача! Шанс був %d%%.','Удача! Шанс был %d%%.','Lucky! The chance was %d%%.'):format(S.roll[2])} end
  elseif k=='quest_close' then
   local q=D.QUESTS[o[2]+1]
   head=lang(q[1]);pic={}
@@ -1280,6 +1419,7 @@ local function systemWindow(o,k)
  txt(head,x+40,y+26,w-80,54,33,navy,'bold')
  local at=y+90
  if pic then for i,p in ipairs(pic) do img(p,640-#pic*58+(i-1)*116+8,at,100,100) end;at=at+116 end
+ if mark then badge(mark,x+w/2+62,y+92,34) end
  if k=='quest_close' then
   local total=0
   for _,r in ipairs(rows) do total=total+wide(r[2],28,'bold')+90 end
@@ -1361,7 +1501,7 @@ function render()
    local tries=o[5]:find('tries') and (S.tries or 0) or 0
    local slow=tonumber(o[5]:match('[%d.]+'))+tries*.3+(o[5]:find('dash') and own('dash') and .3 or 0)
    S.marker=.5-.5*math.cos(elapsed*math.pi/(slow*60))
-   S.width=tonumber(o[5]:match(', ([%d.]+)'))+.05*tries
+   S.width=tonumber(o[5]:match(', ([%d.]+)'))+.05*tries+bonus('catch')*.01
    catching(text(o[3]),(o[2]:gsub('%.png$','.webp')),text(o[4]))
   elseif k=='chase_goblin' then
    if S.track<=3 then
@@ -1376,7 +1516,7 @@ function render()
     local tries=S.tries or 0
     local slow=1.1+tries*.3+((S.misses or 0)==0 and .2 or 0)
     S.marker=.5-.5*math.cos(elapsed*math.pi/(slow*60))
-    S.width=.09+.05*tries
+    S.width=.09+.05*tries+bonus('catch')*.01
     catching(tr('Перехопи, коли мішок буде в золотому полі!','Перехвати, когда мешок будет в золотом поле!','Catch it when the sack is in the golden zone!'),'images/item/bag.webp',tr('Хапай!','Хватай!','Grab!'))
    end
   elseif k~='pause' then systemWindow(o,k) end

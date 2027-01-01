@@ -665,25 +665,25 @@ translate english throne_room_14375d9e:
     # "Вона чхає золотими іскрами й зникає. На килимі лишається крихітна крихта булочки."
     "She sneezes golden sparks and vanishes. A tiny bun crumb is left on the carpet."
 
-# game/story_07_chapter5.rpy:444
+# game/story_07_chapter5.rpy:445
 translate english throne_room_cd1112b1:
 
     # "Тієї ж миті. Зала з годинниками без стрілок. Жінка в темному плащі ставить на листівці завиток над «Д»."
     "At that very moment. The hall of clocks without hands. A woman in a dark cloak adds a curl to a letter on a greeting card."
 
-# game/story_07_chapter5.rpy:445
+# game/story_07_chapter5.rpy:446
 translate english throne_room_4c1efad1:
 
     # destiny smile "Два ключі на місці. Третій щойно висунув носа. А вони й досі думають, що хтось помилився адресою."
     destiny smile "Two keys are in place. The third has just poked her nose out. And they still think someone got the address wrong."
 
-# game/story_07_chapter5.rpy:447
+# game/story_07_chapter5.rpy:448
 translate english throne_room_9e9ccc5e:
 
     # "Старий Архіваріус зітхає й стирає пил із порожньої полиці. На полиці напис: «ГЕРОЙ. ВИДАНО»."
     "The old Archivist sighs and dusts an empty shelf. Its label reads: “HERO. CHECKED OUT.”"
 
-# game/story_07_chapter5.rpy:448
+# game/story_07_chapter5.rpy:449
 translate english throne_room_d9248832:
 
     # destiny proud "Адреса була правильна. Просто я її не підписала."
@@ -887,19 +887,19 @@ translate english strings:
     old "«Тоді оголошую сумку скарбом королівства»"
     new "“Then I declare the bag a national treasure”"
 
-    # game/story_07_chapter5.rpy:452
+    # game/story_07_chapter5.rpy:453
     old "Кінець першої дії"
     new "End of Act One"
 
-    # game/story_07_chapter5.rpy:453
+    # game/story_07_chapter5.rpy:454
     old "Дія друга"
     new "Act Two"
 
-    # game/story_07_chapter5.rpy:453
+    # game/story_07_chapter5.rpy:454
     old "Богиня з доставкою"
     new "Goddess, Delivered"
 
-    # game/story_07_chapter5.rpy:453
+    # game/story_07_chapter5.rpy:454
     old "Далі буде"
     new "To be continued"
 

@@ -1,0 +1,587 @@
+# Вільні дні, побачення й Бал Героїв. Рядок = українська¦російська¦англійська.
+# Побачення — лише з дорослими: Мія 23, Маріанна 20, Урара 25, Фламіра й Елія старші за королівство. Каеде 16: з нею гуляє весь загін.
+# У кожної дві зустрічі й освідчення на балу. Влучна відповідь дає більше довіри, хибної немає: просто інша розмова.
+# date_<хто>: "" — ще не бачилися наодинці, one, two. sweetheart — чию руку герой тримає на балу.
+
+# Книга «Близькі»: що людина любить і які спогади вже є. Спогад відкрито, коли умова виконана; поради бере screens.lua.
+define ROMANCE = {
+    "mia": ("mirel", _("Листи, чорнило й людей, які не брешуть в анкетах.¦Письма, чернила и людей, которые не врут в анкетах.¦Letters, ink and people who don't lie on forms."), [
+        ("date_mia", _("Листи, які ніхто не забрав¦Письма, которые никто не забрал¦Letters nobody collected")), ("date_mia_two", _("Звіт про траву¦Отчёт о траве¦A report on the grass")), ("heart_mia", _("Лист без конверта¦Письмо без конверта¦A letter without an envelope"))]),
+    "marianna": ("marianna", _("Ліхтарі, мапи з порожніми місцями й сміливі слова.¦Фонари, карты с пустыми местами и смелые слова.¦Lanterns, maps with empty spots and brave words."), [
+        ("date_marianna", _("Сто тринадцять кроків¦Сто тринадцать шагов¦One hundred and thirteen steps")), ("date_marianna_two", _("Одинадцятий ліхтар¦Одиннадцатый фонарь¦The eleventh lantern")), ("heart_marianna", _("Світло для одного¦Свет для одного¦A light for one"))]),
+    "urara": ("urara", _("Порядок, полуничні цукерки й коли їй довіряють спину.¦Порядок, клубничные конфеты и когда ей доверяют спину.¦Order, strawberry candy and being trusted to watch your back."), [
+        ("date_urara", _("Пляма на скатертині¦Пятно на скатерти¦A stain on the tablecloth")), ("date_urara_two", _("Десять секунд усмішки¦Десять секунд улыбки¦Ten seconds of a smile")), ("heart_urara", _("Переведення схвалено¦Перевод одобрен¦Transfer approved"))]),
+    "flamira": ("flamira", _("Яблука в карамелі, висоту й правду про свої роги.¦Яблоки в карамели, высоту и правду о своих рогах.¦Candied apples, heights and the truth about her horns."), [
+        ("date_flamira", _("Скарб, який можна їсти¦Сокровище, которое можно есть¦A treasure you can eat")), ("date_flamira_two", _("Дорога додому¦Дорога домой¦The way home")), ("heart_flamira", _("Луска у формі серця¦Чешуйка в форме сердца¦A scale shaped like a heart"))]),
+    "elia": ("elia", _("Корицю, довгі речення й коли питають, як вона.¦Корицу, длинные предложения и когда спрашивают, как она.¦Cinnamon, long sentences and being asked how she is."), [
+        ("date_elia", _("Пахло корицею¦Пахло корицей¦It smelled of cinnamon")), ("date_elia_two", _("Планова перевірка душі¦Плановая проверка души¦A scheduled soul inspection")), ("heart_elia", _("Довга секунда¦Долгая секунда¦A long second"))]),
+    "toru": ("toru", _("Тишу, зорі й загін, де на нього чекають.¦Тишину, звёзды и отряд, где его ждут.¦Quiet, stars and a party that waits for him."), []),
+    "kaede": ("kaede", _("Какао, кулінарні досліди й бути корисною.¦Какао, кулинарные опыты и быть полезной.¦Cocoa, cooking experiments and being useful."), []),
+}
+default spare = ""
+default date_mia = ""
+default date_marianna = ""
+default date_urara = ""
+default date_flamira = ""
+default date_elia = ""
+default sweetheart = ""
+
+# ---- Вільний день у Лунтатті (розділ 2) ----
+label day_luntatta:
+    $ spare = "two"
+    jump free_luntatta
+
+label free_luntatta:
+    scene bg luntatta with turn("page")
+    play music stone_theme fadein 1.5
+    menu:
+        "Нижні поверхи почекають до завтра. Сьогодні вільний день. З ким його провести?¦Нижние этажи подождут до завтра. Сегодня свободный день. С кем его провести?¦The lower floors can wait until tomorrow. Today is a day off. Who will you spend it with?"
+        "Мія: допомогти з листами, які ніхто не забрав¦Мия: помочь с письмами, которые никто не забрал¦Mia: help with the letters nobody collected" if date_mia == "":
+            call date_mia_one
+        "Фламіра: показати, навіщо людям ярмарок¦Фламира: показать, зачем людям ярмарка¦Flamira: show her what a fair is for" if owns("oath") and date_flamira == "":
+            call date_flamira_one
+        "Елія: прогулянка для двох, хоча йде один¦Элия: прогулка для двоих, хотя идёт один¦Elia: a walk for two, though only one is walking" if date_elia == "":
+            call date_elia_one
+        "Відпочити з Тору й Каеде¦Отдохнуть с Тору и Каэдэ¦Rest with Toru and Kaede":
+            $ spare = "none"
+            call day_friends
+    if spare == "two":
+        $ spare = "one"
+        jump free_luntatta
+    return
+
+label day_friends:
+    show toru smile at right
+    show kaede joy at center behind toru
+    with dissolve
+    "Ви купуєте три пиріжки й сідаєте на краю фонтана. Каеде рахує голубів, Тору рахує решту. Обоє збиваються на дев’яти.¦Вы покупаете три пирожка и садитесь на краю фонтана. Каэдэ считает голубей, Тору считает сдачу. Оба сбиваются на девяти.¦You buy three pies and sit on the edge of the fountain. Kaede counts pigeons, Toru counts the change. Both lose track at nine."
+    kaede laugh "Дев’ятий голуб з’їв десятого! Тобто пиріжок десятого! Тобто мій!¦Девятый голубь съел десятого! То есть пирожок десятого! То есть мой!¦The ninth pigeon ate the tenth! I mean the tenth's pie! I mean mine!"
+    $ bond("toru", 8)
+    $ bond("kaede", 8)
+    return
+
+# ---- Мія ----
+label date_mia_one:
+    scene bg guild with turn("page")
+    play music evening_theme fadein 2.0
+    show mirel smile with dissolve
+    "Гільдія зачинена на обід. Мія висипає на стіл цілу гору листів. Деякі старші за вас обох.¦Гильдия закрыта на обед. Мия высыпает на стол целую гору писем. Некоторые старше вас обоих.¦The guild is closed for lunch. Mia pours a whole mountain of letters onto the desk. Some are older than both of you."
+    mia thoughtful "Їх ніхто не забрав. За правилами — у піч. А я третій рік кажу начальству, що піч зламана.¦Их никто не забрал. По правилам — в печь. А я третий год говорю начальству, что печь сломана.¦Nobody came for them. The rules say: burn them. For three years I've been telling my boss the stove is broken."
+    me confused "А вона зламана?¦А она сломана?¦And is it broken?"
+    mia shy "Ні. Зате я чесна. Майже.¦Нет. Зато я честная. Почти.¦No. But I am honest. Almost."
+    "Ви розкладаєте листи по містах. Один конверт порвався, і з нього видно перші слова: «Якщо ти це читаєш, я нарешті наважився».¦Вы раскладываете письма по городам. Один конверт порвался, и видны первые слова: «Если ты это читаешь, я наконец решился».¦You sort the letters by town. One envelope is torn, and the first words show: “If you are reading this, I finally dared.”"
+    menu:
+        "Мія тримає його двома пальцями, наче пташеня.¦Мия держит его двумя пальцами, как птенца.¦Mia holds it with two fingers, like a baby bird."
+        "«Знайдімо адресата. Сьогодні ж»¦«Найдём адресата. Сегодня же»¦“Let's find who it's for. Today”":
+            mia shock "Сьогодні? У мене обід тридцять хвилин!¦Сегодня? У меня обед тридцать минут!¦Today? My lunch is thirty minutes!"
+            "Адресатка продає ґудзики за два квартали звідси. Їй сімдесят. Вона читає листа тричі й зачиняє крамницю, щоб поплакати без покупців.¦Адресат продаёт пуговицы в двух кварталах отсюда. Ей семьдесят. Она читает письмо трижды и закрывает лавку, чтобы поплакать без покупателей.¦The woman it was for sells buttons two streets away. She is seventy. She reads it three times and shuts the shop to cry without customers."
+            show mirel love
+            mia love "Він писав, що чекатиме біля млина. Вона каже, що млин досі стоїть. І пішла. Просто взяла й пішла.¦Он писал, что будет ждать у мельницы. Она говорит, мельница до сих пор стоит. И пошла. Просто взяла и пошла.¦He wrote he'd wait by the mill. She says the mill still stands. And she went. Just like that."
+            $ bond("mia", 15)
+        "«Не читай. Чуже серце не для нас»¦«Не читай. Чужое сердце не для нас»¦“Don't read it. Someone's heart isn't ours to open”":
+            mia thoughtful "Знаєш, скільки людей сказали б «та ну, цікаво ж»? Усі. Я перевіряла.¦Знаешь, сколько людей сказали бы «да ну, интересно же»? Все. Я проверяла.¦You know how many people would say “oh come on, just a peek”? All of them. I've checked."
+            "Вона заклеює конверт смужкою паперу й малює на ній маленький замок.¦Она заклеивает конверт полоской бумаги и рисует на ней маленький замок.¦She mends the envelope with a strip of paper and draws a tiny lock on it."
+            $ bond("mia", 10)
+    scene bg cg_date_mia_1 with Dissolve(0.8)
+    show mirel shy
+    mia shy "Я цілими днями передаю чужі слова. А своїх якось… не накопичила. Напишеш мені колись? Хоч список покупок.¦Я целыми днями передаю чужие слова. А своих как-то… не накопила. Напишешь мне когда-нибудь? Хоть список покупок.¦All day I pass on other people's words. I never saved up any of my own. Will you write to me someday? Even a shopping list."
+    me smile "Напишу. З помилками, щоб було що виправляти.¦Напишу. С ошибками, чтобы было что исправлять.¦I will. With mistakes, so you have something to correct."
+    show mirel laugh
+    "Дзвонить дзвін. Обід скінчився сорок хвилин тому. Мія вперше за три роки цього не помітила.¦Звонит колокол. Обед кончился сорок минут назад. Мия впервые за три года этого не заметила.¦The bell rings. Lunch ended forty minutes ago. For the first time in three years, Mia didn't notice."
+    $ date_mia = "one"
+    return
+
+label date_mia_two:
+    scene bg meadow with turn("page")
+    play music evening_theme fadein 2.0
+    show mirel joy with dissolve
+    "Поштова карета привезла три мішки листів і Мію. Мішки вона розвантажує сама, а на запитання «ти тут у справах?» відповідає надто швидко.¦Почтовая карета привезла три мешка писем и Мию. Мешки она разгружает сама, а на вопрос «ты здесь по делам?» отвечает слишком быстро.¦The mail coach brought three sacks of letters and Mia. She unloads the sacks herself and answers “are you here on business?” far too quickly."
+    mia joy "У справах! Перевіряю… траву. Гільдія мусить знати, яка тут трава.¦По делам! Проверяю… траву. Гильдия должна знать, какая тут трава.¦On business! I'm inspecting… the grass. The guild must know what grass you have here."
+    me laugh "І яка?¦И какая?¦And?"
+    mia shy "Гарна. Лягай, бо звіт буде неповний.¦Хорошая. Ложись, а то отчёт будет неполный.¦Good grass. Lie down, or the report will be incomplete."
+    scene bg cg_date_mia_2 with Dissolve(0.8)
+    show mirel joy
+    "Ви лежите голова до голови. Хмари пливуть повільно, наче теж у відпустці. На її щоці чорнильна пляма у вигляді коми.¦Вы лежите голова к голове. Облака плывут медленно, будто тоже в отпуске. На её щеке чернильное пятно в виде запятой.¦You lie head to head. The clouds drift slowly, as if on holiday too. There is an ink stain shaped like a comma on her cheek."
+    mia thoughtful "Мені двадцять три, і я знаю адреси всіх, хто звідси поїхав. Жодного разу не їхала сама. Думала: а раптом там немає мого стола?¦Мне двадцать три, и я знаю адреса всех, кто отсюда уехал. Ни разу не уезжала сама. Думала: а вдруг там нет моего стола?¦I'm twenty-three and I know the address of everyone who ever left. I never left myself. I thought: what if my desk isn't there?"
+    menu:
+        "Вона сміється, але пальці мнуть край квитка.¦Она смеётся, но пальцы мнут край билета.¦She laughs, but her fingers crumple the corner of a ticket."
+        "Витерти чорнильну кому з її щоки¦Стереть чернильную запятую с её щеки¦Wipe the ink comma off her cheek":
+            show mirel shy
+            "Кома розмазується й стає тире. Мія завмирає. Тире, здається, означає «далі буде».¦Запятая размазывается и становится тире. Мия замирает. Тире, кажется, означает «продолжение следует».¦The comma smears into a dash. Mia goes still. A dash, it seems, means “to be continued”."
+            mia love "Ти щойно виправив мені пунктуацію. Це… дуже особисте.¦Ты только что исправил мне пунктуацию. Это… очень личное.¦You have just corrected my punctuation. That is… very personal."
+            $ bond("mia", 15)
+        "«Стіл можна взяти з собою. У мене є комора»¦«Стол можно взять с собой. У меня есть кладовая»¦“We can take the desk along. I have room”":
+            mia laugh "Ти б справді його поніс? Він дубовий! На ньому вирізано «Тут нудно» трьома почерками!¦Ты бы правда его понёс? Он дубовый! На нём вырезано «Тут скучно» тремя почерками!¦You'd really carry it? It's oak! It has “This is boring” carved in three different hands!"
+            $ bond("mia", 11)
+    "Увечері карета їде назад. Квиток на неї лежить у твоїй кишені: Мія поклала його туди й удала, що загубила.¦Вечером карета едет обратно. Билет на неё лежит у тебя в кармане: Мия положила его туда и притворилась, что потеряла.¦In the evening the coach leaves. Its ticket is in your pocket: Mia put it there and pretended she had lost it."
+    mia smile "Ой. Доведеться їхати завтрашньою. Яка прикрість.¦Ой. Придётся ехать завтрашней. Какая досада.¦Oh dear. I'll have to take tomorrow's. What a shame."
+    $ date_mia = "two"
+    return
+
+# ---- Фламіра ----
+label date_flamira_one:
+    scene bg market with turn("page")
+    play music feast_theme fadein 2.0
+    show flamira confused with dissolve
+    flamira confused "Вони віддають блискуче за тістечко. Добровільно. Це хвороба?¦Они отдают блестящее за пирожное. Добровольно. Это болезнь?¦They give away shiny things for a pastry. Willingly. Is it a disease?"
+    me smile "Це ярмарок. Дай монету, візьми радість.¦Это ярмарка. Дай монету, возьми радость.¦It's a fair. Give a coin, take some joy."
+    "Фламіра довго дивиться на свою монету, прощається з нею пошепки й купує яблуко в карамелі. Яблуко теж блищить. Вона приголомшена: її обміняли на рівне.¦Фламира долго смотрит на свою монету, шёпотом прощается с ней и покупает яблоко в карамели. Яблоко тоже блестит. Она потрясена: обмен вышел равным.¦Flamira studies her coin, whispers goodbye to it and buys a candied apple. The apple shines too. She is stunned: it was a fair trade."
+    show flamira joy
+    flamira joy "Його можна їсти! Скарб, який МОЖНА ЇСТИ! Чому мені триста років ніхто не казав?!¦Его можно есть! Сокровище, которое МОЖНО ЕСТЬ! Почему мне триста лет никто не говорил?!¦You can eat it! A treasure you CAN EAT! Why did nobody tell me for three hundred years?!"
+    "Біля тиру хлопчисько показує на її роги й питає, чи справжні. Мати зблідла. Фламіра теж.¦У тира мальчишка показывает на её рога и спрашивает, настоящие ли. Мать побледнела. Фламира тоже.¦By the shooting stall a boy points at her horns and asks if they are real. His mother turns pale. So does Flamira."
+    menu:
+        "Вона дивиться на тебе: що роблять люди, коли їх питають про роги?¦Она смотрит на тебя: что делают люди, когда их спрашивают о рогах?¦She looks at you: what do people do when asked about their horns?"
+        "«Скажи правду. Вона в тебе гарна»¦«Скажи правду. Она у тебя красивая»¦“Tell the truth. Yours is beautiful”":
+            flamira shy "…Справжні. Можеш торкнутися. Один раз. Обережно.¦…Настоящие. Можешь потрогать. Один раз. Осторожно.¦…They're real. You may touch. Once. Carefully."
+            "Хлопчисько торкається й каже: «Теплі! Я теж такі хочу!» Фламіра виграє йому в тирі ведмедя. Тир більше не працює.¦Мальчишка трогает и говорит: «Тёплые! Я тоже такие хочу!» Фламира выигрывает ему в тире медведя. Тир больше не работает.¦The boy touches one and says: “Warm! I want some too!” Flamira wins him a bear at the stall. The stall no longer works."
+            show flamira love
+            $ bond("flamira", 15)
+        "«Це капелюх. Дуже модний»¦«Это шляпа. Очень модная»¦“It's a hat. Very fashionable”":
+            flamira smug "Так. Капелюх. Триста років не знімаю, такий модний.¦Да. Шляпа. Триста лет не снимаю, такая модная.¦Yes. A hat. So fashionable I haven't taken it off in three hundred years."
+            "До вечора двоє торговців уже продають такі самі. З картону.¦К вечеру двое торговцев уже продают такие же. Из картона.¦By evening two merchants are selling the same kind. Cardboard."
+            $ bond("flamira", 10)
+    scene bg cg_date_flamira_1 with Dissolve(0.8)
+    show flamira thoughtful
+    flamira thoughtful "Я збирала золото, бо воно не йде. А сьогодні купила день, і він пройде. І мені… не шкода. Дивно.¦Я собирала золото, потому что оно не уходит. А сегодня купила день, и он пройдёт. И мне… не жалко. Странно.¦I hoarded gold because it never leaves. Today I bought a day, and it will pass. And I… don't mind. Strange."
+    "Паличку від яблука вона ховає за пазуху. Для дракона це перший експонат нової колекції.¦Палочку от яблока она прячет за пазуху. Для дракона это первый экспонат новой коллекции.¦She tucks the apple stick away. For a dragon it is the first piece of a new collection."
+    $ date_flamira = "one"
+    return
+
+label date_flamira_two:
+    scene bg mountains with turn("flame")
+    play music evening_theme fadein 2.0
+    show flamira invite with dissolve
+    "Дві години польоту, і ви на скелі, де колись було її лігво. Тепер тут тихо. Вітер перебирає порожнє каміння.¦Два часа полёта, и вы на скале, где когда-то было её логово. Теперь тут тихо. Ветер перебирает пустые камни.¦Two hours of flight, and you stand on the cliff where her lair used to be. It is quiet now. The wind sorts through empty stones."
+    flamira gloomy "Отут я лежала. Отут — золото. А отут я чекала, що хтось прийде й не тицьне мечем. Двісті вісімдесят років у цьому кутку.¦Вот тут я лежала. Вот тут — золото. А вот тут я ждала, что кто-нибудь придёт и не ткнёт мечом. Двести восемьдесят лет в этом углу.¦Here I lay. Here was the gold. And here I waited for someone to come and not poke me with a sword. Two hundred and eighty years in this corner."
+    me shy "Я, взагалі-то, теж прийшов із мечем.¦Я, вообще-то, тоже пришёл с мечом.¦I did come with a sword, you know."
+    flamira laugh "Ти тримав його задом наперед!¦Ты держал его задом наперёд!¦You held it backwards!"
+    menu:
+        "Сонце сідає. На скелі стає холодно, і Фламіра підсуває хвіст ближче до твоїх ніг.¦Солнце садится. На скале холодает, и Фламира придвигает хвост поближе к твоим ногам.¦The sun is setting. It grows cold, and Flamira moves her tail closer to your feet."
+        "Подарувати їй солом’яний капелюх із дірками для рогів¦Подарить ей соломенную шляпу с дырками для рогов¦Give her a straw hat with holes for the horns":
+            show flamira shock
+            "Вона міряє його мовчки. Виймає дзеркальце. Ховає дзеркальце. Знову виймає.¦Она примеряет его молча. Достаёт зеркальце. Прячет зеркальце. Снова достаёт.¦She tries it on in silence. Takes out a mirror. Hides the mirror. Takes it out again."
+            flamira love "Мені дарували дівчат, овець і погрози. Капелюх — уперше. Хтось думав про мої роги й не злякався.¦Мне дарили девиц, овец и угрозы. Шляпу — впервые. Кто-то думал о моих рогах и не испугался.¦I've been given maidens, sheep and threats. Never a hat. Someone thought about my horns and wasn't afraid."
+            $ bond("flamira", 15)
+        "«Хочеш, складемо тут багаття? Одне на двох»¦«Хочешь, сложим тут костёр? Один на двоих»¦“Shall we build a fire here? One for the two of us”":
+            flamira smug "Відійди, аматоре.¦Отойди, любитель.¦Step aside, amateur."
+            "Багаття виходить заввишки з дзвіницю. Зігрілися ви, скеля й сусідня гора.¦Костёр получается высотой с колокольню. Согрелись вы, скала и соседняя гора.¦The fire is as tall as a bell tower. It warms you, the cliff and the next mountain."
+            $ bond("flamira", 11)
+    show flamira thoughtful
+    scene bg cg_date_flamira_2 with Dissolve(0.8)
+    show flamira thoughtful
+    flamira thoughtful "Я більше не хочу сюди вертатися. Лігво — це де чекають. А мене тепер чекають унизу. Ходімо… додому?¦Я больше не хочу сюда возвращаться. Логово — это где ждут. А меня теперь ждут внизу. Пойдём… домой?¦I don't want to come back here. A lair is where someone waits for you. And now they wait for me down there. Shall we go… home?"
+    "Слово «додому» вона пробує обережно, наче гаряче молоко.¦Слово «домой» она пробует осторожно, как горячее молоко.¦She tastes the word “home” carefully, like hot milk."
+    $ date_flamira = "two"
+    return
+
+# ---- Елія ----
+label date_elia_one:
+    scene bg luntatta with Dissolve(0.8)
+    play music menu_theme fadein 2.0
+    mind confused "Прогулянка? Зі мною? Але я ж… голос. У тебе в голові. Люди подумають, що ти говориш сам із собою!¦Прогулка? Со мной? Но я же… голос. У тебя в голове. Люди подумают, что ты говоришь сам с собой!¦A walk? With me? But I'm… a voice. In your head. People will think you're talking to yourself!"
+    me smile "Хай думають. Праворуч від мене зараз пекарня. Розповісти, як пахне?¦Пусть думают. Справа от меня сейчас пекарня. Рассказать, как пахнет?¦Let them. On my right there's a bakery. Shall I tell you how it smells?"
+    mind shy "…Так. Повільно. Я записую.¦…Да. Медленно. Я записываю.¦…Yes. Slowly. I'm taking notes."
+    "Ти описуєш корицю, теплі ґрати, кота на підвіконні й двох бабусь, які сперечаються про погоду. Богиня доль слухає, затамувавши подих.¦Ты описываешь корицу, тёплую решётку, кота на подоконнике и двух бабушек, которые спорят о погоде. Богиня судеб слушает затаив дыхание.¦You describe cinnamon, the warm grille, a cat on the sill and two grannies arguing about the weather. The goddess of fates listens with bated breath."
+    scene bg cg_date_elia_1 with Dissolve(0.8)
+    mind thoughtful "Знаєш, я бачу всі життя одразу. Тисячі рядків. А запаху в рядках немає. Жодного разу ніхто не дописав: «пахло корицею».¦Знаешь, я вижу все жизни сразу. Тысячи строк. А запаха в строках нет. Ни разу никто не дописал: «пахло корицей».¦You know, I see every life at once. Thousands of lines. But there is no smell in the lines. Nobody ever added: “it smelled of cinnamon”."
+    menu:
+        "Її голос стає зовсім тихим.¦Её голос становится совсем тихим.¦Her voice grows very quiet."
+        "«Дописуй. Сьогоднішній день — наш спільний рядок»¦«Дописывай. Сегодняшний день — наша общая строка»¦“Then add it. Today is a line we share”":
+            play sound name_glow
+            mind love "Записала. Золотим. «Пахло корицею. Поруч був [hero]». Ой. Це вже не протокол. Це щоденник.¦Записала. Золотым. «Пахло корицей. Рядом был [hero]». Ой. Это уже не протокол. Это дневник.¦Written. In gold. “It smelled of cinnamon. [hero] was there.” Oh. That's not a record any more. That's a diary."
+            $ bond("elia", 15)
+        "«А ти сама колись куштувала булочку?»¦«А ты сама когда-нибудь пробовала булочку?»¦“Have you ever tasted a bun yourself?”":
+            mind sad "Підносили. Кам’яну. Із мармуру. Дуже почесно. Зуб досі ниє.¦Подносили. Каменную. Из мрамора. Очень почётно. Зуб до сих пор ноет.¦They offered me one. Stone. Marble. Very solemn. My tooth still aches."
+            me laugh "Чекай на справжню. Я знайду спосіб.¦Жди настоящую. Я найду способ.¦Wait for a real one. I'll find a way."
+            $ bond("elia", 12)
+    "Пекар дивиться, як ти киваєш порожньому місцю, і мовчки дає другу булочку. «Для неї», — каже він. Мабуть, бачив і не таке.¦Пекарь смотрит, как ты киваешь пустому месту, и молча даёт вторую булочку. «Для неё», — говорит он. Видно, видал и не такое.¦The baker watches you nod at empty air and silently hands you a second bun. “For her,” he says. He must have seen stranger things."
+    $ date_elia = "one"
+    return
+
+label date_elia_two:
+    scene bg hall with turn("clock")
+    play music menu_theme fadein 2.0
+    show elia shy with dissolve
+    "Ти засинаєш і опиняєшся в білій залі. Годинники йдуть навшпиньки. Посеред мармуру розстелено картату ковдру.¦Ты засыпаешь и оказываешься в белом зале. Часы идут на цыпочках. Посреди мрамора расстелен клетчатый плед.¦You fall asleep and find yourself in the white hall. The clocks walk on tiptoe. A checked blanket is spread on the marble."
+    elia shy "Це не порушення! Це… планова перевірка душі. З бутербродами. Я тренувалася різати хліб. Не дивися на третій.¦Это не нарушение! Это… плановая проверка души. С бутербродами. Я тренировалась резать хлеб. Не смотри на третий.¦It's not against the rules! It's… a scheduled soul inspection. With sandwiches. I practised slicing bread. Don't look at the third one."
+    me smile "Третій мій улюблений. Він схожий на мапу Бальсея.¦Третий мой любимый. Он похож на карту Бальсея.¦The third is my favourite. It looks like a map of Balsey."
+    elia laugh "Ти жахливо брешеш! Кажи ще!¦Ты ужасно врёшь! Говори ещё!¦You're a terrible liar! Go on!"
+    "Вона сміється, і стеля розчиняється. Над вами справжнє небо, яке вона позичила до ранку.¦Она смеётся, и потолок растворяется. Над вами настоящее небо, которое она одолжила до утра.¦She laughs, and the ceiling melts away. Above you is a real sky she borrowed until morning."
+    scene bg cg_date_elia_2 with Dissolve(0.8)
+    show elia sad
+    elia sad "Знаєш, чого я боюся? Не архіву. Того, що одного дня ти проживеш свій рядок до крапки. А я лишуся перегортати.¦Знаешь, чего я боюсь? Не архива. Того, что однажды ты проживёшь свою строку до точки. А я останусь перелистывать.¦Do you know what scares me? Not the archive. That one day you'll live your line to its full stop, and I'll stay behind turning pages."
+    menu:
+        "Її рука лежить на ковдрі зовсім поруч.¦Её рука лежит на пледе совсем рядом.¦Her hand lies on the blanket, very near."
+        "Узяти її за руку¦Взять её за руку¦Take her hand":
+            show elia love
+            "Вона тепла. Не як мармур і не як світло. Як рука. Усі годинники в залі зупиняються на вдиху.¦Она тёплая. Не как мрамор и не как свет. Как рука. Все часы в зале замирают на вдохе.¦It is warm. Not like marble, not like light. Like a hand. Every clock in the hall stops mid-breath."
+            elia love "Не відпускай. Ще хвилину. Я тут головна, я можу зробити хвилину довгою.¦Не отпускай. Ещё минуту. Я тут главная, я могу сделать минуту длинной.¦Don't let go. One more minute. I'm in charge here, I can make a minute long."
+            $ bond("elia", 15)
+        "«Тоді писатиму дуже довгими реченнями»¦«Тогда буду писать очень длинными предложениями»¦“Then I'll write in very long sentences”":
+            elia joy "З дієприслівниковими зворотами? Обіцяєш?¦С деепричастными оборотами? Обещаешь?¦With participles? Promise?"
+            me proud "І без жодної крапки,¦И без единой точки,¦And not a single full stop,"
+            $ bond("elia", 12)
+    "Ти прокидаєшся. На подушці лежить троянда, яку вдень бачили лише згори. Роса на ній зоряна.¦Ты просыпаешься. На подушке лежит роза, которую днём видели только сверху. Роса на ней звёздная.¦You wake up. On the pillow lies a rose that had only ever been seen from above. There is starlight in its dew."
+    $ date_elia = "two"
+    return
+
+# ---- Вільний день в Ейнарку (розділ 4) ----
+label day_einark:
+    $ spare = "two"
+    jump free_einark
+
+label free_einark:
+    scene bg einark with turn("page")
+    play music einark_theme fadein 1.5
+    menu:
+        "Руїни замкнено до завтра: механізми теж хочуть вихідний. З ким провести день?¦Руины закрыты до завтра: механизмы тоже хотят выходной. С кем провести день?¦The ruins are closed until tomorrow: even machines want a day off. Who will you spend the day with?"
+        "Маріанна: піти далі, ніж фонтан¦Марианна: пойти дальше, чем фонтан¦Marianna: go farther than the fountain" if date_marianna == "":
+            call date_marianna_one
+        "Урара: пережити її вихідний¦Урара: пережить её выходной¦Urara: survive her day off" if date_urara == "":
+            call date_urara_one
+        "Мія: зустріти поштову карету¦Мия: встретить почтовую карету¦Mia: meet the mail coach" if date_mia == "one":
+            call date_mia_two
+        "Фламіра: злітати туди, де було лігво¦Фламира: слетать туда, где было логово¦Flamira: fly to where her lair was" if owns("oath") and date_flamira == "one":
+            call date_flamira_two
+        "Елія: лягти спати раніше. Вона щось готує¦Элия: лечь спать пораньше. Она что-то готовит¦Elia: go to bed early. She is up to something" if date_elia == "one":
+            call date_elia_two
+        "Нічого не робити разом із загоном¦Ничего не делать вместе с отрядом¦Do nothing together with the party":
+            $ spare = "none"
+            call day_idle
+    if spare == "two":
+        $ spare = "one"
+        jump free_einark
+    return
+
+label day_idle:
+    show toru calm at right
+    show kaede joy at center behind toru
+    with dissolve
+    "Ви лежите на теплих сходах ратуші. Тору вчиться нічого не робити й дуже старається. Каеде малює крейдою подушку з вухами.¦Вы лежите на тёплых ступенях ратуши. Тору учится ничего не делать и очень старается. Каэдэ рисует мелом подушку с ушами.¦You lie on the warm steps of the town hall. Toru is learning to do nothing and trying very hard. Kaede chalks a pillow with ears."
+    toru confused "Я вже відпочив? Як це зрозуміти?¦Я уже отдохнул? Как это понять?¦Am I rested yet? How do you tell?"
+    $ bond("toru", 8)
+    $ bond("kaede", 8)
+    return
+
+# ---- Маріанна ----
+label date_marianna_one:
+    scene bg meadow with turn("page")
+    play music evening_theme fadein 2.0
+    show marianna determined with dissolve
+    marianna determined "Сто дванадцять кроків за фонтаном. Сто тринадцять! Я ще ніколи не була так далеко від самої себе!¦Сто двенадцать шагов за фонтаном. Сто тринадцать! Я ещё никогда не была так далеко от самой себя!¦One hundred and twelve steps past the fountain. One hundred and thirteen! I have never been this far from myself!"
+    "У неї кошик завбільшки з бочку й власноруч намальована мапа. За міським муром на мапі написано: «Тут, мабуть, щось є».¦У неё корзина размером с бочку и собственноручно нарисованная карта. За городской стеной на карте написано: «Тут, наверное, что-то есть».¦She has a basket the size of a barrel and a map she drew herself. Beyond the town wall it says: “There is probably something here”."
+    me smile "То заповнюймо. Що бачиш?¦Тогда заполняем. Что видишь?¦Then let's fill it in. What do you see?"
+    marianna joy "Пагорб. Дерево, схоже на тата, коли він сердиться. Струмок. І… корову! Справжню! Вона дивиться на мене без поваги!¦Холм. Дерево, похожее на папу, когда он сердится. Ручей. И… корову! Настоящую! Она смотрит на меня без уважения!¦A hill. A tree that looks like Papa when he's cross. A stream. And… a cow! A real one! It looks at me with no respect whatsoever!"
+    "Маріанна старанно виводить на мапі: «Корова. Неввічлива».¦Марианна старательно выводит на карте: «Корова. Невежливая».¦Marianna carefully writes on the map: “Cow. Impolite”."
+    menu:
+        "На мапі лишається порожнє місце біля струмка. Вона простягає тобі олівець.¦На карте остаётся пустое место у ручья. Она протягивает тебе карандаш.¦There is an empty spot by the stream. She hands you the pencil."
+        "Написати: «Тут Маріанна вперше була вільна»¦Написать: «Здесь Марианна впервые была свободна»¦Write: “Here Marianna was free for the first time”":
+            show marianna love
+            "Вона читає. Ще раз. Згортає мапу так, щоб цей куток був зверху.¦Она читает. Ещё раз. Складывает карту так, чтобы этот уголок был сверху.¦She reads it. Twice. Then folds the map so that this corner is on top."
+            marianna love "Тато показував мені, куди ходити не можна. А ти — куди можна. Я й не знала, що це різні мапи.¦Папа показывал мне, куда ходить нельзя. А ты — куда можно. Я и не знала, что это разные карты.¦Papa showed me where I must not go. You show me where I can. I never knew those were different maps."
+            $ bond("marianna", 15)
+        "Намалювати вас двох і дуже злу корову¦Нарисовать вас двоих и очень злую корову¦Draw the two of you and a very angry cow":
+            marianna laugh "Чому в корови моя зачіска?!¦Почему у коровы моя причёска?!¦Why does the cow have my hair?!"
+            "Корова підходить, дивиться й з’їдає куток мапи. Ви вирішуєте, що то рецензія.¦Корова подходит, смотрит и съедает угол карты. Вы решаете, что это рецензия.¦The cow comes over, looks and eats a corner of the map. You decide it was a review."
+            $ bond("marianna", 11)
+    scene bg cg_date_marianna_1 with Dissolve(0.8)
+    show marianna shy
+    marianna shy "Дорогою назад можна йти повільно? Дуже повільно. Я хочу, щоб сто тринадцять кроків тривали довше.¦Обратно можно идти медленно? Очень медленно. Я хочу, чтобы сто тринадцать шагов длились дольше.¦Could we walk back slowly? Very slowly. I want a hundred and thirteen steps to last longer."
+    $ date_marianna = "one"
+    return
+
+label date_marianna_two:
+    scene bg capital_gate_night with turn("clock")
+    play music evening_theme fadein 2.0
+    show marianna joy with dissolve
+    "Маріанна приїхала на свято з однією валізою й одинадцятьма ліхтарями. «Валіза для мене, — пояснює вона. — Ліхтарі для дороги».¦Марианна приехала на праздник с одним чемоданом и одиннадцатью фонарями. «Чемодан для меня, — объясняет она. — Фонари для дороги».¦Marianna has come to the festival with one suitcase and eleven lanterns. “The suitcase is for me,” she explains. “The lanterns are for the road.”"
+    marianna proud "Я ставила по одному на кожному темному повороті. Тепер від Ейнарка до столиці видно. Прадід би сказав «молодець». Він так казав двічі за життя.¦Я ставила по одному на каждом тёмном повороте. Теперь от Эйнарка до столицы светло. Прадед сказал бы «молодец». Он так говорил дважды за жизнь.¦I left one at every dark turn. Now the road is lit from Einark to the capital. Great-grandfather would have said “well done”. He said it twice in his life."
+    me thoughtful "Ти ж їхала сама. Уночі. Не страшно було?¦Ты ведь ехала одна. Ночью. Не страшно было?¦You rode alone. At night. Weren't you afraid?"
+    marianna shy "Страшно. Але я подумала: а раптом ти теж колись їхатимеш тут уночі? І якось стало ніколи боятися.¦Страшно. Но я подумала: а вдруг ты тоже когда-нибудь поедешь тут ночью? И бояться стало некогда.¦I was. But then I thought: what if you ride here at night one day? And there was no time left to be afraid."
+    menu:
+        "Одинадцятий ліхтар вона тримає в руках. Він лишився, бо темних поворотів було десять.¦Одиннадцатый фонарь она держит в руках. Он остался, потому что тёмных поворотов было десять.¦She is holding the eleventh lantern. It was left over: there were only ten dark turns."
+        "«Поставмо його на наше вікно»¦«Поставим его на наше окно»¦“Let's put it in our window”":
+            marianna shock "На н-наше?¦На н-наше?¦O-our window?"
+            show marianna love
+            "Ліхтар стає на підвіконня. Вона відходить на три кроки, перевіряє, чи видно, і повертається на чотири.¦Фонарь встаёт на подоконник. Она отходит на три шага, проверяет, видно ли, и возвращается на четыре.¦The lantern goes on the sill. She steps back three paces to see if it shows, and comes back four."
+            $ bond("marianna", 15)
+        "«Тримай його. Освітиш мені танець»¦«Держи его. Осветишь мне танец»¦“Keep it. You can light our dance”":
+            "Музика долинає з площі. Маріанна танцює з ліхтарем у руці, і ваші тіні кружляють по всіх дахах одразу.¦Музыка доносится с площади. Марианна танцует с фонарём в руке, и ваши тени кружат по всем крышам сразу.¦Music drifts from the square. Marianna dances with the lantern in her hand, and your shadows whirl over all the roofs at once."
+            marianna laugh "Я наступила на твою тінь! Вибач! І на ногу теж!¦Я наступила на твою тень! Прости! И на ногу тоже!¦I stepped on your shadow! Sorry! And on your foot!"
+            $ bond("marianna", 13)
+    scene bg cg_date_marianna_2 with Dissolve(0.8)
+    show marianna thoughtful
+    marianna thoughtful "Знаєш, герої йдуть уперед. А я хочу, щоб їм було куди повернутися. Це ж теж… робота?¦Знаешь, герои идут вперёд. А я хочу, чтобы им было куда вернуться. Это ведь тоже… работа?¦Heroes go forward, you know. I want them to have somewhere to come back to. That's a job too… isn't it?"
+    me smile "Найважча.¦Самая трудная.¦The hardest one."
+    $ date_marianna = "two"
+    return
+
+# ---- Урара ----
+label date_urara_one:
+    scene bg guest_room with turn("page")
+    play music einark_theme fadein 2.0
+    show urara tired with dissolve
+    "О шостій ранку Урара вже натерла підлогу, почистила чужі чоботи й наздогнала молочника. О шостій нуль п’ять вона згадала, що сьогодні вихідний.¦В шесть утра Урара уже натёрла пол, почистила чужие сапоги и догнала молочника. В шесть ноль пять она вспомнила, что сегодня выходной.¦By six in the morning Urara has polished the floor, cleaned someone else's boots and chased down the milkman. At five past six she remembers it is her day off."
+    urara thoughtful "Що роблять у вихідний? Я питаю з професійної цікавості.¦Что делают в выходной? Я спрашиваю из профессионального интереса.¦What does one do on a day off? I ask out of professional interest."
+    me laugh "Сидять. П’ють чай. Не рахують виходи з кімнати.¦Сидят. Пьют чай. Не считают выходы из комнаты.¦You sit. You drink tea. You don't count the exits."
+    urara shock "Їх чотири. П’ять, якщо швидко.¦Их четыре. Пять, если быстро.¦There are four. Five, if you're quick."
+    "Ви домовляєтеся: сьогодні чай заварюєш ти. Урара тримає руки на колінах. Руки дуже страждають.¦Вы договариваетесь: сегодня чай завариваешь ты. Урара держит руки на коленях. Руки очень страдают.¦You agree: today you make the tea. Urara keeps her hands on her knees. The hands suffer greatly."
+    menu:
+        "Ти перелив окріп. Краплина повзе до скатертини. Урара дивиться на неї, як на вбивцю.¦Ты перелил кипяток. Капля ползёт к скатерти. Урара смотрит на неё как на убийцу.¦You poured too much. A drop creeps toward the tablecloth. Urara watches it as if it were an assassin."
+        "Накрити її долоню своєю: «Хай капає»¦Накрыть её ладонь своей: «Пусть капает»¦Cover her hand with yours: “Let it drip”":
+            show urara shy
+            "Крапля падає. Світ не розвалюється. Урара чекає ще п’ять секунд, щоб переконатися. Долоню не забирає.¦Капля падает. Мир не рушится. Урара ждёт ещё пять секунд, чтобы убедиться. Ладонь не убирает.¦The drop falls. The world does not end. Urara waits five more seconds to be sure. She does not take her hand away."
+            urara love "Пляма. І ніхто не помер. Мені треба час, щоб це обдумати. Не прибирайте руку, вона… заважає мені думати про пляму.¦Пятно. И никто не умер. Мне нужно время, чтобы это обдумать. Не убирайте руку, она… мешает мне думать о пятне.¦A stain. And nobody died. I need time to think about this. Leave your hand there, it… distracts me from the stain."
+            $ bond("urara", 15)
+        "Кинути серветку через усю кімнату¦Бросить салфетку через всю комнату¦Throw a napkin across the whole room":
+            "Серветка влучає в чайник, чайник у вазу, вазу ловить Урара. Ногою. Не встаючи.¦Салфетка попадает в чайник, чайник в вазу, вазу ловит Урара. Ногой. Не вставая.¦The napkin hits the teapot, the teapot hits the vase, and Urara catches the vase. With her foot. Without getting up."
+            urara laugh "Гарний кидок. Жахлива ціль. Ще раз!¦Хороший бросок. Ужасная цель. Ещё раз!¦Good throw. Terrible aim. Again!"
+            $ bond("urara", 11)
+    scene bg cg_date_urara_1 with Dissolve(0.8)
+    show urara thoughtful
+    urara thoughtful "Мене вчили помічати все, чого можна боятися. Сьогодні я помітила, що чай солодкий. У звіті такої графи немає.¦Меня учили замечать всё, чего можно бояться. Сегодня я заметила, что чай сладкий. В отчёте такой графы нет.¦I was trained to notice everything one should fear. Today I noticed the tea is sweet. There's no box for that in the report."
+    "Три голки зі свого рукава вона перев’язує стрічкою й кладе перед тобою. «На сьогодні я беззбройна. Це довіра. Розписки не треба».¦Три иглы из своего рукава она перевязывает лентой и кладёт перед тобой. «На сегодня я безоружна. Это доверие. Расписки не нужно».¦She ties three needles from her sleeve with a ribbon and lays them before you. “I am unarmed for today. This is trust. No receipt required.”"
+    $ date_urara = "one"
+    return
+
+label date_urara_two:
+    scene bg market with turn("page")
+    play music feast_theme fadein 2.0
+    show urara indifferent with dissolve
+    "Свято в столиці. Урара приїхала «супроводжувати панну Маріанну». Панна Маріанна помахала вам обом і втекла танцювати. Навмисно.¦Праздник в столице. Урара приехала «сопровождать госпожу Марианну». Госпожа Марианна помахала вам обоим и убежала танцевать. Нарочно.¦A festival in the capital. Urara came “to escort Miss Marianna”. Miss Marianna waved to you both and ran off to dance. On purpose."
+    urara shy "Мене покинули на посту. Які будуть накази?¦Меня бросили на посту. Какие будут приказы?¦I have been abandoned at my post. What are your orders?"
+    me joy "Кондитерська. Негайно. Це розвідка.¦Кондитерская. Немедленно. Это разведка.¦The sweet shop. At once. It's reconnaissance."
+    "Вона обирає смугасту цукерку сім хвилин. За цей час ти встиг би здолати невеликого боса.¦Она выбирает полосатую конфету семь минут. За это время ты успел бы победить небольшого босса.¦She spends seven minutes choosing a striped candy. You could have beaten a small boss in that time."
+    urara sad "Колись я з’їла одну на завданні. Ту секунду, коли я усміхнулася, напарник закрив мене собою. Відтоді солодке й усмішка в мене на одній полиці. На верхній.¦Когда-то я съела одну на задании. В ту секунду, когда я улыбнулась, напарник закрыл меня собой. С тех пор сладкое и улыбка у меня на одной полке. На верхней.¦I once ate one on a mission. The second I smiled, my partner shielded me with his body. Since then sweets and smiles are on the same shelf. The top one."
+    menu:
+        "Цукерка лежить у неї на долоні. Вона її не їсть.¦Конфета лежит у неё на ладони. Она её не ест.¦The candy lies on her palm. She does not eat it."
+        "«Їж. Сьогодні вартую я»¦«Ешь. Сегодня караулю я»¦“Eat. Today I keep watch”":
+            show urara shock
+            "Ти стаєш спиною до неї й пильнуєш натовп: жонглера, бабусю, підозрілого голуба. За спиною тихо хрустить.¦Ты встаёшь к ней спиной и следишь за толпой: жонглёр, бабушка, подозрительный голубь. За спиной тихо хрустит.¦You turn your back to her and watch the crowd: a juggler, a granny, a suspicious pigeon. Behind you there is a quiet crunch."
+            urara love "Полуниця. Вона була полунична. Я шість років думала, що вишнева… Обернися. Я усміхаюся, а свідків немає.¦Клубника. Она была клубничная. Я шесть лет думала, что вишнёвая… Обернись. Я улыбаюсь, а свидетелей нет.¦Strawberry. It was strawberry. For six years I thought it was cherry… Turn around. I am smiling and there are no witnesses."
+            $ bond("urara", 15)
+        "Розкусити навпіл: «Тоді ризикуємо разом»¦Разделить пополам: «Тогда рискуем вместе»¦Split it in two: “Then we take the risk together”":
+            "Ви їсте по половинці з обличчями людей, які знешкоджують бомбу. Бомба виявляється полуничною.¦Вы едите по половинке с лицами людей, которые обезвреживают бомбу. Бомба оказывается клубничной.¦You each eat half with the faces of people defusing a bomb. The bomb turns out to be strawberry."
+            urara laugh "Без втрат! Операцію завершено!¦Без потерь! Операция завершена!¦No casualties! Operation complete!"
+            $ bond("urara", 13)
+    scene bg cg_date_urara_2 with Dissolve(0.8)
+    show urara smile
+    urara smile "Сьогодні десять секунд. Я рахувала. Це рекорд, і він… не службовий.¦Сегодня десять секунд. Я считала. Это рекорд, и он… не служебный.¦Ten seconds today. I counted. It's a record, and it is… not work-related."
+    $ date_urara = "two"
+    return
+
+# ---- Свято й Бал Героїв (кінець розділу 5) ----
+label hero_feast:
+    $ spare = "two"
+    "Королівство святкує три дні. Дороги відкрито, і поштові карети їдуть одна за одною: в столиці збираються всі, хто тебе знає.¦Королевство празднует три дня. Дороги открыты, и почтовые кареты идут одна за другой: в столице собираются все, кто тебя знает.¦The kingdom celebrates for three days. The roads are open and mail coaches arrive one after another: everyone who knows you is gathering in the capital."
+    jump free_capital
+
+label free_capital:
+    scene bg capital_gate with turn("page")
+    play music feast_theme fadein 1.5
+    menu:
+        "До Балу Героїв ще є час. З ким провести день?¦До Бала Героев ещё есть время. С кем провести день?¦There is still time before the Heroes' Ball. Who will you spend the day with?"
+        "Маріанна: одинадцять ліхтарів¦Марианна: одиннадцать фонарей¦Marianna: eleven lanterns" if date_marianna == "one":
+            call date_marianna_two
+        "Урара: розвідка в кондитерській¦Урара: разведка в кондитерской¦Urara: reconnaissance at the sweet shop" if date_urara == "one":
+            call date_urara_two
+        "Мія: перевірити траву за містом¦Мия: проверить траву за городом¦Mia: inspect the grass outside the city" if date_mia == "one":
+            call date_mia_two
+        "Фламіра: злітати до старої скелі¦Фламира: слетать к старой скале¦Flamira: fly to the old cliff" if owns("oath") and date_flamira == "one":
+            call date_flamira_two
+        "Елія: заснути просто неба¦Элия: уснуть под открытым небом¦Elia: fall asleep under the open sky" if date_elia == "one":
+            call date_elia_two
+        "Примірити парадні костюми з Тору й Каеде¦Примерить парадные костюмы с Тору и Каэдэ¦Try on dress clothes with Toru and Kaede":
+            $ spare = "none"
+            call day_tailor
+    if spare == "two":
+        $ spare = "one"
+        jump free_capital
+    jump hero_ball
+
+label day_tailor:
+    scene bg atelier with turn("page")
+    show toru scared at right
+    show kaede laugh at center behind toru
+    with dissolve
+    "Парадний камзол тримається на Тору рівно один вдих. Ґудзики летять, як стріли. Кравчиня ховається під стіл не вперше.¦Парадный камзол держится на Тору ровно один вдох. Пуговицы летят, как стрелы. Портниха прячется под стол не впервые.¦The dress coat lasts on Toru for exactly one breath. Buttons fly like arrows. The tailor hides under the table, and not for the first time."
+    toru sorrow "Я просто піду в плащі. І не дихатиму.¦Я просто пойду в плаще. И не буду дышать.¦I'll just wear the cloak. And not breathe."
+    $ bond("toru", 8)
+    $ bond("kaede", 8)
+    return
+
+label hero_ball:
+    scene bg ballroom with turn("clock")
+    play music evening_theme fadein 2.0
+    show toru confused at right
+    show kaede joy at left
+    with dissolve
+    "Бал Героїв. Тисяча свічок, скрипки, гора тістечок. Каеде веде гору в наступ. Тору стоїть біля колони й сам схожий на колону.¦Бал Героев. Тысяча свечей, скрипки, гора пирожных. Каэдэ ведёт наступление на гору. Тору стоит у колонны и сам похож на колонну.¦The Heroes' Ball. A thousand candles, violins, a mountain of pastries. Kaede leads the assault on the mountain. Toru stands by a column and resembles one."
+    toru smile "Іди вже. Ти дивишся на двері сьомий раз.¦Иди уже. Ты смотришь на двери седьмой раз.¦Go on. That's the seventh time you've looked at the door."
+    hide toru
+    hide kaede
+    with dissolve
+    $ spare = "first"
+    jump last_dance
+
+# Без Магніту Гарему — один останній танець. З ним кличуть і решту: серце велике, ноги болять.
+label last_dance:
+    scene bg ballroom with Dissolve(0.8)
+    menu:
+        "Оголошують останній танець. Кому простягнеш руку?¦Объявляют последний танец. Кому протянешь руку?¦They announce the last dance. To whom will you offer your hand?"
+        "Мії, яка рахує свічки, щоб не хвилюватися¦Мие, которая считает свечи, чтобы не волноваться¦To Mia, who is counting candles to stay calm" if near("mia", 46) and date_mia and not heart_mia:
+            call love_mia
+        "Маріанні на балконі, де горить ліхтар¦Марианне на балконе, где горит фонарь¦To Marianna on the balcony, where a lantern burns" if near("marianna", 46) and date_marianna and not heart_marianna:
+            call love_marianna
+        "Урарі, яка стоїть біля стіни «на посту»¦Ураре, которая стоит у стены «на посту»¦To Urara, standing by the wall “on duty”" if near("urara", 46) and date_urara and not heart_urara:
+            call love_urara
+        "Фламірі, яка вдає, що танці — дурниця¦Фламире, которая делает вид, что танцы — глупость¦To Flamira, pretending that dancing is silly" if near("flamira", 46) and date_flamira and not heart_flamira:
+            call love_flamira
+        "Порожньому місцю поруч: «Еліє, ти тут?»¦Пустому месту рядом: «Элия, ты здесь?»¦To the empty place beside you: “Elia, are you here?”" if near("elia", 46) and date_elia and not heart_elia:
+            call love_elia
+        "Загону: один танець на всіх¦Отряду: один танец на всех¦To the party: one dance for everybody":
+            $ spare = "none"
+            call dance_party
+    if spare == "first" and owns("magnet"):
+        "Магніт Гарему тихо дзенькає, і музики грають ще раз. Сьогодні всі танцюють, доки тримають ноги.¦Магнит Гарема тихо звякает, и музыканты играют ещё раз. Сегодня все танцуют, пока держат ноги.¦The Harem Magnet gives a quiet chime, and the musicians play once more. Tonight everyone dances as long as their feet hold."
+        $ spare = "second"
+        jump last_dance
+    if spare == "second":
+        $ spare = "none"
+        jump last_dance
+    return
+
+default heart_mia = False
+default heart_marianna = False
+default heart_urara = False
+default heart_flamira = False
+default heart_elia = False
+
+label dance_party:
+    show toru laugh at right
+    show kaede laugh at left
+    with dissolve
+    scene bg cg_dance_party with Dissolve(0.8)
+    show toru laugh at right
+    show kaede laugh at left
+    "Тору рахує вголос, Каеде кружляє під його рукою, як дзиґа, а ти ведеш обох. Підлога тримається. Король плескає.¦Тору считает вслух, Каэдэ кружится под его рукой, как волчок, а ты ведёшь обоих. Пол держится. Король хлопает.¦Toru counts aloud, Kaede spins under his arm like a top, and you lead them both. The floor holds. The king applauds."
+    toru love "Знаєш… Я колись думав, що загін — це де ти корисний. А це де тебе чекають до танцю.¦Знаешь… Я когда-то думал, что отряд — это где ты полезен. А это где тебя ждут к танцу.¦You know… I used to think a party is where you're useful. It's where they wait for you to dance."
+    $ bond("toru", 12)
+    $ bond("kaede", 12)
+    return
+
+label love_mia:
+    scene bg cg_dance_mia with turn("page")
+    show mirel joy with dissolve
+    "Мія танцює, як сортує пошту: швидко, точно й трохи пошепки. «Раз — ліворуч. Два — до запитання. Три…» На третьому кроці вона збивається, бо глянула на тебе.¦Мия танцует, как сортирует почту: быстро, точно и немного шёпотом. «Раз — налево. Два — до востребования. Три…» На третьем шаге она сбивается, потому что взглянула на тебя.¦Mia dances the way she sorts mail: fast, precise and half in a whisper. “One, to the left. Two, hold for pickup. Three…” On the third step she stumbles, because she looked at you."
+    scene bg capital_gate_night with turn("page")
+    show mirel shy with dissolve
+    "Сходи палацу. Музика лишилася за дверима. Мія тримає теку, у якій немає жодного папера.¦Лестница дворца. Музыка осталась за дверями. Мия держит папку, в которой нет ни одной бумаги.¦The palace steps. The music stays behind the doors. Mia is holding a folder without a single paper in it."
+    mia shy "Я написала промову. Чотири сторінки. З виносками. І забула вдома. Тож… своїми словами. Ти просив без помилок? Ні? Добре.¦Я написала речь. Четыре страницы. Со сносками. И забыла дома. Так что… своими словами. Ты просил без ошибок? Нет? Хорошо.¦I wrote a speech. Four pages. With footnotes. And left it at home. So… in my own words. Did you ask for no mistakes? No? Good."
+    mia love "Усе життя я передаю чуже «люблю» з рук у руки. Ставлю штамп. Сортую за містами. А сьогодні в мене одне своє. Без конверта. Забереш?¦Всю жизнь я передаю чужое «люблю» из рук в руки. Ставлю штамп. Сортирую по городам. А сегодня у меня одно своё. Без конверта. Заберёшь?¦All my life I've passed other people's “I love you” from hand to hand. Stamped it. Sorted it by town. Today I have one of my own. No envelope. Will you collect it?"
+    menu:
+        "На її щоці знову кома.¦На её щеке снова запятая.¦There is a comma on her cheek again."
+        "«Одержувач тут. Де розписатися?»¦«Получатель здесь. Где расписаться?»¦“The recipient is here. Where do I sign?”":
+            scene bg cg_kiss_mia with Dissolve(0.8)
+            show mirel love
+            "Вона показує на свою щоку. Потім передумує й сама ставить підпис: швидко, у губи, і одразу ховається за теку.¦Она показывает на свою щёку. Потом передумывает и сама ставит подпись: быстро, в губы, и сразу прячется за папку.¦She points to her cheek. Then she changes her mind and signs it herself: quickly, on your lips, and hides behind the folder at once."
+            mia laugh "Вручено! Ні, стій. Треба два примірники.¦Вручено! Нет, стой. Нужно два экземпляра.¦Delivered! No, wait. It needs to be in two copies."
+            $ heart_mia = True
+            $ sweetheart = "mia"
+            $ bond("mia", 35)
+        "«Ти мій найдорожчий друг, Міє»¦«Ты мой самый дорогой друг, Мия»¦“You're my dearest friend, Mia”":
+            mia smile "Адресат вибув… Нічого. Я вмію зберігати листи. Ходімо, там тістечка без нагляду.¦Адресат выбыл… Ничего. Я умею хранить письма. Пойдём, там пирожные без присмотра.¦Addressee moved away… It's all right. I know how to keep letters. Come, there are pastries left unguarded."
+    return
+
+label love_marianna:
+    scene bg cg_dance_marianna with turn("page")
+    show marianna love with dissolve
+    "Маріанна не рахує кроків. Уперше в житті. Її сукня розлітається колом, і свічки нахиляються слідом, наче теж хочуть танцювати.¦Марианна не считает шагов. Впервые в жизни. Её платье разлетается кругом, и свечи клонятся следом, будто тоже хотят танцевать.¦Marianna does not count her steps. For the first time in her life. Her dress spins into a circle, and the candles lean after it as if they wanted to dance too."
+    scene bg capital_gate_night with turn("page")
+    show marianna shy with dissolve
+    "Балкон. На перилах горить одинадцятий ліхтар. Далеко внизу дорога додому, і на ній десять вогників.¦Балкон. На перилах горит одиннадцатый фонарь. Далеко внизу дорога домой, и на ней десять огоньков.¦The balcony. The eleventh lantern burns on the rail. Far below is the road home, with ten small lights on it."
+    marianna determined "Я вирішила сказати це сама, вголос і за межами фонтана.¦Я решила сказать это сама, вслух и за пределами фонтана.¦I decided to say this myself, out loud and beyond the fountain."
+    marianna love "Прадід світив усім, хто загубився. А я більше не хочу світити всім. Я хочу — одному. І щоб він приходив на світло не тому, що темно.¦Прадед светил всем, кто потерялся. А я больше не хочу светить всем. Я хочу — одному. И чтобы он приходил на свет не потому, что темно.¦Great-grandfather shone for everyone who was lost. I don't want to shine for everyone any more. I want to shine for one. And for him to come to the light not because it's dark."
+    menu:
+        "Полум’я здригається, хоча вітру немає.¦Пламя вздрагивает, хотя ветра нет.¦The flame trembles, though there is no wind."
+        "«Я йшов на нього від самого фонтана»¦«Я шёл на него от самого фонтана»¦“I've been walking toward it since the fountain”":
+            scene bg cg_kiss_marianna with Dissolve(0.8)
+            show marianna love
+            "Вона робить останній крок. Сто чотирнадцятий. Поцілунок пахне воском і трояндами, а внизу на дорозі хтось махає вам шапкою.¦Она делает последний шаг. Сто четырнадцатый. Поцелуй пахнет воском и розами, а внизу на дороге кто-то машет вам шапкой.¦She takes the last step. The hundred and fourteenth. The kiss smells of wax and roses, and down on the road somebody waves a cap at you."
+            marianna joy "Тато все бачив. Він стоїть за шторою. Тату, виходь!¦Папа всё видел. Он стоит за шторой. Папа, выходи!¦Papa saw everything. He's behind the curtain. Papa, come out!"
+            $ heart_marianna = True
+            $ sweetheart = "marianna"
+            $ bond("marianna", 35)
+        "«Світи як друг. Я завжди прийду»¦«Свети как друг. Я всегда приду»¦“Shine as a friend. I'll always come”":
+            marianna thoughtful "Тоді залишу його на вікні. Друзям теж темно буває.¦Тогда оставлю его на окне. Друзьям тоже бывает темно.¦Then I'll leave it in the window. Friends get lost in the dark too."
+    return
+
+label love_urara:
+    scene bg cg_dance_urara with turn("page")
+    show urara shy with dissolve
+    "Урара в сукні. Темно-синій, без жодної кишені для голок. Вона тримається так, наче її щойно роззброїли.¦Урара в платье. Тёмно-синем, без единого кармана для игл. Она держится так, словно её только что разоружили.¦Urara is wearing a dress. Dark blue, without a single pocket for needles. She stands as if she has just been disarmed."
+    urara shy "Панна Маріанна сховала мою форму. Я програла їй у карти. Двічі. Можливо, навмисно.¦Госпожа Марианна спрятала мою форму. Я проиграла ей в карты. Дважды. Возможно, нарочно.¦Miss Marianna hid my uniform. I lost to her at cards. Twice. Possibly on purpose."
+    "Танцює вона бездоганно. Лише один раз збивається з кроку: коли ти кажеш, що синє їй личить.¦Танцует она безупречно. Лишь раз сбивается с шага: когда ты говоришь, что синий ей идёт.¦She dances flawlessly. She misses a step only once: when you say that blue suits her."
+    urara love "Доповідаю. Об’єкт «[hero]». Спостереження тривало три місяці. Висновок: коли його немає, у кімнаті зайвий вихід. Прошу… перевести мене ближче. Назавжди.¦Докладываю. Объект «[hero]». Наблюдение длилось три месяца. Вывод: когда его нет, в комнате лишний выход. Прошу… перевести меня поближе. Навсегда.¦Reporting. Subject: [hero]. Observed for three months. Conclusion: when he is away, the room has one exit too many. I request… a transfer closer. Permanently."
+    menu:
+        "Вона дивиться просто в очі. Це сміливіше за будь-який бій.¦Она смотрит прямо в глаза. Это смелее любого боя.¦She looks you straight in the eye. It takes more courage than any battle."
+        "«Переведення схвалено»¦«Перевод одобрен»¦“Transfer approved”":
+            scene bg cg_kiss_urara with Dissolve(0.8)
+            show urara love
+            "Вона видихає. Потім дуже серйозно, як роблять усе важливе, бере твоє обличчя в долоні й цілує.¦Она выдыхает. Потом очень серьёзно, как делают всё важное, берёт твоё лицо в ладони и целует.¦She breathes out. Then, very seriously, as one does all important things, she takes your face in her hands and kisses you."
+            urara joy "Одинадцять… дванадцять… Я збилася з рахунку. Уперше.¦Одиннадцать… двенадцать… Я сбилась со счёта. Впервые.¦Eleven… twelve… I've lost count. For the first time."
+            $ heart_urara = True
+            $ sweetheart = "urara"
+            $ bond("urara", 35)
+        "«Залишся моїм найкращим напарником»¦«Останься моим лучшим напарником»¦“Stay my best partner”":
+            urara smile "Напарник. Це слово я теж шість років не вимовляла. Приймаю.¦Напарник. Это слово я тоже шесть лет не произносила. Принимаю.¦Partner. I haven't said that word for six years either. I accept."
+    return
+
+label love_flamira:
+    scene bg cg_dance_flamira with turn("flame")
+    show flamira shy with dissolve
+    "Фламіра веде. Потім ведеш ти. Потім веде її хвіст, і зала обачно відступає до стін. Від її сміху полум’я свічок стає рожевим.¦Фламира ведёт. Потом ведёшь ты. Потом ведёт её хвост, и зал благоразумно отступает к стенам. От её смеха пламя свечей становится розовым.¦Flamira leads. Then you lead. Then her tail leads, and the hall wisely backs away to the walls. Her laughter turns the candle flames pink."
+    scene bg capital_gate_night with turn("flame")
+    show flamira shy with dissolve
+    "Дах палацу. Фламіра спершу показувала, де тут найкраще лежати, потім замовкла. Хвіст тричі обмотав димар.¦Крыша дворца. Фламира сначала показывала, где тут лучше лежать, потом замолчала. Хвост трижды обмотал трубу.¦The palace roof. At first Flamira showed you the best spots to lie on, then she fell silent. Her tail has wrapped itself around a chimney three times."
+    flamira shy "У драконів немає слова «кохаю». Є «моє». Але ти не золото, тебе не можна покласти в куток. Я думала три ночі, як сказати по-вашому.¦У драконов нет слова «люблю». Есть «моё». Но ты не золото, тебя нельзя положить в угол. Я три ночи думала, как сказать по-вашему.¦Dragons have no word for “love”. We have “mine”. But you aren't gold, you can't be put in a corner. I spent three nights thinking how to say it your way."
+    flamira love "Ось. Я вся — твоє. Бери або не бери. Тільки швидко, бо мені страшно, а драконам не можна.¦Вот. Я вся — твоё. Бери или не бери. Только быстро, потому что мне страшно, а драконам нельзя.¦Here. All of me is yours. Take it or don't. Only quickly, because I'm scared, and dragons aren't allowed to be."
+    menu:
+        "Вона простягає маленьку червону луску на шнурку. Тепла. У формі серця.¦Она протягивает маленькую красную чешуйку на шнурке. Тёплая. В форме сердца.¦She holds out a small red scale on a cord. It is warm. It is shaped like a heart."
+        "Надіти луску: «Тоді і я — твоє»¦Надеть чешуйку: «Тогда и я — твоё»¦Put the scale on: “Then I am yours too”":
+            play sound name_glow
+            scene bg cg_kiss_flamira with Dissolve(0.8)
+            show flamira love
+            "Поцілунок смакує карамеллю й димом. Над столицею самі собою запалюються всі ліхтарі. І кілька капелюхів.¦Поцелуй на вкус как карамель и дым. Над столицей сами собой загораются все фонари. И несколько шляп.¦The kiss tastes of caramel and smoke. All over the capital the lanterns light themselves. And a few hats."
+            flamira laugh "Це я! Вибачте! Це від щастя!¦Это я! Простите! Это от счастья!¦That was me! Sorry! I'm just happy!"
+            $ heart_flamira = True
+            $ sweetheart = "flamira"
+            $ bond("flamira", 35)
+        "«Залишмося друзями, які літають»¦«Останемся друзьями, которые летают»¦“Let's stay friends who fly”":
+            flamira thoughtful "Друг — це теж «моє». Тільки з крилами. Гаразд. Але луску носи.¦Друг — это тоже «моё». Только с крыльями. Ладно. Но чешуйку носи.¦A friend is “mine” too. Only with wings. Fine. But wear the scale."
+    return
+
+label love_elia:
+    scene bg hall with turn("clock")
+    show sparks with dissolve
+    show elia shock with dissolve
+    "Свічки завмирають, скрипки тягнуть одну ноту. Бал зупинився між двома секундами, і в цій щілині стоїть вона. На повний зріст.¦Свечи замирают, скрипки тянут одну ноту. Бал остановился между двумя секундами, и в этой щели стоит она. В полный рост.¦The candles freeze, the violins hold a single note. The ball has stopped between two seconds, and in the gap stands she. Full height."
+    elia shy "У мене один танець. Потім мене помітять. Я вивчила кроки за книжкою, але книжка була догори дриґом.¦У меня один танец. Потом меня заметят. Я выучила шаги по книжке, но книжка была вверх ногами.¦I have one dance. Then they'll notice me. I learned the steps from a book, but the book was upside down."
+    scene bg cg_dance_elia with Dissolve(0.8)
+    show elia joy
+    "Ви танцюєте задом наперед, і це найкращий танець на балу. Годинники на стелі вперше показують час: «зараз».¦Вы танцуете задом наперёд, и это лучший танец на балу. Часы на потолке впервые показывают время: «сейчас».¦You dance backwards, and it is the best dance of the ball. For the first time the clocks on the ceiling show a time: “now”."
+    elia love "Я переплутала адресу, хворобу й вантажівку. Але щоразу, як перечитую твій рядок, думаю: це єдина помилка, якої я не хочу виправляти.¦Я перепутала адрес, болезнь и грузовик. Но каждый раз, перечитывая твою строку, думаю: это единственная ошибка, которую я не хочу исправлять.¦I mixed up the address, the illness and the truck. But each time I reread your line I think: this is the only mistake I don't want to correct."
+    menu:
+        "Німб сповз на одне вухо. Вона не поправляє.¦Нимб сполз на одно ухо. Она не поправляет.¦Her halo has slipped over one ear. She does not fix it."
+        "Поправити їй німб: «Я теж не хочу»¦Поправить ей нимб: «Я тоже не хочу»¦Straighten her halo: “Neither do I”":
+            play sound name_glow
+            scene bg cg_kiss_elia with Dissolve(0.8)
+            show elia love
+            "Вона стає навшпиньки. Поцілунок триває одну зупинену секунду, і довшої секунди ще не було.¦Она встаёт на цыпочки. Поцелуй длится одну остановленную секунду, и длиннее секунды ещё не было.¦She rises on tiptoe. The kiss lasts one stopped second, and there has never been a longer one."
+            elia joy "Я скоро спущуся. По-справжньому. Тримай для мене місце за столом!¦Я скоро спущусь. По-настоящему. Держи мне место за столом!¦I'll come down soon. For real. Keep me a place at the table!"
+            $ heart_elia = True
+            $ sweetheart = "elia"
+            $ bond("elia", 35)
+        "«Ти мій найкращий друг на всі світи»¦«Ты мой лучший друг на все миры»¦“You're my best friend in all the worlds”":
+            elia joy "На всі? Їх сорок тисяч. Це… дуже багато дружби. Я згодна!¦На все? Их сорок тысяч. Это… очень много дружбы. Я согласна!¦In all of them? There are forty thousand. That's… a lot of friendship. I accept!"
+    return

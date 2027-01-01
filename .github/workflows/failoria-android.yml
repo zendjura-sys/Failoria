@@ -25,11 +25,11 @@ on:
       version_code:
         description: 'Android versionCode (integer > 0, used for direct/play)'
         type: string
-        default: '24'
+        default: '25'
       version_name:
-        description: 'Version the player sees (e.g. 0.23.1, used for direct/play/content)'
+        description: 'Version the player sees (e.g. 0.24.0, used for direct/play/content)'
         type: string
-        default: '0.23.1'
+        default: '0.24.0'
       publish_draft_release:
         description: 'Also attach artifact to a private Draft GitHub Release'
         type: boolean
@@ -123,8 +123,8 @@ jobs:
     timeout-minutes: 45
     env:
       CHANNEL: ${{ inputs.channel || 'debug' }}
-      VERSION_CODE: ${{ inputs.version_code || '24' }}
-      VERSION_NAME: ${{ inputs.version_name || '0.23.1' }}
+      VERSION_CODE: ${{ inputs.version_code || '25' }}
+      VERSION_NAME: ${{ inputs.version_name || '0.24.0' }}
       NDK_VERSION: '28.2.13676358'
       SDK_CMAKE_VERSION: '3.31.6'
     steps:
@@ -314,7 +314,7 @@ jobs:
       - name: Upload Android build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: failoria-android-${{ inputs.channel || 'debug' }}-${{ inputs.version_name || '0.23.1' }}
+          name: failoria-android-${{ inputs.channel || 'debug' }}-${{ inputs.version_name || '0.24.0' }}
           retention-days: 30
           if-no-files-found: error
           path: ${{ runner.temp }}/dist/*

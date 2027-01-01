@@ -48,8 +48,8 @@ def verify(tmp):
                 raise AssertionError(proc.communicate()[0][-1600:]) from None
             assert proc.returncode == 0 and 'save-test-ok' in output, output
 
-    # Slot 1 stands after five replies added to chapter 1 since the v1 samples were taken.
-    added = 5
+    # Slot 1 stands after five replies and one more branch (three commands) added to chapter 1 since the v1 samples were taken.
+    added = 8
     first = compile_story(1)
     run(first, f"local ADDED={{{added},0,0,0}}" + """
 for i=1,4 do
@@ -65,6 +65,11 @@ save(5)
 restore(2)
 assert(S.current==29 and S.last==28 and S.options[2][2]==33)
 save(6)
+for old,new in pairs(renamed) do assert(address[old] and address[old]==address[new],'renamed line '..old) end
+local p=readSave(1)
+p.got='no such skill';assert(not validState(p))
+p.got='truck';p.spark=15;p.roll={'truck',40};assert(validState(p))
+p.roll={'truck'};assert(not validState(p))
 restore(3)
 assert(S.fight.key=='Fight' and S.fight.pack[1][2]==40)
 render()

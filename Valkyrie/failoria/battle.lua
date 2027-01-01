@@ -51,7 +51,7 @@ local function move(action)
  for k,n in pairs(b.wait) do b.wait[k]=math.max(0,n-1) end
  local duration=({blade=3,dash=2,flurry=4,tea=4})[action]
  if duration then b.wait[action]=duration-(S.worn.amulet and 1 or 0) end
- if action=='strike' then harm(t,math.random(14,18))
+ if action=='strike' then harm(t,math.random(14,18)+bonus('strike'))
  elseif action=='blade' then harm(t,34)
  elseif action=='dash' then b.open[t]=true;harm(t,14)
  elseif action=='flurry' then for i,f in ipairs(b.pack) do if f[2]>0 then harm(i,18) end end
@@ -59,7 +59,7 @@ local function move(action)
  elseif action=='potion' then drink() end
  sound(slash and 'blade' or action=='dodge' and 'swing' or 'chime')
  if slash and b.turn%3==2 and b.pack[t][2]>0 and findMate(b.team) then
-   b.pack[t][2]=math.max(0,b.pack[t][2]-15)
+   b.pack[t][2]=math.max(0,b.pack[t][2]-15-bonus('duet'))
  end
  if own('oath') and b.turn%2==0 then for _,f in ipairs(b.pack) do if f[2]>0 then f[2]=math.max(0,f[2]-10) end end end
  if slash and boss and (stunned or own('sync')) then
@@ -73,10 +73,11 @@ local function move(action)
    elseif once('luck') then harm(a,15)
    else
      local damage=b.intent=='leap' and 30 or 14
-     if action=='dodge' then damage=damage//2 end
+     if action=='dodge' then damage=bonus('ghost')>0 and 0 or damage//(2*math.max(1,bonus('dodge'))) end
      if own('dragon') then damage=damage*6//10 end
      if own('oath') then damage=damage//2 end
      if beloved(90) then damage=damage*9//10 end
+     if damage>0 then damage=math.max(1,damage-bonus('guard')) end
      if damage>=S.health and S.rozuke and not b.used.rozuke then b.used.rozuke=true
      elseif damage>=S.health and once('truck') then harm(a,40)
      else S.health=math.max(0,S.health-damage);sound('wood') end
@@ -85,6 +86,7 @@ local function move(action)
  if S.health==0 then
    S.bag=b.bag;S.fight=nil;table.insert(S.stack,S.pc);S.pc=labels[b.rewind];S.health=100;return true
  end
+ S.health=math.min(100,S.health+bonus('regen'))
  local live,ready={},{}
  for i,f in ipairs(b.pack) do if f[2]>0 then
   table.insert(live,i); if not b.open[i] then table.insert(ready,i) end
@@ -137,7 +139,7 @@ local function step()
   elseif k=='quest_open' then S.quest=v;alert(lang(D.QUESTS[v+1][1]));sound('chime')
   elseif k=='quest_close' then finish(v);S.screen=k
   elseif k=='awaken' then
-    if not own(v) then table.insert(S.awakened,v);sound('name_glow');S.screen=k;history={} end
+    if not own(v) then awaken(v);sound('name_glow');S.screen=k;history={} end
   elseif k=='chapter' then
     expiry=0;S.bg=op[4]:gsub('^bg ','');S.actors={};S.order={};S.screen=k
   elseif k=='battle' then expiry=0;beginFight(op);S.screen=k

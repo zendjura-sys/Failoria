@@ -665,25 +665,25 @@ translate russian throne_room_14375d9e:
     # "Вона чхає золотими іскрами й зникає. На килимі лишається крихітна крихта булочки."
     "Она чихает золотыми искрами и исчезает. На ковре остаётся крохотная крошка булочки."
 
-# game/story_07_chapter5.rpy:444
+# game/story_07_chapter5.rpy:445
 translate russian throne_room_cd1112b1:
 
     # "Тієї ж миті. Зала з годинниками без стрілок. Жінка в темному плащі ставить на листівці завиток над «Д»."
     "В тот же миг. Зал с часами без стрелок. Женщина в тёмном плаще ставит на открытке завиток над «Д»."
 
-# game/story_07_chapter5.rpy:445
+# game/story_07_chapter5.rpy:446
 translate russian throne_room_4c1efad1:
 
     # destiny smile "Два ключі на місці. Третій щойно висунув носа. А вони й досі думають, що хтось помилився адресою."
     destiny smile "Два ключа на месте. Третий только что высунул нос. А они до сих пор думают, что кто-то ошибся адресом."
 
-# game/story_07_chapter5.rpy:447
+# game/story_07_chapter5.rpy:448
 translate russian throne_room_9e9ccc5e:
 
     # "Старий Архіваріус зітхає й стирає пил із порожньої полиці. На полиці напис: «ГЕРОЙ. ВИДАНО»."
     "Старый Архивариус вздыхает и стирает пыль с пустой полки. На полке надпись: «ГЕРОЙ. ВЫДАН»."
 
-# game/story_07_chapter5.rpy:448
+# game/story_07_chapter5.rpy:449
 translate russian throne_room_d9248832:
 
     # destiny proud "Адреса була правильна. Просто я її не підписала."
@@ -887,19 +887,19 @@ translate russian strings:
     old "«Тоді оголошую сумку скарбом королівства»"
     new "«Тогда объявляю сумку сокровищем королевства»"
 
-    # game/story_07_chapter5.rpy:452
+    # game/story_07_chapter5.rpy:453
     old "Кінець першої дії"
     new "Конец первого акта"
 
-    # game/story_07_chapter5.rpy:453
+    # game/story_07_chapter5.rpy:454
     old "Дія друга"
     new "Акт второй"
 
-    # game/story_07_chapter5.rpy:453
+    # game/story_07_chapter5.rpy:454
     old "Богиня з доставкою"
     new "Богиня с доставкой"
 
-    # game/story_07_chapter5.rpy:453
+    # game/story_07_chapter5.rpy:454
     old "Далі буде"
     new "Продолжение следует"
 

@@ -193,6 +193,7 @@ label lessons:
     $ bond("kaede")
     "Друге яйце не тріскає. Але коли ти береш його в руки, муркотіння стає гучнішим. Ніби воно спросоння каже: «Ще п’ять хвилинок».¦Второе яйцо не трескается. Но когда ты берёшь его в руки, мурлыканье становится громче. Будто оно спросонья говорит: «Ещё пять минуточек».¦The second egg doesn't crack. But when you pick it up, the purring gets louder, as if it were mumbling in its sleep: “Five more minutes.”"
     call quest_close(19)
+    call day_einark
     jump sale
 
 

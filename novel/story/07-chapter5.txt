@@ -433,6 +433,7 @@ label throne_room:
     mini angry "Я ВЕЛИЧНА! Просто канал вузький! Ще трохи людської віри — і я спущуся вся. Готуй солодощі!¦Я ВЕЛИЧЕСТВЕННАЯ! Просто канал узкий! Ещё немного людской веры — и я спущусь вся. Готовь сладости!¦I am MAJESTIC! The channel's just narrow! A little more human faith and I'll come down whole. Get the sweets ready!"
     $ bond("elia", 10)
     "Вона чхає золотими іскрами й зникає. На килимі лишається крихітна крихта булочки.¦Она чихает золотыми искрами и исчезает. На ковре остаётся крохотная крошка булочки.¦She sneezes golden sparks and vanishes. A tiny bun crumb is left on the carpet."
+    call hero_feast
 
     $ hud_on = False
     window hide

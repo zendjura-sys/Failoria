@@ -12,7 +12,8 @@ binary = Path(sys.argv[1]).resolve()
 
 PARITY_LUA = r"""
 local tick = update
-function update(dt)
+local rest = coroutine.yield -- Every frame has its own budget of instructions.
+local check = coroutine.wrap(function()
  -- 1. Defeat & retry + bag restore for ALL 7 battles (including save/load during rewind)
  local battles = {
   {'Fight', {}, 'battle_rewind'},
@@ -192,7 +193,7 @@ function update(dt)
  assert(S.bag.bag == nil, 'Non-item bag leaked into S.bag')
  S.skills = {}
  assert(test('loadout() == "none"'), 'Empty loadout mismatch')
- for i = 1, 30 do
+ for i = 1, 30 do rest()
   deal()
   assert(#S.offer == 12 and not index(S.offer, 'oath'), 'deal() invalid hand')
  end
@@ -244,8 +245,71 @@ function update(dt)
  render()
  assert(math.abs(S.width - 0.12) < 0.001, 'Stale S.tries leaked into literal grab width: ' .. tostring(S.width))
 
- A.mode('balance-ok', false)
-end
+ -- 8. Ranks: what the goddess deals, wonders of the story, effects of the ordinary skills
+ local dealt,hands={},2000
+ for i = 1, hands do
+  if i % 2 == 0 then rest() end
+  start();deal()
+  local best,seenKey=0,{}
+  for _, key in ipairs(S.offer) do
+   assert(key ~= 'oath' and not seenKey[key], 'repeated card');seenKey[key]=true
+   dealt[D.SKILLS[key][1]] = (dealt[D.SKILLS[key][1]] or 0) + 1;best=math.max(best, rankOf(key))
+  end
+  assert(best >= 7, 'no S or better in the hand')
+ end
+ assert(dealt.ex/hands < .5 and dealt.ex/hands > .12 and dealt.sss/hands < .9, 'rare ranks come too often: '..dealt.ex/hands..' '..dealt.sss/hands)
+ assert(dealt.c > dealt.s and dealt.s > dealt.ss and dealt.ss > dealt.sss and dealt.sss > dealt.ex, 'order of ranks')
+ local kept = 0
+ for i = 1, 4000 do if i % 10 == 0 then rest() end;start();awaken('blade');if S.got == 'blade' then kept = kept + 1 else assert(rankOf(S.got) <= 8 and S.spark == 15) end end
+ assert(math.abs(kept/4000 - .25) < .04, 'EX wonder chance '..kept/4000)
+ start();awaken('spirit');assert(S.got == 'spirit')
+ start();S.spark = 75;awaken('truck');assert(S.got == 'truck' and S.spark == 0, 'a miss must raise the next chance')
+ start();S.skills = {'muse','grin'};bond('toru',5);bond('mia',5);assert(S.trust.toru == 8 and S.trust.mia == 7)
+ start();S.skills = {'sacks','ledger','tutor'};S.coins = 0;S.xp = 0;S.bag = {};finish(3)
+ assert(S.xp == 66 and S.coins == 100, 'coins and xp bonus: '..S.xp..' '..S.coins)
+ start();S.skills = {'herbs','sniff'};S.bag = {potion=1};S.health = 10;drink();assert(S.health == 75)
+ start();S.skills = {'mirror','phoenix'};S.health = 100
+ beginFight({'battle', 'Fight', {}, 'battle_rewind'});S.health = 50;S.fight.intent = 'bite';move('dodge');assert(S.health == 55, 'mirror and phoenix')
+ start();S.skills = {'stance'};beginFight({'battle', 'Fight', {}, 'battle_rewind'});move('strike');assert(S.health == 74, 'stance')
+
+ -- Every battle can be won with nothing but the simplest skills.
+ local odds = {}
+ for _, spec in ipairs(battles) do
+  local won, tries = 0, 400
+  for i = 1, tries do
+   if i % 4 == 0 then rest() end
+   start();S.skills = {'campfire','sacks','whistle','socks','knot','grin'};S.bag = {potion=1};S.worn={sword=true}
+   beginFight({'battle', spec[1], spec[2], spec[3]})
+   for turn = 1, 200 do
+    local b = S.fight
+    local act = S.health < 40 and (S.bag.potion or 0) > 0 and 'potion' or not b.open[b.attacker] and b.intent == 'leap' and 'dodge' or 'strike'
+    local pc = S.pc
+    if move(act) then if S.pc == pc and #S.stack == 0 then won = won + 1 end;break end
+   end
+  end
+  odds[#odds+1] = spec[1]..'='..math.floor(won/tries*100)
+  assert(won/tries > .5, 'too hard without rare skills: '..spec[1]..' '..won/tries)
+ end
+
+ -- 9. Romance: nobody is shut out without the magnet, and nobody under age is in it.
+ assert(not index(D.LOVES, 'kaede') and not index(D.LOVES, 'toru') and #D.ROMANCE.kaede[3] == 0 and #D.ROMANCE.toru[3] == 0)
+ start();assert(test('date_mia == ""') and not test('near("mia", 46) and date_mia and not heart_mia'))
+ S.trust.mia = 46;S.date_mia = 'one';assert(test('near("mia", 46) and date_mia and not heart_mia'))
+ for _, who in ipairs(D.LOVES) do
+  start();S.hero = 'Марко';S.trust[who] = 46;S['date_'..who] = 'two';S.hud_on = true
+  S.stack = {1};S.pc = labels.last_dance;step()
+  local guard = 0
+  while not S['heart_'..who] do
+   guard = guard + 1;assert(guard < 60, 'no confession: '..who)
+   if S.screen == 'menu' then assert(#S.options == 2, who..' '..#S.options);action('choice1') else S.start = -100000;action('next') end
+  end
+  assert(S.trust[who] >= 71 and beloved() and S.sweetheart == who, who)
+  rest();action('people');render();action('bookTab:skills');render();action('close')
+ end
+ A.mode('balance-ok '..table.concat(odds,' '), false)
+ while true do rest() end
+end)
+function update(dt) check() end
 """
 
 with tempfile.TemporaryDirectory(dir=src.parent / "build") as temp:
@@ -254,7 +318,7 @@ with tempfile.TemporaryDirectory(dir=src.parent / "build") as temp:
     game = (src / "game.lua").read_text(encoding="utf8")
     (project / "game.lua").write_text(game + "\n" + PARITY_LUA, encoding="utf8")
     out = subprocess.run(
-        [binary, "--headless", project, "--frames", "1"],
+        [binary, "--headless", project, "--frames", "6000"],
         capture_output=True,
         text=True,
         encoding="utf8",
@@ -262,5 +326,6 @@ with tempfile.TemporaryDirectory(dir=src.parent / "build") as temp:
     if out.returncode:
         raise RuntimeError(out.stderr[-1000:] or out.stdout[-1000:])
     status = json.loads(out.stdout)["status"]
-    assert status == "balance-ok", status
-    print("OK: G50.5 parity (7 battles defeat/retry, boss rest/alternation, passives, TEAM_KEYS, beloved, rewards, bag, skill_select, lesson, goblin grab)")
+    assert status.startswith("balance-ok"), status
+    print("Battles won in a hundred with six F-E skills:", status[11:])
+    print("OK: G50.5 parity (7 battles defeat/retry, boss rest/alternation, passives, TEAM_KEYS, beloved, rewards, bag, skill_select, lesson, goblin grab, ranks, wonders, ordinary skills win, confessions)")

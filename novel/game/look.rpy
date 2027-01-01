@@ -94,7 +94,14 @@ define PLACES = {
     "mountain_road": ("road", "#ffffff"), "roan_house": ("meadow", "#ffe9c8"), "guest_room": ("mansion", "#d8ddff"), "einark": ("market", "#ffe8c8"), "einark_pit": ("market", "#a89a94"),
     "ruins": ("dungeon", "#a8e0e8"), "ruins_bridge": ("dungeon", "#8fb4ff"), "demon_hall": ("dungeon", "#ff9a9a"),
     "mushroom_hall": ("dungeon", "#d8a0ff"), "treasury": ("temple_hall", "#d8f0ff"), "roan_office": ("mansion", "#ffffff"), "dining": ("tavern inside", "#ffffff"),
-    "camp_forest": ("road", "#ffd2a8"), "capital_gate": ("gate", "#d8e6ff"), "rockbell_office": ("guild", "#ffe8d0"), "ant_forest": ("road", "#7c88a4"), "ant_nest": ("dungeon", "#ffb85c"), "throne": ("temple_hall", "#ffe3a0")}
+    "camp_forest": ("road", "#ffd2a8"), "capital_gate": ("gate", "#d8e6ff"), "rockbell_office": ("guild", "#ffe8d0"), "ant_forest": ("road", "#7c88a4"), "ant_nest": ("dungeon", "#ffb85c"), "throne": ("temple_hall", "#ffe3a0"),
+    # Картини на весь екран: поклади images/bg cg_….jpg — і вона стане сама, без героїв поверх. Доти видно місце й героя.
+    "cg_date_mia_1": ("guild", "#ffffff"), "cg_date_mia_2": ("meadow", "#ffffff"), "cg_date_flamira_1": ("market", "#ffffff"), "cg_date_flamira_2": ("mountains", "#ffffff"),
+    "cg_date_elia_1": ("luntatta", "#ffffff"), "cg_date_elia_2": ("hall", "#ffffff"), "cg_date_marianna_1": ("meadow", "#ffffff"), "cg_date_marianna_2": ("capital_gate_night", "#ffffff"),
+    "cg_date_urara_1": ("guest_room", "#ffffff"), "cg_date_urara_2": ("market", "#ffffff"), "cg_dance_party": ("ballroom", "#ffffff"), "cg_dance_mia": ("ballroom", "#ffffff"),
+    "cg_dance_marianna": ("ballroom", "#ffffff"), "cg_dance_urara": ("ballroom", "#ffffff"), "cg_dance_flamira": ("ballroom", "#ffffff"), "cg_dance_elia": ("hall", "#ffffff"),
+    "cg_kiss_mia": ("capital_gate_night", "#ffffff"), "cg_kiss_marianna": ("capital_gate_night", "#ffffff"), "cg_kiss_urara": ("ballroom", "#ffffff"), "cg_kiss_flamira": ("capital_gate_night", "#ffffff"),
+    "cg_kiss_elia": ("hall", "#ffffff")}
 
 init python:
     for name, (body, tint, zoom) in NEWCOMERS.items():
