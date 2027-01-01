@@ -65,7 +65,8 @@ class ModController
 
     public const CAPABILITIES = ['ui_theme', 'sprites', 'scenes_audio', 'system_hooks'];
 
-    public const COVERS = ['luntatta', 'guild', 'tavern', 'hall', 'mountains', 'lantern'];
+    public const COVERS = ['luntatta', 'guild', 'tavern', 'hall', 'mountains', 'lantern',
+        'meadow', 'market', 'capital_gate', 'crater', 'dungeon_core', 'mushroom_hall', 'throne', 'ruins_bridge'];
 
     private static function defaultPortalMeta(): array
     {
@@ -88,7 +89,7 @@ class ModController
         return \Illuminate\Support\Facades\Schema::hasColumn('mods', 'portal_meta');
     }
 
-    private static function formatMod(object $row, ?int $uid, array $installed, array $counts, array $authors): array
+    private static function formatMod(object $row, ?int $uid, array $installed, array $counts, array $authors, array $ratings = []): array
     {
         $meta = json_decode($row->meta, true) ?: [];
         $portal = self::defaultPortalMeta();
@@ -107,6 +108,10 @@ class ModController
             'canHide' => $row->user_id === $uid || $isAdmin,
             'canEdit' => $row->user_id === $uid || $isAdmin,
             'author' => $authors[$row->user_id] ?? 'Creator',
+            'author_id' => (int) $row->user_id,
+            'featured' => (bool) ($row->featured ?? false),
+            'rating' => isset($ratings[$row->slug]) ? round((float) $ratings[$row->slug]->avg, 1) : null,
+            'reviews' => (int) ($ratings[$row->slug]->n ?? 0),
             'installs' => (int) ($counts[$row->slug] ?? 0),
             'updated_at' => (string) ($row->updated_at ?? ''),
             'portal' => $portal,
@@ -121,7 +126,25 @@ class ModController
         if ($uid) {
             $query->orWhere('user_id', $uid)->orWhereIn('slug', $installed);
         }
-        $cols = ['meta', 'slug', 'listed', 'user_id', 'updated_at'];
+
+        return self::formatRows($query, $uid, $installed);
+    }
+
+    public static function listBy(int $author, ?int $uid): array
+    {
+        return self::formatRows(DB::table('mods')->where('user_id', $author)->where('listed', true), $uid,
+            $uid ? self::library($uid)->pluck('mods.slug')->all() : []);
+    }
+
+    private static function ratings(?string $slug = null): array
+    {
+        return DB::table('mod_reviews')->where('hidden', false)->when($slug, fn ($q) => $q->where('slug', $slug))
+            ->select('slug', DB::raw('AVG(stars) as avg'), DB::raw('COUNT(*) as n'))->groupBy('slug')->get()->keyBy('slug')->all();
+    }
+
+    private static function formatRows($query, ?int $uid, array $installed): array
+    {
+        $cols = ['meta', 'slug', 'listed', 'user_id', 'updated_at', 'featured'];
         if (self::hasPortalMeta()) {
             $cols[] = 'portal_meta';
         }
@@ -130,14 +153,16 @@ class ModController
         $userIds = $rows->pluck('user_id')->unique()->all();
         $authors = $userIds ? DB::table('users')->whereIn('id', $userIds)->pluck('name', 'id')->all() : [];
 
-        return $rows->map(fn ($m) => self::formatMod($m, $uid, $installed, $counts, $authors))->all();
+        $ratings = self::ratings();
+
+        return $rows->map(fn ($m) => self::formatMod($m, $uid, $installed, $counts, $authors, $ratings))->all();
     }
 
     public function show(Request $r, string $slug): array
     {
         $uid = AccountController::player($r, true)?->id;
         $installed = $uid ? self::library($uid)->pluck('mods.slug')->all() : [];
-        $cols = ['meta', 'slug', 'listed', 'user_id', 'updated_at'];
+        $cols = ['meta', 'slug', 'listed', 'user_id', 'updated_at', 'featured'];
         if (self::hasPortalMeta()) {
             $cols[] = 'portal_meta';
         }
@@ -147,7 +172,7 @@ class ModController
         $counts = [$slug => DB::table('mod_library')->where('slug', $slug)->count()];
         $authors = [$row->user_id => DB::table('users')->where('id', $row->user_id)->value('name') ?: 'Creator'];
 
-        return self::formatMod($row, $uid, $installed, $counts, $authors);
+        return self::formatMod($row, $uid, $installed, $counts, $authors, self::ratings($slug));
     }
 
     public function updatePage(Request $r, string $slug): array
@@ -193,6 +218,8 @@ class ModController
         abort_unless($row, 404);
         $next = ! (bool) $row->listed;
         DB::table('mods')->where('slug', $slug)->update(['listed' => $next, 'updated_at' => now()]);
+
+        app(\App\Services\AdminAccess::class)->log((string) request()->attributes->get('portal_uid'), $next ? 'mod.shown' : 'mod.hidden', $slug);
 
         return ['slug' => $slug, 'listed' => $next];
     }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminSiteController as Site;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\DlcAdminController;
 use App\Http\Controllers\MailBroadcastController;
@@ -19,7 +20,7 @@ use Illuminate\Support\Facades\Schema;
 
 Route::view('/', 'welcome', ['page' => 'admin']);
 
-Route::middleware(['throttle:60,1', PortalAdmin::class])->group(function () {
+Route::middleware(['throttle:240,1', PortalAdmin::class])->group(function () {
     Route::get('/overview', function (Request $request, ReleaseCatalog $catalog, PortalSettings $portalSettings) {
         $stats = [
             'users' => 0,
@@ -46,7 +47,7 @@ Route::middleware(['throttle:60,1', PortalAdmin::class])->group(function () {
             $counts = Schema::hasTable('mod_library')
                 ? DB::table('mod_library')->select('slug', DB::raw('COUNT(*) as total'))->groupBy('slug')->pluck('total', 'slug')->all()
                 : [];
-            $rows = DB::table('mods')->orderByDesc('updated_at')->limit(50)->get(['slug', 'user_id', 'listed', 'version', 'meta', 'story', 'updated_at']);
+            $rows = DB::table('mods')->orderByDesc('updated_at')->limit(50)->get(['slug', 'user_id', 'listed', 'version', 'meta', 'story', 'updated_at', 'featured']);
             $authors = Schema::hasTable('users') && $rows->isNotEmpty()
                 ? DB::table('users')->whereIn('id', $rows->pluck('user_id')->unique()->all())->pluck('name', 'id')->all()
                 : [];
@@ -60,12 +61,16 @@ Route::middleware(['throttle:60,1', PortalAdmin::class])->group(function () {
                     'version' => (int) $m->version,
                     'listed' => (bool) $m->listed,
                     'installs' => (int) ($counts[$m->slug] ?? 0),
+                    'featured' => (bool) $m->featured,
                     'bytes' => strlen((string) $m->story),
                     'updated_at' => (string) ($m->updated_at ?? ''),
                 ];
             })->all();
         }
 
+        if (! $request->attributes->get('portal_is_creator') && ! in_array('mods', (array) $request->attributes->get('portal_permissions', []), true)) {
+            $mods = [];
+        }
         $canSettings = (bool) $request->attributes->get('portal_is_creator')
             || in_array('settings', (array) $request->attributes->get('portal_permissions', []), true)
             || in_array('integrations', (array) $request->attributes->get('portal_permissions', []), true)
@@ -119,10 +124,10 @@ Route::middleware(['throttle:400,1', PortalAdmin::class])->group(function () {
         ->whereNumber('userId')->where('slug', '[a-z0-9_-]{1,48}')
         ->middleware(PortalAdmin::class.':releases');
 
-    Route::post('/news/cover', [NewsController::class, 'uploadCover'])->middleware(PortalAdmin::class.':mods');
-    Route::post('/news', [NewsController::class, 'store'])->middleware(PortalAdmin::class.':mods');
-    Route::put('/news/{id}', [NewsController::class, 'update'])->whereNumber('id')->middleware(PortalAdmin::class.':mods');
-    Route::delete('/news/{id}', [NewsController::class, 'destroy'])->whereNumber('id')->middleware(PortalAdmin::class.':mods');
+    Route::post('/news/cover', [NewsController::class, 'uploadCover'])->middleware(PortalAdmin::class.':content|mods');
+    Route::post('/news', [NewsController::class, 'store'])->middleware(PortalAdmin::class.':content|mods');
+    Route::put('/news/{id}', [NewsController::class, 'update'])->whereNumber('id')->middleware(PortalAdmin::class.':content|mods');
+    Route::delete('/news/{id}', [NewsController::class, 'destroy'])->whereNumber('id')->middleware(PortalAdmin::class.':content|mods');
 
     Route::put('/releases', [ReleaseController::class, 'settings'])->middleware(PortalAdmin::class.':releases');
     Route::post('/releases/{platform}', [ReleaseController::class, 'upload'])
@@ -135,4 +140,25 @@ Route::middleware(['throttle:400,1', PortalAdmin::class])->group(function () {
     Route::post('/mods/{slug}/toggle', [ModController::class, 'toggleListing'])
         ->where('slug', '[a-z0-9][a-z0-9_-]{0,39}')
         ->middleware(PortalAdmin::class.':mods');
+
+    // Адмінка v2
+    $can = fn (string $permission) => PortalAdmin::class.':'.$permission;
+    Route::get('/stats', [Site::class, 'stats'])->middleware($can('overview'));
+    Route::get('/export/{what}', [Site::class, 'csv'])->whereIn('what', ['users', 'audit', 'stats']);
+    Route::get('/users/{id}', [Site::class, 'user'])->whereNumber('id')->middleware($can('users'));
+    Route::put('/users/{id}', [Site::class, 'updateUser'])->whereNumber('id')->middleware($can('users'));
+    Route::get('/moderation', [Site::class, 'moderation'])->middleware($can('mods'));
+    Route::put('/reports/{id}', [Site::class, 'closeReport'])->whereNumber('id')->middleware($can('mods'));
+    Route::put('/reviews/{id}', [Site::class, 'hideReview'])->whereNumber('id')->middleware($can('mods'));
+    Route::put('/mods/{slug}/feature', [Site::class, 'feature'])->where('slug', '[a-z0-9][a-z0-9_-]{0,39}')->middleware($can('mods'));
+    Route::get('/tickets', [Site::class, 'tickets'])->middleware($can('support'));
+    Route::put('/tickets/{id}', [Site::class, 'answerTicket'])->whereNumber('id')->middleware($can('support'));
+    Route::get('/media', [Site::class, 'media'])->middleware($can('content'));
+    Route::delete('/media/{file}', [Site::class, 'deleteMedia'])->middleware($can('content'));
+    Route::prefix('content/{type}')->whereIn('type', Site::TYPES)->middleware($can('content'))->group(function () {
+        Route::get('/', [Site::class, 'content']);
+        Route::post('/', [Site::class, 'saveContent']);
+        Route::put('/{id}', [Site::class, 'saveContent'])->whereNumber('id');
+        Route::delete('/{id}', [Site::class, 'deleteContent'])->whereNumber('id');
+    });
 });

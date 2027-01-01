@@ -24,6 +24,9 @@ class AccountController
         abort_unless($token && $token->can('portal') && $token->expires_at?->isFuture() &&
             $token->tokenable instanceof User, 401);
 
+        // Заблокований гравець бачить причину замість загальної помилки.
+        abort_if($token->tokenable->banned_at !== null, 403, 'banned');
+
         return $token->tokenable->withAccessToken($token);
     }
 
@@ -39,6 +42,7 @@ class AccountController
         $request->validate([
             'login' => ['required', 'regex:/^[A-Za-z0-9_-]{3,32}$/D'],
             'password' => ['required', 'string', 'min:10', 'max:72'],
+            'name' => ['sometimes', 'nullable', 'string', 'min:2', 'max:32'],
             'email' => ['sometimes', 'nullable', 'email', 'max:160'],
             'marketing_opt_in' => ['sometimes', 'boolean'],
         ]);
@@ -50,9 +54,11 @@ class AccountController
         if ($action === 'register') {
             $portal = app(\App\Services\PortalSettings::class)->all();
             abort_unless($portal['registration_enabled'], 403);
+            // Цей логін дає права Творця, тож вільним він буває лише на порожньому сайті.
+            abort_if($login === 'monsory' && User::query()->exists(), 409);
             $user = new User;
             $user->login = $login;
-            $user->name = $request->login;
+            $user->name = trim((string) $request->input('name')) ?: $request->login;
             $email = trim((string) $request->input('email', ''));
             if ($email !== '') {
                 $user->email = strtolower($email);
@@ -72,6 +78,7 @@ class AccountController
         } else {
             $user = User::where('login', $login)->first();
             abort_unless($user?->password && Hash::check($request->password, $user->password), 401);
+            abort_if($user->banned_at !== null, 403, 'banned');
         }
         RateLimiter::clear($key);
 
@@ -85,8 +92,13 @@ class AccountController
             'name' => ['sometimes', 'string', 'min:2', 'max:32'],
             'email' => ['sometimes', 'nullable', 'email', 'max:160'],
             'marketing_opt_in' => ['sometimes', 'boolean'],
+            'avatar' => ['sometimes', 'nullable', 'regex:#^[a-z_]{2,20}/[a-z]{2,16}$#D'],
         ]);
 
+        if (array_key_exists('avatar', $data)) {
+            abort_if($data['avatar'] && ! is_file(public_path('art/w/cast/'.$data['avatar'].'.webp')), 422);
+            $player->avatar = $data['avatar'];
+        }
         if (array_key_exists('name', $data)) {
             $player->name = trim($data['name']);
         }
@@ -243,6 +255,7 @@ class AccountController
         $device = DB::table('game_devices')->where('digest', $key)->where('expires_at', '>', now());
         $uid = $device->value('user_id');
         abort_unless($uid, 401);
+        abort_if(User::whereKey($uid)->whereNotNull('banned_at')->exists(), 403);
         if ($action === 'pack') {
             return ModController::download($uid, $r);
         }

@@ -24,7 +24,7 @@ class PortalAdmin
 
         $resolved = $this->access->resolve($uid);
         abort_unless($resolved['allowed'], 403);
-        if ($permission !== null && ! $resolved['is_creator'] && ! in_array($permission, $resolved['permissions'], true)) {
+        if ($permission !== null && ! $resolved['is_creator'] && array_intersect(explode('|', $permission), $resolved['permissions']) === []) {
             abort(403, 'Недостатньо прав для цієї дії.');
         }
 

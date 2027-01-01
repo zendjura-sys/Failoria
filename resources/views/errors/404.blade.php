@@ -3,20 +3,25 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0E1022">
-    <title>Failoria — 404</title>
-    <link rel="icon" href="/art/gcdev.webp" type="image/webp">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0d1338">
+    <title>Failoria · 404</title>
+    <link rel="icon" href="/art/w/icon-192.png" type="image/png">
+    <style>
+        body { margin: 0; min-height: 100vh; display: grid; align-items: center; background: #0d1338 url(/art/w/bg/crossroads.webp) center/cover; color: #fff; font: 18px/1.6 system-ui, sans-serif; }
+        main { max-width: 560px; padding: 40px 6vw; }
+        h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.08; margin: 20px 0 12px; }
+        body::before { content: ''; position: fixed; inset: 0; background: linear-gradient(90deg, #070d38f0, #070d3880 60%, #070d3820); z-index: -1; }
+        a { display: inline-block; margin: 16px 12px 0 0; padding: 14px 24px; border-radius: 12px; background: #d2301d; color: #fff; font-weight: 700; text-decoration: none; }
+        a + a { background: #fff; color: #131a45; }
+    </style>
 </head>
-<body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0E1022;color:#F3F2EC;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;padding:24px;">
-    <main style="max-width:480px;width:100%;background:#171933;border:1px solid rgba(217,184,108,0.35);border-radius:14px;padding:32px;text-align:center;">
-        <img src="/art/logo.webp" alt="Failoria" style="width:180px;height:auto;margin-bottom:14px;">
-        <div style="color:#56CCF2;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;">404 ◆ СТОРІНКУ НЕ ЗНАЙДЕНО</div>
-        <h1 style="margin:12px 0 10px;font-size:24px;color:#D9B86C;">Ця стежка веде за межі Фейлорії</h1>
-        <p style="margin:0 0 22px;color:#9A9BB8;font-size:14.5px;line-height:1.6;">Можливо, сторінку переміщено або мод був прихований автором. Поверніться на головну або відкрийте Бібліотеку модів.</p>
-        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-            <a href="/" style="display:inline-block;padding:11px 20px;border-radius:10px;background:#D9B86C;color:#0E1022;font-weight:700;font-size:14px;text-decoration:none;">На головну</a>
-            <a href="/mods" style="display:inline-block;padding:11px 20px;border-radius:10px;background:#212447;border:1px solid rgba(217,184,108,0.32);color:#F3F2EC;font-weight:600;font-size:14px;text-decoration:none;">Бібліотека модів</a>
-        </div>
+<body>
+    <main>
+        <img src="/art/w/logo.webp" alt="Failoria" width="210" height="70">
+        <h1>Тут дороги немає</h1>
+        <p>Сторінку не знайдено. Можливо, її перенесли або в адресі помилка.</p>
+        <a href="/">На головну</a><a href="/mods">До модів</a>
     </main>
 </body>
 </html>

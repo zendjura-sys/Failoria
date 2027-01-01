@@ -1,0 +1,1163 @@
+[
+ {
+  "id": "elia",
+  "group": "party",
+  "name": [
+   "Елія",
+   "Элия",
+   "Elia"
+  ],
+  "role": [
+   "Богиня доль",
+   "Богиня судеб",
+   "Goddess of fates"
+  ],
+  "bg": "hall",
+  "bio": [
+   "Промахнулася заклинанням і призвала не того. Тепер відпрацьовує голосом у твоїй голові: цілодобово, безкоштовно й дуже гучно.",
+   "Промахнулась заклинанием и призвала не того. Теперь отрабатывает голосом в твоей голове: круглосуточно, бесплатно и очень громко.",
+   "She missed with a spell and summoned the wrong man. Now she works it off as the voice in your head: day and night, free of charge and very loud."
+  ],
+  "poses": [
+   "confused",
+   "cry",
+   "joy",
+   "laugh",
+   "love",
+   "proud",
+   "scared",
+   "shock",
+   "shy",
+   "sorrow",
+   "sorry",
+   "thoughtful"
+  ]
+ },
+ {
+  "id": "hero",
+  "group": "party",
+  "name": [
+   "Герой",
+   "Герой",
+   "The Hero"
+  ],
+  "role": [
+   "Не той призов",
+   "Не тот призыв",
+   "The wrong summon"
+  ],
+  "bg": "meadow",
+  "bio": [
+   "Йшов додому з локшиною, а приземлився в стіг сіна біля чужого міста. Має шість зламаних навичок, один черевик і чудове почуття гумору.",
+   "Шёл домой с лапшой, а приземлился в стог сена у чужого города. Имеет шесть сломанных навыков, один ботинок и отличное чувство юмора.",
+   "Was walking home with noodles and landed in a haystack outside a strange city. Owns six broken skills, one shoe and a fine sense of humour."
+  ],
+  "poses": [
+   "confused",
+   "joy",
+   "proud",
+   "shock",
+   "shy",
+   "thoughtful"
+  ]
+ },
+ {
+  "id": "toru",
+  "group": "party",
+  "name": [
+   "Тору",
+   "Тору",
+   "Toru"
+  ],
+  "role": [
+   "Воїн, якого вигнали",
+   "Изгнанный воин",
+   "The warrior they threw out"
+  ],
+  "bg": "road",
+  "bio": [
+   "«Білі ікла» викинули його як слабкого. За день до того, як його Система нарешті прокинулася. Мовчить, хмуриться, годує всіх вечерею.",
+   "«Белые клыки» выгнали его как слабого. За день до того, как его Система наконец проснулась. Молчит, хмурится, кормит всех ужином.",
+   "The White Fangs kicked him out as dead weight, one day before his System finally woke up. He broods, says little and cooks everyone dinner."
+  ],
+  "poses": [
+   "angry",
+   "indifferent",
+   "laugh",
+   "shock",
+   "smile",
+   "thoughtful"
+  ]
+ },
+ {
+  "id": "kaede_travel",
+  "group": "party",
+  "name": [
+   "Каеде",
+   "Каэдэ",
+   "Kaede"
+  ],
+  "role": [
+   "Лисичка загону",
+   "Лисичка отряда",
+   "The party's little fox"
+  ],
+  "bg": "camp_forest",
+  "bio": [
+   "Молодша сестра, яку загін обрав собі сам. Б’ється віялом, приземляється на власному хвості й за пиріжок пробачає майже все.",
+   "Младшая сестра, которую отряд выбрал себе сам. Дерётся веером, приземляется на собственный хвост и за пирожок прощает почти всё.",
+   "The little sister this party chose for itself. She fights with a fan, lands on her own tail and forgives nearly anything for a bun."
+  ],
+  "poses": [
+   "cook",
+   "grateful",
+   "joy",
+   "proud",
+   "shock",
+   "shy"
+  ]
+ },
+ {
+  "id": "flamira",
+  "group": "party",
+  "name": [
+   "Фламіра",
+   "Фламира",
+   "Flamira"
+  ],
+  "role": [
+   "Червоний дракон",
+   "Красный дракон",
+   "The Red Dragon"
+  ],
+  "bg": "mountains",
+  "bio": [
+   "Десять метрів луски, якщо не пощастить. Якщо пощастить приручити — горда дівчина з хвостом, яка вважає загін своїм скарбом.",
+   "Десять метров чешуи, если не повезёт. Если повезёт приручить — гордая девушка с хвостом, которая считает отряд своим сокровищем.",
+   "Ten metres of scales if you're unlucky. Tame her, and she's a proud woman with a tail who counts the whole party as her hoard."
+  ],
+  "poses": [
+   "joy",
+   "laugh",
+   "rage",
+   "shock",
+   "shy",
+   "smug"
+  ]
+ },
+ {
+  "id": "marianna_travel",
+  "group": "party",
+  "name": [
+   "Маріанна",
+   "Марианна",
+   "Marianna"
+  ],
+  "role": [
+   "Донька графа Роана",
+   "Дочь графа Роана",
+   "Count Roan's daughter"
+  ],
+  "bg": "einark",
+  "bio": [
+   "Обіцяла сидіти під лавкою карети. Не сиділа. Тепер вчиться тримати меч і вже має ідеальну стійку — для портрета.",
+   "Обещала сидеть под лавкой кареты. Не сидела. Теперь учится держать меч и уже имеет идеальную стойку — для портрета.",
+   "She promised to stay under the carriage seat. She didn't. Now she's learning the sword, and her stance is already perfect, for a portrait."
+  ],
+  "poses": [
+   "angry",
+   "joy",
+   "laugh",
+   "sad",
+   "shock",
+   "shy"
+  ]
+ },
+ {
+  "id": "mirel",
+  "group": "party",
+  "name": [
+   "Мія",
+   "Мия",
+   "Mia"
+  ],
+  "role": [
+   "Реєстраторка гільдії",
+   "Регистратор гильдии",
+   "Guild receptionist"
+  ],
+  "bg": "guild",
+  "bio": [
+   "Видає картки, приймає здобич і підіймає брову. Знає про твій загін більше, ніж ти написав у анкеті.",
+   "Выдаёт карточки, принимает добычу и поднимает бровь. Знает о твоём отряде больше, чем ты написал в анкете.",
+   "She issues the cards, weighs the loot and raises an eyebrow. She knows more about your party than you put on the form."
+  ],
+  "poses": [
+   "angry",
+   "joy",
+   "laugh",
+   "shock",
+   "thoughtful"
+  ]
+ },
+ {
+  "id": "urara",
+  "group": "party",
+  "name": [
+   "Урара",
+   "Урара",
+   "Urara"
+  ],
+  "role": [
+   "Покоївка S-рангу",
+   "Горничная S-ранга",
+   "S-rank maid"
+  ],
+  "bg": "roan_house",
+  "bio": [
+   "Подає чай, прибирає, зупиняє бандитів голками. Солодкого на службі не їсть. Цукерка в кишені з’явилася сама.",
+   "Подаёт чай, убирает, останавливает бандитов иглами. Сладкого на службе не ест. Конфета в кармане появилась сама.",
+   "She serves tea, tidies up and stops bandits with needles. Never eats sweets on duty. The candy in her pocket got there by itself."
+  ],
+  "poses": [
+   "angry",
+   "proud",
+   "shock",
+   "smile",
+   "thoughtful"
+  ]
+ },
+ {
+  "id": "sein",
+  "group": "fangs",
+  "name": [
+   "Сейн",
+   "Сэйн",
+   "Sein"
+  ],
+  "role": [
+   "Майже герой",
+   "Почти герой",
+   "Almost a hero"
+  ],
+  "bg": "tavern",
+  "bio": [
+   "Ватажок «Білих іклів». Пафос — п’ятсот, рівень — сорок п’ять. Приховане: боїться павуків.",
+   "Глава «Белых клыков». Пафос — пятьсот, уровень — сорок пять. Скрыто: боится пауков.",
+   "Leader of the White Fangs. Swagger five hundred, level forty-five. Hidden: afraid of spiders."
+  ],
+  "poses": [
+   "angry",
+   "scared",
+   "shock",
+   "smug"
+  ]
+ },
+ {
+  "id": "lisa",
+  "group": "fangs",
+  "name": [
+   "Ліза",
+   "Лиза",
+   "Lisa"
+  ],
+  "role": [
+   "Відьма «Білих іклів»",
+   "Ведьма «Белых клыков»",
+   "Witch of the White Fangs"
+  ],
+  "bg": "tavern",
+  "bio": [
+   "Нова каблучка, новий наречений. Стару каблучку хтось викинув на луг просто під твоє приземлення.",
+   "Новое кольцо, новый жених. Старое кольцо кто-то выбросил на луг прямо под твоё приземление.",
+   "A new ring, a new fiancé. The old ring was thrown into a meadow, right where you were about to land."
+  ],
+  "poses": [
+   "laugh",
+   "rage",
+   "shock",
+   "thoughtful"
+  ]
+ },
+ {
+  "id": "nei",
+  "group": "fangs",
+  "name": [
+   "Неї",
+   "Неи",
+   "Nei"
+  ],
+  "role": [
+   "Воїн «Білих іклів»",
+   "Воин «Белых клыков»",
+   "Warrior of the White Fangs"
+  ],
+  "bg": "tavern",
+  "bio": [
+   "Його сокира важча за його думки. Сміється першим, розуміє останнім.",
+   "Его топор тяжелее его мыслей. Смеётся первым, понимает последним.",
+   "His axe outweighs his thoughts. First to laugh, last to understand."
+  ],
+  "poses": [
+   "angry",
+   "confused",
+   "laugh"
+  ]
+ },
+ {
+  "id": "soara",
+  "group": "fangs",
+  "name": [
+   "Соара",
+   "Соара",
+   "Soara"
+  ],
+  "role": [
+   "Жрець «Білих іклів»",
+   "Жрец «Белых клыков»",
+   "Priest of the White Fangs"
+  ],
+  "bg": "temple_gate",
+  "bio": [
+   "Молиться переважно на дзеркало. Дзеркало поки що не скаржилося.",
+   "Молится в основном на зеркало. Зеркало пока не жаловалось.",
+   "Prays mostly to his mirror. The mirror has not complained so far."
+  ],
+  "poses": [
+   "gloomy",
+   "shock",
+   "smug"
+  ]
+ },
+ {
+  "id": "goblin",
+  "group": "folk",
+  "name": [
+   "Буба",
+   "Буба",
+   "Buba"
+  ],
+  "role": [
+   "Гоблін із відром",
+   "Гоблин с ведром",
+   "A goblin with a bucket"
+  ],
+  "bg": "market",
+  "bio": [
+   "Украв мішок, проґавив свободу, знайшов мрію. Нове відро сидить ідеально.",
+   "Украл мешок, проворонил свободу, нашёл мечту. Новое ведро сидит идеально.",
+   "Stole a sack, lost his freedom, found his dream. The new bucket is a perfect fit."
+  ],
+  "poses": [
+   "cry",
+   "joy",
+   "scared",
+   "smug"
+  ]
+ },
+ {
+  "id": "merchant",
+  "group": "folk",
+  "name": [
+   "Торговець",
+   "Торговец",
+   "The Merchant"
+  ],
+  "role": [
+   "Купить усе",
+   "Купит всё",
+   "Buys anything"
+  ],
+  "bg": "market",
+  "bio": [
+   "Бачив усе, крім драконячої вирізки з самого ранку. Тепер бачив усе.",
+   "Видел всё, кроме драконьей вырезки с самого утра. Теперь видел всё.",
+   "He had seen everything except dragon tenderloin first thing in the morning. Now he has seen everything."
+  ],
+  "poses": [
+   "cry",
+   "joy",
+   "smug"
+  ]
+ },
+ {
+  "id": "healer",
+  "group": "folk",
+  "name": [
+   "Аптекарка",
+   "Аптекарша",
+   "The Apothecary"
+  ],
+  "role": [
+   "Знається на травах",
+   "Знаток трав",
+   "Knows her herbs"
+  ],
+  "bg": "pharmacy",
+  "bio": [
+   "На людей дивиться уважно, на драконячу луску — з любов’ю.",
+   "На людей смотрит внимательно, на драконью чешую — с любовью.",
+   "She looks at people with care and at dragon scales with love."
+  ],
+  "poses": [
+   "angry",
+   "smile",
+   "thoughtful"
+  ]
+ },
+ {
+  "id": "cook",
+  "group": "folk",
+  "name": [
+   "Кухар",
+   "Повар",
+   "The Cook"
+  ],
+  "role": [
+   "Король кухні в Лівіо",
+   "Король кухни в Ливио",
+   "King of Livio's kitchen"
+  ],
+  "bg": "inn_room",
+  "bio": [
+   "Не боїться нічого, крім сніданку, який ви принесли.",
+   "Не боится ничего, кроме завтрака, который вы принесли.",
+   "Afraid of nothing except the breakfast you just brought in."
+  ],
+  "poses": [
+   "cry",
+   "laugh",
+   "love",
+   "shock"
+  ]
+ },
+ {
+  "id": "smith",
+  "group": "folk",
+  "name": [
+   "Коваль",
+   "Кузнец",
+   "The Blacksmith"
+  ],
+  "role": [
+   "Гаряча вдача",
+   "Горячий нрав",
+   "Runs hot"
+  ],
+  "bg": "gate",
+  "bio": [
+   "Кує мечі, підкови й довгі мовчазні паузи.",
+   "Куёт мечи, подковы и долгие молчаливые паузы.",
+   "Forges swords, horseshoes and long silent pauses."
+  ],
+  "poses": [
+   "laugh",
+   "sad",
+   "shock"
+  ]
+ },
+ {
+  "id": "guard",
+  "group": "folk",
+  "name": [
+   "Стражник",
+   "Стражник",
+   "The Guard"
+  ],
+  "role": [
+   "Ворота Лівіо",
+   "Ворота Ливио",
+   "Gates of Livio"
+  ],
+  "bg": "gate",
+  "bio": [
+   "Перевіряє перепустки. Третій зайвий нуль у вашій Оцінці вирішив не помічати.",
+   "Проверяет пропуска. Третий лишний ноль в вашей Оценке решил не замечать.",
+   "He checks the passes. The extra zero in your Appraisal he chose not to see."
+  ],
+  "poses": [
+   "laugh",
+   "shock",
+   "thoughtful"
+  ]
+ },
+ {
+  "id": "tailor",
+  "group": "folk",
+  "name": [
+   "Кравчиня",
+   "Портниха",
+   "The Tailor"
+  ],
+  "role": [
+   "Ательє в Лунтатті",
+   "Ателье в Лунтатте",
+   "The shop in Luntatta"
+  ],
+  "bg": "atelier",
+  "bio": [
+   "Двадцять років чекала, поки хтось помітить, що вивіска вишита.",
+   "Двадцать лет ждала, пока кто-нибудь заметит, что вывеска вышита.",
+   "Waited twenty years for somebody to notice that her shop sign is embroidered."
+  ],
+  "poses": [
+   "angry",
+   "love",
+   "proud"
+  ]
+ },
+ {
+  "id": "roan",
+  "group": "folk",
+  "name": [
+   "Граф Роан",
+   "Граф Роан",
+   "Count Roan"
+  ],
+  "role": [
+   "Володар Ейнарка",
+   "Хозяин Эйнарка",
+   "Lord of Einark"
+  ],
+  "bg": "roan_office",
+  "bio": [
+   "Гарний почерк, зелений сургуч і маленький підступ між рядками.",
+   "Красивый почерк, зелёный сургуч и маленький подвох между строк.",
+   "Fine handwriting, green wax and a small catch between the lines."
+  ],
+  "poses": [
+   "joy",
+   "shock",
+   "smug",
+   "sorry"
+  ]
+ },
+ {
+  "id": "sebas",
+  "group": "folk",
+  "name": [
+   "Себас",
+   "Себас",
+   "Sebas"
+  ],
+  "role": [
+   "Дворецький",
+   "Дворецкий",
+   "The butler"
+  ],
+  "bg": "roan_house",
+  "bio": [
+   "Капці видає за розміром душі. За стрибок зі сходів ставить оцінку: дев’ять.",
+   "Тапочки выдаёт по размеру души. За прыжок с лестницы ставит оценку: девять.",
+   "He hands out slippers by the size of your soul, and scores your leap off the stairs: nine."
+  ],
+  "poses": [
+   "proud",
+   "shock",
+   "smile"
+  ]
+ },
+ {
+  "id": "jonathan",
+  "group": "folk",
+  "name": [
+   "Джонатан Рокбелл",
+   "Джонатан Рокбелл",
+   "Jonathan Rockbell"
+  ],
+  "role": [
+   "Перевезення. І не тільки",
+   "Перевозки. И не только",
+   "Haulage, among other things"
+  ],
+  "bg": "rockbell_office",
+  "bio": [
+   "Запрошує на каву. Кава смачна, робота після неї — таємна.",
+   "Приглашает на кофе. Кофе вкусный, работа после него — тайная.",
+   "He invites you for coffee. The coffee is good; the job that comes after it is secret."
+  ],
+  "poses": [
+   "joy",
+   "shock",
+   "smug"
+  ]
+ },
+ {
+  "id": "king",
+  "group": "folk",
+  "name": [
+   "Король Армана",
+   "Король Армана",
+   "The King of Arman"
+  ],
+  "role": [
+   "Підписує не читаючи",
+   "Подписывает не читая",
+   "Signs without reading"
+  ],
+  "bg": "throne",
+  "bio": [
+   "Тримає корону рівно, сміється голосно й любить, коли проблеми вирішують інші.",
+   "Держит корону ровно, смеётся громко и любит, когда проблемы решают другие.",
+   "Keeps his crown straight, laughs loudly and likes it when others solve the problem."
+  ],
+  "poses": [
+   "laugh",
+   "proud",
+   "shock"
+  ]
+ },
+ {
+  "id": "elia_mini",
+  "group": "spirits",
+  "name": [
+   "Міні-Елія",
+   "Мини-Элия",
+   "Mini-Elia"
+  ],
+  "role": [
+   "Богиня з доставкою",
+   "Богиня с доставкой",
+   "Goddess, delivered"
+  ],
+  "bg": "capital_gate",
+  "bio": [
+   "Та сама богиня, тільки поміщається на плечі. Гучність не зменшилася.",
+   "Та же богиня, только помещается на плече. Громкость не уменьшилась.",
+   "The same goddess, except she fits on your shoulder. The volume hasn't changed."
+  ],
+  "poses": [
+   "angry",
+   "cry",
+   "joy",
+   "sweet"
+  ]
+ },
+ {
+  "id": "panta",
+  "group": "spirits",
+  "name": [
+   "Панта",
+   "Панта",
+   "Panta"
+  ],
+  "role": [
+   "Втікач у піні",
+   "Беглец в пене",
+   "A foamy fugitive"
+  ],
+  "bg": "ruins",
+  "bio": [
+   "М’який, білий і проти миття. Каже «Кюї», має на увазі все одразу.",
+   "Мягкий, белый и против мытья. Говорит «Кюи», имеет в виду всё сразу.",
+   "Soft, white and firmly against baths. Says “Kyu!” and means everything at once."
+  ],
+  "poses": [
+   "carry",
+   "joy",
+   "sleep",
+   "soap"
+  ]
+ },
+ {
+  "id": "rozuke",
+  "group": "spirits",
+  "name": [
+   "Розуке",
+   "Розуке",
+   "Rozuke"
+  ],
+  "role": [
+   "Дух срібного диму",
+   "Дух серебряного дыма",
+   "Spirit of silver smoke"
+  ],
+  "bg": "temple_hall",
+  "bio": [
+   "Живе на твоїй руці. Рукавички просить не носити: душно.",
+   "Живёт на твоей руке. Перчатки просит не носить: душно.",
+   "Lives on your hand. Asks you not to wear gloves: it gets stuffy."
+  ],
+  "poses": [
+   "joy",
+   "proud",
+   "sleep",
+   "sneeze"
+  ]
+ },
+ {
+  "id": "spirit",
+  "group": "spirits",
+  "name": [
+   "Дух зброї",
+   "Дух оружия",
+   "Spirit of the blade"
+  ],
+  "role": [
+   "Бурчить у бою",
+   "Ворчит в бою",
+   "Grumbles in battle"
+  ],
+  "bg": "temple_hall",
+  "bio": [
+   "Дістався разом зі Священною Зброєю. Дає поради, вимагає десять відсотків.",
+   "Достался вместе со Священным Оружием. Даёт советы, требует десять процентов.",
+   "Came with the Sacred Weapon. Gives advice, demands ten percent."
+  ],
+  "poses": [
+   "laugh",
+   "offended",
+   "smug"
+  ]
+ },
+ {
+  "id": "archivist",
+  "group": "spirits",
+  "name": [
+   "Архіваріус",
+   "Архивариус",
+   "The Archivist"
+  ],
+  "role": [
+   "Небесна канцелярія",
+   "Небесная канцелярия",
+   "The heavenly office"
+  ],
+  "bg": "hall",
+  "bio": [
+   "Зітхає, стирає пил із порожньої полиці й дописує: «Видано».",
+   "Вздыхает, стирает пыль с пустой полки и дописывает: «Выдано».",
+   "He sighs, dusts off an empty shelf and writes: “Issued.”"
+  ],
+  "poses": [
+   "angry",
+   "laugh",
+   "thoughtful"
+  ]
+ },
+ {
+  "id": "fate",
+  "group": "spirits",
+  "name": [
+   "Незнайомка",
+   "Незнакомка",
+   "The Stranger"
+  ],
+  "role": [
+   "Знає, чим скінчиться",
+   "Знает, чем кончится",
+   "Knows how it ends"
+  ],
+  "bg": "crossroads",
+  "bio": [
+   "З’являється там, де дорога роздвоюється. Усміхається так, ніби вже читала цю главу.",
+   "Появляется там, где дорога раздваивается. Улыбается так, будто уже читала эту главу.",
+   "She appears where the road forks, smiling as if she has already read this chapter."
+  ],
+  "poses": [
+   "laugh",
+   "smile",
+   "thoughtful"
+  ]
+ },
+ {
+  "id": "dragon",
+  "group": "foes",
+  "name": [
+   "Червоний дракон",
+   "Красный дракон",
+   "The Red Dragon"
+  ],
+  "role": [
+   "Ліс біля Лівіо",
+   "Лес у Ливио",
+   "The forest near Livio"
+  ],
+  "bg": "mountains",
+  "bio": [
+   "Втягує повітря — збий вдих навичкою. Або простягни руку: є невеликий шанс, що це початок дружби.",
+   "Втягивает воздух — сбей вдох навыком. Или протяни руку: есть небольшой шанс, что это начало дружбы.",
+   "When it draws breath, break it with a skill. Or hold out your hand: there is a small chance this is the start of a friendship."
+  ],
+  "poses": [
+   "indifferent",
+   "rage",
+   "scared"
+  ]
+ },
+ {
+  "id": "dog",
+  "group": "foes",
+  "name": [
+   "Демонічний пес",
+   "Демонический пёс",
+   "Demon hound"
+  ],
+  "role": [
+   "Дорога біля таверни",
+   "Дорога у таверны",
+   "Road by the tavern"
+  ],
+  "bg": "tavern",
+  "bio": [
+   "Присів і гарчить — зараз стрибне. Ухилишся — вріжеться мордою в землю.",
+   "Присел и рычит — сейчас прыгнет. Увернёшься — врежется мордой в землю.",
+   "A crouch and a growl mean it's about to leap. Dodge, and it ploughs into the dirt."
+  ],
+  "poses": [
+   "indifferent",
+   "rage",
+   "scared"
+  ]
+ },
+ {
+  "id": "rat",
+  "group": "foes",
+  "name": [
+   "Підземний щур",
+   "Подземная крыса",
+   "Dungeon rat"
+  ],
+  "role": [
+   "Поверхи 1–3",
+   "Этажи 1–3",
+   "Floors 1–3"
+  ],
+  "bg": "dungeon_upper",
+  "bio": [
+   "Завбільшки з теля. Міряє чужі черевики й виплачує кредит за лампу.",
+   "Размером с телёнка. Примеряет чужие ботинки и платит кредит за лампу.",
+   "The size of a calf. Tries on other people's shoes and is still paying off the lamp."
+  ],
+  "poses": [
+   "confused",
+   "rage",
+   "scared"
+  ]
+ },
+ {
+  "id": "slime",
+  "group": "foes",
+  "name": [
+   "Слиз",
+   "Слизь",
+   "Slime"
+  ],
+  "role": [
+   "Перші поверхи",
+   "Первые этажи",
+   "The first floors"
+  ],
+  "bg": "dungeon",
+  "bio": [
+   "Виглядає як десерт. Поводиться як кисла сметана.",
+   "Выглядит как десерт. Ведёт себя как кислая сметана.",
+   "Looks like dessert. Behaves like sour cream."
+  ],
+  "poses": [
+   "indifferent",
+   "rage",
+   "scared"
+  ]
+ },
+ {
+  "id": "skeleton",
+  "group": "foes",
+  "name": [
+   "Скелет",
+   "Скелет",
+   "Skeleton"
+  ],
+  "role": [
+   "Поверх 29",
+   "Этаж 29",
+   "Floor 29"
+  ],
+  "bg": "dungeon",
+  "bio": [
+   "Чотириста років на посту й жодної перерви. Винен духові гроші.",
+   "Четыреста лет на посту и ни одного перерыва. Должен духу денег.",
+   "Four hundred years on duty without a break. Owes the spirit money."
+  ],
+  "poses": [
+   "rage",
+   "scared",
+   "smug"
+  ]
+ },
+ {
+  "id": "minotaur",
+  "group": "foes",
+  "name": [
+   "Мінотавр",
+   "Минотавр",
+   "Minotaur"
+  ],
+  "role": [
+   "Поверх 29",
+   "Этаж 29",
+   "Floor 29"
+  ],
+  "bg": "dungeon_camp",
+  "bio": [
+   "Щойно відполірував роги. Плаче під сумні пісні.",
+   "Только что отполировал рога. Плачет под грустные песни.",
+   "Just polished his horns. Cries at sad songs."
+  ],
+  "poses": [
+   "rage",
+   "scared",
+   "smug"
+  ]
+ },
+ {
+  "id": "wolfrider",
+  "group": "foes",
+  "name": [
+   "Вершник на вовку",
+   "Всадник на волке",
+   "Wolf rider"
+  ],
+  "role": [
+   "Поверх 10",
+   "Этаж 10",
+   "Floor 10"
+  ],
+  "bg": "dungeon_upper",
+  "bio": [
+   "Спис, каструля на голові й бойовий клич. Вовк просто їде на роботу.",
+   "Копьё, кастрюля на голове и боевой клич. Волк просто едет на работу.",
+   "A spear, a pot for a helmet and a battle cry. The wolf is just commuting."
+  ],
+  "poses": [
+   "rage",
+   "scared",
+   "smug"
+  ]
+ },
+ {
+  "id": "mimic",
+  "group": "foes",
+  "name": [
+   "Мімік",
+   "Мимик",
+   "Mimic"
+  ],
+  "role": [
+   "Там, де скриня надто гарна",
+   "Там, где сундук слишком хорош",
+   "Wherever a chest looks too good"
+  ],
+  "bg": "treasury",
+  "bio": [
+   "Якщо скриня усміхається — це не скриня.",
+   "Если сундук улыбается — это не сундук.",
+   "If the chest is smiling, it isn't a chest."
+  ],
+  "poses": [
+   "indifferent",
+   "rage",
+   "scared"
+  ]
+ },
+ {
+  "id": "bandit",
+  "group": "foes",
+  "name": [
+   "Отаман розбійників",
+   "Главарь разбойников",
+   "Bandit chief"
+  ],
+  "role": [
+   "Гірський тракт",
+   "Горный тракт",
+   "The mountain road"
+  ],
+  "bg": "mountain_road",
+  "bio": [
+   "Зупинив не ту карету. Тепер зв’язаний фартушною стрічкою. Бантиком.",
+   "Остановил не ту карету. Теперь связан лентой от фартука. Бантиком.",
+   "He stopped the wrong carriage. Now he's tied up with an apron ribbon, in a bow."
+  ],
+  "poses": [
+   "cry",
+   "scared",
+   "shock"
+  ]
+ },
+ {
+  "id": "kraken",
+  "group": "foes",
+  "name": [
+   "Кракен",
+   "Кракен",
+   "Kraken"
+  ],
+  "role": [
+   "Під Ейнарком",
+   "Под Эйнарком",
+   "Beneath Einark"
+  ],
+  "bg": "ruins_bridge",
+  "bio": [
+   "Чотири метри желе. Йому обіцяли відпустку біля моря.",
+   "Четыре метра желе. Ему обещали отпуск у моря.",
+   "Four metres of jelly. It was promised a seaside holiday."
+  ],
+  "poses": [
+   "confused",
+   "rage",
+   "scared"
+  ]
+ },
+ {
+  "id": "golem",
+  "group": "foes",
+  "name": [
+   "Голем",
+   "Голем",
+   "Golem"
+  ],
+  "role": [
+   "Руїни, зона 2",
+   "Руины, зона 2",
+   "The ruins, zone 2"
+  ],
+  "bg": "ruins",
+  "bio": [
+   "Режим: прибирання. Ви — сміття.",
+   "Режим: уборка. Вы — мусор.",
+   "Mode: cleaning. You are litter."
+  ],
+  "poses": [
+   "confused",
+   "rage",
+   "scared"
+  ]
+ },
+ {
+  "id": "mushroom",
+  "group": "foes",
+  "name": [
+   "Гриб",
+   "Гриб",
+   "Mushroom"
+  ],
+  "role": [
+   "Руїни, зона 1",
+   "Руины, зона 1",
+   "The ruins, zone 1"
+  ],
+  "bg": "mushroom_hall",
+  "bio": [
+   "Чхає спорами. Взагалі-то просто йшов на кухню.",
+   "Чихает спорами. Вообще-то просто шёл на кухню.",
+   "Sneezes spores. Was actually just heading to the kitchen."
+  ],
+  "poses": [
+   "confused",
+   "rage",
+   "scared"
+  ]
+ },
+ {
+  "id": "demon_soldier",
+  "group": "foes",
+  "name": [
+   "Солдат-демон",
+   "Солдат-демон",
+   "Demon soldier"
+  ],
+  "role": [
+   "Зала підривника",
+   "Зал подрывника",
+   "The bomber's hall"
+  ],
+  "bg": "demon_hall",
+  "bio": [
+   "Обладунки грізні, зарплату затримують.",
+   "Доспехи грозные, зарплату задерживают.",
+   "Fearsome armour, late wages."
+  ],
+  "poses": [
+   "rage",
+   "scared",
+   "smug"
+  ]
+ },
+ {
+  "id": "ceratops",
+  "group": "foes",
+  "name": [
+   "Трирогий",
+   "Трёхрогий",
+   "Three-horn"
+  ],
+  "role": [
+   "Дорога до столиці",
+   "Дорога в столицу",
+   "Road to the capital"
+  ],
+  "bg": "road",
+  "bio": [
+   "Три роги й поганий настрій після фіолетового супу.",
+   "Три рога и плохое настроение после фиолетового супа.",
+   "Three horns and a bad mood after the purple soup."
+  ],
+  "poses": [
+   "confused",
+   "rage",
+   "scared"
+  ]
+ },
+ {
+  "id": "ant",
+  "group": "foes",
+  "name": [
+   "Мураха Смерті",
+   "Муравей Смерти",
+   "Death ant"
+  ],
+  "role": [
+   "Гніздо під землею",
+   "Гнездо под землёй",
+   "The nest below"
+  ],
+  "bg": "ant_forest",
+  "bio": [
+   "Сама не страшна. Страшно, що вона ніколи не сама.",
+   "Сам не страшен. Страшно, что он никогда не один.",
+   "One isn't scary. What's scary is that there's never just one."
+  ],
+  "poses": [
+   "confused",
+   "rage",
+   "scared"
+  ]
+ },
+ {
+  "id": "ant_queen",
+  "group": "foes",
+  "name": [
+   "Королева мурах",
+   "Королева муравьёв",
+   "The Ant Queen"
+  ],
+  "role": [
+   "Серце гнізда",
+   "Сердце гнезда",
+   "Heart of the nest"
+  ],
+  "bg": "ant_nest",
+  "bio": [
+   "Плюється кислотою, вимагає поклонів і лається, що варта знову на перерві.",
+   "Плюётся кислотой, требует поклонов и ругается, что стража опять на перерыве.",
+   "She spits acid, demands bows and complains that the guards are on break again."
+  ],
+  "poses": [
+   "rage",
+   "scared",
+   "smug"
+  ]
+ }
+]

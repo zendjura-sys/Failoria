@@ -18,7 +18,8 @@
         "@laravel/multiplex": "^0.4.1"
     },
     "dependencies": {
-        "animejs": "^5.1.0",
+        "@fontsource-variable/onest": "^6.0.2",
+        "@fontsource/dela-gothic-one": "^6.0.1",
         "firebase": "^13.5.1",
         "lucide-react": "^1.96.0",
         "react": "^19.3.1",

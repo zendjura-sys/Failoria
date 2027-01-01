@@ -4,6 +4,7 @@ use App\Http\Controllers\AccountController as Account;
 use App\Http\Controllers\CloudSaveController as Saves;
 use App\Http\Controllers\ModController as Mods;
 use App\Http\Controllers\NewsController as News;
+use App\Http\Controllers\SiteController as Site;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
@@ -23,6 +24,10 @@ Route::prefix('api/failoria')->middleware('throttle:150,1')->group(function () {
             'name' => $player->name,
             'id' => $player->id,
             'email' => $player->email,
+            'login' => $player->login,
+            'has_password' => (bool) $player->password,
+            'avatar' => $player->avatar,
+            'created_at' => substr((string) $player->created_at, 0, 10),
             'marketing_opt_in' => (bool) ($player->marketing_opt_in ?? true),
             'role' => $access['role'],
             'can_admin' => $access['allowed'],
@@ -76,4 +81,20 @@ Route::prefix('api/failoria')->middleware('throttle:150,1')->group(function () {
     Route::put('catalog/{slug}/page', [Mods::class, 'updatePage'])->where('slug', '[a-z0-9][a-z0-9_-]{0,39}');
     Route::delete('catalog/{slug}', [Mods::class, 'hide']);
     Route::match(['PUT', 'DELETE'], 'library/{slug}', [Mods::class, 'change']);
+
+    // Сайт v2: відгуки, скарги, автори, голоси, звернення, керування своїм акаунтом.
+    Route::get('site', [Site::class, 'bundle']);
+    Route::post('hit', [Site::class, 'hit']);
+    Route::put('vote/hero', [Site::class, 'voteHero'])->middleware('throttle:30,1,vote');
+    Route::put('vote/poll/{id}', [Site::class, 'votePoll'])->whereNumber('id')->middleware('throttle:30,1,vote');
+    Route::get('catalog/{slug}/reviews', [Site::class, 'reviews']);
+    Route::match(['PUT', 'DELETE'], 'catalog/{slug}/reviews', [Site::class, 'review'])->middleware('throttle:20,1,review');
+    Route::post('reports', [Site::class, 'report'])->middleware('throttle:10,1,report');
+    Route::get('creators/{id}', [Site::class, 'creator'])->whereNumber('id');
+    Route::get('tickets', [Site::class, 'tickets']);
+    Route::post('tickets', [Site::class, 'openTicket'])->middleware('throttle:5,10,ticket');
+    Route::post('tickets/{id}', [Site::class, 'replyTicket'])->whereNumber('id')->middleware('throttle:10,1,ticket-reply');
+    Route::put('account/password', [Site::class, 'changePassword'])->middleware('throttle:6,1,change-password');
+    Route::get('account/export', [Site::class, 'exportData'])->middleware('throttle:6,1,export');
+    Route::delete('account', [Site::class, 'destroyAccount'])->middleware('throttle:6,1,delete-account');
 });

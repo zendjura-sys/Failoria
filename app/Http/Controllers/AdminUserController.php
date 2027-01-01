@@ -18,7 +18,7 @@ class AdminUserController extends Controller
         $roleFilter = trim((string) $request->query('role', ''));
 
         $cols = ['id', 'name', 'email', 'login', 'discord_id', 'created_at'];
-        foreach (['firebase_uid', 'role', 'permissions', 'marketing_opt_in'] as $extra) {
+        foreach (['firebase_uid', 'role', 'permissions', 'marketing_opt_in', 'banned_at', 'avatar'] as $extra) {
             if (Schema::hasColumn('users', $extra)) {
                 $cols[] = $extra;
             }
@@ -88,6 +88,8 @@ class AdminUserController extends Controller
                 'discord' => (bool) ($u->discord_id ?? false),
                 'firebase' => (bool) ($u->firebase_uid ?? false),
                 'marketing_opt_in' => property_exists($u, 'marketing_opt_in') ? (bool) $u->marketing_opt_in : true,
+                'banned' => (bool) ($u->banned_at ?? false),
+                'avatar' => $u->avatar ?? null,
                 'devices' => (int) ($devices[$u->id] ?? 0),
                 'mods' => (int) ($mods[$u->id] ?? 0),
                 'created_at' => (string) ($u->created_at ?? ''),
@@ -173,13 +175,13 @@ class AdminUserController extends Controller
         return ['ok' => true, 'revoked' => $count];
     }
 
-    public function audit(): array
+    public function audit(Request $request): array
     {
-        if (! Schema::hasTable('admin_audit_logs')) {
-            return ['logs' => []];
-        }
-
+        $like = fn (string $key) => '%'.addcslashes(mb_substr((string) $request->query($key, ''), 0, 60), '%_\\').'%';
         $rows = DB::table('admin_audit_logs')
+            ->when($request->query('q'), fn ($q) => $q->where(fn ($w) => $w->where('target', 'like', $like('q'))->orWhere('actor_name', 'like', $like('q'))))
+            ->when($request->query('action'), fn ($q) => $q->where('action', 'like', addcslashes((string) $request->query('action'), '%_\\').'%'))
+            ->when((int) $request->query('before'), fn ($q) => $q->where('id', '<', (int) $request->query('before')))
             ->orderByDesc('id')
             ->limit(60)
             ->get(['id', 'user_id', 'actor_name', 'action', 'target', 'meta', 'created_at']);

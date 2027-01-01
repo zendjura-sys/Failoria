@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\AdminAccess;
 use App\Services\ReleaseCatalog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -12,7 +13,7 @@ use ZipArchive;
 
 class ReleaseController extends Controller
 {
-    public function __construct(private ReleaseCatalog $catalog) {}
+    public function __construct(private ReleaseCatalog $catalog, private AdminAccess $access) {}
 
     public function settings(Request $request): array
     {
@@ -27,6 +28,7 @@ class ReleaseController extends Controller
             $fields['engine_version'] = $this->catalog->settings()['engine_version'] ?? '1.0.0';
         }
         $this->catalog->publish('settings', $fields);
+        $this->access->log((string) $request->attributes->get('portal_uid'), 'release.settings', $fields['version'] ?? null);
 
         return $this->catalog->catalog();
     }
@@ -88,6 +90,7 @@ class ReleaseController extends Controller
                     abort_unless($disk->move($part, $destination), 500);
                 }
                 $this->catalog->publish($platform, $info);
+                $this->access->log((string) request()->attributes->get('portal_uid'), 'release.published', $platform.': '.$info['name']);
                 if ($old && $old['sha256'] !== $sha) {
                     $disk->delete("releases/$platform/".$old['sha256']);
                 }
@@ -106,6 +109,7 @@ class ReleaseController extends Controller
             abort_unless($disk->json("releases/$platform.json")['sha256'] ?? false, 404);
             abort_unless($disk->json("releases/$platform.json")['sha256'] === $sha, 409);
             abort_unless($disk->delete("releases/$platform.json", "releases/$platform/$sha"), 500);
+            $this->access->log((string) request()->attributes->get('portal_uid'), 'release.removed', $platform);
 
             return $this->catalog->catalog();
         });
@@ -116,6 +120,8 @@ class ReleaseController extends Controller
         $disk = Storage::disk('local');
         $file = $disk->json("releases/$platform.json");
         abort_unless($file && $file['sha256'] === $sha && $disk->exists("releases/$platform/$sha"), 404);
+
+        \App\Services\SiteStats::add('downloads', $platform);
 
         return response()->download($disk->path("releases/$platform/$sha"), $file['name'], [
             'Content-Type' => 'application/octet-stream', 'X-Content-Type-Options' => 'nosniff',

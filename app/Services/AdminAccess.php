@@ -14,6 +14,8 @@ class AdminAccess
         'overview',
         'releases',
         'mods',
+        'content',
+        'support',
         'users',
         'mail',
         'integrations',
@@ -24,9 +26,9 @@ class AdminAccess
 
     public const ROLES = [
         'creator' => self::PERMISSIONS,
-        'admin' => ['overview', 'releases', 'mods', 'users', 'mail', 'integrations', 'settings', 'deploy', 'roles'],
+        'admin' => self::PERMISSIONS,
         'developer' => ['overview', 'releases', 'mods', 'deploy'],
-        'moderator' => ['overview', 'mods', 'users'],
+        'moderator' => ['overview', 'mods', 'support', 'users'],
         'player' => [],
     ];
 
@@ -69,8 +71,10 @@ class AdminAccess
                     if (Schema::hasColumn('users', 'role')) {
                         $cols[] = 'role';
                     }
-                    if (Schema::hasColumn('users', 'permissions')) {
-                        $cols[] = 'permissions';
+                    foreach (['permissions', 'banned_at'] as $extra) {
+                        if (Schema::hasColumn('users', $extra)) {
+                            $cols[] = $extra;
+                        }
                     }
                     $user = DB::table('users')->where('id', (int) $uid)->first($cols);
                 }
@@ -92,6 +96,10 @@ class AdminAccess
         }
 
         $dbRole = (string) ($user->role ?? 'player');
+        if (! empty($user->banned_at)) {
+            $dbRole = 'player';
+            $inConfig = false;
+        }
         if (! array_key_exists($dbRole, self::ROLES)) {
             $dbRole = 'player';
         }

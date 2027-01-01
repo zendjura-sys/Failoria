@@ -11,7 +11,8 @@ use Illuminate\Validation\Rule;
 
 class NewsController extends Controller
 {
-    public const COVERS = ['cover', 'luntatta', 'guild', 'tavern', 'hall', 'mountains', 'lantern'];
+    public const COVERS = ['cover', 'luntatta', 'guild', 'tavern', 'hall', 'mountains', 'lantern',
+        'meadow', 'market', 'capital_gate', 'crater', 'dungeon_core', 'mushroom_hall', 'throne', 'ruins_bridge'];
 
     public const COVER_URLS = [
         'cover' => '/art/cover.webp',
@@ -121,15 +122,28 @@ class NewsController extends Controller
             return [];
         }
 
-        return DB::table('portal_news')
-            ->where('published', true)
+        return $this->live()
             ->orderByDesc('pinned')
             ->orderByDesc('published_at')
             ->orderByDesc('id')
-            ->limit(12)
+            ->limit(60)
             ->get()
             ->map(fn ($r) => $this->format($r))
             ->all();
+    }
+
+    /** Опубліковане і таке, чий час уже настав. */
+    private function live()
+    {
+        return DB::table('portal_news')->where('published', true)
+            ->where(fn ($q) => $q->whereNull('published_at')->orWhere('published_at', '<=', now()));
+    }
+
+    public function find(string $slug): ?array
+    {
+        $row = Schema::hasTable('portal_news') ? $this->live()->where('slug', $slug)->first() : null;
+
+        return $row ? $this->format($row) : null;
     }
 
     public function adminIndex(): array
@@ -140,6 +154,7 @@ class NewsController extends Controller
 
         $items = DB::table('portal_news')
             ->orderByDesc('pinned')
+            ->orderByDesc('published_at')
             ->orderByDesc('id')
             ->limit(60)
             ->get()
@@ -235,7 +250,7 @@ class NewsController extends Controller
             'published' => (bool) ($data['published'] ?? true),
             'pinned' => (bool) ($data['pinned'] ?? false),
             'created_by' => ctype_digit($actorUid) ? (int) $actorUid : null,
-            'published_at' => $now,
+            'published_at' => $data['published_at'] ?? $now,
             'created_at' => $now,
             'updated_at' => $now,
         ]);
@@ -263,7 +278,7 @@ class NewsController extends Controller
             'published' => (bool) ($data['published'] ?? true),
             'pinned' => (bool) ($data['pinned'] ?? false),
             'updated_at' => now(),
-        ]);
+        ] + (isset($data['published_at']) ? ['published_at' => $data['published_at']] : []));
 
         $this->access->log($actorUid, 'news.updated', "#{$id} {$data['title_uk']}");
 
@@ -303,11 +318,12 @@ class NewsController extends Controller
             'title_uk' => ['required', 'string', 'min:3', 'max:160'],
             'title_ru' => ['sometimes', 'nullable', 'string', 'max:160'],
             'title_en' => ['sometimes', 'nullable', 'string', 'max:160'],
-            'body_uk' => ['required', 'string', 'min:5', 'max:4000'],
-            'body_ru' => ['sometimes', 'nullable', 'string', 'max:4000'],
-            'body_en' => ['sometimes', 'nullable', 'string', 'max:4000'],
+            'body_uk' => ['required', 'string', 'min:5', 'max:12000'],
+            'body_ru' => ['sometimes', 'nullable', 'string', 'max:12000'],
+            'body_en' => ['sometimes', 'nullable', 'string', 'max:12000'],
             'published' => ['sometimes', 'boolean'],
             'pinned' => ['sometimes', 'boolean'],
+            'published_at' => ['sometimes', 'nullable', 'date_format:Y-m-d H:i:s,Y-m-d\TH:i,Y-m-d\TH:i:s'],
         ]);
     }
 }
