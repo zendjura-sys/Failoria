@@ -153,8 +153,17 @@ string fetch(const string &url, size_t limit, Progress &progress, const string &
     };
     option(CURLOPT_URL, url.c_str());
     curl_blob cert{const_cast<char *>(ca.data()), ca.size(), CURL_BLOB_NOCOPY};
-    if (!ca.empty())
+    if (!ca.empty()) {
         option(CURLOPT_CAINFO_BLOB, &cert);
+    }
+#ifdef __ANDROID__
+    else {
+        const char *capath = fs::is_directory("/apex/com.android.conscrypt/cacerts")
+                                 ? "/apex/com.android.conscrypt/cacerts"
+                                 : "/system/etc/security/cacerts";
+        option(CURLOPT_CAPATH, capath);
+    }
+#endif
     option(CURLOPT_NOSIGNAL, 1L);
     option(CURLOPT_CONNECTTIMEOUT_MS, 3000L);
     option(CURLOPT_TIMEOUT_MS, output ? 3600000L : 5000L);

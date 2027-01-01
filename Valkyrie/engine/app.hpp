@@ -194,8 +194,12 @@ struct Application {
                         input.key = key == SDLK_BACKSPACE ? "delete" : "back";
                         continue;
                     }
-                    if (!world.app.empty() && (key == SDLK_UP || key == SDLK_DOWN)) {
-                        input.key = key == SDLK_UP ? "up" : "down";
+                    if (!world.app.empty() && !world.typing &&
+                        (key == SDLK_UP || key == SDLK_DOWN || key == SDLK_LEFT ||
+                         key == SDLK_RIGHT || key == SDLK_TAB)) {
+                        const bool prev = key == SDLK_UP || key == SDLK_LEFT ||
+                                          (key == SDLK_TAB && (ev.key.mod & SDL_KMOD_SHIFT));
+                        input.key = prev ? "up" : "down";
                         continue;
                     }
                     if (key == SDLK_ESCAPE || key == SDLK_AC_BACK)
@@ -216,7 +220,7 @@ struct Application {
                     }
                     if ((key == SDLK_SPACE && !world.typing) || key == SDLK_RETURN || key == SDLK_UP)
                         input.pressed = true;
-                    if (key >= SDLK_1 && key <= SDLK_3)
+                    if (key >= SDLK_1 && key <= SDLK_9 && !world.typing)
                         input.choice = int(key - SDLK_1) + 1;
                 }
                 if (ev.type == SDL_EVENT_MOUSE_BUTTON_DOWN || ev.type == SDL_EVENT_MOUSE_MOTION) {

@@ -30,6 +30,7 @@ NDK з підтримкою 16 КіБ, CMake 3.24+, libcurl з HTTPS і OpenSSL 
 
 ```sh
 python3 failoria/compile.py
+python3 android/build_deps.py
 python3 android/stage.py failoria --pack
 cd build-android-failoria-packed
 ```
