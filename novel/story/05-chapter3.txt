@@ -146,6 +146,11 @@ label mattress:
     marianna joy "Ейнарк! Половині каменів тут три тисячі років, а другій половині соромно!¦Эйнарк! Половине камней здесь три тысячи лет, а второй половине стыдно!¦Einark! Half of these stones are three thousand years old, and the other half are embarrassed about it!"
     "Зі старих стін на вас дивляться кам’яні обличчя. «Місто, де камінь має обличчя». Ви переглядаєтеся з Каеде.¦Из старых стен на вас смотрят каменные лица. «Город, где у камня есть лицо». Вы с Каэдэ переглядываетесь.¦Stone faces look at you from the old walls. “The city where stone has a face.” You and Kaede exchange glances."
     marianna gloomy "Мені можна гуляти до фонтана. За фонтаном починається «небезпечно». Мені двадцять, а я жодного разу не була ЗА фонтаном.¦Мне можно гулять до фонтана. За фонтаном начинается «опасно». Мне двадцать, а я ни разу не была ЗА фонтаном.¦I'm allowed to walk as far as the fountain. Beyond it lies “danger”. I'm twenty, and I've never once been BEYOND the fountain."
+    scene bg einark_sweets with turn("page")
+    show marianna joy at left
+    show urara indifferent at center behind marianna
+    show kaede joy at right
+    with dissolve
     menu:
         "Крамниця солодощів. За прилавком — знайома пов’язка на оці. Кондитер робить вигляд, що ви незнайомі.¦Лавка сладостей. За прилавком — знакомая повязка на глазу. Кондитер делает вид, что вы незнакомы.¦A sweet shop. Behind the counter, a familiar eye patch. The pastry chef pretends he's never met you."
         "Купити всім. І Урарі теж¦Купить всем. И Ураре тоже¦Buy some for everyone. Urara too":
@@ -178,7 +183,10 @@ label collapse:
     play sound rubble
     with vpunch
     play music danger fadein 0.5
-    show marianna shock
+    scene bg einark
+    show marianna shock at left
+    show urara shock at center behind marianna
+    show kaede scared at right
     "Бруківка здригається. Статуя графського прадіда хитається, ніби щось згадала.¦Мостовая вздрагивает. Статуя графского прадеда качается, будто что-то вспомнила.¦The paving shudders. The statue of the great-grandfather sways as if it's remembered something."
     play sound explosion
     with vpunch

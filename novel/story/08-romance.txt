@@ -64,7 +64,7 @@ label day_friends:
 
 # ---- Мія ----
 label date_mia_one:
-    scene bg guild with turn("page")
+    scene bg guild_cafe with turn("page")
     stop ambience fadeout 1.0
     play music evening_theme fadein 2.0
     show mirel smile with dissolve
@@ -203,6 +203,7 @@ label date_elia_one:
             mind sad "Підносили. Кам’яну. Із мармуру. Дуже почесно. Зуб досі ниє.¦Подносили. Каменную. Из мрамора. Очень почётно. Зуб до сих пор ноет.¦They offered me one. Stone. Marble. Very solemn. My tooth still aches."
             me laugh "Чекай на справжню. Я знайду спосіб.¦Жди настоящую. Я найду способ.¦Wait for a real one. I'll find a way."
             $ bond("elia", 12)
+    scene bg bakery_cafe with turn("page")
     "Пекар дивиться, як ти киваєш порожньому місцю, і мовчки дає другу булочку. «Для неї», — каже він. Мабуть, бачив і не таке.¦Пекарь смотрит, как ты киваешь пустому месту, и молча даёт вторую булочку. «Для неё», — говорит он. Видно, видал и не такое.¦The baker watches you nod at empty air and silently hands you a second bun. “For her,” he says. He must have seen stranger things."
     $ date_elia = "one"
     return
@@ -368,6 +369,8 @@ label date_urara_two:
     "Свято в столиці. Урара приїхала «супроводжувати панну Маріанну». Панна Маріанна помахала вам обом і втекла танцювати. Навмисно.¦Праздник в столице. Урара приехала «сопровождать госпожу Марианну». Госпожа Марианна помахала вам обоим и убежала танцевать. Нарочно.¦A festival in the capital. Urara came “to escort Miss Marianna”. Miss Marianna waved to you both and ran off to dance. On purpose."
     urara shy "Мене покинули на посту. Які будуть накази?¦Меня бросили на посту. Какие будут приказы?¦I have been abandoned at my post. What are your orders?"
     me joy "Кондитерська. Негайно. Це розвідка.¦Кондитерская. Немедленно. Это разведка.¦The sweet shop. At once. It's reconnaissance."
+    scene bg einark_sweets with turn("page")
+    show urara shy with dissolve
     "Вона обирає смугасту цукерку сім хвилин. За цей час ти встиг би здолати невеликого боса.¦Она выбирает полосатую конфету семь минут. За это время ты успел бы победить небольшого босса.¦She spends seven minutes choosing a striped candy. You could have beaten a small boss in that time."
     urara sad "Колись я з’їла одну на завданні. Ту секунду, коли я усміхнулася, напарник закрив мене собою. Відтоді солодке й усмішка в мене на одній полиці. На верхній.¦Когда-то я съела одну на задании. В ту секунду, когда я улыбнулась, напарник закрыл меня собой. С тех пор сладкое и улыбка у меня на одной полке. На верхней.¦I once ate one on a mission. The second I smiled, my partner shielded me with his body. Since then sweets and smiles are on the same shelf. The top one."
     menu:
@@ -421,11 +424,11 @@ label day_tailor:
     scene bg atelier with turn("page")
     stop ambience fadeout 1.0
     play music prank_theme fadein 1.0
-    show toru scared at right
+    show toru shock at right
     show kaede laugh at center behind toru
     with dissolve
     "Парадний камзол тримається на Тору рівно один вдих. Ґудзики летять, як стріли. Кравчиня ховається під стіл не вперше.¦Парадный камзол держится на Тору ровно один вдох. Пуговицы летят, как стрелы. Портниха прячется под стол не впервые.¦The dress coat lasts on Toru for exactly one breath. Buttons fly like arrows. The tailor hides under the table, and not for the first time."
-    toru sorrow "Я просто піду в плащі. І не дихатиму.¦Я просто пойду в плаще. И не буду дышать.¦I'll just wear the cloak. And not breathe."
+    toru sorrow "Зашийте якось. Я просто не дихатиму до ранку.¦Зашейте как-нибудь. Я просто не буду дышать до утра.¦Sew it up somehow. I'll just not breathe until morning."
     $ bond("toru", 8)
     $ bond("kaede", 8)
     return
@@ -434,6 +437,10 @@ label hero_ball:
     scene bg ballroom with turn("clock")
     play music ball_theme fadein 2.0
     stop ambience fadeout 1.0
+    show hero shy at center
+    with dissolve
+    "У дзеркалі біля дверей хтось у мундирі й з медаллю. Ти чекаєш, поки він дасть пройти. Він теж чекає. А, це ж ти.¦В зеркале у дверей кто-то в мундире и с медалью. Ты ждёшь, пока он уступит дорогу. Он тоже ждёт. А, это же ты.¦In the mirror by the door stands somebody in a dress coat with a medal. You wait for him to let you pass. He waits too. Oh. That is you."
+    hide hero
     show toru confused at right
     show kaede joy at left
     with dissolve

@@ -72,6 +72,9 @@ init python:
         head = Transform(body, crop=(left, top, 400, 400), xysize=(236, 236))
         renpy.image("side %s %s" % (tag, mood), Fixed(AlphaMask(head, "gui/sys/medal_mask.png"), "gui/sys/medal.png", xysize=(236, 236)))
 
+    # Один раз герой бачить себе: у дзеркалі перед балом.
+    renpy.image("hero shy", "images/pose/hero_ball/shy.webp")
+
     # Портрет поруч із текстом, коли Елія говорить у думках.
     for mood, body in faces("elia").items():
         round_portrait("mind", mood, body, 290, 46)

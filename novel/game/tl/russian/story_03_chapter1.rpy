@@ -509,589 +509,589 @@ translate russian market_9a6f8906:
     # "Вона складає згорток так обережно, наче він скляний. А біля збройової ятки раптом зупиняється."
     "Она складывает свёрток так осторожно, будто он стеклянный. А у оружейной лавки вдруг останавливается."
 
-# game/story_03_chapter1.rpy:300
+# game/story_03_chapter1.rpy:304
 translate russian market_e169a1e0:
 
     # kaede thoughtful "Бойове віяло… Темний сплав. Я колись бачила, як із таким танцюють."
     kaede thoughtful "Боевой веер… Тёмный сплав. Я когда-то видела, как с таким танцуют."
 
-# game/story_03_chapter1.rpy:301
+# game/story_03_chapter1.rpy:305
 translate russian market_177c5ffd:
 
     # toru confused "Воно ж залізне. Не заважке?"
     toru confused "Он же железный. Не тяжеловат?"
 
-# game/story_03_chapter1.rpy:302
+# game/story_03_chapter1.rpy:306
 translate russian market_a563eea9:
 
     # kaede smile "Трохи. Але коли я зміцнію, то впораюся. Обіцяю."
     kaede smile "Немного. Но когда я окрепну, то справлюсь. Обещаю."
 
-# game/story_03_chapter1.rpy:303
+# game/story_03_chapter1.rpy:307
 translate russian market_e331a5f5:
 
     # me smile "Беремо! І в бою стане в пригоді, і в спеку. А поки що понесу я."
     me smile "Берём! И в бою пригодится, и в жару. А пока понесу я."
 
-# game/story_03_chapter1.rpy:307
+# game/story_03_chapter1.rpy:315
 translate russian market_078249bf:
 
     # "Дорогою назад Каеде надовго завмирає біля вітрини пекарні. Булочки з кремом."
     "По дороге обратно Каэдэ надолго замирает у витрины пекарни. Булочки с кремом."
 
-# game/story_03_chapter1.rpy:309
+# game/story_03_chapter1.rpy:317
 translate russian market_3f028065:
 
     # "Тору хмурніє: колись Ліза любила такі самі. Ти плескаєш його по плечу й купуєш цілий пакет."
     "Тору мрачнеет: когда-то Лиза любила такие же. Ты хлопаешь его по плечу и покупаешь целый пакет."
 
-# game/story_03_chapter1.rpy:310
+# game/story_03_chapter1.rpy:318
 translate russian market_ef87cff1:
 
     # me joy "На всіх. І нехай хтось спробує сказати, що це не обід."
     me joy "На всех. И пусть кто-нибудь попробует сказать, что это не обед."
 
-# game/story_03_chapter1.rpy:311
+# game/story_03_chapter1.rpy:319
 translate russian market_95e369b9:
 
     # toru smile "…Дякую, що помітив."
     toru smile "…Спасибо, что заметил."
 
-# game/story_03_chapter1.rpy:314
+# game/story_03_chapter1.rpy:325
 translate russian market_55221a18:
 
     # "Ви сидите на лавці в затінку. І тут щось хрускає, наче всередині Тору тріснуло скло."
     "Вы сидите на скамейке в тени. И тут что-то хрустит, будто внутри Тору лопнуло стекло."
 
-# game/story_03_chapter1.rpy:319
+# game/story_03_chapter1.rpy:330
 translate russian market_5d18bfbe:
 
     # toru scared "Знову… Навички стрибнули з десятого рівня на п’ятдесятий. Я вже не розумію, що зі мною коїться."
     toru scared "Опять… Навыки прыгнули с десятого уровня на пятидесятый. Я уже не понимаю, что со мной происходит."
 
-# game/story_03_chapter1.rpy:320
+# game/story_03_chapter1.rpy:331
 translate russian market_87bbc8b9:
 
     # me laugh "Вітаю, тепер ти офіційно стихійне лихо. Булочку?"
     me laugh "Поздравляю, теперь ты официально стихийное бедствие. Булочку?"
 
-# game/story_03_chapter1.rpy:321
+# game/story_03_chapter1.rpy:332
 translate russian market_a5b2ddbe:
 
     # mind shock "[hero], десятий рівень — стеля! Її не можна пробити! Хто зібрав йому цю Систему?!"
     mind shock "[hero], десятый уровень — потолок! Его нельзя пробить! Кто собрал ему эту Систему?!"
 
-# game/story_03_chapter1.rpy:332
+# game/story_03_chapter1.rpy:343
 translate russian evening_b396adfe:
 
     # "Увечері Каеде просить підрівняти їй чубчик: він весь час лізе в очі. Ножиці довіряють тобі, бо в Тору вони ламаються."
     "Вечером Каэдэ просит подровнять ей чёлку: она всё время лезет в глаза. Ножницы доверяют тебе, потому что у Тору они ломаются."
 
-# game/story_03_chapter1.rpy:333
+# game/story_03_chapter1.rpy:344
 translate russian evening_f7929662:
 
     # me proud "Готово. На палець коротше, і світ одразу ширший."
     me proud "Готово. На палец короче, и мир сразу шире."
 
-# game/story_03_chapter1.rpy:335
+# game/story_03_chapter1.rpy:346
 translate russian evening_3d4e88c6:
 
     # "І тут її лисячі вушка смикаються. Одне повертається до дверей, друге до вікна. Наче прокинулися."
     "И тут её лисьи ушки вздрагивают. Одно поворачивается к двери, другое к окну. Будто проснулись."
 
-# game/story_03_chapter1.rpy:336
+# game/story_03_chapter1.rpy:347
 translate russian evening_f61a5d55:
 
     # me joy "Ого, вони крутяться! Каеде, ти маєш вигляд здорової людини. Здорової лисички!"
     me joy "Ого, они крутятся! Каэдэ, ты выглядишь как здоровый человек. Как здоровая лисичка!"
 
-# game/story_03_chapter1.rpy:338
+# game/story_03_chapter1.rpy:349
 translate russian evening_5cb54421:
 
     # "Тору відвертається до вікна. Каже, що щось потрапило в око. В обидва."
     "Тору отворачивается к окну. Говорит, что-то попало в глаз. В оба."
 
-# game/story_03_chapter1.rpy:339
+# game/story_03_chapter1.rpy:350
 translate russian evening_b39025b1:
 
     # kaede joy "Коли я хворію, вони нічого не чують. Так довго було тихо… А тепер я чую, як унизу кухар хропе!"
     kaede joy "Когда я болею, они ничего не слышат. Так долго было тихо… А теперь я слышу, как внизу повар храпит!"
 
-# game/story_03_chapter1.rpy:340
+# game/story_03_chapter1.rpy:351
 translate russian evening_8dd4c545:
 
     # toru confused "Стривай. А чому в тебе й лисячі вуха, і людські?"
     toru confused "Погоди. А почему у тебя и лисьи уши, и человеческие?"
 
-# game/story_03_chapter1.rpy:341
+# game/story_03_chapter1.rpy:352
 translate russian evening_a84d916c:
 
     # kaede thoughtful "Кажуть, бог, який створив звіролюдів, дуже любив звірячі вушка. Але й людські пошкодував прибирати."
     kaede thoughtful "Говорят, бог, который создал зверолюдей, очень любил звериные ушки. Но и человеческие пожалел убирать."
 
-# game/story_03_chapter1.rpy:342
+# game/story_03_chapter1.rpy:353
 translate russian evening_8e43857f:
 
     # mind angry "Гей! Це, між іншим, мій старший колега! Не обговорюйте чужий смак!"
     mind angry "Эй! Это, между прочим, мой старший коллега! Не обсуждайте чужой вкус!"
 
-# game/story_03_chapter1.rpy:344
+# game/story_03_chapter1.rpy:355
 translate russian evening_0f797a96:
 
     # "Перед сном ти заварюєш їй чашку Чаю Елії. Просто так, на добраніч."
     "Перед сном ты завариваешь ей чашку Чая Элии. Просто так, на ночь."
 
-# game/story_03_chapter1.rpy:348
+# game/story_03_chapter1.rpy:359
 translate russian evening_946768ff:
 
     # "Каеде засинає вперше без кашлю. Тору сідає підточити свій старий меч. Проводить бруском раз, другий…"
     "Каэдэ впервые засыпает без кашля. Тору садится подточить свой старый меч. Проводит бруском раз, другой…"
 
-# game/story_03_chapter1.rpy:352
+# game/story_03_chapter1.rpy:363
 translate russian evening_6dfc3202:
 
     # "Дзень. Лезо тріскає навпіл."
     "Дзынь. Лезвие лопается пополам."
 
-# game/story_03_chapter1.rpy:353
+# game/story_03_chapter1.rpy:364
 translate russian evening_8812cd84:
 
     # toru sorrow "Він витримав дракона. А мене — ні."
     toru sorrow "Он выдержал дракона. А меня — нет."
 
-# game/story_03_chapter1.rpy:364
+# game/story_03_chapter1.rpy:375
 translate russian smithy_dce22567:
 
     # "Ранок починається з гуркоту. Збройова ятка на ринку втрачає дах, вивіску й половину стіни."
     "Утро начинается с грохота. Оружейная лавка на рынке теряет крышу, вывеску и половину стены."
 
-# game/story_03_chapter1.rpy:367
+# game/story_03_chapter1.rpy:378
 translate russian smithy_6434cfc1:
 
     # smith rage "Він просто МАХНУВ! Моїм найважчим дворучником! Меч навпіл, ятка в сусідньому кварталі!"
     smith rage "Он просто ВЗМАХНУЛ! Моим самым тяжёлым двуручником! Меч пополам, лавка в соседнем квартале!"
 
-# game/story_03_chapter1.rpy:369
+# game/story_03_chapter1.rpy:380
 translate russian smithy_b8dc3dc5:
 
     # me shy "Скільки за ремонт? І за вивіску. І за… це була шафа?"
     me shy "Сколько за ремонт? И за вывеску. И за… это был шкаф?"
 
-# game/story_03_chapter1.rpy:371
+# game/story_03_chapter1.rpy:382
 translate russian smithy_0dfca907:
 
     # smith sad "Це була шафа моєї бабусі… Вона її теж не любила. Беру!"
     smith sad "Это был шкаф моей бабушки… Она его тоже не любила. Беру!"
 
-# game/story_03_chapter1.rpy:373
+# game/story_03_chapter1.rpy:384
 translate russian smithy_638922f4:
 
     # toru gloomy "Він просив не підходити до ятки ближче, ніж на гарматний постріл."
     toru gloomy "Он просил не подходить к лавке ближе, чем на пушечный выстрел."
 
-# game/story_03_chapter1.rpy:376
+# game/story_03_chapter1.rpy:387
 translate russian smithy_6d363662:
 
     # kaede thoughtful "Хазяїне… За пів дня дороги звідси є Білий Храм Священної Зброї. Священний меч не зламається."
     kaede thoughtful "Хозяин… В полудне пути отсюда есть Белый Храм Священного Оружия. Священный меч не сломается."
 
-# game/story_03_chapter1.rpy:377
+# game/story_03_chapter1.rpy:388
 translate russian smithy_128c4eef:
 
     # toru confused "Його ж можуть витягти лише герої."
     toru confused "Его же могут вытащить только герои."
 
-# game/story_03_chapter1.rpy:378
+# game/story_03_chapter1.rpy:389
 translate russian smithy_33d46e2a:
 
     # kaede smile "У вас вийде. І чомусь мені здається, що [hero] там теж щось знайде."
     kaede smile "У вас получится. И почему-то мне кажется, что [hero] там тоже что-то найдёт."
 
-# game/story_03_chapter1.rpy:388
+# game/story_03_chapter1.rpy:399
 translate russian smithy_19cfe354:
 
     # "Храм давно вріс у скелю. Білий мармур, плющ, а на дверях золоте сонце-годинник без стрілок. Ні варти, ні паломників, лише запечатані двері."
     "Храм давно врос в скалу. Белый мрамор, плющ, а на дверях золотое солнце-часы без стрелок. Ни стражи, ни паломников, лишь запечатанные двери."
 
-# game/story_03_chapter1.rpy:390
+# game/story_03_chapter1.rpy:401
 translate russian smithy_cbe1f2cd:
 
     # flamira thoughtful "Мій дід дихав на ці двері тиждень. Навіть не нагрілися."
     flamira thoughtful "Мой дед дышал на эти двери неделю. Даже не нагрелись."
 
-# game/story_03_chapter1.rpy:392
+# game/story_03_chapter1.rpy:403
 translate russian smithy_3b7b0f11:
 
     # "Тору чемно стукає. По каменю пробігає хвиля світла, і стулки самі роз’їжджаються."
     "Тору вежливо стучит. По камню пробегает волна света, и створки сами разъезжаются."
 
-# game/story_03_chapter1.rpy:393
+# game/story_03_chapter1.rpy:404
 translate russian smithy_0e464880:
 
     # toru shock "Я… просто постукав."
     toru shock "Я… просто постучал."
 
-# game/story_03_chapter1.rpy:402
+# game/story_03_chapter1.rpy:413
 translate russian smithy_b8eab4ef:
 
     # "Смолоскипи спалахують один за одним. Білий мармур, золоті колони, годинники без стрілок. Ти вже стояв тут босоніж."
     "Факелы вспыхивают один за другим. Белый мрамор, золотые колонны, часы без стрелок. Ты уже стоял здесь босиком."
 
-# game/story_03_chapter1.rpy:403
+# game/story_03_chapter1.rpy:414
 translate russian smithy_2cefc17a:
 
     # me shock "Еліє… це ж твоя зала!"
     me shock "Элия… это же твой зал!"
 
-# game/story_03_chapter1.rpy:404
+# game/story_03_chapter1.rpy:415
 translate russian smithy_5d89e08f:
 
     # mind scared "Н-ні! Моя нагорі! Це копія! Хтось із наших збудував її з пам’яті… і нічого мені не сказав!"
     mind scared "Н-нет! Мой наверху! Это копия! Кто-то из наших построил её по памяти… и ничего мне не сказал!"
 
-# game/story_03_chapter1.rpy:405
+# game/story_03_chapter1.rpy:416
 translate russian smithy_c822728f:
 
     # "Замість трону тут п’єдестал, а в ньому — тонкий одноручний меч. Тору береться за руків’я і тягне з усієї сили."
     "Вместо трона здесь пьедестал, а в нём — тонкий одноручный меч. Тору берётся за рукоять и тянет изо всех сил."
 
-# game/story_03_chapter1.rpy:410
+# game/story_03_chapter1.rpy:421
 translate russian smithy_bbe16399:
 
     # "Спалах! Меч вискакує, як морквина з грядки. Воїн трьохсотого рівня з’їжджає сходами на спині."
     "Вспышка! Меч выскакивает, как морковка из грядки. Воин трёхсотого уровня съезжает по ступеням на спине."
 
-# game/story_03_chapter1.rpy:411
+# game/story_03_chapter1.rpy:422
 translate russian smithy_a639e672:
 
     # kaede scared "Хазяїне! Ви цілі?!"
     kaede scared "Хозяин! Вы целы?!"
 
-# game/story_03_chapter1.rpy:412
+# game/story_03_chapter1.rpy:423
 translate russian smithy_90cc23d1:
 
     # toru confused "Е-е… здається, так. І, схоже, він у мене в руці."
     toru confused "Э-э… кажется, да. И, похоже, он у меня в руке."
 
-# game/story_03_chapter1.rpy:414
+# game/story_03_chapter1.rpy:425
 translate russian smithy_010673ae:
 
     # "Клинок витягується, ширшає й стає важким дворучником. Наступної миті навколо нього з’являються піхви."
     "Клинок вытягивается, становится шире и превращается в тяжёлый двуручник. Миг спустя вокруг него появляются ножны."
 
-# game/story_03_chapter1.rpy:415
+# game/story_03_chapter1.rpy:426
 translate russian smithy_f3971027:
 
     # mind shock "[hero], стій! Стіна за п’єдесталом світиться. І відгукується на ТВОЮ ману!"
     mind shock "[hero], стой! Стена за пьедесталом светится. И отзывается на ТВОЮ ману!"
 
-# game/story_03_chapter1.rpy:417
+# game/story_03_chapter1.rpy:428
 translate russian smithy_6aaf6906:
 
     # "Детектор підсвічує тонку щілину в мармурі: таємна ніша. Пасток немає."
     "Детектор подсвечивает тонкую щель в мраморе: тайная ниша. Ловушек нет."
 
-# game/story_03_chapter1.rpy:422
+# game/story_03_chapter1.rpy:433
 translate russian smithy_8f0dce08:
 
     # "Мармур прочиняється від дотику. Усередині амулет на ланцюжку й записка: «Для того, хто прийде не за адресою»."
     "Мрамор открывается от касания. Внутри амулет на цепочке и записка: «Для того, кто придёт не по адресу»."
 
-# game/story_03_chapter1.rpy:423
+# game/story_03_chapter1.rpy:434
 translate russian smithy_67a90804:
 
     # me shock "Це… про мене. Хтось знав, що богиня промахнеться?"
     me shock "Это… про меня. Кто-то знал, что богиня промахнётся?"
 
-# game/story_03_chapter1.rpy:424
+# game/story_03_chapter1.rpy:435
 translate russian smithy_c126c9fe:
 
     # mind scared "Я сама не знала, що промахнуся!"
     mind scared "Я сама не знала, что промахнусь!"
 
-# game/story_03_chapter1.rpy:429
+# game/story_03_chapter1.rpy:440
 translate russian smithy_26cf365d:
 
     # me laugh "Дев’ять із десяти. Бал зняли за вигук «ой»."
     me laugh "Девять из десяти. Балл сняли за возглас «ой»."
 
-# game/story_03_chapter1.rpy:430
+# game/story_03_chapter1.rpy:441
 translate russian smithy_c6ab2a8f:
 
     # "Ти робиш крок, послизаєшся на тій самій сходинці… і приземляєшся на рівні ноги просто перед ним. Навіть кланяєшся."
     "Ты делаешь шаг, поскальзываешься на той же ступеньке… и приземляешься на обе ноги прямо перед ним. Даже кланяешься."
 
-# game/story_03_chapter1.rpy:431
+# game/story_03_chapter1.rpy:442
 translate russian smithy_68d84f95:
 
     # toru laugh "Як ти це зробив?!"
     toru laugh "Как ты это сделал?!"
 
-# game/story_03_chapter1.rpy:436
+# game/story_03_chapter1.rpy:447
 translate russian smithy_3b5f5981:
 
     # "З твого коміра випадає соломинка. Остання, ще з бальсейського сіна. Ти цього не помічаєш."
     "Из твоего воротника выпадает соломинка. Последняя, ещё из бальсейского сена. Ты этого не замечаешь."
 
-# game/story_03_chapter1.rpy:438
+# game/story_03_chapter1.rpy:449
 translate russian smithy_4a03c201:
 
     # "Каеде поправляє згорток, і на сходи падає сухе стебельце лаванди. Ніхто цього не помічає."
     "Каэдэ поправляет свёрток, и на ступени падает сухой стебелёк лаванды. Никто этого не замечает."
 
-# game/story_03_chapter1.rpy:452
+# game/story_03_chapter1.rpy:463
 translate russian luntatta_6d14210a:
 
     # "Найнятий екіпаж везе вас через ліси й перевали до Лунтатти, міста авантюристів."
     "Нанятый экипаж везёт вас через леса и перевалы в Лунтатту, город авантюристов."
 
-# game/story_03_chapter1.rpy:454
+# game/story_03_chapter1.rpy:465
 translate russian luntatta_493df660:
 
     # flamira gloomy "Дві доби в дерев’яній коробці. А могла б за годину донести вас у пазурах."
     flamira gloomy "Двое суток в деревянной коробке. А могла бы за час донести вас в когтях."
 
-# game/story_03_chapter1.rpy:455
+# game/story_03_chapter1.rpy:466
 translate russian luntatta_ccd6964a:
 
     # me scared "Саме тому ми в коробці."
     me scared "Именно поэтому мы в коробке."
 
-# game/story_03_chapter1.rpy:457
+# game/story_03_chapter1.rpy:468
 translate russian luntatta_0b15fee2:
 
     # kaede joy "Хазяїне, [hero], дивіться, вежі! Я чую їхні дзвони звідси!"
     kaede joy "Хозяин, [hero], смотрите, башни! Я слышу их колокола отсюда!"
 
-# game/story_03_chapter1.rpy:466
+# game/story_03_chapter1.rpy:477
 translate russian luntatta_d6e4618a:
 
     # "Гільдія гуде: найманці, кухлі, суперечки про те, чий шрам старіший. Каеде ховається за Тору, лише вушка видно."
     "Гильдия гудит: наёмники, кружки, споры о том, чей шрам старше. Каэдэ прячется за Тору, видны только ушки."
 
-# game/story_03_chapter1.rpy:468
+# game/story_03_chapter1.rpy:479
 translate russian luntatta_7187de24:
 
     # mia "Вітаю в Гільдії Лунтатти! Я Мірель, для друзів — Мія. Ви або дуже сильні, або дуже загубилися."
     mia "Добро пожаловать в Гильдию Лунтатты! Я Мирэль, для друзей — Мия. Вы или очень сильные, или очень заблудились."
 
-# game/story_03_chapter1.rpy:469
+# game/story_03_chapter1.rpy:480
 translate russian luntatta_91f11796:
 
     # me shy "Чесно? І те, й інше."
     me shy "Честно? И то, и другое."
 
-# game/story_03_chapter1.rpy:470
+# game/story_03_chapter1.rpy:481
 translate russian luntatta_f89e560f:
 
     # mia laugh "Мені подобається! Анкети сюди, внесок туди. «Особливі прикмети» можна не заповнювати, я й так бачу."
     mia laugh "Мне нравится! Анкеты сюда, взнос туда. «Особые приметы» можно не заполнять, я и так вижу."
 
-# game/story_03_chapter1.rpy:474
+# game/story_03_chapter1.rpy:485
 translate russian luntatta_c7d1d57e:
 
     # "Тору довго дивиться на графу «Рівень» і пише: «Достатній»."
     "Тору долго смотрит на графу «Уровень» и пишет: «Достаточный»."
 
-# game/story_03_chapter1.rpy:476
+# game/story_03_chapter1.rpy:487
 translate russian luntatta_baad77d7:
 
     # "Фламіра в графі «Раса» малює маленький вогник. У графі «Вік» — ще один, злий."
     "Фламира в графе «Раса» рисует маленький огонёк. В графе «Возраст» — ещё один, злой."
 
-# game/story_03_chapter1.rpy:478
+# game/story_03_chapter1.rpy:489
 translate russian luntatta_01694928:
 
     # "Прихований Профіль працює: у твоїй картці вже стоїть «Селянин, рівень 5, любить ріпу». Мія підіймає брову."
     "Скрытый Профиль работает: в твоей карте уже стоит «Крестьянин, уровень 5, любит репу». Мия поднимает бровь."
 
-# game/story_03_chapter1.rpy:479
+# game/story_03_chapter1.rpy:490
 translate russian luntatta_d67136f6:
 
     # kaede confused "А я… теж можу? Навіть якщо поки що лише ношу трави?"
     kaede confused "А я… тоже могу? Даже если пока только ношу травы?"
 
-# game/story_03_chapter1.rpy:480
+# game/story_03_chapter1.rpy:491
 translate russian luntatta_7621be17:
 
     # mia love "Учениця загону. З правом на казенне какао. Підпис отут, сонечко."
     mia love "Ученица отряда. С правом на казённое какао. Подпись вот здесь, солнышко."
 
-# game/story_03_chapter1.rpy:483
+# game/story_03_chapter1.rpy:494
 translate russian luntatta_e22d946f:
 
     # mia smile "Готово: загін, ранг D. До речі, у місті щойно відкрилося недосліджене підземелля. Монстри злющі, та я б поставила на вас."
     mia smile "Готово: отряд, ранг D. Кстати, в городе только что открылось неисследованное подземелье. Монстры злющие, но я бы поставила на вас."
 
-# game/story_03_chapter1.rpy:488
+# game/story_03_chapter1.rpy:499
 translate russian luntatta_c450e1dc:
 
     # mia joy "Усі три?! Я зараз розплачуся просто на бланки!"
     mia joy "Все три?! Я сейчас расплачусь прямо на бланки!"
 
-# game/story_03_chapter1.rpy:492
+# game/story_03_chapter1.rpy:503
 translate russian luntatta_6ce5d3da:
 
     # mia smile "Мудро. Герої, які не сплять, потім сплять у мене на лавці."
     mia smile "Мудро. Герои, которые не спят, потом спят у меня на скамейке."
 
-# game/story_03_chapter1.rpy:502
+# game/story_03_chapter1.rpy:513
 translate russian errands_d46f921c:
 
     # "Доручення перше: зняти кота з вежі. Кіт триста разів казав, що йому там добре."
     "Поручение первое: снять кота с башни. Кот триста раз говорил, что ему там хорошо."
 
-# game/story_03_chapter1.rpy:504
+# game/story_03_chapter1.rpy:515
 translate russian errands_5ca8a97a:
 
     # "Блискавичний Ривок — і кіт у тебе на руках раніше, ніж устиг образитися."
     "Молниеносный Рывок — и кот у тебя на руках раньше, чем успел обидеться."
 
-# game/story_03_chapter1.rpy:506
+# game/story_03_chapter1.rpy:517
 translate russian errands_3726d637:
 
     # "Ти кажеш котові дві фрази його мовою. Він спускається сам і довго тисне тобі руку."
     "Ты говоришь коту две фразы на его языке. Он спускается сам и долго жмёт тебе руку."
 
-# game/story_03_chapter1.rpy:508
+# game/story_03_chapter1.rpy:519
 translate russian errands_bf127542:
 
     # "Тору просто підіймає вежу разом із котом і нахиляє."
     "Тору просто поднимает башню вместе с котом и наклоняет."
 
-# game/story_03_chapter1.rpy:509
+# game/story_03_chapter1.rpy:520
 translate russian errands_7eacd19a:
 
     # "Доручення друге: віднести листа чарівникові. Він живе в криниці й дуже просить не кричати вниз «агов»."
     "Поручение второе: отнести письмо волшебнику. Он живёт в колодце и очень просит не кричать вниз «ау»."
 
-# game/story_03_chapter1.rpy:510
+# game/story_03_chapter1.rpy:521
 translate russian errands_8e01ea48:
 
     # "Доручення третє написане вугіллям: «ШУКАЮ ВІДРО. СТАРЕ ТИСНЕ. Б.»"
     "Поручение третье написано углём: «ИЩУ ВЕДРО. СТАРОЕ ЖМЁТ. Б.»"
 
-# game/story_03_chapter1.rpy:513
+# game/story_03_chapter1.rpy:527
 translate russian errands_09f95c3d:
 
     # goblin joy "Добрий з травою! Мелка вже не кхе-кхе! Мелка тепер кусається!"
     goblin joy "Добрый с травой! Мелкая уже не кхе-кхе! Мелкая теперь кусается!"
 
-# game/story_03_chapter1.rpy:515
+# game/story_03_chapter1.rpy:529
 translate russian errands_94bdc8ff:
 
     # goblin scared "Гик! Той, що робить бо-о-ом! Буба буде чемний! Буба платить!"
     goblin scared "Гык! Тот, что делает бо-о-ом! Буба будет вежливый! Буба платит!"
 
-# game/story_03_chapter1.rpy:517
+# game/story_03_chapter1.rpy:531
 translate russian errands_9dc67cab:
 
     # goblin joy "Добрий, що любить відро! Допоможи вибрати! Буба довіряє смаку!"
     goblin joy "Добрый, который любит ведро! Помоги выбрать! Буба доверяет вкусу!"
 
-# game/story_03_chapter1.rpy:518
+# game/story_03_chapter1.rpy:532
 translate russian errands_952f8b69:
 
     # "Нове відро сідає ідеально. Буба дивиться у вітрину, повертається боком і схлипує від щастя."
     "Новое ведро садится идеально. Буба смотрит в витрину, поворачивается боком и всхлипывает от счастья."
 
-# game/story_03_chapter1.rpy:532
+# game/story_03_chapter1.rpy:546
 translate russian meanwhile_8025205c:
 
     # "Тим часом. Найдорожча кімната найдорожчого готелю під Лівіо."
     "Тем временем. Самая дорогая комната самой дорогой гостиницы под Ливио."
 
-# game/story_03_chapter1.rpy:537
+# game/story_03_chapter1.rpy:551
 translate russian meanwhile_f7bb326d:
 
     # "Ліза, Ней і Соара усміхаються. Однаково. І однаково дивляться крізь Сейна, наче крізь вікно."
     "Лиза, Неи и Соара улыбаются. Одинаково. И одинаково смотрят сквозь Сэйна, будто сквозь окно."
 
-# game/story_03_chapter1.rpy:538
+# game/story_03_chapter1.rpy:552
 translate russian meanwhile_70b748e1:
 
     # sein smug "(Зручна річ — «Демонічне око зваблення». Раніше ці троє дослухалися до Тору. А тепер вірять кожному моєму слову.)"
     sein smug "(Удобная вещь — «Демонический глаз обольщения». Раньше эти трое слушали Тору. А теперь верят каждому моему слову.)"
 
-# game/story_03_chapter1.rpy:539
+# game/story_03_chapter1.rpy:553
 translate russian meanwhile_26023c8c:
 
     # sein laugh "Уб’ю дракона, заберу Священний меч, і вся країна буде біля моїх ніг!"
     sein laugh "Убью дракона, заберу Священный меч, и вся страна будет у моих ног!"
 
-# game/story_03_chapter1.rpy:545
+# game/story_03_chapter1.rpy:559
 translate russian meanwhile_79f9a42d:
 
     # guard "Пане Герою! Радість! Дракона більше немає! Кажуть, він… пішов снідати з якимось хлопцем. Ввічливо зачинив за собою гори."
     guard "Господин Герой! Радость! Дракона больше нет! Говорят, он… ушёл завтракать с каким-то парнем. Вежливо закрыл за собой горы."
 
-# game/story_03_chapter1.rpy:547
+# game/story_03_chapter1.rpy:561
 translate russian meanwhile_d0718f08:
 
     # guard "Пане Герою! Радість! Дракона вже здолали! Кажуть, удвох і за пів хвилини!"
     guard "Господин Герой! Радость! Дракона уже одолели! Говорят, вдвоём и за полминуты!"
 
-# game/story_03_chapter1.rpy:550
+# game/story_03_chapter1.rpy:564
 translate russian meanwhile_5e8a738f:
 
     # "Келих у руці Сейна тріскає."
     "Бокал в руке Сэйна трескается."
 
-# game/story_03_chapter1.rpy:551
+# game/story_03_chapter1.rpy:565
 translate russian meanwhile_c4e53f3a:
 
     # sein rage "ЩО?! Хто посмів украсти мій дебют?! Байдуже! Герой доводить себе мечем! До храму, негайно!"
     sein rage "ЧТО?! Кто посмел украсть мой дебют?! Плевать! Герой доказывает себя мечом! В храм, немедленно!"
 
-# game/story_03_chapter1.rpy:558
+# game/story_03_chapter1.rpy:572
 translate russian meanwhile_02e4f875:
 
     # sein smug "Відійдіть. Зараз ви побачите історію."
     sein smug "Отойдите. Сейчас вы увидите историю."
 
-# game/story_03_chapter1.rpy:561
+# game/story_03_chapter1.rpy:575
 translate russian meanwhile_fe2ec0c8:
 
     # "П’єдестал порожній. На сходинці лежить соломинка."
     "Пьедестал пуст. На ступеньке лежит соломинка."
 
-# game/story_03_chapter1.rpy:562
+# game/story_03_chapter1.rpy:576
 translate russian meanwhile_b85f0f5e:
 
     # sein rage "Соломинка… Точнісінько таку мені дав той… той… ВОЛОЦЮГА З СІНА?!"
     sein rage "Соломинка… Точно такую мне дал тот… тот… БРОДЯГА ИЗ СЕНА?!"
 
-# game/story_03_chapter1.rpy:564
+# game/story_03_chapter1.rpy:578
 translate russian meanwhile_36a7f428:
 
     # "П’єдестал порожній. На сходинці лежить чиясь лаванда."
     "Пьедестал пуст. На ступеньке лежит чья-то лаванда."
 
-# game/story_03_chapter1.rpy:565
+# game/story_03_chapter1.rpy:579
 translate russian meanwhile_c06d8f96:
 
     # sein rage "Ні… НІ! ХТО ЗАБРАВ МІЙ МЕЧ?! Усе йде шкереберть від того дня, як ми вигнали Тору!"
     sein rage "Нет… НЕТ! КТО ЗАБРАЛ МОЙ МЕЧ?! Всё идёт наперекосяк с того дня, как мы выгнали Тору!"
 
-# game/story_03_chapter1.rpy:566
+# game/story_03_chapter1.rpy:580
 translate russian meanwhile_4624ad5a:
 
     # lisa confused "Тору… Дивно. Чому мені раптом стало сумно?"
     lisa confused "Тору… Странно. Почему мне вдруг стало грустно?"
 
-# game/story_03_chapter1.rpy:569
+# game/story_03_chapter1.rpy:583
 translate russian meanwhile_376c871d:
 
     # "Очі Сейна спалахують лиловим. Сум зникає з обличчя Лізи, наче його витерли ганчіркою."
     "Глаза Сэйна вспыхивают лиловым. Грусть исчезает с лица Лизы, будто её стёрли тряпкой."
 
-# game/story_03_chapter1.rpy:571
+# game/story_03_chapter1.rpy:585
 translate russian meanwhile_0cde6445:
 
     # sein angry "Їдемо в Лунтатту. Там відкрилося підземелля. Я зачищу його першим і знайду того, хто краде мою славу!"
     sein angry "Едем в Лунтатту. Там открылось подземелье. Я зачищу его первым и найду того, кто крадёт мою славу!"
 
-# game/story_03_chapter1.rpy:576
+# game/story_03_chapter1.rpy:590
 translate russian meanwhile_5d4e139a:
 
     # "Він іще не знає, що в Лунтатті на нього вже чекають. Щоправда, поки що сплять."
@@ -1211,47 +1211,47 @@ translate russian strings:
     old "Заплатити без торгу, щоб Каеде не ніяковіла"
     new "Заплатить без торга, чтобы Каэдэ не смущалась"
 
-    # game/story_03_chapter1.rpy:318
+    # game/story_03_chapter1.rpy:329
     old "СКАРБНИЧКИ ПОВНІ"
     new "КОПИЛКИ ПОЛНЫ"
 
-    # game/story_03_chapter1.rpy:318
+    # game/story_03_chapter1.rpy:329
     old "«Скарбничка магії» і «Скарбничка навичок» досягли межі."
     new "«Копилка магии» и «Копилка навыков» достигли предела."
 
-    # game/story_03_chapter1.rpy:318
+    # game/story_03_chapter1.rpy:329
     old "Нагороду помножено: ×100 і ×10 («Ефективна прокачка»)."
     new "Награда умножена: ×100 и ×10 («Эффективная прокачка»)."
 
-    # game/story_03_chapter1.rpy:318
+    # game/story_03_chapter1.rpy:329
     old "Межу навичок пробито. Базові навички: рівень 50."
     new "Предел навыков пробит. Базовые навыки: уровень 50."
 
-    # game/story_03_chapter1.rpy:419
+    # game/story_03_chapter1.rpy:430
     old "Тору досі сидить на підлозі."
     new "Тору всё ещё сидит на полу."
 
-    # game/story_03_chapter1.rpy:421
+    # game/story_03_chapter1.rpy:432
     old "Оглянути сяйво за п’єдесталом"
     new "Осмотреть сияние за пьедесталом"
 
-    # game/story_03_chapter1.rpy:428
+    # game/story_03_chapter1.rpy:439
     old "«Красива посадка!» Подати Тору руку"
     new "«Красивая посадка!» Подать Тору руку"
 
-    # game/story_03_chapter1.rpy:485
+    # game/story_03_chapter1.rpy:496
     old "Мія киває на дошку: три дрібні доручення вже місяць ніхто не бере."
     new "Мия кивает на доску: три мелких поручения уже месяц никто не берёт."
 
-    # game/story_03_chapter1.rpy:487
+    # game/story_03_chapter1.rpy:498
     old "Узяти всі три"
     new "Взять все три"
 
-    # game/story_03_chapter1.rpy:491
+    # game/story_03_chapter1.rpy:502
     old "Спершу виспатися: завтра підземелля"
     new "Сначала выспаться: завтра подземелье"
 
-    # game/story_03_chapter1.rpy:584
+    # game/story_03_chapter1.rpy:598
     old "Кінець розділу 1"
     new "Конец главы 1"
 

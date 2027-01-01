@@ -297,6 +297,10 @@ label market:
     with dissolve
     kaede grateful "Можна, я вдягну його в перший справжній похід? Шкода псувати таке гарне на ринку."
     "Вона складає згорток так обережно, наче він скляний. А біля збройової ятки раптом зупиняється."
+    scene bg livio_armory with turn("page")
+    show toru confused at right
+    show kaede thoughtful at center behind toru
+    with dissolve
     kaede thoughtful "Бойове віяло… Темний сплав. Я колись бачила, як із таким танцюють."
     toru confused "Воно ж залізне. Не заважке?"
     kaede smile "Трохи. Але коли я зміцнію, то впораюся. Обіцяю."
@@ -304,13 +308,20 @@ label market:
     $ pay(1200)
     play sound coins
 
+    scene bg bakery_cafe with turn("page")
+    show toru calm at right
+    show kaede joy at center behind toru
+    with dissolve
     "Дорогою назад Каеде надовго завмирає біля вітрини пекарні. Булочки з кремом."
     show toru gloomy
     "Тору хмурніє: колись Ліза любила такі самі. Ти плескаєш його по плечу й купуєш цілий пакет."
     me joy "На всіх. І нехай хтось спробує сказати, що це не обід."
     toru smile "…Дякую, що помітив."
     $ bond("toru")
-    show kaede joy
+    scene bg market with turn("page")
+    show toru smile at right
+    show kaede joy at center behind toru
+    with dissolve
     "Ви сидите на лавці в затінку. І тут щось хрускає, наче всередині Тору тріснуло скло."
     window hide
     play sound snap
@@ -508,7 +519,10 @@ label errands:
         "Тору просто підіймає вежу разом із котом і нахиляє."
     "Доручення друге: віднести листа чарівникові. Він живе в криниці й дуже просить не кричати вниз «агов»."
     "Доручення третє написане вугіллям: «ШУКАЮ ВІДРО. СТАРЕ ТИСНЕ. Б.»"
-    show goblin joy at short with dissolve
+    scene bg luntatta_supplies with turn("page")
+    show toru confused at right
+    show goblin joy at short
+    with dissolve
     if goblin_way == "talk":
         goblin joy "Добрий з травою! Мелка вже не кхе-кхе! Мелка тепер кусається!"
     elif goblin_way == "knock":

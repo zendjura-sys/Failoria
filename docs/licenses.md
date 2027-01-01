@@ -91,8 +91,11 @@ Valkyrie/failoria/icons/*.svg намальовано кодом для цьог�
 Значки речей і навичок Valkyrie/failoria/art (аркуші sheets/items-1…items-4, skills, skills-2, skills-3) і тло
 novel/game/images/bg ballroom.jpg створено генератором зображень Figma AI за описами проєкту в обліковому записі власника.
 
-Великі картини побачень novel/game/images/bg cg_date_*.jpg (10 штук) власник створив генератором зображень
-за описами з novel/art/romance-and-act-2.md. Додано 01.01.2027.
+Власник створив генератором зображень за описами з novel/art/romance-and-act-2.md (додано 01.01.2027):
+- великі картини побачень, танців і освідчень novel/game/images/bg cg_*.jpg (21 штука);
+- бальні вбрання novel/game/images/{hero,toru,kaede}_ball.webp і pose/*_ball (19 штук);
+- крамниці й кафе novel/game/images/bg {bakery_cafe,einark_sweets,guild_cafe,livio_armory,luntatta_supplies}.jpg;
+- місця Акту 2 novel/art/act-2 (17 штук).
 
 ## Звуки й музика з версії 0.25
 

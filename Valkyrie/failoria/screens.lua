@@ -118,9 +118,10 @@ local function motes(count,petals,from)
  end
 end
 local function portrait(name,mood)
- if (name=='kaede' and S.travel) or (name=='marianna' and S.trousers) then name=name..'_travel' end
  -- Festive clothes come by themselves as soon as their pictures are in the game.
- if images[name..'_ball.webp'] and S.current and S.current>=labels.hero_ball and S.current<labels.lantern_start then name=name..'_ball' end
+ local ball=images[name..'_ball.webp'] and S.current and S.current>=labels.day_tailor and S.current<labels.lantern_start
+ if ball then name=name..'_ball'
+ elseif (name=='kaede' and S.travel) or (name=='marianna' and S.trousers) then name=name..'_travel' end
  local path='pose/'..name..'/'..(mood or '')..'.webp'
  local alt=({angry='smug',confused='scared',calm='indifferent'})[mood]
  if not images[path] and alt then path='pose/'..name..'/'..alt..'.webp' end
@@ -182,7 +183,7 @@ local library,dlcItems,episode,node,episodeBg={},{},nil,nil,nil
 local modsTab,modNotice='mods',''
 local dlActive,dlDone,dlTotal,dlItemsDone,dlItemsTotal,dlItem=false,0,0,0,0,''
 local cloud,lastCloudStatus={},''
-local GAME_VERSION,ENGINE_VERSION='0.26','1.0.0'
+local GAME_VERSION,ENGINE_VERSION='0.27','1.0.0'
 local syncedDlcCsv=nil
 local function disabledDlcCsv()
  local ids={}
@@ -437,7 +438,8 @@ local function face(name,mood,x,y,d)
  local at=D.FACES_AT[name] or {380,90}
  plate(x-3,y-3,d+6,d+6,(d+6)/2,0xeef1ffff,white,6)
  local side=300
- if name=='hero' then at=D.HERO_AT[mood or 'smile'] or {285,0};side=400 else at={at[1]-30,math.max(0,at[2]-30)} end
+ if path:find('hero_ball',1,true) then at={278,0};side=400 -- The head is in one place on all of them.
+ elseif name=='hero' then at=D.HERO_AT[mood or 'smile'] or {285,0};side=400 else at={at[1]-30,math.max(0,at[2]-30)} end
  A.draw{'image',path,x,y,d,d,fade(white,veil),22,src={at[1],at[2],side,side},radius=d/2}
 end
 -- ---- the scene ------------------------------------------------------------

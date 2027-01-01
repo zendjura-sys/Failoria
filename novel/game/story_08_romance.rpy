@@ -66,7 +66,7 @@ label day_friends:
 
 # ---- Мія ----
 label date_mia_one:
-    scene bg guild with turn("page")
+    scene bg guild_cafe with turn("page")
     stop ambience fadeout 1.0
     play music evening_theme fadein 2.0
     show mirel smile with dissolve
@@ -205,6 +205,7 @@ label date_elia_one:
             mind sad "Підносили. Кам’яну. Із мармуру. Дуже почесно. Зуб досі ниє."
             me laugh "Чекай на справжню. Я знайду спосіб."
             $ bond("elia", 12)
+    scene bg bakery_cafe with turn("page")
     "Пекар дивиться, як ти киваєш порожньому місцю, і мовчки дає другу булочку. «Для неї», — каже він. Мабуть, бачив і не таке."
     $ date_elia = "one"
     return
@@ -370,6 +371,8 @@ label date_urara_two:
     "Свято в столиці. Урара приїхала «супроводжувати панну Маріанну». Панна Маріанна помахала вам обом і втекла танцювати. Навмисно."
     urara shy "Мене покинули на посту. Які будуть накази?"
     me joy "Кондитерська. Негайно. Це розвідка."
+    scene bg einark_sweets with turn("page")
+    show urara shy with dissolve
     "Вона обирає смугасту цукерку сім хвилин. За цей час ти встиг би здолати невеликого боса."
     urara sad "Колись я з’їла одну на завданні. Ту секунду, коли я усміхнулася, напарник закрив мене собою. Відтоді солодке й усмішка в мене на одній полиці. На верхній."
     menu:
@@ -423,11 +426,11 @@ label day_tailor:
     scene bg atelier with turn("page")
     stop ambience fadeout 1.0
     play music prank_theme fadein 1.0
-    show toru scared at right
+    show toru shock at right
     show kaede laugh at center behind toru
     with dissolve
     "Парадний камзол тримається на Тору рівно один вдих. Ґудзики летять, як стріли. Кравчиня ховається під стіл не вперше."
-    toru sorrow "Я просто піду в плащі. І не дихатиму."
+    toru sorrow "Зашийте якось. Я просто не дихатиму до ранку."
     $ bond("toru", 8)
     $ bond("kaede", 8)
     return
@@ -436,6 +439,10 @@ label hero_ball:
     scene bg ballroom with turn("clock")
     play music ball_theme fadein 2.0
     stop ambience fadeout 1.0
+    show hero shy at center
+    with dissolve
+    "У дзеркалі біля дверей хтось у мундирі й з медаллю. Ти чекаєш, поки він дасть пройти. Він теж чекає. А, це ж ти."
+    hide hero
     show toru confused at right
     show kaede joy at left
     with dissolve

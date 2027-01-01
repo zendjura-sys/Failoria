@@ -295,6 +295,10 @@ label market:
     with dissolve
     kaede grateful "Можна, я вдягну його в перший справжній похід? Шкода псувати таке гарне на ринку.¦Можно, я надену его в первый настоящий поход? Жалко портить такое красивое на рынке.¦May I save it for our first real journey? It's too nice to ruin at a market."
     "Вона складає згорток так обережно, наче він скляний. А біля збройової ятки раптом зупиняється.¦Она складывает свёрток так осторожно, будто он стеклянный. А у оружейной лавки вдруг останавливается.¦She folds the bundle as carefully as glass. Then, at the weapon stall, she suddenly stops."
+    scene bg livio_armory with turn("page")
+    show toru confused at right
+    show kaede thoughtful at center behind toru
+    with dissolve
     kaede thoughtful "Бойове віяло… Темний сплав. Я колись бачила, як із таким танцюють.¦Боевой веер… Тёмный сплав. Я когда-то видела, как с таким танцуют.¦A battle fan… dark alloy. I once saw someone dance with one of these."
     toru confused "Воно ж залізне. Не заважке?¦Он же железный. Не тяжеловат?¦But it's iron. Isn't it heavy?"
     kaede smile "Трохи. Але коли я зміцнію, то впораюся. Обіцяю.¦Немного. Но когда я окрепну, то справлюсь. Обещаю.¦A little. But once I'm stronger, I'll manage. I promise."
@@ -302,13 +306,20 @@ label market:
     $ pay(1200)
     play sound coins
 
+    scene bg bakery_cafe with turn("page")
+    show toru calm at right
+    show kaede joy at center behind toru
+    with dissolve
     "Дорогою назад Каеде надовго завмирає біля вітрини пекарні. Булочки з кремом.¦По дороге обратно Каэдэ надолго замирает у витрины пекарни. Булочки с кремом.¦On the way back Kaede freezes in front of a bakery window. Cream buns."
     show toru gloomy
     "Тору хмурніє: колись Ліза любила такі самі. Ти плескаєш його по плечу й купуєш цілий пакет.¦Тору мрачнеет: когда-то Лиза любила такие же. Ты хлопаешь его по плечу и покупаешь целый пакет.¦Toru's face falls: Lisa used to love these. You clap him on the shoulder and buy a whole bag."
     me joy "На всіх. І нехай хтось спробує сказати, що це не обід.¦На всех. И пусть кто-нибудь попробует сказать, что это не обед.¦For everyone. And I dare anyone to say this isn't lunch."
     toru smile "…Дякую, що помітив.¦…Спасибо, что заметил.¦…Thanks for noticing."
     $ bond("toru")
-    show kaede joy
+    scene bg market with turn("page")
+    show toru smile at right
+    show kaede joy at center behind toru
+    with dissolve
     "Ви сидите на лавці в затінку. І тут щось хрускає, наче всередині Тору тріснуло скло.¦Вы сидите на скамейке в тени. И тут что-то хрустит, будто внутри Тору лопнуло стекло.¦You're sitting on a bench in the shade. Then something crunches, as if glass had cracked inside Toru."
     window hide
     play sound snap
@@ -506,7 +517,10 @@ label errands:
         "Тору просто підіймає вежу разом із котом і нахиляє.¦Тору просто поднимает башню вместе с котом и наклоняет.¦Toru simply lifts the tower, cat and all, and tilts it."
     "Доручення друге: віднести листа чарівникові. Він живе в криниці й дуже просить не кричати вниз «агов».¦Поручение второе: отнести письмо волшебнику. Он живёт в колодце и очень просит не кричать вниз «ау».¦Errand two: deliver a letter to a wizard. He lives in a well and begs people not to shout “hello” down it."
     "Доручення третє написане вугіллям: «ШУКАЮ ВІДРО. СТАРЕ ТИСНЕ. Б.»¦Поручение третье написано углём: «ИЩУ ВЕДРО. СТАРОЕ ЖМЁТ. Б.»¦Errand three is written in charcoal: “WANT BUCKET. OLD ONE TIGHT. B.”"
-    show goblin joy at short with dissolve
+    scene bg luntatta_supplies with turn("page")
+    show toru confused at right
+    show goblin joy at short
+    with dissolve
     if goblin_way == "talk":
         goblin joy "Добрий з травою! Мелка вже не кхе-кхе! Мелка тепер кусається!¦Добрый с травой! Мелкая уже не кхе-кхе! Мелкая теперь кусается!¦Kind one with herbs! Little one no more cough! Little one bites now!"
     elif goblin_way == "knock":

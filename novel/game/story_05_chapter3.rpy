@@ -148,6 +148,11 @@ label mattress:
     marianna joy "Ейнарк! Половині каменів тут три тисячі років, а другій половині соромно!"
     "Зі старих стін на вас дивляться кам’яні обличчя. «Місто, де камінь має обличчя». Ви переглядаєтеся з Каеде."
     marianna gloomy "Мені можна гуляти до фонтана. За фонтаном починається «небезпечно». Мені двадцять, а я жодного разу не була ЗА фонтаном."
+    scene bg einark_sweets with turn("page")
+    show marianna joy at left
+    show urara indifferent at center behind marianna
+    show kaede joy at right
+    with dissolve
     menu:
         "Крамниця солодощів. За прилавком — знайома пов’язка на оці. Кондитер робить вигляд, що ви незнайомі."
         "Купити всім. І Урарі теж":
@@ -180,7 +185,10 @@ label collapse:
     play sound rubble
     with vpunch
     play music danger fadein 0.5
-    show marianna shock
+    scene bg einark
+    show marianna shock at left
+    show urara shock at center behind marianna
+    show kaede scared at right
     "Бруківка здригається. Статуя графського прадіда хитається, ніби щось згадала."
     play sound explosion
     with vpunch
