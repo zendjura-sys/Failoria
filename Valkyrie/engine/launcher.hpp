@@ -3,8 +3,9 @@
 #include "render.hpp"
 #include <future>
 namespace valkyrie {
-inline void validateMedia(const Files &candidate, const Json &config, Progress &progress) {
-    progress.verifying = candidate.overrides.size() + (candidate.patch ? candidate.patch->size() : 0);
+// Everything that has been downloaded must open before it replaces what works.
+inline void validateMedia(const Files &candidate, Progress &progress) {
+    progress.verifying = candidate.overrides.size();
     auto validate = [&](const string &name) {
         check(!progress.cancel, "Cancelled");
         if (name.ends_with(".webp")) {
@@ -29,18 +30,13 @@ inline void validateMedia(const Files &candidate, const Json &config, Progress &
                       info.sample_rate <= 96000 &&
                       stb_vorbis_stream_length_in_samples(decoder.get()) > 0,
                   "Unsupported audio");
-        } else {
+        } else if (name.ends_with(".png") || name.ends_with(".jpg")) {
             Image image(candidate, name);
         }
         ++progress.verified;
     };
     for (const auto &entry : candidate.overrides)
         validate(entry.first);
-    if (candidate.patch)
-        for (const auto &entry : *candidate.patch)
-            validate(entry.first);
-    Audio audio;
-    audio.load(candidate, config);
 }
 
 inline void paintUpdate(SDL_Renderer *r, Canvas &canvas, Font &font, const Progress &progress,
@@ -57,10 +53,16 @@ inline void paintUpdate(SDL_Renderer *r, Canvas &canvas, Font &font, const Progr
     const char *retry[] = {"Повторити", "Повторить", "Retry"};
     const char *exit[] = {"Вийти", "Выйти", "Exit"};
     const char *problem[] = {"Гра недоступна", "Игра недоступна", "Game unavailable"};
+    const char *later[] = {"Пізніше", "Позже", "Later"};
+    const char *open[] = {"Завантажити", "Скачать", "Download"};
+    const char *renew[] = {"Потрібен новий застосунок", "Нужно новое приложение", "A newer app is needed"};
+    const char *why[] = {"Для нової глави. Збереження залишаться", "Для новой главы. Сохранения останутся", "For the new chapter. Saves stay"};
+    const char *safe[] = {"збереження залишаться", "сохранения останутся", "saves stay"};
     const char *hint[] = {"Перевірте мережу та місце на диску", "Проверьте сеть и место на диске", "Check connection and free space"};
     auto prompt = progress.prompt.load();
-    bool asking = prompt == Prompt::install || prompt == Prompt::update;
-    const char *action = failed ? retry[lang] : prompt == Prompt::update ? update[lang] : install[lang];
+    const bool stale = prompt == Prompt::application;
+    bool asking = prompt == Prompt::install || prompt == Prompt::update || stale;
+    const char *action = failed ? retry[lang] : stale ? open[lang] : prompt == Prompt::update ? update[lang] : install[lang];
     string label = !total ? checking[lang] : done >= total ? ready[lang] : loading[lang];
     float fraction = total ? std::min(1.f, float(done) / total) : 0;
     auto mb = [](size_t bytes) {
@@ -78,23 +80,23 @@ inline void paintUpdate(SDL_Renderer *r, Canvas &canvas, Font &font, const Progr
         detail = std::to_string(verified) + " / " + std::to_string(count);
     }
     if (failed || asking) {
-        label = failed ? problem[lang] : "Failoria  " + progress.version;
-        detail = failed ? hint[lang] : mb(total) + " MiB";
+        label = failed ? problem[lang] : stale ? renew[lang] : "Failoria  " + progress.version;
+        detail = failed ? hint[lang] : stale ? why[lang] : mb(total) + " MB · " + safe[lang];
     }
     const bool choice = failed || asking;
     const float back = choice ? 345.f : 170.f;
     const float width = choice ? 174.f : 250.f;
     const char *cancel = (!choice && total > 0) ? abortBtn[lang]
-                         : (thin && !progress.installed) ? exit[lang] : skip[lang];
+                         : (thin && !progress.installed) ? exit[lang] : asking ? later[lang] : skip[lang];
     std::vector<Layer> layers = {
         {"image", "images/cover.jpg", {0, 0, 1280, 720}, white, 20},
         {"image", "gui/shade.png", {0, 0, 1280, 720}, white, 20},
         {"image", "gui/title/failoria.png", {54, 36, 482, 161}, white, 20},
         {"frame", "gui/sys/panel.png", {46, 302, 505, 275}, white, 20},
-        {"title", label, {72, 327, 453, 61}, gold, 36},
+        {"title", label, {72, 327, 453, 61}, gold, label.size() > 30 ? 27 : 36},
         {"box", "", {96, 404, 405, 7}, {77, 66, 93, 255}, 20},
         {"box", "", {96, 404, 405 * fraction, 7}, gold, 20},
-        {"text", detail, {90, 423, 415, 39}, white, 23},
+        {"text", detail, {80, 423, 437, 39}, white, detail.size() > 40 ? 20 : 23},
         {"plate", "gui/sys/plate_idle.png", {back, 478, width, 60}, white, 20},
         {"text", cancel, {back, 478, width, 60}, white, 23}};
     if (choice) {
@@ -121,13 +123,15 @@ inline void paintUpdate(SDL_Renderer *r, Canvas &canvas, Font &font, const Progr
     SDL_RenderPresent(r);
 }
 
-inline bool launchUpdates(SDL_Renderer *r, Files &files, const Json &config, Audio &audio) {
+// False when the player leaves or the game cannot start without a download.
+inline bool launchUpdates(SDL_Renderer *r, const Files &files, const Json &config, Content &content,
+                          const std::function<void(const Files &, Progress &)> &prove) {
     if (config.value("canvas", "") != "failoria" || !fs::exists(files.root / "updates.json"))
         return true;
     bool mandatory = false;
     try {
         auto settings = files.json("updates.json");
-        mandatory = settings.contains("required");
+        mandatory = settings.value("required", false);
         std::unique_ptr<char, decltype(&SDL_free)> pref(SDL_GetPrefPath("GCDEV", "failoria"),
                                                         SDL_free);
         check(bool(pref), "Missing cache location");
@@ -146,8 +150,8 @@ inline bool launchUpdates(SDL_Renderer *r, Files &files, const Json &config, Aud
         SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
         Canvas canvas(r, files, config);
         Font font(r, files.read(config.at("font"), 8 << 20));
-        const bool thin = settings.contains("required");
-        Files next = files;
+        const bool thin = mandatory;
+        const string page = settings.value("page", "https://failoria.sbs/app");
         // The check often ends at once; let the poster appear calmly first.
         const auto opened = SDL_GetTicks();
         auto turned = opened;
@@ -156,8 +160,8 @@ inline bool launchUpdates(SDL_Renderer *r, Files &files, const Json &config, Aud
         for (;;) {
             Progress progress;
             auto worker = std::async(std::launch::async, [&] {
-                return updateAssets(files, home / "assets", settings, progress,
-                                    [&](const Files &candidate) { validateMedia(candidate, config, progress); });
+                return updateContent(files, home / "assets", settings, progress,
+                                     [&](const Files &candidate) { prove(candidate, progress); });
             });
             // An exception while drawing must not leave the worker waiting for input.
             struct CancelOnExit {
@@ -169,7 +173,8 @@ inline bool launchUpdates(SDL_Renderer *r, Files &files, const Json &config, Aud
                 SDL_Event ev;
                 while (SDL_PollEvent(&ev)) {
                     const auto prompt = progress.prompt.load();
-                    bool choice = failed || prompt == Prompt::install || prompt == Prompt::update;
+                    const bool stale = prompt == Prompt::application;
+                    bool choice = failed || stale || prompt == Prompt::install || prompt == Prompt::update;
                     bool accept = false, cancel = false;
                     if (ev.type == SDL_EVENT_QUIT)
                         quit = true;
@@ -192,6 +197,8 @@ inline bool launchUpdates(SDL_Renderer *r, Files &files, const Json &config, Aud
                     else if (accept && choice) {
                         if (failed)
                             retry = true;
+                        else if (stale)
+                            SDL_OpenURL(page.c_str()); // And keep the question: the player comes back to it.
                         else
                             progress.prompt = Prompt::accept;
                     }
@@ -202,7 +209,7 @@ inline bool launchUpdates(SDL_Renderer *r, Files &files, const Json &config, Aud
                     break;
                 const auto prompt = progress.prompt.load();
                 const bool line = !failed && prompt != Prompt::install && prompt != Prompt::update &&
-                                  !progress.total && !progress.verifying.load();
+                                  prompt != Prompt::application && !progress.total && !progress.verifying.load();
                 if (line != quiet) {
                     quiet = line;
                     turned = SDL_GetTicks();
@@ -216,8 +223,8 @@ inline bool launchUpdates(SDL_Renderer *r, Files &files, const Json &config, Aud
                 if (worker.wait_for(std::chrono::milliseconds(16)) != std::future_status::ready ||
                     (!progress.cancel && SDL_GetTicks() - opened < settle))
                     continue;
-                next = worker.get();
-                if (!thin || next.patch)
+                content = worker.get();
+                if (!thin || content.revision)
                     break;
                 if (progress.cancel)
                     return false;
@@ -225,12 +232,6 @@ inline bool launchUpdates(SDL_Renderer *r, Files &files, const Json &config, Aud
             }
             if (!retry)
                 break;
-        }
-        if (next.patch || !next.overrides.empty()) {
-            Audio fresh;
-            fresh.load(next, config);
-            audio = std::move(fresh);
-            files = std::move(next);
         }
     } catch (const std::exception &e) {
         SDL_Log("Launcher: %s", e.what());

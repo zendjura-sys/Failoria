@@ -40,7 +40,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("demo", choices=["demo_vn", "demo_arcade", "failoria"])
 parser.add_argument("--sdl", type=Path, default=root / "build/_deps/sdl3-src")
 parser.add_argument("--pack", action="store_true", help="Stage media in base.vep")
-parser.add_argument("--launcher", type=Path, help="Thin client directory prepared by tools/launcher.py")
+parser.add_argument("--launcher", type=Path, help="Thin client directory prepared by tools/content.py thin")
 parser.add_argument("--cmake-version", default=None, help="Android SDK CMake version (auto-detected if >=3.24)")
 parser.add_argument("--abi", action="append", choices=["arm64-v8a", "armeabi-v7a", "x86_64"],
                     help="Processor type to build, all of them by default")
@@ -174,7 +174,7 @@ if args.pack:
 else:
     # Only the active entry point belongs in a new Android package.
     obsolete = {"valkyrie.json", "asgard.json"} if (project / "game.veg").is_file() else set()
-    for filename in ("game.veg", "valkyrie.json", "asgard.json", "portal.json", "updates.json", "updates-ca.pem"):
+    for filename in ("game.veg", "valkyrie.json", "asgard.json", "portal.json", "updates.json", "updates-ca.pem", "content.json"):
         if filename in obsolete or not (project / filename).exists():
             (assets / "game" / filename).unlink(missing_ok=True)
     shutil.copytree(

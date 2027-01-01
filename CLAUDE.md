@@ -106,14 +106,13 @@ Linux, CTest 5/5. Шість маршрутів з різними рішення
 ресурси лише в build-failoria. Шрифт написів El Messiri Bold. Для звірки
 дивись Valkyrie/docs/screens/title.jpg. Перевір на Android і Windows.
 
-### G50.9 · зміни в game-g50
+### Оновлення гри · G50.15
 
-Спершу прочитай Valkyrie/docs/UPDATES.md і protocol/assets-v1.md. Реалізація
-у engine/update.cpp, engine/launcher.hpp, tools/assets.py. Пройдено 11 запусків
-Linux через локальний HTTPS, CTest 5/5 і шість маршрутів Failoria. Перевірено
-підготовку шаблону Gradle з INTERNET і без нього. Немає налаштованого релізного
-сервісу. Потрібні рев’ю, перевірка скасування, збірки Windows та Android,
-перевірка сховища на реальних пристроях. Не коміть ключі та конфігурацію сервера.
+Формат 3: підписаний список усіх файлів гри, приходить без нового APK. Читай
+[Valkyrie/docs/UPDATES.md](Valkyrie/docs/UPDATES.md). Код: engine/update.cpp,
+engine/launcher.hpp, tools/content.py, на сайті GameContent. Lua почав викликати
+нову функцію рушія — підніми engineApi в engine/core.hpp. Ключ FAILORIA_UPDATE_KEY
+створює й тримає лише власник. Формати 1 і 2 (VEP) прибрано.
 
 ## G50.2 · Android, проміжна перевірка
 
@@ -164,17 +163,8 @@ VEC зберігає налаштування Failoria, старий save-9.json
 VEP містить лише медіа. VEA описує виключно DLC. Моди залишаються ZIP
 для ModKit. Для перевірки з Valkyrie запусти CTest, tests/saves.py build/valkyrie,
 failoria/check.py build/valkyrie --packed та
-tests/updates.py build/valkyrie build-failoria --packed (з VALKYRIE_UPDATES).
+tests/updates.py build/valkyrie build-failoria (з VALKYRIE_UPDATES).
 Android stage.py failoria --pack вмикає пакування за вибором.
-G50.9 підтримує підписані пакети оновлень VEP через tools/assets.py
-з --bundle. Типовий канал окремих файлів v1 працює далі. Дивись
-[Valkyrie/docs/UPDATES.md](Valkyrie/docs/UPDATES.md). Протокол DLC описано у Valkyrie/docs/PLAYER.md.
-
-## G50.9 — лаунчер Failoria
-
-Дивись [Valkyrie/docs/UPDATES.md](Valkyrie/docs/UPDATES.md). Сценарій та код
-залишаються у клієнті. Нові пакети медіа отримують окрему версію. Для перевірок
-використано одноразовий ключ і локальний HTTPS. Постійний ключ та публікація
-на хості залишаються окремими кроками. Не поширюйте тестовий updates.json.
+Протокол DLC описано у Valkyrie/docs/PLAYER.md.
 Компілятор перевіряє переходи, три мови реплік і варіантів, аудіо та іконки.
 Спільних фонів більше немає: рядок Shared backgrounds після compile.py має бути порожнім.

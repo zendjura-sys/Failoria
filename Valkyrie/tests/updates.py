@@ -1,4 +1,4 @@
-"""Local HTTPS integration. Test keys, certificates and SDL saves are disposable."""
+"""Updates of the game over local HTTPS. Keys, certificates and saves are disposable."""
 import functools
 import hashlib
 import http.server
@@ -15,211 +15,242 @@ import time
 
 if not sys.platform.startswith("linux"):
     raise SystemExit("This test uses Linux XDG profile isolation")
-
 root = Path(__file__).resolve().parents[1]
-binary = Path(sys.argv[1]).resolve()
-project = Path(sys.argv[2]).resolve()
+sys.path.insert(0, str(root / "tools"))
+import content
+
+binary, project = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
+CHIME = "audio/chime.ogg"
 
 
-def openssl(*args):
-    subprocess.run(["openssl", *args], stderr=subprocess.PIPE, check=True)
+def sign(key, body, tmp):
+    message = tmp / "body"
+    message.write_bytes(body)
+    return subprocess.check_output(["openssl", "pkeyutl", "-sign", "-rawin", "-inkey", key, "-in", message]) + body
 
 
 def check(tmp):
-    game, changes, site = (tmp/name for name in ("game", "changes", "site"))
-    if "--packed" in sys.argv[3:]:
-        subprocess.run([sys.executable, root/"tools/vep.py", project, game], check=True)
-    else:
-        shutil.copytree(project, game)
-    env = dict(os.environ, SDL_VIDEO_DRIVER="dummy", SDL_AUDIO_DRIVER="dummy",
-               XDG_DATA_HOME=str(tmp/"home"), NO_PROXY="localhost,127.0.0.1")
-    key = tmp/"test.pem"
-    openssl("genpkey", "-algorithm", "ED25519", "-out", key)
-    tls = tmp/"tls.pem"
-    ca = game/"updates-ca.pem"
-    openssl("req", "-x509", "-nodes", "-newkey", "rsa:2048", "-days", "1",
-            "-keyout", tls, "-out", ca, "-subj", "/CN=localhost",
-            "-addext", "subjectAltName=IP:127.0.0.1")
-    requests = []
-    throttle_event = threading.Event()
-    throttle_started = threading.Event()
+    subprocess.run(["openssl", "genpkey", "-algorithm", "ED25519", "-out", tmp / "test.pem"], check=True)
+    key = tmp / "test.pem"
+    source = tmp / "source"  # The game as its authors see it.
+    shutil.copytree(project, source, copy_function=os.link)
+
+    def write(path, data):
+        target = source / path
+        target.unlink(missing_ok=True)  # The copy shares its files with the real build.
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data if isinstance(data, bytes) else data.encode())
+
+    content.describe(source, 100, "1.0.0")
+    game = tmp / "game"  # The application as it lies on a phone.
+    subprocess.run([sys.executable, root / "tools/vep.py", source, game], check=True, stdout=subprocess.DEVNULL)
+    site, tls = tmp / "site", tmp / "tls.pem"
+    subprocess.run(["openssl", "req", "-x509", "-nodes", "-newkey", "rsa:2048", "-days", "1", "-keyout", tls, "-out",
+                    game / "updates-ca.pem", "-subj", "/CN=localhost", "-addext", "subjectAltName=IP:127.0.0.1"],
+                   stderr=subprocess.DEVNULL, check=True)
+    requests, slow = [], threading.Event()
 
     class Handler(http.server.SimpleHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
+
         def log_message(self, *args):
             pass
 
         def do_GET(self):
             requests.append(self.path)
-            if throttle_event.is_set() and self.path.startswith("/objects/"):
-                target = site / self.path.lstrip("/")
-                data = target.read_bytes()
+            if slow.is_set() and self.path.startswith("/objects/"):
+                data = (site / self.path.lstrip("/")).read_bytes()
                 self.send_response(200)
                 self.send_header("Content-Length", str(len(data)))
                 self.end_headers()
-                half = max(1, min(64, len(data) // 2))
-                self.wfile.write(data[:half])
+                self.wfile.write(data[:64])
                 self.wfile.flush()
-                throttle_started.set()
-                for _ in range(40):
-                    if not throttle_event.is_set():
-                        break
-                    time.sleep(0.05)
-                try:
-                    self.wfile.write(data[half:])
-                    self.wfile.flush()
-                except OSError:
-                    pass
+                time.sleep(3)
+                self.close_connection = True
                 return
             super().do_GET()
 
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Handler, directory=site))
     context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-    context.load_cert_chain(ca, tls)
+    context.load_cert_chain(game / "updates-ca.pem", tls)
     server.socket = context.wrap_socket(server.socket, server_side=True)
     threading.Thread(target=server.serve_forever, daemon=True).start()
+    content.settings(source, key, f"https://127.0.0.1:{server.server_port}", "https://failoria.sbs/app")
+    shutil.copyfile(source / "updates.json", game / "updates.json")
+    manifest = site / "manifest.bin"
+    env = dict(os.environ, SDL_VIDEO_DRIVER="dummy", SDL_AUDIO_DRIVER="dummy", XDG_DATA_HOME=str(tmp / "home"),
+               NO_PROXY="localhost,127.0.0.1")
 
-    def release(version, *options, extra_settings=None):
-        data = subprocess.check_output([sys.executable, root/"tools/assets.py", game, changes,
-                                        site, key, "--revision", str(version), *options])
-        url = f"https://127.0.0.1:{server.server_port}"
-        cfg = dict(url=url, publicKey=json.loads(data)["publicKey"])
-        if extra_settings:
-            cfg.update(extra_settings)
-        (game/"updates.json").write_text(json.dumps(cfg))
+    def release(revision, version="1.0.1"):
+        shutil.rmtree(site, ignore_errors=True)
+        return content.publish(source, site, key, revision, version)
 
-    def launch(revision, message=""):
+    def launch(revision, *words, wait="Content revision", stay=.3, folder=game, kill=False):
         requests.clear()
-        log = tmp/"game.log"
+        log = tmp / "game.log"
         with log.open("wb") as stream:
-            proc = subprocess.Popen([binary, "--project", game], env=env, stdout=stream, stderr=stream)
+            proc = subprocess.Popen([binary, "--project", folder], env=env, stdout=stream, stderr=stream)
             try:
-                until = time.monotonic()+12
-                while time.monotonic()<until and proc.poll() is None:
-                    if "Asset revision" in log.read_text(errors="replace"):
-                        break
+                until = time.monotonic() + 120
+                while time.monotonic() < until and proc.poll() is None and any(
+                        word not in log.read_text(errors="replace") for word in (wait, *words)):
                     time.sleep(.04)
-                time.sleep(.15)
-                result = log.read_text(errors="replace")
-                assert proc.poll() is None and f"Asset revision {revision}\n" in result and message in result, result
+                time.sleep(stay)
+                text = log.read_text(errors="replace")
+                assert proc.poll() is None and wait in text, text
+                if revision is not None:
+                    assert f"Content revision {revision}\n" in text, text
+                for word in words:
+                    assert word in text, text
             finally:
                 if proc.poll() is None:
-                    proc.terminate()
+                    proc.kill() if kill else proc.terminate()
                     proc.wait(timeout=10)
-        print("OK", revision, message, flush=True)
+        print("OK", revision, *words, flush=True)
+        return text
 
-    image = changes/"images/cover.jpg"
-    image.parent.mkdir(parents=True)
-    shutil.copyfile(project/"images/bg hall.jpg", image)
-    audio = changes/"audio/chime.ogg"
-    audio.parent.mkdir()
-    shutil.copyfile(project/"audio/bell.ogg",audio)
-    release(1)
-    manifest = site/"manifest.bin"
-    previous = manifest.read_bytes()
-    launch(1)
-    entry = game/"game.veg"
-    original = entry.read_bytes()
-    entry.write_text(json.dumps(json.loads(original) | {"dlc": ["bonus.vea"]}))
-    (game/"bonus.vea").write_text(json.dumps(dict(format="Valkyrie DLC", version=1,
-        game="failoria", id="bonus", package="bonus.vep")))
-    (game/"bonus.vep").write_bytes(b"bad")
-    launch(1, "Skipping DLC bonus.vea")
-    entry.write_bytes(original)
+    def store():
+        return next((tmp / "home").rglob("update.lock")).parent
+
+    # No site at all: the game starts from the application.
+    launch(100, "Keeping installed content")
+    # The same content as in the application: nothing to do.
+    release(100)
+    launch(100)
     assert requests == ["/manifest.bin"], requests
-    manifest.write_bytes(b"!"*64+previous[64:])
-    launch(1, "Invalid asset signature")
-    # A valid signature does not authorize code delivery.
-    document = json.loads(previous[64:])
-    document["revision"] = 2
-    document["files"][0]["path"] = "game.lua"
-    body = json.dumps(document).encode()
-    message = tmp/"unsafe.bin"
-    message.write_bytes(body)
-    signature = subprocess.check_output(["openssl","pkeyutl","-sign","-rawin",
-                                         "-inkey",key,"-in",message])
-    manifest.write_bytes(signature+body)
-    launch(1, "Invalid resource entry")
-    assert requests == ["/manifest.bin"]
-    image.write_bytes(b"bad image")
-    release(2)
-    launch(1, "invalid image")
-    shutil.copyfile(project/"images/bg meadow.jpg", image)
-    release(3)
-    blob = site/"objects"/hashlib.sha256(image.read_bytes()).hexdigest()
-    blob.write_bytes(b"truncated")
-    launch(1, "Corrupt download")
-    release(3)
-    # Simulate an unwritable destination for the pending asset.
-    directory = next((tmp/"home").rglob("update.lock")).parent
-    abandoned = directory/("0"*64+".partial")
-    abandoned.write_bytes(b"incomplete")
-    unrelated = directory/"other.partial"
-    unrelated.write_bytes(b"keep")
-    blocked = directory/(blob.name+".partial")
-    blocked.mkdir()
-    (blocked/"keep").touch()
-    launch(1, "Asset write failed")
-    assert not abandoned.exists() and unrelated.read_bytes() == b"keep"
-    (blocked/"keep").unlink()
-    blocked.rmdir()
-    launch(3)
-    manifest.write_bytes(previous)
-    launch(3)
-    if "--packed" in sys.argv[3:]:
-        # Compare identical inputs. A damaged download must preserve revision 3.
-        release(4)
-        loose = json.loads(manifest.read_bytes()[64:])["files"]
-        release(4, "--bundle")
-        package, = json.loads(manifest.read_bytes()[64:])["files"]
-        print("Individual bytes", sum(f["size"] for f in loose), "VEP bytes", package["size"])
-        obj = site/"objects"/package["sha256"]
-        obj.write_bytes(b"short")
-        launch(3, "Corrupt download")
-        assert not (directory/(obj.name+".partial")).exists()
-        image.write_bytes(b"invalid")
-        release(4, "--bundle")
-        launch(3, "invalid image")
-        shutil.copyfile(project/"images/bg meadow.jpg", image)
-        # Insufficient disk space must reject update and keep installed revision 3.
-        release(4, "--bundle", extra_settings={"reserveBytes": 1 << 60})
-        launch(3, "Insufficient space")
-        assert not (directory/(obj.name+".partial")).exists()
-        # Manual cancel mid-download must abort transfer, delete .partial, and keep revision 3 intact.
-        release(4, "--bundle")
-        throttle_started.clear()
-        throttle_event.set()
-        cancel_log = tmp/"cancel.log"
-        with cancel_log.open("wb") as stream:
-            proc = subprocess.Popen([binary, "--project", game], env=env, stdout=stream, stderr=stream)
-            try:
-                assert throttle_started.wait(timeout=8), cancel_log.read_text(errors="replace")
-                time.sleep(0.1)
-                proc.terminate()
-                proc.wait(timeout=10)
-            finally:
-                throttle_event.clear()
-                if proc.poll() is None:
-                    proc.kill()
-                    proc.wait(timeout=5)
-        assert not (directory/(obj.name+".partial")).exists(), "partial left after manual cancel"
-        assert not (directory/obj.name).exists(), "incomplete object committed after manual cancel"
-        print("OK 3 manual cancel mid-download", flush=True)
-        launch(4)
-        assert requests == ["/manifest.bin", "/objects/"+obj.name], requests
-        launch(4)
+
+    # A new chapter: changed script, a new picture and a new sound that the application never had.
+    script = (source / "game.lua").read_text(encoding="utf8")
+    marker = "Valkyrie.log('chapter six')"
+    write("game.lua", script + "\n" + marker)
+    shutil.copyfile(source / CHIME, tmp / "chime")
+    write("images/new place.jpg", (source / "images/bg hall.jpg").read_bytes()[:-2] + b"\xff\xd9")
+    write(CHIME, (source / "audio/bell.ogg").read_bytes())
+    release(200)
+    launch(200, "chapter six")
+    # Of hundreds of files only the script is new: the others are in the application under some name.
+    assert len(requests) == 2, requests
+    launch(200, "chapter six")
+    assert requests == ["/manifest.bin"], requests
+    good = manifest.read_bytes()
+
+    # Somebody else's hand.
+    manifest.write_bytes(b"!" * 64 + good[64:])
+    launch(200, "Invalid content signature", "chapter six")
+    body = json.loads(good[64:])
+    for path in ("updates.json", "portal.json", "../game.lua", "lib/libevil.so", "/etc/passwd"):
+        unsafe = body | dict(revision=900, files=body["files"] + [[path, 10, "0" * 64]])
+        manifest.write_bytes(sign(key, json.dumps(unsafe).encode(), tmp))
+        launch(200, "Invalid content entry")
         assert requests == ["/manifest.bin"], requests
+
+    # Broken things never replace what works.
+    write("images/new place.jpg", b"not a picture")
+    release(300)
+    launch(200, "invalid image", "chapter six")
+    write("images/new place.jpg", (source / "images/bg meadow.jpg").read_bytes()[:-2] + b"\xff\xd9")
+    write("game.lua", script + "\nlocal keep = update\nfunction update(dt) keep(dt) absent.field() end")
+    release(300)
+    launch(200, "absent", "chapter six")
+    write("game.lua", script + "\nfunction (")
+    release(300)
+    launch(200, "Keeping installed content", "chapter six")
+    write("game.lua", script + "\n" + marker.replace("six", "seven"))
+    digest = hashlib.sha256((source / "game.lua").read_bytes()).hexdigest()
+    release(300)
+    (site / "objects" / digest).write_bytes(b"short")
+    launch(200, "Corrupt download", "chapter six")
+    assert not (store() / (digest + ".partial")).exists()
+    config = json.loads((game / "updates.json").read_text())
+    release(300)
+    (game / "updates.json").write_text(json.dumps(config | dict(reserveBytes=1 << 60)))
+    launch(200, "Insufficient space")
+    (game / "updates.json").write_text(json.dumps(config))
+
+    # Killed in the middle of a download: the rest is cleaned, the game is whole.
+    slow.set()
+    requests.clear()
+    log = tmp / "killed.log"
+    with log.open("wb") as stream:
+        proc = subprocess.Popen([binary, "--project", game], env=env, stdout=stream, stderr=stream)
+        until = time.monotonic() + 15
+        while len(requests) < 2 and time.monotonic() < until:
+            time.sleep(.02)
+        time.sleep(.2)
+        proc.kill()
+        proc.wait()
+    slow.clear()
+    assert list(store().glob("*.partial")), log.read_text()
+    shutil.move(site, tmp / "away")
+    launch(200, "chapter six")
+    assert not list(store().glob("*.partial"))
+    shutil.move(tmp / "away", site)
+    launch(300, "chapter seven")
+
+    # A large update asks; without an answer nothing is taken.
+    write("images/new place.jpg", (source / "images/bg hall.jpg").read_bytes())
+    write("game.lua", script + "\n" + marker.replace("six", "eight"))
+    release(400)
+    (game / "updates.json").write_text(json.dumps(config | dict(silentBytes=1000)))
+    launch(None, wait="Awaiting an answer")
+    assert requests == ["/manifest.bin"], requests
+    (game / "updates.json").write_text(json.dumps(config))
+    # An update for a newer engine asks for a newer application and leaves the game as it was.
+    newer = json.loads(manifest.read_bytes()[64:]) | dict(engine=99)
+    manifest.write_bytes(sign(key, json.dumps(newer).encode(), tmp))
+    launch(None, wait="Awaiting an answer")
+    assert requests == ["/manifest.bin"], requests
+
+    # Works in the proof, stops in the player's hands: the next start returns the previous version.
+    write("game.lua", script + "\nlocal keep = update\nfunction update(dt) keep(dt) "
+          "if Valkyrie.intro() and Valkyrie.stats().ticks > 3 then absent.field() end end")
+    release(500)
+    launch(500, "absent", wait="absent")
+    launch(300, "Did not start", "chapter seven")
+    launch(300, "chapter seven")
+    assert requests == ["/manifest.bin"], "A bad version is not taken twice"
+    # And a version that kills the program is left after two attempts.
+    write("game.lua", script + "\n" + marker.replace("six", "nine"))
+    release(600)
+    launch(600, "chapter nine", "Sound: dummy", kill=True)
+    launch(600, "chapter nine", "Sound: dummy", kill=True)
+    launch(300, "Did not start", "chapter seven", stay=6)
+    write("game.lua", script + "\n" + marker.replace("six", "ten"))
+    release(700)
+    for _ in range(3):  # A player who only looks in for a moment is not a failure.
+        launch(700, "chapter ten")
+
+    # Off line, and with a damaged file, the last whole version plays.
+    shutil.rmtree(site)
+    launch(700, "chapter ten")
+    digest = hashlib.sha256((source / "game.lua").read_bytes()).hexdigest()
+    (store() / digest).write_bytes(b"broken")
+    launch(300, "Invalid cached object", "chapter seven")
+    # A new application is newer than the old updates.
+    newer = json.loads((game / "content.json").read_text()) | dict(revision=800)
+    (game / "content.json").write_text(json.dumps(newer))
+    text = launch(800, "Older than the application")
+    assert "chapter" not in text
+    launch(800)
+    assert not [p for p in store().iterdir() if len(p.name) == 64], "Old files stay on the phone"
+
+    # A thin client has nothing until the first download, then plays without the site.
+    release(900)
+    shutil.copyfile(game / "updates-ca.pem", tmp / "ca")
+    client = tmp / "client"
+    content.thin(source, client)
+    shutil.copyfile(tmp / "ca", client / "updates-ca.pem")
+    shutil.rmtree(tmp / "home")
+    launch(None, wait="Awaiting an answer", folder=client)
+    own = json.loads((client / "updates.json").read_text())
+    (client / "updates.json").write_text(json.dumps(own | dict(silentBytes=1 << 30)))
+    launch(900, "chapter ten", folder=client)
+    shutil.rmtree(site)
+    launch(900, "chapter ten", folder=client)
     server.shutdown()
     server.server_close()
-    if "--packed" in sys.argv[3:]:
-        launch(4, "Keeping installed")
-        (directory/obj.name).write_bytes(b"broken")
-        launch(3, "Skipping invalid cache")
-        return
-    launch(3, "Keeping installed")
-    cached = next((tmp/"home").rglob(blob.name))
-    cached.write_bytes(b"broken")
-    launch(1, "Skipping invalid cache")
 
 
 with tempfile.TemporaryDirectory() as folder:
     check(Path(folder))
+print("OK updates")

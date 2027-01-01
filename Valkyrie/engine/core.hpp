@@ -8,6 +8,9 @@
 #include <charconv>
 #include <SDL3/SDL.h>
 namespace valkyrie {
+// What a script can ask of the engine. Raise it when a script starts to use something new here:
+// an update of the game then asks an older application to be renewed first. See docs/UPDATES.md.
+constexpr int engineApi = 1;
 namespace fs = std::filesystem;
 using Json = nlohmann::json;
 using std::string;
@@ -55,7 +58,7 @@ struct MediaEntry {
 };
 using MediaIndex = std::map<string, MediaEntry>;
 struct Files {
-    std::shared_ptr<const MediaIndex> media, patch, dlc;
+    std::shared_ptr<const MediaIndex> media, dlc;
     bool packed(const string &file) const { return media && media->contains(file); }
     fs::path root;
     std::map<string, fs::path> overrides;
@@ -71,8 +74,7 @@ struct Files {
         return p;
     }
     string read(const string &file, size_t limit = 4194304) const {
-        const auto &index = dlc && dlc->contains(file) ? dlc :
-                            patch && patch->contains(file) ? patch : media;
+        const auto &index = dlc && dlc->contains(file) ? dlc : media;
         if (index && index->contains(file) && !overrides.contains(file)) {
             const auto &entry = index->at(file);
             check(entry.bytes <= limit, file + ": invalid size");
@@ -85,8 +87,6 @@ struct Files {
         }
         fs::path p;
         if (auto it = overrides.find(file); it != overrides.end()) {
-            if (!packed(file))
-                localPath(file);
             check(!fs::is_symlink(it->second), "Invalid cache entry");
             p = it->second;
         } else {

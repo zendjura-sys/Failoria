@@ -1,5 +1,8 @@
 name: Failoria Android Build
 
+# Channels debug, direct and play make an application. Channel content makes an update of the game for
+# applications already installed. See Valkyrie/docs/UPDATES.md.
+
 on:
   push:
     branches: [game-g50, game-g50-antigravity]
@@ -11,25 +14,33 @@ on:
   workflow_dispatch:
     inputs:
       channel:
-        description: 'Build channel (debug = no secrets needed; direct = signed APK; play = signed AAB)'
+        description: 'Build channel (debug = no secrets; direct = signed APK; play = signed AAB; content = update for installed games)'
         type: choice
         default: debug
         options:
           - debug
           - direct
           - play
+          - content
       version_code:
         description: 'Android versionCode (integer > 0, used for direct/play)'
         type: string
         default: '22'
       version_name:
-        description: 'Android versionName (e.g. 0.22.0, used for direct/play)'
+        description: 'Version the player sees (e.g. 0.22.0, used for direct/play/content)'
         type: string
         default: '0.22.0'
       publish_draft_release:
         description: 'Also attach artifact to a private Draft GitHub Release'
         type: boolean
         default: false
+      send_to_site:
+        description: 'content: send the update to the site, players get it at the next start'
+        type: boolean
+        default: false
+
+env:
+  CONTENT_URL: https://failoria.sbs/game-content
 
 concurrency:
   group: failoria-android-${{ github.ref }}-${{ inputs.channel || 'debug' }}
@@ -39,8 +50,75 @@ permissions:
   contents: write
 
 jobs:
+  content:
+    name: Update of the game
+    if: inputs.channel == 'content'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      VERSION_NAME: ${{ inputs.version_name }}
+    steps:
+      - name: Checkout (SHA-256)
+        shell: bash
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check the update key
+        env:
+          UPDATE_KEY: ${{ secrets.FAILORIA_UPDATE_KEY }}
+        run: bash Valkyrie/android/update_key.sh required
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cmake ninja-build libcurl4-openssl-dev libssl-dev \
+            libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxfixes-dev libxkbcommon-dev libgl-dev
+
+      - name: Compile the story and play it
+        run: |
+          python3 Valkyrie/failoria/compile.py
+          cmake -S Valkyrie -B Valkyrie/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DVALKYRIE_UPDATES=ON
+          cmake --build Valkyrie/build -j
+          ctest --test-dir Valkyrie/build --output-on-failure
+          python3 Valkyrie/failoria/check.py Valkyrie/build/valkyrie --packed
+          python3 Valkyrie/tests/saves.py Valkyrie/build/valkyrie Valkyrie/build-failoria
+
+      - name: Sign the update
+        run: |
+          python3 Valkyrie/tools/content.py publish Valkyrie/build-failoria "$RUNNER_TEMP/content" "$UPDATE_KEY_PATH" \
+            --version "$VERSION_NAME" | tee "$RUNNER_TEMP/content.txt"
+          { echo "### Update $VERSION_NAME"; echo '```'; cat "$RUNNER_TEMP/content.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove the update key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/failoria-update.pem"
+
+      - name: Upload the update for the admin page
+        uses: actions/upload-artifact@v4
+        with:
+          name: failoria-content-${{ inputs.version_name }}
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
+          path: ${{ runner.temp }}/content
+
+      - name: Send to the site
+        if: inputs.send_to_site
+        run: python3 Valkyrie/tools/content.py send "$RUNNER_TEMP/content" "$CONTENT_URL/publish"
+
   android:
     name: Android (${{ inputs.channel || 'debug' }})
+    if: inputs.channel != 'content'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
@@ -130,6 +208,19 @@ jobs:
           python3 Valkyrie/failoria/balance_check.py Valkyrie/build/valkyrie
           python3 Valkyrie/tests/saves.py Valkyrie/build/valkyrie Valkyrie/build-failoria
           python3 Valkyrie/failoria/perf_check.py Valkyrie/build/valkyrie Valkyrie/build-failoria
+
+      - name: Let the application take updates
+        env:
+          UPDATE_KEY: ${{ secrets.FAILORIA_UPDATE_KEY }}
+        run: |
+          bash Valkyrie/android/update_key.sh
+          python3 Valkyrie/tools/content.py describe Valkyrie/build-failoria --version "$VERSION_NAME"
+          KEY="$RUNNER_TEMP/failoria-update.pem"
+          if [ -f "$KEY" ]; then
+            # Only the public half goes into the application.
+            python3 Valkyrie/tools/content.py settings Valkyrie/build-failoria "$KEY" "$CONTENT_URL"
+            rm -f "$KEY"
+          fi
 
       - name: Cache Android OpenSSL and libcurl
         uses: actions/cache@v4

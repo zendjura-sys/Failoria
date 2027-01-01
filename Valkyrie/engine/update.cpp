@@ -26,7 +26,7 @@ CacheLease acquire(const fs::path &path) {
 #endif
     return lock;
 }
-constexpr size_t MaxManifest = 256 * 1024;
+constexpr size_t MaxManifest = 1 << 20;
 constexpr size_t MiB = 1 << 20;
 
 string hexDigest(const unsigned char (&hash)[32]) {
@@ -59,17 +59,33 @@ string fileDigest(const fs::path &path) {
     return hexDigest(hash);
 }
 
-bool replaceable(const string &path) {
-    return (path.starts_with("audio/") && path.ends_with(".ogg")) ||
-           ((path.starts_with("images/") || path.starts_with("gui/")) &&
-            (path.ends_with(".jpg") || path.ends_with(".png") || path.ends_with(".webp")));
-}
-
 bool isHex(const string &s) {
     return s.size() == 64 && s.find_first_not_of("0123456789abcdef") == string::npos;
 }
 
-Json verify(const string &packet, const string &key, const string &base) {
+
+// What an update may bring: scripts, text, fonts and media. The address and the key of the
+// update itself, and the address of the player's account, belong to the application only.
+bool deliverable(const string &path) {
+    static const std::set<string> own{"updates.json", "updates-ca.pem", "portal.json", "content.json", "stamp.txt"};
+    static const std::set<string> kinds{".lua", ".veg", ".json", ".txt", ".ttf", ".otf", ".png",
+                                        ".jpg", ".webp", ".ogg", ".svg"};
+    const auto dot = path.rfind('.');
+    return packagePath(path) && path.find("..") == string::npos && !own.contains(path) &&
+           dot != string::npos && kinds.contains(path.substr(dot));
+}
+
+struct Manifest {
+    int64_t revision = 0;
+    string version;
+    int engine = 1;
+    struct Item {
+        string path, hash;
+        size_t size;
+    };
+    std::vector<Item> files;
+};
+Manifest verify(const string &packet, const string &key) {
     check(isHex(key) && packet.size() > 64 && packet.size() <= MaxManifest, "Invalid envelope");
     unsigned char raw[32];
     for (int i = 0; i < 32; ++i)
@@ -80,35 +96,31 @@ Json verify(const string &packet, const string &key, const string &base) {
     auto bytes = reinterpret_cast<const unsigned char *>(packet.data());
     check(pk && ctx && EVP_DigestVerifyInit(ctx.get(), nullptr, nullptr, nullptr, pk.get()) == 1 &&
               EVP_DigestVerify(ctx.get(), bytes, 64, bytes + 64, packet.size() - 64) == 1,
-          "Invalid asset signature");
-    auto doc =
-        Json::parse(packet.begin() + 64, packet.end(), [](int depth, Json::parse_event_t, Json &) {
-            check(depth < 8, "Manifest nesting");
-            return true;
-        });
-    fields(doc, {"format", "game", "base", "revision", "files", "version"}, "manifest");
-    const bool bundle = doc.at("format") == 2;
-    check((bundle ? doc.at("files").size() == 1 : doc.at("format") == 1) &&
-              doc.at("game") == "failoria" && doc.at("base") == base &&
-              doc.at("revision").is_number_unsigned() && doc.at("revision").get<int64_t>() > 0 &&
-              doc.at("files").is_array() && doc.at("files").size() <= 1024,
+          "Invalid content signature");
+    auto doc = Json::parse(packet.begin() + 64, packet.end(), [](int depth, Json::parse_event_t, Json &) {
+        check(depth < 8, "Manifest nesting");
+        return true;
+    });
+    check(doc.is_object() && doc.at("format") == 3 && doc.at("game") == "failoria" &&
+              doc.at("revision").is_number_unsigned() && doc.at("engine").is_number_unsigned() &&
+              doc.at("files").is_array() && !doc.at("files").empty() && doc.at("files").size() <= 4096,
           "Incompatible manifest");
+    Manifest m;
+    m.revision = doc.at("revision");
+    m.version = doc.at("version");
+    m.engine = doc.at("engine");
+    check(m.revision > 0 && m.version.size() <= 32, "Invalid content version");
     std::set<string> seen;
     uint64_t total = 0;
-    for (auto &item : doc.at("files")) {
-        fields(item, {"path", "size", "sha256"}, "resource");
-        string path = item.at("path");
-        check((bundle ? path == "patch.vep" : replaceable(path)) && packagePath(path) &&
-                  path.find("..") == string::npos &&
-                  seen.insert(path).second && isHex(item.at("sha256")) &&
-                  item.at("size").is_number_unsigned(),
-              "Invalid resource entry");
-        auto size = item.at("size").get<uint64_t>();
-        const size_t limit = bundle ? 256 : (path.ends_with(".ogg") ? 32 : 16);
-        check(size && size <= limit * MiB && (total += size) <= 256 * MiB,
-              "Resource size limit");
+    for (auto &row : doc.at("files")) {
+        check(row.is_array() && row.size() == 3 && row[1].is_number_unsigned(), "Invalid content entry");
+        Manifest::Item item{row[0], row[2], row[1]};
+        check(deliverable(item.path) && seen.insert(item.path).second && isHex(item.hash),
+              "Invalid content entry " + item.path);
+        check(item.size && item.size <= 32 * MiB && (total += item.size) <= 1024 * MiB, "Content size limit");
+        m.files.push_back(std::move(item));
     }
-    return doc;
+    return m;
 }
 
 struct Transfer {
@@ -140,13 +152,13 @@ size_t receive(char *data, size_t size, size_t n, void *user) noexcept {
 int interrupted(void *p, curl_off_t, curl_off_t, curl_off_t, curl_off_t) {
     return static_cast<Progress *>(p)->cancel ? 1 : 0;
 }
-string fetch(const string &url, size_t limit, Progress &progress, const string &ca,
+// One handle for the whole update: the next file goes through the same connection.
+string fetch(CURL *h, const string &url, size_t limit, Progress &progress, const string &ca,
              std::ofstream *output = nullptr) {
     check(!progress.cancel && url.starts_with("https://") && url.find('\0') == string::npos,
           "HTTPS required");
-    std::unique_ptr<CURL, decltype(&curl_easy_cleanup)> req(curl_easy_init(), curl_easy_cleanup);
-    auto h = req.get();
     check(h != nullptr, "Cannot initialize HTTPS");
+    curl_easy_reset(h);
     Transfer transfer{progress, limit, output, 0, {}};
     auto option = [&](CURLoption k, auto v) {
         check(curl_easy_setopt(h, k, v) == CURLE_OK, "HTTPS configuration");
@@ -178,8 +190,8 @@ string fetch(const string &url, size_t limit, Progress &progress, const string &
     long status = 0;
     auto code = curl_easy_perform(h);
     check(code == CURLE_OK, curl_easy_strerror(code));
-    check(curl_easy_getinfo(h, CURLINFO_RESPONSE_CODE, &status) == CURLE_OK && status == 200,
-          "Asset server HTTP " + std::to_string(status));
+    curl_easy_getinfo(h, CURLINFO_RESPONSE_CODE, &status);
+    check(status == 200, "Content server HTTP " + std::to_string(status));
     return std::move(transfer.data);
 }
 
@@ -200,157 +212,182 @@ void publish(const fs::path &path, Writer write) {
         throw;
     }
 }
+
+// A new version is on trial until it has worked for a while. Two bad starts send it away for good.
+std::pair<int64_t, int> readMark(const fs::path &file) {
+    std::ifstream in(file);
+    std::pair<int64_t, int> v{0, 0};
+    in >> v.first >> v.second;
+    return in ? v : std::pair<int64_t, int>{0, 0};
+}
+void writeMark(const fs::path &file, int64_t revision, int count) {
+    std::ofstream(file, std::ios::trunc) << revision << ' ' << count;
+}
 } // namespace
 
-Files updateAssets(const Files &base, const fs::path &cache, const Json &settings,
-                   Progress &progress, const ValidateAssets &validate) {
-    Files current = base;
+void Content::starts() const {
+    if (!revision || store.empty()) return;
+    const auto [known, count] = readMark(store / "trial");
+    writeMark(store / "trial", revision, known == revision ? count + 1 : 1);
+}
+void Content::works() const {
+    if (revision && !store.empty()) writeMark(store / "trial", revision, 0);
+}
+void Content::fails() const {
+    if (revision && !store.empty()) writeMark(store / "rejected", revision, 1);
+}
+
+Content updateContent(const Files &base, const fs::path &cache, const Json &settings, Progress &progress,
+                      const ValidateContent &validate) {
+    Content current{base, 0, {}, {}};
     try {
-        string key = settings.at("publicKey"), url = settings.at("url");
-        check(isHex(key), "Invalid asset key");
+        const string key = settings.at("publicKey"), url = settings.at("url");
+        check(isHex(key), "Invalid content key");
+        const bool thin = settings.value("required", false);
         string ca;
         if (fs::exists(base.root / "updates-ca.pem"))
             ca = base.read("updates-ca.pem", 256 * 1024);
-        auto id = digest(base.read("game.lua"));
-        auto dir = cache / id / digest(key);
+        // What the application itself carries.
+        int64_t own = 0;
+        std::map<string, string> hashes, places; // path to hash, hash to path
+        if (fs::exists(base.root / "content.json")) {
+            const auto doc = base.json("content.json");
+            own = doc.at("revision");
+            for (auto &[path, hash] : doc.at("files").items()) {
+                hashes.emplace(path, hash);
+                places.emplace(hash, path);
+            }
+        }
+        auto carried = [&](const Manifest::Item &item) {
+            auto it = hashes.find(item.path);
+            if (it == hashes.end()) {
+                string hash;
+                try {
+                    hash = digest(base.read(item.path, 32 * MiB));
+                } catch (const std::exception &) {
+                } // The application has no such file.
+                it = hashes.emplace(item.path, hash).first;
+            }
+            return it->second == item.hash;
+        };
+        const auto dir = cache / "content" / digest(key).substr(0, 16);
         fs::create_directories(dir);
         static const auto lease = acquire(dir / "update.lock");
-        Files storage(dir);
+        const Files storage(dir);
+        if (const auto [suspect, strikes] = readMark(dir / "trial"); strikes >= 2)
+            writeMark(dir / "rejected", suspect, 1);
+        const int64_t bad = readMark(dir / "rejected").first;
         std::set<string> retain;
-        const bool thin = settings.contains("required");
-        std::set<string> required;
-        if (thin) {
-            const auto &list = settings.at("required");
-            check(list.is_array() && !list.empty() && list.size() <= 4096, "Invalid media list");
-            for (const auto &name : list)
-                check(required.insert(name.get<string>()).second, "Duplicate media requirement");
-        }
-        int64_t revision = 0;
         int active = -1;
-        auto apply = [&](const string &packet, int index, bool remote) {
-            auto doc = verify(packet, key, id);
-            int64_t version = doc.at("revision");
-            if (!remote) {
-                for (auto &entry : doc.at("files"))
-                    retain.insert(entry.at("sha256").get<string>());
-            }
-            if (version <= revision)
-                return;
-            const bool bundle = doc.at("format") == 2;
-            check(!thin || bundle, "Expected a full VEP snapshot");
-            if (thin) {
-                const auto major = version / 1000000000000LL;
-                const auto minor = version / 1000000 % 1000000;
-                const auto patch = version % 1000000;
-                const auto display = std::to_string(major) + "." + std::to_string(minor) + "." +
-                                     std::to_string(patch);
-                check(doc.at("version") == display, "Invalid release version");
-                if (remote)
-                    progress.version = display;
-            }
-            Files next = base;
-            std::map<string, size_t> missing;
-            size_t total = 0;
-            for (auto &item : doc.at("files")) {
-                string path = item.at("path"), hash = item.at("sha256");
-                size_t size = item.at("size");
-                if (!bundle) {
-                    if (!base.packed(path))
-                        base.localPath(path);
-                    next.overrides.emplace(path, dir / hash);
-                }
-                if (!fs::is_symlink(dir / hash) && fs::is_regular_file(dir / hash) &&
-                    fs::file_size(dir / hash) == size && fileDigest(dir / hash) == hash)
+        int64_t revision = own;
+        auto compose = [&](const Manifest &m, std::map<string, size_t> *missing) {
+            Content next{base, m.revision, m.version, dir};
+            for (const auto &item : m.files) {
+                if (carried(item)) continue;
+                const auto object = dir / item.hash;
+                next.files.overrides.emplace(item.path, object);
+                if (!fs::is_symlink(object) && fs::is_regular_file(object) && fs::file_size(object) == item.size &&
+                    fileDigest(object) == item.hash)
                     continue;
-                check(remote && !fs::is_symlink(dir / hash), "Invalid cached object");
-                if (missing.emplace(hash, size).second)
-                    total += size;
-                else
-                    check(missing.at(hash) == size, "Conflicting asset sizes");
-            }
-            if (remote) {
-                progress.total = total;
-                const uint64_t reserve = settings.value("reserveBytes", uint64_t(MiB));
-                const auto freeBytes = fs::space(dir).available;
-                check(freeBytes >= reserve && freeBytes - reserve >= total, "Insufficient space");
-                if (thin && total) {
-                    progress.prompt = revision ? Prompt::update : Prompt::install;
-                    SDL_Log("Awaiting %s approval", revision ? "update" : "install");
-                    while (!progress.cancel && progress.prompt != Prompt::accept)
-                        std::this_thread::sleep_for(std::chrono::milliseconds(16));
-                    check(!progress.cancel, "Cancelled");
-                }
-                for (auto &[hash, size] : missing) {
-                    publish(dir / hash, [&](std::ofstream &out, const fs::path &tmp) {
-                        fetch(url + "/objects/" + hash, size, progress, ca, &out);
+                check(missing && !fs::is_symlink(object), "Invalid cached object");
+                if (auto it = places.find(item.hash); it != places.end()) {
+                    // The application has these bytes under another name: nothing to download.
+                    const auto bytes = base.read(it->second, 32 * MiB);
+                    check(digest(bytes) == item.hash, "Application content differs from its list");
+                    publish(object, [&](std::ofstream &out, const fs::path &) {
+                        out.write(bytes.data(), bytes.size());
                         out.close();
-                        check(out && fs::file_size(tmp) == size && fileDigest(tmp) == hash,
-                              "Corrupt download");
                     });
+                    continue;
                 }
+                missing->emplace(item.hash, item.size);
             }
-            if (bundle) {
-                auto patch = std::make_shared<MediaIndex>();
-                indexMedia(storage, *patch, doc.at("files").at(0).at("sha256"), "");
-                check(!thin || patch->size() == required.size(), "Incomplete game package");
-                for (const auto &[name, entry] : *patch) {
-                    check(replaceable(name) && name.find("..") == string::npos, "Invalid patch asset");
-                    if (thin)
-                        check(required.contains(name), "Unexpected media: " + name);
-                    else if (!base.packed(name))
-                        base.localPath(name);
-                }
-                next.patch = patch;
-            }
-            // A cached thin snapshot already passed decoding before its signed manifest
-            // was committed. Its full SHA-256 and exact index were rechecked above.
-            if (!thin || remote)
-                validate(next);
-            progress.installed = true;
-            if (remote) {
-                check(!progress.cancel, "Cancelled");
-                publish(dir / std::to_string(index), [&](std::ofstream &out, const fs::path &) {
-                    out.write(packet.data(), packet.size());
-                    out.close();
-                });
-            }
-            current = std::move(next);
-            revision = version;
-            active = index;
+            return next;
         };
-        // Two signed snapshots. Never overwrite the current one before validation.
+        // Two signed versions. The working one is never overwritten before the new one is proven.
         for (int i = 0; i < 2; ++i) {
-            auto name = std::to_string(i);
-            if (!fs::exists(dir / name))
-                continue;
+            const auto name = std::to_string(i);
+            if (!fs::exists(dir / name)) continue;
             try {
-                apply(storage.read(name, MaxManifest), i, false);
+                const auto m = verify(storage.read(name, MaxManifest), key);
+                // An application newer than its updates brings everything itself.
+                check(m.revision > own, "Older than the application");
+                check(m.engine <= engineApi, "Needs a newer application");
+                check(m.revision != bad, "Did not start");
+                auto next = compose(m, nullptr);
+                for (const auto &item : m.files) retain.insert(item.hash);
+                if (m.revision <= revision) continue;
+                current = std::move(next);
+                revision = m.revision;
+                active = i;
             } catch (const std::exception &e) {
-                SDL_Log("Skipping invalid cache: %s", e.what());
+                SDL_Log("Skipping version %d: %s", i, e.what());
+                std::error_code ec;
+                fs::remove(dir / name, ec);
             }
         }
+        progress.installed = !thin || active >= 0;
         try {
             // With the cache locked, partial transfers can only be from an interrupted run.
             for (auto &entry : fs::directory_iterator(dir)) {
                 auto name = entry.path().filename().string();
-                const bool partial = name.size() == 72 && name.ends_with(".partial") &&
-                                     isHex(name.substr(0, 64));
-                if ((partial || (isHex(name) && !retain.count(name))) &&
-                    !entry.is_symlink() && entry.is_regular_file()) {
+                const bool partial = name.size() == 72 && name.ends_with(".partial") && isHex(name.substr(0, 64));
+                if ((partial || (isHex(name) && !retain.contains(name))) && !entry.is_symlink() &&
+                    entry.is_regular_file()) {
                     std::error_code ec;
                     fs::remove(entry.path(), ec);
-                    if (ec)
-                        SDL_Log("Asset cleanup: %s", ec.message().c_str());
+                    if (ec) SDL_Log("Content cleanup: %s", ec.message().c_str());
                 }
             }
-            auto packet = fetch(url + "/manifest.bin", MaxManifest, progress, ca);
-            apply(packet, active == 0 ? 1 : 0, true);
+            std::unique_ptr<CURL, decltype(&curl_easy_cleanup)> net(curl_easy_init(), curl_easy_cleanup);
+            auto ask = [&](Prompt question) {
+                progress.prompt = question;
+                SDL_Log("Awaiting an answer");
+                while (!progress.cancel && progress.prompt != Prompt::accept)
+                    std::this_thread::sleep_for(std::chrono::milliseconds(16));
+                check(!progress.cancel, "Cancelled");
+            };
+            const auto packet = fetch(net.get(), url + "/manifest.bin", MaxManifest, progress, ca);
+            const auto m = verify(packet, key);
+            if (m.revision > revision && m.revision != bad) {
+                progress.version = m.version;
+                if (m.engine > engineApi) {
+                    ask(Prompt::application);
+                    throw std::runtime_error("Needs a newer application");
+                }
+                std::map<string, size_t> missing;
+                auto next = compose(m, &missing);
+                size_t total = 0;
+                for (auto &[hash, size] : missing) total += size;
+                progress.total = total;
+                const uint64_t reserve = settings.value("reserveBytes", uint64_t(8 * MiB));
+                const auto room = fs::space(dir).available;
+                check(room >= reserve && room - reserve >= total, "Insufficient space");
+                // A small update comes by itself; a large one may cost money on a mobile network.
+                if (total > settings.value("silentBytes", uint64_t(5 * MiB)))
+                    ask(progress.installed ? Prompt::update : Prompt::install);
+                for (auto &[hash, size] : missing)
+                    publish(dir / hash, [&](std::ofstream &out, const fs::path &tmp) {
+                        fetch(net.get(), url + "/objects/" + hash, size, progress, ca, &out);
+                        out.close();
+                        check(out && fs::file_size(tmp) == size && fileDigest(tmp) == hash, "Corrupt download");
+                    });
+                validate(next.files);
+                check(!progress.cancel, "Cancelled");
+                publish(dir / std::to_string(active == 0 ? 1 : 0), [&](std::ofstream &out, const fs::path &) {
+                    out.write(packet.data(), packet.size());
+                    out.close();
+                });
+                current = std::move(next);
+                revision = m.revision;
+                progress.installed = true;
+            }
         } catch (const std::exception &e) {
-            SDL_Log("Keeping installed assets: %s", e.what());
+            SDL_Log("Keeping installed content: %s", e.what());
         }
-        SDL_Log("Asset revision %lld", static_cast<long long>(revision));
+        SDL_Log("Content revision %lld", static_cast<long long>(revision));
     } catch (const std::exception &e) {
-        SDL_Log("Asset update unavailable: %s", e.what());
+        SDL_Log("Content update unavailable: %s", e.what());
     }
     return current;
 }

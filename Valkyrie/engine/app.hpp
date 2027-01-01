@@ -48,8 +48,8 @@ struct Application {
     static bool deferAudio(const Files &files, const Json &config, bool testing) {
 #ifdef VALKYRIE_UPDATES
         if (!testing && config.value("canvas", "") == "failoria" &&
-            fs::exists(files.root / "updates.json"))
-            return files.json("updates.json").contains("required");
+            fs::exists(files.root / "updates.json") && files.overrides.empty())
+            return files.json("updates.json").value("required", false);
 #else
         (void)files;
         (void)config;
@@ -58,7 +58,9 @@ struct Application {
         return false;
     }
     explicit Application(fs::path root, bool testing = false, string entry = {})
-        : files(root), config(readProject(files, entry, testing)), world(files, config, deferAudio(files, config, testing)), slot(config) {
+        : Application(Files(std::move(root)), testing, std::move(entry)) {}
+    explicit Application(Files source, bool testing = false, string entry = {})
+        : files(std::move(source)), config(readProject(files, entry, testing)), world(files, config, deferAudio(files, config, testing)), slot(config) {
         world.testing = slot.testing = testing;
         world.canSave = !slot.id.empty();
         check(!world.canSave || B2_IS_NULL(world.physics.id), "Story saves cannot include physics");
@@ -149,12 +151,45 @@ struct Application {
                 return 0;
         }
         guard.survived(driver);
+#ifdef VALKYRIE_UPDATES
+        Content content{files, 0, {}, {}};
+        if (!launchUpdates(r, files, config, content, prove))
+            return 0;
+        if (content.revision) {
+            content.starts();
+            try {
+                // The same window goes on with the updated game.
+                return Application(content.files).run(window.get(), r, device, &content);
+            } catch (const std::exception &e) {
+                SDL_Log("Version %s: %s", content.version.c_str(), e.what());
+                content.fails();
+            }
+        }
+#endif
+        return run(window.get(), r, device);
+    }
+#ifdef VALKYRIE_UPDATES
+    // Plays the beginning of a new version out of sight. An error here never reaches the player.
+    static void prove(const Files &candidate, Progress &progress) {
+        validateMedia(candidate, progress);
+        Application game(candidate, true);
+        for (int i = 1; i <= 600 && game.world.status != "quit"; ++i) {
+            check(!progress.cancel, "Cancelled");
+            game.input.pressed = i % 20 == 0;
+            game.step();
+        }
+    }
+    int run(SDL_Window *window, SDL_Renderer *r, const Device &device, const Content *content = nullptr) {
+        const auto begun = SDL_GetTicks();
+        bool proven = false;
+#else
+    int run(SDL_Window *window, SDL_Renderer *r, const Device &device) {
+#endif
+        splash.reset();
         world.intro = true;
         if (!world.app.empty())
             world.clear = "000000"; // The same bars beside the picture as in the splash.
 #ifdef VALKYRIE_UPDATES
-        if (!launchUpdates(r, files, config, world.audio))
-            return 0;
         PlayerPortal portal;
         if (world.app == "failoria") portal.start(files, world.online);
 #endif
@@ -205,8 +240,12 @@ struct Application {
         while (true) {
             SDL_Event ev;
             while (SDL_PollEvent(&ev)) {
-                if (ev.type == SDL_EVENT_QUIT)
+                if (ev.type == SDL_EVENT_QUIT) {
+#ifdef VALKYRIE_UPDATES
+                    if (content && !paused) content->works();
+#endif
                     return 0;
+                }
                 if ((ev.type >= SDL_EVENT_WINDOW_FIRST && ev.type <= SDL_EVENT_WINDOW_LAST) ||
                     ev.type == SDL_EVENT_DID_ENTER_FOREGROUND || ev.type == SDL_EVENT_RENDER_TARGETS_RESET)
                     redraw = true;
@@ -224,8 +263,8 @@ struct Application {
                     auto key = ev.key.key;
 #ifndef __ANDROID__
                     if (key == SDLK_F11 || (key == SDLK_RETURN && (ev.key.mod & SDL_KMOD_ALT))) {
-                        const bool full = SDL_GetWindowFlags(window.get()) & SDL_WINDOW_FULLSCREEN;
-                        if (!SDL_SetWindowFullscreen(window.get(), !full))
+                        const bool full = SDL_GetWindowFlags(window) & SDL_WINDOW_FULLSCREEN;
+                        if (!SDL_SetWindowFullscreen(window, !full))
                             SDL_Log("Fullscreen: %s", SDL_GetError());
                         continue;
                     }
@@ -310,15 +349,24 @@ struct Application {
                         paused = true;
                         error = ex.what();
                         SDL_Log("%s", error.c_str());
+#ifdef VALKYRIE_UPDATES
+                        if (content) content->fails();
+#endif
                     }
             }
+#ifdef VALKYRIE_UPDATES
+            if (content && !proven && !paused && SDL_GetTicks() - begun > 5000) {
+                content->works();
+                proven = true;
+            }
+#endif
             if (world.status == "quit")
                 return 0;
-            if (world.typing != SDL_TextInputActive(window.get())) {
+            if (world.typing != SDL_TextInputActive(window)) {
                 if (world.typing)
-                    SDL_StartTextInput(window.get());
+                    SDL_StartTextInput(window);
                 else
-                    SDL_StopTextInput(window.get());
+                    SDL_StopTextInput(window);
             }
             jukebox.sync(world);
             effects.flush(world.audio);

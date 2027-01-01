@@ -154,13 +154,12 @@ failoria/anchors.py. Не перегенеровуй failoria/positions-v1.tsv.
 кожного файла в `engine/lib/`. Нова частина: файл у цій папці та перевірка в
 `tests/stage.lua`. Бюджет інструкцій спільний для кроку та всіх його корутин.
 
-## Оновлення медіа
+## Оновлення гри
 
-Див. [G50.9](UPDATES.md) і [схему updates.json](../schemas/updates.json).
-Ресурси читаються через Files::read. Не відкривай шлях із маніфесту напряму.
-Для підписаного VEP використовуй tools/assets.py з --bundle (маніфест v2).
-З VALKYRIE_UPDATES запусти tests/updates.py build/valkyrie build-failoria
-двічі, без параметрів та з --packed. VEA через цей канал не надсилай.
+Див. [UPDATES.md](UPDATES.md). Файли читаються через Files::read: зверху лежить підписане
+оновлення, під ним застосунок. Не відкривай шлях із списку напряму. Почав викликати з Lua нову
+функцію рушія — підніми `engineApi` в `engine/core.hpp`. Після змін запусти
+`tests/updates.py build/valkyrie build-failoria` (збірка з VALKYRIE_UPDATES).
 
 ### Заставка
 
@@ -179,10 +178,3 @@ failoria/anchors.py. Не перегенеровуй failoria/positions-v1.tsv.
 Для actor та image доступні іменовані поля flipX (дзеркальне відображення)
 і angle (градуси за годинниковою стрілкою навколо центру). Приклад виклику
 `Valkyrie.draw{'actor','images/hero.webp',640,480,600,350,0xffffffff,22,flipX=true}`.
-
-### Failoria — окреме завантаження медіа
-
-Використовуйте [інструкцію з випуску](UPDATES.md) і tools/launcher.py для повного
-підписаного VEP, tests/releases.py для перевірки. Параметр required у конфігурації
-задає точний перелік ресурсів. Для версії 1.4.7 глобальне оновлення дає 2.4.7,
-велике — 1.5.7, мале — 1.4.8. Ключ збірки Android не використовуйте для даних.
