@@ -117,13 +117,20 @@ export function DownloadPage({ lang, t }) {
     const names = labels.shots[lang].split('|');
     const available = (k) => files[k] || mergedLinks[k];
     const preferred = device().find(available);
-    const groups = desktopWithStores.includes(preferred) ? [desktopWithStores, mobile] : [mobile, desktopWithStores];
+    const hasDesktop = desktopWithStores.some(available);
+    const groups = [mobile, desktopWithStores];
+    const pcLater = [
+        'ПК-версія вийде згодом — перший реліз зосереджено на Android.',
+        'ПК-версия выйдет позже — первый релиз сосредоточен на Android.',
+        'The PC version will arrive later — the first release focuses on Android.',
+    ][lang];
 
     return (
         <div className="release-grid">
             <div className="release-main">
                 <div className="version-row">
                     <span className="pill gold">Failoria {version ? 'v' + version : 'v0.22'}</span>
+                    <span className="pill cyan">Android</span>
                 </div>
                 <p className="lead-text">{t.chapters}</p>
                 {!Object.keys(displayNames).some(available) && <p className="callout-box">{labels.pending[lang]}</p>}
@@ -176,6 +183,7 @@ export function DownloadPage({ lang, t }) {
                         </section>
                     );
                 })}
+                {!hasDesktop && <p className="muted-copy small">{pcLater}</p>}
                 <div className="release-links">
                     <a className="inline-link" href="/docs">
                         {t.docs} <ArrowUpRight size={16} />
