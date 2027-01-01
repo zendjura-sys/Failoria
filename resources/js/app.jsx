@@ -24,14 +24,255 @@ import {
     Users,
     X,
 } from 'lucide-react';
-import Characters from './characters';
-import { copy, languages } from './copy';
+import { copy, heroEmotions, heroMarks, heroRoles, heroes, languages, worldScenes } from './copy';
 import { page, portalCopy, releaseInfo, useAccount } from './portal-core';
 import { initAnalytics, trackEvent } from './firebase';
 import { CookieBanner, openCookieSettings } from './cookies';
 
 const Admin = lazy(() => import('./admin').then((m) => ({ default: m.Admin })));
 const Portal = lazy(() => import('./portal').then((m) => ({ default: m.Portal })));
+
+function CharacterCarousel({ t, lang }) {
+    const [activeHero, setActiveHero] = useState(0);
+    const [activeEmotion, setActiveEmotion] = useState(0);
+    const touchStartX = useRef(0);
+    const total = heroes.length;
+
+    const selectHero = (idx) => {
+        const next = ((idx % total) + total) % total;
+        setActiveHero(next);
+        setActiveEmotion(0);
+        trackEvent('character_view', { character: heroes[next] });
+    };
+
+    const getPosClass = (i) => {
+        const offset = (i - activeHero + total) % total;
+        if (offset === 0) return 'center';
+        if (offset === 1) return 'right-1';
+        if (offset === 2) return 'right-2';
+        if (offset === total - 1) return 'left-1';
+        if (offset === total - 2) return 'left-2';
+        return 'hidden';
+    };
+
+    const currentEmotions = heroEmotions[activeHero][lang];
+
+    return (
+        <section
+            id="characters"
+            className="char-stage char-carousel-stage reveal-item"
+            data-reveal=""
+            onKeyDown={(e) => {
+                if (e.key === 'ArrowLeft') selectHero(activeHero - 1);
+                else if (e.key === 'ArrowRight') selectHero(activeHero + 1);
+            }}
+        >
+            <div className="char-carousel-inner">
+                <div className="char-carousel-header">
+                    <span className="eyebrow-sm">{t.nav[1]}</span>
+                    <div className="char-carousel-watermark" key={'wm-' + heroes[activeHero]} aria-hidden="true">
+                        {heroMarks[activeHero]}
+                    </div>
+                </div>
+
+                <div
+                    className="char-3d-viewport"
+                    onTouchStart={(e) => {
+                        touchStartX.current = e.changedTouches[0].screenX;
+                    }}
+                    onTouchEnd={(e) => {
+                        const diff = touchStartX.current - e.changedTouches[0].screenX;
+                        if (Math.abs(diff) > 44) selectHero(activeHero + (diff > 0 ? 1 : -1));
+                    }}
+                >
+                    <button
+                        type="button"
+                        className="char-nav-arrow left"
+                        aria-label={t.back}
+                        onClick={() => selectHero(activeHero - 1)}
+                    >
+                        <ChevronLeft size={20} />
+                    </button>
+
+                    <div className="char-3d-track">
+                        {heroes.map((id, idx) => {
+                            const pos = getPosClass(idx);
+                            return (
+                                <button
+                                    type="button"
+                                    key={id}
+                                    className={'char-3d-card ' + pos}
+                                    aria-label={t.names[idx]}
+                                    aria-pressed={idx === activeHero}
+                                    onClick={() => selectHero(idx)}
+                                >
+                                    <img src={'/art/' + id + '.webp'} alt={t.names[idx]} loading="lazy" />
+                                    <span className="char-3d-card-label">{t.shortNames[idx]}</span>
+                                </button>
+                            );
+                        })}
+                    </div>
+
+                    <button
+                        type="button"
+                        className="char-nav-arrow right"
+                        aria-label={t.next}
+                        onClick={() => selectHero(activeHero + 1)}
+                    >
+                        <ChevronRight size={20} />
+                    </button>
+                </div>
+
+                <div className="char-dossier" key={'dossier-' + heroes[activeHero]}>
+                    <h2 className="char-dossier-name">{t.names[activeHero]}</h2>
+                    <div className="char-dossier-role">{heroRoles[activeHero][lang]}</div>
+                    <p className="char-dossier-bio">{t.bios[activeHero]}</p>
+
+                    <div className="emotion-pills centered">
+                        {currentEmotions.map((emo, idx) => (
+                            <button
+                                type="button"
+                                key={emo}
+                                className={'emo-pill ' + (activeEmotion === idx ? 'active' : '')}
+                                onClick={() => setActiveEmotion(idx)}
+                            >
+                                {emo}
+                            </button>
+                        ))}
+                    </div>
+
+                    <div className="char-dots" role="tablist" aria-label={t.nav[1]}>
+                        {heroes.map((id, idx) => (
+                            <button
+                                type="button"
+                                role="tab"
+                                key={id}
+                                aria-selected={idx === activeHero}
+                                aria-label={t.names[idx]}
+                                className={'char-dot ' + (idx === activeHero ? 'active' : '')}
+                                onClick={() => selectHero(idx)}
+                            />
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+}
+
+function WorldSceneShowcase({ t, lang, onOpenWorld }) {
+    const [activeIndex, setActiveIndex] = useState(0);
+    const touchStartX = useRef(0);
+    const total = worldScenes.length;
+
+    const stepScene = (nextIdx) => {
+        setActiveIndex(((nextIdx % total) + total) % total);
+    };
+
+    const active = worldScenes[activeIndex];
+    const upcoming = [];
+    for (let offset = 1; offset <= 4; offset++) {
+        upcoming.push({ scene: worldScenes[(activeIndex + offset) % total], idx: (activeIndex + offset) % total });
+    }
+
+    return (
+        <section className="home-band world-showcase-wrap reveal-item" data-reveal="">
+            <div
+                className="world-showcase"
+                onTouchStart={(e) => {
+                    touchStartX.current = e.changedTouches[0].screenX;
+                }}
+                onTouchEnd={(e) => {
+                    const diff = touchStartX.current - e.changedTouches[0].screenX;
+                    if (Math.abs(diff) > 48) stepScene(activeIndex + (diff > 0 ? 1 : -1));
+                }}
+            >
+                {worldScenes.map((scene, idx) => (
+                    <img
+                        key={scene.id}
+                        src={scene.image}
+                        alt=""
+                        loading="lazy"
+                        className={'world-stage-bg ' + (idx === activeIndex ? 'active' : '')}
+                    />
+                ))}
+                <div className="world-stage-scrim" aria-hidden="true" />
+
+                <div className="world-stage-grid">
+                    <div className="world-details" key={active.id}>
+                        <span className="world-rule" aria-hidden="true" />
+                        <div className="world-region">{active.region[lang]}</div>
+                        <h2 className="world-title">{active.title[lang]}</h2>
+                        <p className="world-desc">{active.desc[lang]}</p>
+                        <div className="world-cta-row">
+                            <a className="btn gold sm" href="/app">
+                                <Download size={16} />
+                                <span>{t.worldDiscover}</span>
+                            </a>
+                            <button type="button" className="btn outline sm" onClick={onOpenWorld}>
+                                <span>{t.about}</span>
+                                <ArrowRight size={15} />
+                            </button>
+                        </div>
+                    </div>
+
+                    <div className="world-deck-col">
+                        <div className="world-deck" role="list" aria-label={t.worldEyebrow}>
+                            {upcoming.map(({ scene, idx }) => (
+                                <button
+                                    type="button"
+                                    key={scene.id}
+                                    className="world-deck-card"
+                                    onClick={() => stepScene(idx)}
+                                    aria-label={scene.title[lang]}
+                                >
+                                    <img src={scene.image} alt="" loading="lazy" />
+                                    <div className="world-deck-scrim" aria-hidden="true" />
+                                    <div className="world-deck-meta">
+                                        <span className="world-deck-rule" aria-hidden="true" />
+                                        <small>{scene.region[lang]}</small>
+                                        <strong>{scene.title[lang]}</strong>
+                                    </div>
+                                </button>
+                            ))}
+                        </div>
+
+                        <div className="world-controls">
+                            <div className="world-arrows">
+                                <button
+                                    type="button"
+                                    className="world-arrow"
+                                    aria-label={t.back}
+                                    onClick={() => stepScene(activeIndex - 1)}
+                                >
+                                    <ChevronLeft size={18} />
+                                </button>
+                                <button
+                                    type="button"
+                                    className="world-arrow"
+                                    aria-label={t.next}
+                                    onClick={() => stepScene(activeIndex + 1)}
+                                >
+                                    <ChevronRight size={18} />
+                                </button>
+                            </div>
+                            <div className="world-progress-track" aria-hidden="true">
+                                <span
+                                    className="world-progress-fill"
+                                    style={{ width: `${((activeIndex + 1) / total) * 100}%` }}
+                                />
+                            </div>
+                            <div className="world-counter" aria-live="polite">
+                                <strong>{String(activeIndex + 1).padStart(2, '0')}</strong>
+                                <span>/ {String(total).padStart(2, '0')}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+}
 
 const root = document.getElementById('app');
 const portalSettings = (() => {
@@ -446,7 +687,11 @@ function App() {
                         </a>
                     </section>
 
-                    <Characters t={t} lang={lang} />
+                    {/* 3. 3D Character Coverflow Showcase */}
+                    <CharacterCarousel t={t} lang={lang} />
+
+                    {/* 4. Interactive World Scene Opening Showcase */}
+                    <WorldSceneShowcase t={t} lang={lang} onOpenWorld={() => setWorldModal(true)} />
 
                     {/* 4. Lower Editorial Band: Mod Library Preview + News */}
                     <section className="home-band lower-editorial" id="news">

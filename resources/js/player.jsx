@@ -16,7 +16,9 @@ import {
     Layers,
     Library,
     Link2,
+    Lock,
     LogOut,
+    Mail,
     Plus,
     Search,
     Share2,
@@ -25,6 +27,7 @@ import {
     Sparkles,
     Trash2,
     Upload,
+    UserPlus,
     UserRound,
     X,
 } from 'lucide-react';
@@ -134,6 +137,7 @@ export function useAccount(t, lang) {
     const [message, note] = useState('');
     const [device, show] = useState('');
     const [signup, register] = useState(false);
+    const [showPass, setShowPass] = useState(false);
     const admin = location.hostname.startsWith('admin.');
 
     async function identify() {
@@ -255,48 +259,80 @@ export function useAccount(t, lang) {
         <div className="account-form">
             <div className="account-form-head">
                 <UserRound size={20} />
-                <h3>{user?.name || (signup ? l('Реєстрація', 'Регистрация', 'Register') : t.login)}</h3>
+                <div>
+                    <h3>{user?.name || (signup ? l('Реєстрація', 'Регистрация', 'Register') : t.login)}</h3>
+                    {!user && (
+                        <p className="account-form-sub">
+                            {signup
+                                ? l('Створіть профіль гравця за хвилину', 'Создайте профиль игрока за минуту', 'Create your player profile in seconds')
+                                : l('Продовжіть пригоду у світі Failoria', 'Продолжите приключение в мире Failoria', 'Continue your adventure in Failoria')}
+                        </p>
+                    )}
+                </div>
             </div>
             {!user && (
-                <form onSubmit={login}>
-                    <label>
-                        {l('Логін', 'Логин', 'Username')}
+                <form onSubmit={login} className="fl-form">
+                    <div className="fl-field">
+                        <UserRound size={16} className="fl-icon" aria-hidden="true" />
                         <input
+                            id="auth-login"
+                            className="fl-input"
                             required
                             name="login"
                             autoComplete="username"
                             pattern="[A-Za-z0-9_\-]{3,32}"
-                            placeholder="Player_01"
+                            placeholder=" "
                         />
-                    </label>
-                    <label>
-                        {l('Пароль', 'Пароль', 'Password')}
+                        <label htmlFor="auth-login" className="fl-label">
+                            {l('Логін', 'Логин', 'Username')}
+                        </label>
+                    </div>
+                    <div className="fl-field">
+                        <Lock size={16} className="fl-icon" aria-hidden="true" />
                         <input
+                            id="auth-password"
+                            className="fl-input has-toggle"
                             required
                             name="password"
-                            type="password"
+                            type={showPass ? 'text' : 'password'}
                             minLength={10}
                             maxLength={72}
-                            placeholder={l('Від 10 символів', 'От 10 символов', '10 or more characters')}
+                            placeholder=" "
                             autoComplete={signup ? 'new-password' : 'current-password'}
                         />
-                    </label>
+                        <label htmlFor="auth-password" className="fl-label">
+                            {l('Пароль (від 10 символів)', 'Пароль (от 10 символов)', 'Password (10+ characters)')}
+                        </label>
+                        <button
+                            type="button"
+                            className="fl-eye"
+                            onClick={() => setShowPass((v) => !v)}
+                            aria-label={showPass ? l('Сховати пароль', 'Скрыть пароль', 'Hide password') : l('Показати пароль', 'Показать пароль', 'Show password')}
+                        >
+                            {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
+                        </button>
+                    </div>
                     {signup && !admin && (
-                        <label>
-                            {l('E-mail (необов’язково)', 'E-mail (необязательно)', 'E-mail (optional)')}
+                        <div className="fl-field">
+                            <Mail size={16} className="fl-icon" aria-hidden="true" />
                             <input
+                                id="auth-email"
+                                className="fl-input"
                                 name="email"
                                 type="email"
                                 autoComplete="email"
-                                placeholder="player@example.com"
+                                placeholder=" "
                             />
-                        </label>
+                            <label htmlFor="auth-email" className="fl-label">
+                                {l('E-mail (необов’язково)', 'E-mail (необязательно)', 'E-mail (optional)')}
+                            </label>
+                        </div>
                     )}
                     <button className="btn gold full" disabled={busy}>
                         {signup ? l('Створити акаунт', 'Создать аккаунт', 'Create account') : t.login}
                     </button>
                     {!admin && allowRegister && (
-                        <button type="button" className="btn outline full" onClick={() => register(!signup)}>
+                        <button type="button" className="btn outline full fh-mobile-switch" onClick={() => register(!signup)}>
                             {signup ? t.login : l('Реєстрація', 'Регистрация', 'Register')}
                         </button>
                     )}
@@ -318,23 +354,32 @@ export function useAccount(t, lang) {
                     </div>
                 </section>
             )}
-            {!admin && firebaseEnabled && !user?.firebase && (
-                <button
-                    type="button"
-                    className="btn-google full"
-                    disabled={busy}
-                    onClick={firebaseLogin}
-                    aria-label="Google"
-                >
-                    <GoogleLogo />
-                    <span>Google</span>
-                </button>
-            )}
-            {!admin && allowDiscord && !user?.discord && (
-                <button type="button" className="btn outline full" disabled={busy} onClick={discord}>
-                    <Link2 size={17} />
-                    <span>Discord</span>
-                </button>
+            {!admin && ((firebaseEnabled && !user?.firebase) || (allowDiscord && !user?.discord)) && (
+                <>
+                    <div className="fl-divider">
+                        <span>{l('або увійти через', 'или войти через', 'or continue with')}</span>
+                    </div>
+                    <div className="fl-oauth-stack">
+                        {firebaseEnabled && !user?.firebase && (
+                            <button
+                                type="button"
+                                className="btn-google full"
+                                disabled={busy}
+                                onClick={firebaseLogin}
+                                aria-label="Google"
+                            >
+                                <GoogleLogo />
+                                <span>Google</span>
+                            </button>
+                        )}
+                        {allowDiscord && !user?.discord && (
+                            <button type="button" className="btn outline full" disabled={busy} onClick={discord}>
+                                <Link2 size={17} />
+                                <span>Discord</span>
+                            </button>
+                        )}
+                    </div>
+                </>
             )}
             {message && (
                 <div className="status-msg" role="status">
@@ -356,6 +401,8 @@ export function useAccount(t, lang) {
         busy,
         message,
         device,
+        signup,
+        setSignup: register,
         control,
         discord,
         firebaseEnabled,
@@ -467,15 +514,95 @@ export function AccountPage({ account, lang, t }) {
     }
 
     if (!user) {
+        const isSignup = Boolean(account.signup);
         return (
-            <div className="auth-gate">
-                <div className="auth-gate-left">{account.control}</div>
-                <div className="auth-gate-art">
-                    <img src="/art/cover.jpg" alt="Failoria" />
-                    <div className="auth-gate-caption">
-                        <img src="/art/logo.webp" alt="Failoria" />
-                        <p>{l('Єдиний акаунт Failoria синхронізує вашу бібліотеку модів та доповнень після входу в грі.', 'Единый аккаунт Failoria синхронизирует вашу библиотеку модов и дополнений после входа в игре.', 'A single Failoria account syncs your mod library and add-ons when you sign in to the game.')}</p>
+            <div className="fh-auth-stage">
+                <div className="fh-auth" data-view={isSignup ? 'signup' : 'signin'}>
+                    {/* A) Left vertical navigation rail */}
+                    <nav className="fh-rail" aria-label={t.account}>
+                        <div className="fh-brand-wrap">
+                            <a href="/" className="fh-brand-mark" aria-label="Failoria">
+                                <img src="/art/gcdev.webp" alt="Failoria" />
+                            </a>
+                        </div>
+                        <div className="fh-rail-buttons">
+                            <div className="fh-rail-item" data-for="signin">
+                                <span className="fh-rail-indicator" aria-hidden="true" />
+                                <button
+                                    type="button"
+                                    className="fh-rail-btn"
+                                    aria-pressed={!isSignup}
+                                    onClick={() => account.setSignup?.(false)}
+                                >
+                                    <UserRound size={19} />
+                                    <span>{t.login}</span>
+                                </button>
+                            </div>
+                            {allowRegister && (
+                                <div className="fh-rail-item" data-for="signup">
+                                    <span className="fh-rail-indicator" aria-hidden="true" />
+                                    <button
+                                        type="button"
+                                        className="fh-rail-btn"
+                                        aria-pressed={isSignup}
+                                        onClick={() => account.setSignup?.(true)}
+                                    >
+                                        <UserPlus size={19} />
+                                        <span>{l('Реєстрація', 'Регистрация', 'Sign Up')}</span>
+                                    </button>
+                                </div>
+                            )}
+                        </div>
+                    </nav>
+
+                    {/* B) Oversized floating hero card */}
+                    <div className="fh-hero-slot">
+                        <aside className="fh-hero" aria-label="Failoria">
+                            <img
+                                src="/art/cover.jpg"
+                                alt=""
+                                className={'fh-hero-img ' + (!isSignup ? 'active' : '')}
+                            />
+                            <img
+                                src="/art/luntatta.webp"
+                                alt=""
+                                className={'fh-hero-img ' + (isSignup ? 'active' : '')}
+                            />
+                            <div className="fh-hero-scrim" aria-hidden="true" />
+                            <div className="fh-hero-content">
+                                <img src="/art/logo.webp" alt="Failoria" className="fh-hero-logo" />
+                                <div className="fh-hero-copy" key={isSignup ? 'signup' : 'signin'}>
+                                    <h2>
+                                        {isSignup
+                                            ? l('Приєднуйтесь до світу', 'Присоединяйтесь к миру', 'Join Failoria')
+                                            : l('З поверненням', 'С возвращением', 'Welcome back')}
+                                    </h2>
+                                    <p>
+                                        {isSignup
+                                            ? l(
+                                                  'Зберігайте улюблені моди, історії та доповнення в одному профілі для ПК і телефону.',
+                                                  'Сохраняйте любимые моды, истории и дополнения в одном профиле для ПК и телефона.',
+                                                  'Keep your favorite mods, stories, and expansions in one profile across PC and mobile.',
+                                              )
+                                            : l(
+                                                  'Увійдіть у профіль, щоб ваша колекція модів і доповнень була доступна одразу в грі.',
+                                                  'Войдите в профиль, чтобы ваша колекция модов и дополнений сразу появилась в игре.',
+                                                  'Sign in so your mod library and expansions are ready the moment you launch the game.',
+                                              )}
+                                    </p>
+                                </div>
+                                <a href="/rules" className="fh-hero-link">
+                                    <span>{t.rules}</span>
+                                    <ArrowUpRight size={14} />
+                                </a>
+                            </div>
+                        </aside>
                     </div>
+
+                    {/* C) Right form panel */}
+                    <section className="fh-form-panel" aria-label={t.login}>
+                        {account.control}
+                    </section>
                 </div>
             </div>
         );

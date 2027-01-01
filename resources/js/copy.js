@@ -128,4 +128,75 @@ export const copy = {
     ],
     trySim: ['Випробувати', 'Попробовать', 'Try simulator'],
     openLibrary: ['Усі моди', 'Все моды', 'Browse mods'],
+    worldEyebrow: ['Світ Файлорії', 'Мир Файлории', 'World of Failoria'],
+    worldDiscover: ['Почати пригоду', 'Начать приключение', 'Begin the journey'],
 };
+
+export const worldScenes = [
+    {
+        id: 'luntatta',
+        image: '/art/luntatta.webp',
+        region: ['Королівство Лунтатта', 'Королевство Лунтатта', 'Kingdom of Luntatta'],
+        title: ['Столиця світанку', 'Столица рассвета', 'Capital of Dawn'],
+        desc: [
+            'Кам’яні мости, гамірні ярмарки та перші зустрічі, з яких починається твоя історія після випадкового призову.',
+            'Каменные мосты, шумные ярмарки и первые встречи, с которых начинается твоя история после случайного призыва.',
+            'Stone bridges, lively markets, and the first encounters that begin your story after a misfired summoning.',
+        ],
+    },
+    {
+        id: 'guild',
+        image: '/art/guild.webp',
+        region: ['Гільдія авантюристів', 'Гильдия авантюристов', 'Adventurers’ Guild'],
+        title: ['Зала контрактів', 'Зал контрактов', 'Hall of Contracts'],
+        desc: [
+            'Тут беруть доручення, перевіряють ранги та збирають загін перед далекою дорогою через п’ять глав першої дії.',
+            'Здесь берут поручения, проверяют ранги и собирают отряд перед дальней дорогой через пять глав первого акта.',
+            'Where quests are posted, ranks are tested, and allies gather before setting out across the five chapters of Act I.',
+        ],
+    },
+    {
+        id: 'tavern',
+        image: '/art/tavern.webp',
+        region: ['Вечірній привал', 'Вечерний привал', 'Evening Rest'],
+        title: ['Тепла таверна', 'Тёплая таверна', 'The Hearth Tavern'],
+        desc: [
+            'Між битвами загін ділиться історіями за вечерею — саме тут народжуються щира довіра й особисті сцени супутників.',
+            'Между битвами отряд делится историями за ужином — именно здесь рождаются искренняя дружба и личные сцены спутников.',
+            'Between battles the party shares stories over dinner—where lasting trust and personal companion scenes unfold.',
+        ],
+    },
+    {
+        id: 'mountains',
+        image: '/art/mountains.webp',
+        region: ['Північний хребет', 'Северный хребет', 'Northern Ridge'],
+        title: ['Гірський перевал', 'Горный перевал', 'Mountain Pass'],
+        desc: [
+            'Вітряні стежки й давні руїни, де ховається Червоний дракон та випробовуються твої шість обраних навичок.',
+            'Ветреные тропы и древние руины, где скрывается Красный дракон и проверяются твои шесть выбранных навыков.',
+            'Windswept trails and ancient ruins hiding the Crimson Dragon, putting your six drafted skills to the test.',
+        ],
+    },
+    {
+        id: 'hall',
+        image: '/art/hall.webp',
+        region: ['Святилище доль', 'Святилище судеб', 'Sanctum of Fate'],
+        title: ['Зала Системи', 'Зал Системы', 'Hall of the System'],
+        desc: [
+            'Простір поза часом, де богиня Елія роздає дванадцять навичок і приховує відповідь про другу Систему.',
+            'Пространство вне времени, где богиня Элия раздаёт двенадцать навыков и хранит тайну второй Системы.',
+            'A realm beyond time where Goddess Elia deals twelve skills and guards the truth behind the second System.',
+        ],
+    },
+    {
+        id: 'cover',
+        image: '/art/cover.webp',
+        region: ['Пролог', 'Пролог', 'Prologue'],
+        title: ['Не той призов', 'Не тот призыв', 'The Wrong Summon'],
+        desc: [
+            'Одна помилка заклинання перевернула долю звичайного мандрівника та відкрила двері до світу Файлорії.',
+            'Одна ошибка заклинания перевернула судьбу обычного путешественника и открыла двери в мир Файлории.',
+            'One miscast spell upended an ordinary traveler’s fate and opened the gateway into the world of Failoria.',
+        ],
+    },
+];

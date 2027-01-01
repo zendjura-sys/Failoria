@@ -446,7 +446,7 @@ class PortalRedesignTest extends TestCase
         ])->assertOk()->assertJsonPath('email', 'player@failoria.sbs');
 
         $this->withToken($playerToken)->getJson($api.'me')->assertJsonPath('name', 'Ліора');
-        $this->assertDatabaseHas('users', ['id' => $playerId, 'login' => 'RegularPlayer']);
+        $this->assertDatabaseHas('users', ['id' => $playerId, 'login' => 'regularplayer']);
 
         // One-click unsubscribe link turns marketing_opt_in off
         $unsubToken = DB::table('users')->where('id', $playerId)->value('unsubscribe_token');

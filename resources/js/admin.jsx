@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
     ArrowUpRight,
     BookOpen,
     Check,
+    ChevronLeft,
+    ChevronRight,
     Cpu,
     Crown,
     Eye,
@@ -73,6 +75,46 @@ export function Admin({ account, t, lang, changeLang }) {
     const [settingsErr, setSettingsErr] = useState('');
     const [fbPaste, setFbPaste] = useState('');
     const [showFbPaste, setShowFbPaste] = useState(false);
+    const [collapsed, setCollapsed] = useState(() => {
+        try {
+            return localStorage.getItem('failoria.adm.collapsed') === '1';
+        } catch {
+            return false;
+        }
+    });
+    const [navQuery, setNavQuery] = useState('');
+    const sideSearchRef = useRef(null);
+
+    const toggleSidebar = () => {
+        setCollapsed((prev) => {
+            const next = !prev;
+            try {
+                localStorage.setItem('failoria.adm.collapsed', next ? '1' : '0');
+            } catch {
+                /* ignore */
+            }
+            return next;
+        });
+    };
+
+    useEffect(() => {
+        const onKey = (e) => {
+            if (
+                e.key === '/' &&
+                !e.metaKey &&
+                !e.ctrlKey &&
+                !e.altKey &&
+                !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName || '')
+            ) {
+                if (sideSearchRef.current && !collapsed) {
+                    e.preventDefault();
+                    sideSearchRef.current.focus();
+                }
+            }
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [collapsed]);
 
     async function loadOverview(signal) {
         if (!user) return;
@@ -224,58 +266,115 @@ export function Admin({ account, t, lang, changeLang }) {
         );
     }
 
+    const visibleNavItems = navItems.filter((item) => {
+        const q = navQuery.trim().toLowerCase();
+        return !q || item.label.toLowerCase().includes(q) || item.id.includes(q);
+    });
+
     return (
-        <div className="adm-shell">
-            {/* Desktop Left Sidebar */}
-            <aside className="adm-sidebar">
+        <div className={'adm-shell ' + (collapsed ? 'is-collapsed' : '')}>
+            {/* Desktop Signature Collapsible Sidebar */}
+            <aside className={'adm-sidebar ' + (collapsed ? 'collapsed' : '')}>
+                <button
+                    type="button"
+                    className="adm-side-toggle"
+                    onClick={toggleSidebar}
+                    aria-label={collapsed ? l('Розгорнути панель', 'Развернуть панель', 'Expand sidebar') : l('Згорнути панель', 'Свернуть панель', 'Collapse sidebar')}
+                    aria-expanded={!collapsed}
+                >
+                    {collapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
+                </button>
+
                 <div className="adm-side-top">
                     <div className="adm-brand-row">
-                        <img src="/art/logo.webp" alt="Failoria" className="adm-logo" />
-                        <span className={'adm-badge ' + (access.is_creator ? 'gold' : 'cyan')}>
-                            {access.is_creator ? rolesText.creator : rolesText[access.role] || 'ADMIN'}
-                        </span>
+                        <img src={collapsed ? '/art/gcdev.webp' : '/art/logo.webp'} alt="Failoria" className="adm-logo" />
+                        {!collapsed && (
+                            <span className={'adm-badge ' + (access.is_creator ? 'gold' : 'cyan')}>
+                                {access.is_creator ? rolesText.creator : rolesText[access.role] || 'ADMIN'}
+                            </span>
+                        )}
                     </div>
-                    <div className="adm-host">admin.failoria.sbs</div>
+                    {!collapsed && <div className="adm-host">admin.failoria.sbs</div>}
                 </div>
 
+                <div className="adm-side-profile">
+                    <div className="adm-avatar-wrap">
+                        <div className="adm-avatar">
+                            <img src="/art/elia.webp" alt={user.name} />
+                        </div>
+                        <span className="adm-online-dot" aria-hidden="true" />
+                    </div>
+                    {!collapsed && (
+                        <div className="adm-profile-copy">
+                            <strong>
+                                {access.is_creator ? <Crown size={13} className="gold-ico" /> : <Shield size={13} />} {user.name}
+                            </strong>
+                            <span>UID #{user.id}</span>
+                        </div>
+                    )}
+                </div>
+
+                {!collapsed && (
+                    <label className="adm-side-search">
+                        <Search size={14} />
+                        <input
+                            ref={sideSearchRef}
+                            type="search"
+                            value={navQuery}
+                            onChange={(e) => setNavQuery(e.target.value)}
+                            placeholder={l('Розділи…', 'Разделы…', 'Jump to…')}
+                        />
+                        <kbd>/</kbd>
+                    </label>
+                )}
+
                 <nav className="adm-nav" aria-label={t.admin}>
-                    {navItems.map((item) => {
+                    {visibleNavItems.map((item) => {
                         const Icon = item.icon;
+                        const active = tab === item.id;
                         return (
                             <button
                                 type="button"
                                 key={item.id}
-                                className={'adm-nav-item ' + (tab === item.id ? 'active' : '')}
+                                className={'adm-nav-item ' + (active ? 'active' : '')}
                                 onClick={() => {
                                     setTab(item.id);
                                     setSettingsMsg('');
                                     setSettingsErr('');
                                 }}
                             >
-                                <Icon size={17} />
-                                <span>{item.label}</span>
+                                {active && <span className="adm-active-rail" aria-hidden="true" />}
+                                <Icon size={18} />
+                                <span className="adm-nav-label">{item.label}</span>
                                 {item.badge > 0 && <em className="adm-nav-badge">{item.badge}</em>}
+                                <span className="adm-nav-tooltip" role="tooltip">
+                                    {item.label}
+                                </span>
                             </button>
                         );
                     })}
                 </nav>
 
                 <div className="adm-side-foot">
-                    <div className="adm-health">
-                        <span><i className="dot cyan" /> MariaDB · OK</span>
-                        <span>
-                            <i className={'dot ' + (diag.firebase_configured ? 'cyan' : 'gold')} /> Firebase ·{' '}
-                            {diag.firebase_configured ? 'ON' : 'ENV/UI'}
-                        </span>
-                        <span>
-                            <i className={'dot ' + (diag.mail_configured ? 'cyan' : 'gold')} /> Mail ·{' '}
-                            {diag.mail_mailer || 'log'}
-                        </span>
-                    </div>
+                    {!collapsed && (
+                        <div className="adm-health">
+                            <span><i className="dot cyan" /> MariaDB · OK</span>
+                            <span>
+                                <i className={'dot ' + (diag.firebase_configured ? 'cyan' : 'gold')} /> Firebase ·{' '}
+                                {diag.firebase_configured ? 'ON' : 'ENV/UI'}
+                            </span>
+                            <span>
+                                <i className={'dot ' + (diag.mail_configured ? 'cyan' : 'gold')} /> Mail ·{' '}
+                                {diag.mail_mailer || 'log'}
+                            </span>
+                        </div>
+                    )}
                     <div className="adm-user-row">
-                        <span className="adm-user-name">
-                            {access.is_creator ? <Crown size={14} className="gold-ico" /> : <Shield size={14} />} {user.name} #{user.id}
-                        </span>
+                        {!collapsed && (
+                            <span className="adm-user-name">
+                                {access.is_creator ? rolesText.creator : rolesText[access.role] || 'ADMIN'}
+                            </span>
+                        )}
                         <button type="button" className="adm-icon-btn" onClick={account.logout} title={t.logout}>
                             <LogOut size={15} />
                         </button>
