@@ -90,7 +90,13 @@ define NEWCOMERS = {
     "marianna": ("mirel", "#ffc2d6", 1.0), "marianna_travel": ("marianna", None, 1.0), "urara": ("sylvie", "#b9a8f0", 1.0),
     "roan": ("merchant", "#b8d8b0", 1.0), "sebas": ("archivist", "#d5d8e0", 1.0), "tailor": ("healer", "#f0c4a4", 1.0), "jonathan": ("soara", "#ffb08a", 1.0),
     "king": ("archivist", "#ffe3a0", 1.0), "bandit": ("guard", "#d9b48a", 1.0), "elia_mini": ("elia", None, 0.36),
-    "ant_queen": ("dragon", "#ff8a9a", 0.8), "ant": ("dog", "#ff9a8a", 1.0), "wolfrider": ("dog", "#b8d8a0", 1.0), "demon_soldier": ("demon", "#d0a0ff", 1.0), "panta": ("foxfire", "#ffffff", 0.8), "rozuke": ("dragonling", "#dfe8ff", 0.8), "ceratops": ("dragon", "#ffcf9a", 0.9)}
+    "ant_queen": ("dragon", "#ff8a9a", 0.8), "ant": ("dog", "#ff9a8a", 1.0), "wolfrider": ("dog", "#b8d8a0", 1.0), "demon_soldier": ("demon", "#d0a0ff", 1.0), "panta": ("foxfire", "#ffffff", 0.8), "rozuke": ("dragonling", "#dfe8ff", 0.8), "ceratops": ("dragon", "#ffcf9a", 0.9),
+    # Дія друга.
+    "frau": ("elia_mini", "#c9f0a0", 1.0), "papau": ("elia_mini", "#a9c8ff", 1.0), "fairy_elder": ("elia_mini", "#f0d0a0", 1.0),
+    "auctioneer": ("merchant", "#e6c0ff", 1.0), "noble_lady": ("sylvie", "#d9b0e8", 1.0), "balsea_king": ("king", "#d9a0a8", 1.0),
+    "orc": ("minotaur", "#b8cf9a", 1.0), "bio_golem": ("golem", "#9fd0ff", 1.0), "demon_general": ("demon_soldier", "#c79aff", 1.0),
+    "alusha": ("rhea", "#ffe08a", 1.0), "elf_elder": ("archivist", "#cfe8c0", 1.0), "scotchell": ("roan", None, 1.0), "orlos": ("guard", "#a8d0a0", 1.0),
+    "anna": ("healer", "#f4e2c0", 1.0), "white_alligator": ("dragon", "#e8f4ff", 0.9), "sharkling": ("panta", "#a8d8ff", 0.7)}
 define NEW_MOODS = ("smile", "calm", "joy", "laugh", "angry", "rage", "shock", "scared", "sad", "sorrow", "shy", "love", "proud", "thoughtful", "confused", "determined", "gloomy", "tired", "cry", "smug", "sorry", "indifferent", "soap", "sneeze", "sleep", "sweet", "carry")
 define PLACES = {
     "dungeon_upper": ("dungeon", "#ffd9b0"), "dungeon_camp": ("dungeon", "#ffc59a"), "dungeon_core": ("dungeon", "#b8ddff"), "crater": ("road", "#4a5a96"), "crater_day": ("gate", "#ffffff"), "atelier": ("pharmacy", "#ffd9d0"),
@@ -104,7 +110,10 @@ define PLACES = {
     "cg_date_urara_1": ("guest_room", "#ffffff"), "cg_date_urara_2": ("market", "#ffffff"), "cg_dance_party": ("ballroom", "#ffffff"), "cg_dance_mia": ("ballroom", "#ffffff"),
     "cg_dance_marianna": ("ballroom", "#ffffff"), "cg_dance_urara": ("ballroom", "#ffffff"), "cg_dance_flamira": ("ballroom", "#ffffff"), "cg_dance_elia": ("hall", "#ffffff"),
     "cg_kiss_mia": ("capital_gate_night", "#ffffff"), "cg_kiss_marianna": ("capital_gate_night", "#ffffff"), "cg_kiss_urara": ("ballroom", "#ffffff"), "cg_kiss_flamira": ("capital_gate_night", "#ffffff"),
-    "cg_kiss_elia": ("hall", "#ffffff")}
+    "cg_kiss_elia": ("hall", "#ffffff"),
+    "auction_outside": ("capital_gate_night", "#ffffff"), "grigit_forest": ("camp_forest", "#d0ffd8"), "fairy_village": ("meadow", "#c8ffd8"), "fairy_feast": ("camp_forest", "#8fa8e8"),
+    "golem_ruins": ("ruins", "#ffffff"), "northstar_fire": ("gate", "#ff9a70"),
+    "pattang": ("market", "#ffe8c8"), "elf_village": ("meadow", "#d0ffd8"), "elf_feast": ("camp_forest", "#8fa0d8"), "white_tower": ("gate", "#f0f4ff")}
 
 init python:
     for name, (body, tint, zoom) in NEWCOMERS.items():

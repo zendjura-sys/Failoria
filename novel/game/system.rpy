@@ -20,6 +20,7 @@ define OFFER = 12
 define EARNED = ("oath",)   # у богині не випадає, лише здобувається
 default dragon_spark = False  # дракон запам’ятав героя з першої спроби
 default chance = 0
+default late = False  # чи вийшов час у міні-грі: ставить кожна міні-гра
 default trust = {}  # довіра від 0 до 100: ключі — як у FRIENDS
 default rozuke = False  # дух-хранитель на правій руці (розділ 5)
 default straw = False  # соломинка, яку герой подарував Сейнові
@@ -498,6 +499,7 @@ init python:
         return t if t < 1 else 2 - t
 
     def caught(started, slow, wide):
+        store.late = False
         return abs(sway(started, slow) - 0.5) <= wide
 
     class Runner(renpy.Displayable):
@@ -1051,7 +1053,8 @@ screen inspect(rows):
 
 
 # Чужа Система сповіщає про себе, а ми підглядаємо.
-screen alien_note(head, lines):
+# tone: чия це Система — own, toru чи eye. Тут вікно одне; у Valkyrie кожна має свій вигляд.
+screen alien_note(head, lines, tone="toru"):
     modal True
     zorder 80
     add "#1a0408a0"
@@ -1361,6 +1364,9 @@ screen grab(slow, wide, mark="images/item/bag.png", hint=_("Перехопи, к
     modal True
     zorder 50
     default started = time.time()
+    default left = 9
+    # Час вийшов — історія йде далі, але інакше.
+    timer 1.0 repeat True action If(left > 1, SetScreenVariable("left", left - 1), [SetVariable("late", True), Return(False)])
     frame at opening:
         style "sys_panel"
         align (0.5, 0.9)
@@ -1369,6 +1375,7 @@ screen grab(slow, wide, mark="images/item/bag.png", hint=_("Перехопи, к
             xfill True
             spacing 20
             text hint style "sys_text" size 38 xalign 0.5
+            text "[left]" style "sys_text" size 40 xalign 0.5 color ("#ff8294" if left <= 3 else "#ffe3a0")
             fixed:
                 xysize (1200, 160)
                 xalign 0.5

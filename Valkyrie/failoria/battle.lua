@@ -66,7 +66,10 @@ local function move(action)
    local extra=(stunned and 30 or 0)+(own('sync') and 10 or 0)
    b.pack[t][2]=math.max(0,b.pack[t][2]-extra)
  end
+ b.blow=nil
  if b.pack[a][2]>0 then
+   -- The blow is only for the eyes: who strikes and how. The screen plays it, the rules below decide.
+   if not (boss and (interrupt or b.intent=='rest')) then b.blow={foe=a,kind=b.intent,voice=D.FOES[b.key] and D.FOES[b.key].voice or b.key=='Duel' and 'fire' or 'growl'} end
    if boss and (interrupt or b.intent=='rest') then b.open[a]=interrupt and true or nil
    elseif once('magnet') then alert(lang(D.SKILLS.magnet[2]))
    elseif action=='dodge' and b.intent=='leap' then b.open[a]=true
@@ -80,11 +83,12 @@ local function move(action)
      if damage>0 then damage=math.max(1,damage-bonus('guard')) end
      if damage>=S.health and S.rozuke and not b.used.rozuke then b.used.rozuke=true
      elseif damage>=S.health and once('truck') then harm(a,40)
-     else S.health=math.max(0,S.health-damage);sound('wood')
-      if b.intent=='leap' then sound(D.FOES[b.key] and D.FOES[b.key].voice or b.key=='Duel' and 'fire' or 'growl') end end
+     else S.health=math.max(0,S.health-damage)
+      b.blow.hurt=true end
    end
  end
  if S.health==0 then
+   sound('wood')
    S.bag=b.bag;S.fight=nil;table.insert(S.stack,S.pc);S.pc=labels[b.rewind];S.health=100;return true
  end
  S.health=math.min(100,S.health+bonus('regen'))
@@ -149,8 +153,9 @@ local function step()
     for _,o in ipairs(v) do if test(o[3]) then table.insert(S.options,o) end end
     S.screen=k
   elseif k=='name' then S.edit='';S.screen=k
-  elseif k=='chase_goblin' then S.track=1;S.misses=0;S.tries=0;S.screen=k
-  elseif k=='search' then S.found={};S.screen=k
+  elseif k=='chase_goblin' then S.late=false;S.track=1;S.misses=0;S.tries=0;S.screen=k
+  elseif k=='grab' then S.late=false;S.screen=k
+  elseif k=='search' then S.late=false;S.found={};S.screen=k
   else S.screen=k end
  end
  if S.screen~='say' then skip=false;auto=false end

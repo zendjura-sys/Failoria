@@ -431,151 +431,169 @@ translate russian sale_towel_34640ea9:
     # "Втікач проскакує між ніг у дворецького. Себас не ворухнувся. Лише ноги стали чистіші."
     "Беглец проскакивает между ног у дворецкого. Себас не шелохнулся. Только ноги стали чище."
 
-# game/story_06_chapter4.rpy:275
+# game/story_06_chapter4.rpy:276
 translate russian sale_towel_8aa1407c:
 
     # "Загорнута в рушник подушка ображено сопе… і засинає. Вона чиста, і їй це подобається. Але вона нікому не скаже."
     "Завёрнутая в полотенце подушка обиженно сопит… и засыпает. Она чистая, и ей это нравится. Но она никому не скажет."
 
-# game/story_06_chapter4.rpy:294
+# game/story_06_chapter4.rpy:280
+translate russian sale_towel_1a3c5515:
+
+    # "Не спіймав. Мильна подушка летить до стелі, загортається в люстру й засинає там. З люстри капає піна. Дзень."
+    "Не поймал. Мыльная подушка летит к потолку, заворачивается в люстру и засыпает там. С люстры капает пена. Дзынь."
+
+# game/story_06_chapter4.rpy:283
+translate russian sale_towel_e99614d7:
+
+    # marianna laugh "Тату, в нас тепер найчистіша люстра в королівстві! І вона хропе!"
+    marianna laugh "Папа, у нас теперь самая чистая люстра в королевстве! И она храпит!"
+
+# game/story_06_chapter4.rpy:285
+translate russian sale_towel_3ad47d13:
+
+    # sebas indifferent "Кришталь. Двісті років. Три підвіски. Я внесу до рахунку. І, прошу, більше не допомагайте."
+    sebas indifferent "Хрусталь. Двести лет. Три подвески. Я внесу в счёт. И, прошу, больше не помогайте."
+
+# game/story_06_chapter4.rpy:305
 translate russian quiet_night_dcf6a161:
 
     # marianna thoughtful "Я завжди думала, що він сумний на цьому портреті. А він просто втомлений. Він же щоночі ходив на мур."
     marianna thoughtful "Я всегда думала, что он грустный на этом портрете. А он просто уставший. Он же каждую ночь ходил на стену."
 
-# game/story_06_chapter4.rpy:296
+# game/story_06_chapter4.rpy:307
 translate russian quiet_night_5e708603:
 
     # "Вона дістає з шафи старий ліхтар. Скло тріснуте. «Допоможеш? Я хочу, щоб він знову горів»."
     "Она достаёт из шкафа старый фонарь. Стекло треснуло. «Поможешь? Я хочу, чтобы он снова горел»."
 
-# game/story_06_chapter4.rpy:298
+# game/story_06_chapter4.rpy:309
 translate russian quiet_night_c02ca9bb:
 
     # "Ви лагодите його до світанку, перемазані сажею. На мурі спалахує вогник. Десь на дорозі хтось махає у відповідь."
     "Вы чините его до рассвета, перемазанные сажей. На стене вспыхивает огонёк. Где-то на дороге кто-то машет в ответ."
 
-# game/story_06_chapter4.rpy:300
+# game/story_06_chapter4.rpy:311
 translate russian quiet_night_720d5e13:
 
     # marianna love "Тепер я знаю, що таке герой. Це той, хто тримає викрутку й не питає навіщо."
     marianna love "Теперь я знаю, что такое герой. Это тот, кто держит отвёртку и не спрашивает зачем."
 
-# game/story_06_chapter4.rpy:303
+# game/story_06_chapter4.rpy:314
 translate russian quiet_night_50ed9261:
 
     # me smile "То й ти відпочинь. Завтра ще сто колон не зрушено."
     me smile "Так и ты отдохни. Завтра ещё сто колонн не сдвинуто."
 
-# game/story_06_chapter4.rpy:308
+# game/story_06_chapter4.rpy:319
 translate russian quiet_night_1e80f530:
 
     # urara indifferent "Не спиться. Я рахую не овець, а влучання. Триста дванадцять."
     urara indifferent "Не спится. Я считаю не овец, а попадания. Триста двенадцать."
 
-# game/story_06_chapter4.rpy:311
+# game/story_06_chapter4.rpy:322
 translate russian quiet_night_e9df3b4d:
 
     # urara sad "Того разу, три роки тому… Він вижив. Мій напарник. Він пише мені щовесни. А я не відповідаю."
     urara sad "В тот раз, три года назад… Он выжил. Мой напарник. Он пишет мне каждую весну. А я не отвечаю."
 
-# game/story_06_chapter4.rpy:312
+# game/story_06_chapter4.rpy:323
 translate russian quiet_night_f1625afd:
 
     # me thoughtful "Папір є? Я потримаю каламар."
     me thoughtful "Бумага есть? Я подержу чернильницу."
 
-# game/story_06_chapter4.rpy:314
+# game/story_06_chapter4.rpy:325
 translate russian quiet_night_ffd59b54:
 
     # "Лист виходить на пів сторінки. Останній рядок: «Я більше не запізнююся. Мені допомагають»."
     "Письмо выходит на полстраницы. Последняя строка: «Я больше не опаздываю. Мне помогают»."
 
-# game/story_06_chapter4.rpy:317
+# game/story_06_chapter4.rpy:328
 translate russian quiet_night_91fa60a1:
 
     # me smile "Навчиш? Обіцяю влучати хоча б у сад."
     me smile "Научишь? Обещаю попадать хотя бы в сад."
 
-# game/story_06_chapter4.rpy:318
+# game/story_06_chapter4.rpy:329
 translate russian quiet_night_1036c670:
 
     # "Ти влучаєш у сад. Троянда вижила. Урара каже, що це талант."
     "Ты попадаешь в сад. Роза выжила. Урара говорит, что это талант."
 
-# game/story_06_chapter4.rpy:322
+# game/story_06_chapter4.rpy:333
 translate russian quiet_night_7dc4325b:
 
     # flamira gloomy "Під твоїм ліжком п’ятсот мільйонів. Я дракон. Я ЧУЮ їх крізь підлогу. Це жорстоко."
     flamira gloomy "Под твоей кроватью пятьсот миллионов. Я дракон. Я СЛЫШУ их сквозь пол. Это жестоко."
 
-# game/story_06_chapter4.rpy:324
+# game/story_06_chapter4.rpy:335
 translate russian quiet_night_307ab0dc:
 
     # me smile "Хочеш полежати на них? П’ять хвилин."
     me smile "Хочешь полежать на них? Пять минут."
 
-# game/story_06_chapter4.rpy:326
+# game/story_06_chapter4.rpy:337
 translate russian quiet_night_407f0b1c:
 
     # flamira love "…Ти щойно запропонував драконові свій скарб. У нас після цього знайомлять із мамою."
     flamira love "…Ты только что предложил дракону своё сокровище. У нас после этого знакомят с мамой."
 
-# game/story_06_chapter4.rpy:327
+# game/story_06_chapter4.rpy:338
 translate russian quiet_night_8b4fa28e:
 
     # "Вона бере одну монету. Одну. І кладе туди, де в людей серце."
     "Она берёт одну монету. Одну. И кладёт туда, где у людей сердце."
 
-# game/story_06_chapter4.rpy:330
+# game/story_06_chapter4.rpy:341
 translate russian quiet_night_860df445:
 
     # me laugh "Не дивися вниз. Дивися на зорі: їх більше, і їх не вкрадуть."
     me laugh "Не смотри вниз. Смотри на звёзды: их больше, и их не украдут."
 
-# game/story_06_chapter4.rpy:334
+# game/story_06_chapter4.rpy:345
 translate russian quiet_night_e0207b0c:
 
     # toru confused "Воно лоскоче. І, здається, мінотавр попросив вимкнути світло."
     toru confused "Оно щекочет. И, кажется, минотавр попросил выключить свет."
 
-# game/story_06_chapter4.rpy:335
+# game/story_06_chapter4.rpy:346
 translate russian quiet_night_7d150077:
 
     # "Ви зашиваєте кишеню вдвох. Криво, зате міцно. На ниточку Панта вішає свою шерстинку. Від крадіїв."
     "Вы зашиваете карман вдвоём. Криво, зато крепко. На ниточку Панта вешает свою шерстинку. От воров."
 
-# game/story_06_chapter4.rpy:337
+# game/story_06_chapter4.rpy:348
 translate russian quiet_night_4bcac8cf:
 
     # toru thoughtful "Якщо моя Система колись забере все назад… ти лишишся?"
     toru thoughtful "Если моя Система когда-нибудь заберёт всё обратно… ты останешься?"
 
-# game/story_06_chapter4.rpy:338
+# game/story_06_chapter4.rpy:349
 translate russian quiet_night_e8f9effe:
 
     # me smile "Я дружу не з рівнем. Рівень храпить гірше."
     me smile "Я дружу не с уровнем. Уровень храпит хуже."
 
-# game/story_06_chapter4.rpy:342
+# game/story_06_chapter4.rpy:353
 translate russian quiet_night_94fb065c:
 
     # mind thoughtful "Я перерила всі листівки! Завиток на «Д»… Він є лише на одній. «З тисячоліттям, моя дівчинко. Не бійся помилятися»."
     mind thoughtful "Я перерыла все открытки! Завиток на «Д»… Он есть только на одной. «С тысячелетием, моя девочка. Не бойся ошибаться»."
 
-# game/story_06_chapter4.rpy:343
+# game/story_06_chapter4.rpy:354
 translate russian quiet_night_2d6fd2c9:
 
     # me thoughtful "Від кого вона?"
     me thoughtful "От кого она?"
 
-# game/story_06_chapter4.rpy:344
+# game/story_06_chapter4.rpy:355
 translate russian quiet_night_c29eeca7:
 
     # mind shy "Підпису немає. Я завжди думала, що це від бухгалтерії."
     mind shy "Подписи нет. Я всегда думала, что это от бухгалтерии."
 
-# game/story_06_chapter4.rpy:346
+# game/story_06_chapter4.rpy:357
 translate russian quiet_night_ef048127:
 
     # mind love "Знаєш, я не боюся помилятися. Одна моя помилка зараз лежить на траві й питає, як я."
@@ -683,31 +701,31 @@ translate russian strings:
     old "Лови!"
     new "Лови!"
 
-    # game/story_06_chapter4.rpy:281
+    # game/story_06_chapter4.rpy:292
     old "Кінець розділу 4"
     new "Конец главы 4"
 
-    # game/story_06_chapter4.rpy:290
+    # game/story_06_chapter4.rpy:301
     old "П’ятсот мільйонів лежать під ліжком. Заснути не виходить. Куди підеш?"
     new "Пятьсот миллионов лежат под кроватью. Уснуть не получается. Куда пойдёшь?"
 
-    # game/story_06_chapter4.rpy:292
+    # game/story_06_chapter4.rpy:303
     old "Знайти Маріанну біля портрета прадіда"
     new "Найти Марианну у портрета прадеда"
 
-    # game/story_06_chapter4.rpy:305
+    # game/story_06_chapter4.rpy:316
     old "Перевірити, чому в саду свистять голки"
     new "Проверить, почему в саду свистят иглы"
 
-    # game/story_06_chapter4.rpy:320
+    # game/story_06_chapter4.rpy:331
     old "Піти на запах диму: Фламіра знову на даху"
     new "Пойти на запах дыма: Фламира опять на крыше"
 
-    # game/story_06_chapter4.rpy:332
+    # game/story_06_chapter4.rpy:343
     old "Допомогти Тору сховати підземелля в кишені"
     new "Помочь Тору спрятать подземелье в кармане"
 
-    # game/story_06_chapter4.rpy:341
+    # game/story_06_chapter4.rpy:352
     old "Розпитати Елію про круглий почерк"
     new "Расспросить Элию о круглом почерке"
 

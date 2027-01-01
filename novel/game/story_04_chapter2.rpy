@@ -209,20 +209,45 @@ label deeper:
         "Хто варить суп?"
         "«Дайте мені казанок і відійдіть»":
             $ soup = "me"
+            if kitchen == "ban":
+                toru calm "Кухар у Лівіо просив не пускати тебе до вогню. Я… постою поруч. Просто постою."
+            elif kitchen == "joke":
+                kaede laugh "Хазяїне, а суп теж буде можна поставити на полицю?"
             $ tries = 0
             label .salt:
                 call screen grab(1.3 + 0.3 * tries, 0.1 + 0.05 * tries, "images/item/potion.png", _("Сіль! Кинь, коли пляшечка буде в золотому полі!"), _("Сип!"))
-                if not _return and tries < 2:
+                if not _return and tries < 2 and not late:
                     $ tries += 1
                     play sound splash
                     "Повз. Сіль отримав Тору. Він каже, що теж непогано."
                     jump .salt
-            play sound splash
-            show kaede joy
-            kaede joy "Смачно! Хвіст сам виляє, я ні до чого!"
-            $ bond("kaede")
-            $ bond("toru")
-            call awaken("chef")
+            if _return:
+                play sound splash
+                show kaede joy
+                kaede joy "Смачно! Хвіст сам виляє, я ні до чого!"
+                $ bond("kaede")
+                $ bond("toru")
+                call awaken("chef")
+                if kitchen:
+                    $ kitchen = "taught"
+                    "Тору коштує ще раз. І мовчки віддає тобі ополоник. Назовсім."
+            else:
+                play sound splash
+                show kaede scared
+                if late:
+                    "Поки ти цілився, вода википіла. У казанку лежить сіль. Просто сіль. Трохи підсмажена."
+                else:
+                    "У суп летить уся сільниця. Разом із кришкою. Ложка стоїть у казанку сама."
+                if kitchen != "ban" and near("kaede", 30):
+                    $ kitchen = "joke"
+                    show toru laugh
+                    kaede laugh "Солоно-о-о! Хазяїне, тепер я знаю, чому море плаче!"
+                    "Вона п’є воду й сміється, доки не гикає. Тору дістає сир і хліб. Найкраща вечеря під землею."
+                    $ bond("kaede", 3)
+                else:
+                    $ kitchen = "ban"
+                    toru indifferent "Правило загону номер один. Ти не чергуєш біля казана."
+                    "Він каже це без злості. Від цього тільки гірше. Вечеряєте сухарями, і кожен хрустить на свій бік."
         "«Тору, ти ж п’ятдесятого рівня в усьому…»":
             $ soup = "toru"
             show toru thoughtful
@@ -363,11 +388,18 @@ label core_hall:
     $ tries = 0
     label .touch:
         call screen grab(1.1 + 0.3 * tries, 0.1 + 0.05 * tries, "images/item/ring.png", _("Три долоні водночас! Торкнись, коли каблучка буде в золотому полі!"), _("Три!"))
-        if not _return and tries < 2:
+        if not _return and tries < 2 and not late:
             $ tries += 1
             play sound wood
             "Зарано. Кристал терпляче кашляє й чекає ще раз."
             jump .touch
+    if not _return:
+        core "ЧАС ВИЙШОВ. ЗАРАХОВУЮ ДВІ З ПОЛОВИНОЮ ДОЛОНІ."
+        if near("kaede", 46):
+            show kaede laugh
+            kaede laugh "Хазяїне, ви — половинка! Нічого, ми вас доповнимо!"
+        else:
+            kaede thoughtful "Наступного разу рахую я. Уголос. І тримаю вас за рукав."
     play sound name_glow
     with Fade(0.1, 0.4, 0.8, color="#d8f0ff")
     core "ПІДЗЕМЕЛЛЯ ПРОЙДЕНО. НАГОРОДА: ТРИ ПЕРСНІ. ОСОБЛИВА НАГОРОДА: УСЕ ПІДЗЕМЕЛЛЯ."

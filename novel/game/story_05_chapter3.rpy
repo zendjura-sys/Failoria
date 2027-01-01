@@ -65,19 +65,30 @@ label chapter_three:
     $ tries = 0
     label .catch:
         call screen grab(1.0 + 0.3 * tries + 0.3 * owns("dash"), 0.09 + 0.05 * tries, "images/item/sword.png", _("Він тікає до лісу! Перехопи в золотому полі!"), _("Ривок!"))
-        if not _return and tries < 2:
+        if not _return and tries < 2 and not late:
             $ tries += 1
             play sound wood
             "Ти обіймаєш сосну. Сосна проти."
             jump .catch
-    play sound swing
-    with vpunch
-    "Мить — і ти вже стоїш перед ним, спершись на його ж меч."
-    call awaken("dash")
-    show bandit cry
-    bandit cry "Я взагалі кондитер! Мене змусила оренда!"
-    if owns("language") or owns("charm"):
-        me smile "В Ейнарку, кажуть, повно крамниць із солодощами. Іди працювати. Меч лиши."
+    if _return:
+        play sound swing
+        with vpunch
+        "Мить — і ти вже стоїш перед ним, спершись на його ж меч."
+        call awaken("dash")
+        show bandit cry
+        bandit cry "Я взагалі кондитер! Мене змусила оренда!"
+        if owns("language") or owns("charm"):
+            me smile "В Ейнарку, кажуть, повно крамниць із солодощами. Іди працювати. Меч лиши."
+    else:
+        show bandit laugh
+        bandit laugh "Ха! Повільний! Я взагалі кондитер, і то швидший!"
+        play sound coins
+        "Він зникає між сосон. Разом із твоїм гаманцем на дрібні витрати. П’ять тисяч монет побігли пекти тістечка."
+        $ pay(5000)
+        if near("toru", 46):
+            toru laugh "Хай біжить. За хвилину він згадає, що восьмеро його людей висять на деревах."
+        else:
+            toru thoughtful "Наступного разу ловитиму я. Ти… обіймай дерева. У тебе виходить."
     hide bandit with moveoutleft
 
     play sound door
@@ -358,6 +369,16 @@ label bomber_hall:
     if garland:
         play sound applause
         "Із ями вилітає гірлянда з вісімнадцяти містян і рівненько сідає на лавки. Площа плескає."
+    elif late:
+        play sound crash
+        with vpunch
+        "Ти рахував надто довго. Гірлянда злітає сама й чіпляється за ратушу. Вісімнадцять містян висять рівненько, як прапорці до свята."
+        if near("marianna", 30):
+            marianna laugh "Їм звідти ВСЕ ВИДНО! Дивіться, пекар махає!"
+            "Площа регоче, і висячі теж. Знімають їх до вечора. Із піснями."
+        else:
+            urara indifferent "Драбину. Три штуки. І відведіть героя подалі від мотузок."
+            "Містян знімають мовчки. Один дякує. Другий питає, чи є інші герої."
     else:
         "Із ями вилітає гірлянда з вісімнадцяти містян, робить коло над ратушею й сідає з другого разу. Площа плескає ще гучніше."
     mind laugh "Я мільйон років на цій роботі й уперше бачу, щоб людей рятували ОПТОМ!"

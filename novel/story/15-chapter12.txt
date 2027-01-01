@@ -1,0 +1,217 @@
+# Розділ 12 за сценарієм власника, припасований до нашої історії.
+# Анна — доросла донька барона, одужує після отрути. Орлос — капітан варти королеви.
+# Нитки сюжету: протиотрута з Ейнарка «казали ж тобі»; наказ про вантажівку підписано не Долею; палац чекає.
+
+define scotchell = Character(_("Барон Скотчелл¦Барон Скотчелл¦Baron Scotchell"), image="scotchell", color="#e0a8a0")
+define orlos = Character(_("Капітан Орлос¦Капитан Орлос¦Captain Orlos"), image="orlos", color="#a8d0a0")
+define anna = Character(_("Анна¦Анна¦Anna"), image="anna", color="#f4e2c0")
+define archivist = Character(_("Архіваріус¦Архивариус¦Archivist"), image="archivist", color="#d5d8e0")
+default drops = ""         # як дали протиотруту: clean, spilled
+default shark_name = _("Буль¦Буль¦Glub")
+
+
+label chapter_twelve:
+    $ hud_on = False
+    window hide
+    play music stone_theme fadein 1.5
+    call chapter(_("Розділ 12¦Глава 12¦Chapter 12"), _("Буль-буль¦Буль-буль¦Glub-Glub"), "bg old_corridor", "portal", _("барон на подушці, три краплі й найспокійніша риба у світі¦барон на подушке, три капли и самая спокойная рыба в мире¦a baron on a pillow, three drops and the calmest fish in the world"))
+    $ hud_on = True
+    $ quick_menu = True
+    $ health = MAX_HEALTH
+    play ambience forest fadein 1.0
+    scene bg circle_hall with turn("page")
+    show alusha sad at left
+    show toru calm at right
+    show kaede sorrow at center behind toru
+    with dissolve
+    "Вежа, четвертий поверх. Коло світиться. Алуша тримає в руках щось, загорнуте в листя, і вже третю хвилину не може це віддати.¦Башня, четвёртый этаж. Круг светится. Алуша держит в руках что-то, завёрнутое в листья, и уже третью минуту не может это отдать.¦The fourth floor of the Tower. The circle is glowing. Alusha is holding something wrapped in leaves, and for the third minute now she hasn't managed to hand it over."
+    alusha sad "Варта не може піти. Ліс… самі розумієте. Ось. Мочі на дорогу. Не кидайся ними.¦Стража не может уйти. Лес… сами понимаете. Вот. Моти в дорогу. Не кидайся ими.¦The guard can't leave. The forest… you understand. Here. Mochi for the road. Don't throw them."
+    if heart_alusha:
+        show alusha love
+        "Між листям лежить золота нитка, сплетена в колечко для зап’ястя. Вона каже, що це від комарів. Вуха кажуть інше.¦Между листьями лежит золотая нить, сплетённая в колечко для запястья. Она говорит, что это от комаров. Уши говорят другое.¦Among the leaves lies a golden thread, plaited into a ring for the wrist. She says it keeps mosquitoes away. Her ears say something else."
+        me smile "Повернуся. Мені ще другу половину танцю показувати.¦Вернусь. Мне ещё вторую половину танца показывать.¦I'll be back. I still have to show you the other half of that dance."
+        $ bond("alusha", 8)
+    else:
+        show alusha smile
+        alusha smile "Наступного разу стрілятиму на півметра вище. Це дружня відстань.¦В следующий раз буду стрелять на полметра выше. Это дружеское расстояние.¦Next time I'll aim half a metre higher. That's the friendly distance."
+        $ bond("alusha", 5)
+    play sound name_glow
+    with Fade(0.2, 0.3, 0.8, color="#cfe0ff")
+    jump baron_meeting
+
+
+label baron_meeting:
+    play ambience cave fadein 1.0
+    play music danger fadein 1.0
+    scene bg old_corridor with turn("portal")
+    call quest_open(37)
+    play sound rubble
+    with vpunch
+    show scotchell shock at left
+    show orlos angry at center behind scotchell
+    show toru scared at right
+    with dissolve
+    "Ви виходите просто крізь стіну. Перед вами десяток гвардійців, капітан із мечем і літній пан, який щойно перехрестив вас ліхтарем.¦Вы выходите прямо сквозь стену. Перед вами десяток гвардейцев, капитан с мечом и пожилой господин, который только что перекрестил вас фонарём.¦You step straight out of the wall. In front of you are ten guardsmen, a captain with a sword and an elderly gentleman who has just warded you off with a lantern."
+    orlos angry "СТОЯТИ! Хто пройшов крізь стіну?!¦СТОЯТЬ! Кто прошёл сквозь стену?!¦HALT! Who just walked through the wall?!"
+    toru scared "Ми… перепрошуємо стіну.¦Мы… просим прощения у стены.¦We… apologise to the wall."
+    show scotchell sorrow
+    scotchell sorrow "Облиште, капітане! Нехай хоч привиди! Добрі привиди, чи не бачили ви тут ліків? Моя донька… Її подряпала кам’яна горгулья. Лікарі дають їй день.¦Оставьте, капитан! Пусть хоть призраки! Добрые призраки, не видели ли вы здесь лекарства? Моя дочь… Её оцарапала каменная горгулья. Врачи дают ей день.¦Leave them, captain! Let them be ghosts for all I care! Good ghosts, have you seen any medicine here? My daughter… A stone gargoyle scratched her. The doctors give her a day."
+    orlos thoughtful "Третю добу шукаємо в цих руїнах. Він не спав. Я теж, але мені за це платять.¦Третьи сутки ищем в этих руинах. Он не спал. Я тоже, но мне за это платят.¦We've been searching these ruins for three days. He hasn't slept. Neither have I, but I get paid for it."
+    me thoughtful "Тору. Пляшечка з Ейнарка. Із перекресленим грибом.¦Тору. Бутылочка из Эйнарка. С перечёркнутым грибом.¦Toru. The bottle from Einark. The one with the crossed-out mushroom."
+    window hide
+    call screen alien_note(_("СИСТЕМНИЙ ОГЛЯД: ПРОТИОТРУТА¦СИСТЕМНЫЙ ОСМОТР: ПРОТИВОЯДИЕ¦SYSTEM SCAN: ANTIDOTE"), [_("Від грибів, горгулій і поганих рішень.¦От грибов, горгулий и плохих решений.¦For mushrooms, gargoyles and bad decisions."), _("Дозволено: три краплі. Не дві. Не чотири.¦Можно: три капли. Не две. Не четыре.¦Dose: three drops. Not two. Not four.")], "own")
+    menu:
+        "Таку протиотруту продають раз на сто років. Барон уже знімає з пальця перстень.¦Такое противоядие продают раз в сто лет. Барон уже снимает с пальца перстень.¦An antidote like this is sold once in a century. The Baron is already pulling the ring off his finger."
+        "«Перстень лишіть. Де донька?»¦«Перстень оставьте. Где дочь?»¦“Keep the ring. Where's your daughter?”":
+            show scotchell shock
+            "Старий опускається на коліна. Тору лякається, опускається теж і намагається його підняти. Так вони й стоять.¦Старик опускается на колени. Тору пугается, опускается тоже и пытается его поднять. Так они и стоят.¦The old man sinks to his knees. Toru panics, kneels too and tries to lift him. They stay like that for a while."
+            $ bond("toru", 10)
+        "«Ви нам — дорогу назовні, ми вам — ліки. Чесний обмін»¦«Вы нам — дорогу наружу, мы вам — лекарство. Честный обмен»¦“You show us the way out, we give you the medicine. A fair trade”":
+            show orlos shock
+            orlos shock "І все?! Я б на вашому місці попросив замок. Я завжди прошу замок. Ніколи не дають.¦И всё?! Я бы на вашем месте попросил замок. Я всегда прошу замок. Никогда не дают.¦That's all?! In your place I'd ask for a castle. I always ask for a castle. They never give me one."
+            $ bond("frau", 8)
+    show panta carry at floating(0.5, 0.34) with dissolve
+    play sound wings
+    play music chase_theme fadein 0.6
+    "Карета їхала б три години. [panta_name!t] роздувається до розмірів дивана. Барон сідає. Барон зникає за обрієм. Чути: «Ю-ХУ-У! Тобто… ЖАХ!»¦Карета ехала бы три часа. [panta_name!t] раздувается до размеров дивана. Барон садится. Барон исчезает за горизонтом. Слышно: «Ю-ХУ-У! То есть… УЖАС!»¦The carriage would take three hours. [panta_name!t] swells to the size of a sofa. The Baron sits down. The Baron vanishes over the horizon. You hear: “WA-HOO! I mean… HOW DREADFUL!”"
+    jump anna_cure
+
+
+label anna_cure:
+    stop ambience fadeout 1.0
+    play music evening_theme fadein 2.0
+    scene bg scotchell_house with turn("clock")
+    show anna tired at left
+    show scotchell sad at center behind anna
+    show toru calm at right
+    with dissolve
+    "Тиха кімната, штори, забута чашка. Анна сидить у кріслі під трьома пледами. Губи білі. Вона все одно намагається привітатися.¦Тихая комната, шторы, забытая чашка. Анна сидит в кресле под тремя пледами. Губы белые. Она всё равно пытается поздороваться.¦A quiet room, curtains, a forgotten cup. Anna sits in an armchair under three blankets. Her lips are white. She still tries to say hello."
+    anna tired "Перепрошую… я б устала. Але крісло проти.¦Простите… я бы встала. Но кресло против.¦Forgive me… I would get up. But the chair objects."
+    window hide
+    $ tries = 0
+    label .drops:
+        call screen grab(1.3 + 0.3 * tries, 0.1 + 0.05 * tries, "images/item/antidote.png", _("Рівно три краплі. Нахили пляшечку в золотому полі!¦Ровно три капли. Наклони бутылочку в золотом поле!¦Exactly three drops. Tip the bottle in the golden zone!"), _("Крапай!¦Капай!¦Drip!"))
+        if not _return and tries < 2 and not late:
+            $ tries += 1
+            play sound chime
+            "Рука здригається. Каеде мовчки підставляє свою під твій лікоть.¦Рука вздрагивает. Каэдэ молча подставляет свою под твой локоть.¦Your hand shakes. Without a word Kaede puts hers under your elbow."
+            jump .drops
+    $ drop("antidote")
+    if _return:
+        $ drops = "clean"
+        play sound name_glow
+        with Fade(0.1, 0.2, 0.6, color="#d8ffd8")
+        "Раз. Два. Три. Чай у чашці золотіє. Анна п’є, і на щоках проступає колір, ніби хтось запалив лампу.¦Раз. Два. Три. Чай в чашке золотеет. Анна пьёт, и на щеках проступает цвет, будто кто-то зажёг лампу.¦One. Two. Three. The tea in the cup turns gold. Anna drinks, and colour comes into her cheeks as if someone had lit a lamp."
+        show anna shock
+        anna shock "Ой. Я… хочу їсти. Тату, я дуже хочу їсти!¦Ой. Я… хочу есть. Папа, я очень хочу есть!¦Oh. I'm… hungry. Father, I'm terribly hungry!"
+    else:
+        $ drops = "spilled"
+        play sound glass
+        "Пляшечка вислизає. Більша частина — на килимі. Килим умить стає дуже здоровим і пускає паросток.¦Бутылочка выскальзывает. Большая часть — на ковре. Ковёр мигом становится очень здоровым и пускает росток.¦The bottle slips. Most of it ends up on the carpet. The carpet instantly becomes very healthy and puts out a shoot."
+        show scotchell shock
+        if near("toru", 71):
+            toru calm "Спокійно. На дні лишилося. Дихай. Я потримаю чашку, ти — пляшку. Разом.¦Спокойно. На дне осталось. Дыши. Я подержу чашку, ты — бутылку. Вместе.¦Steady. There's some left at the bottom. Breathe. I'll hold the cup, you hold the bottle. Together."
+            "Одна. Друга. Третя висить дуже довго… і падає. Тору видихає першим.¦Одна. Вторая. Третья висит очень долго… и падает. Тору выдыхает первым.¦One. Two. The third hangs there for a very long time… and falls. Toru is the first to breathe out."
+            $ bond("toru", 5)
+        else:
+            show orlos angry at right
+            hide toru
+            orlos angry "Дайте сюди. Руки за спину. Відійдіть до вікна.¦Дайте сюда. Руки за спину. Отойдите к окну.¦Give me that. Hands behind your back. Go and stand by the window."
+            "Капітан вичавлює рештки по краплі. Три. Він не каже тобі нічого. Паросток на килимі теж дивиться з докором.¦Капитан выжимает остатки по капле. Три. Он ничего тебе не говорит. Росток на ковре тоже смотрит с укором.¦The captain squeezes out the last of it, drop by drop. Three. He says nothing to you. The shoot on the carpet looks reproachful too."
+        show anna tired
+        anna smile "Уже… легше. Тільки ще трохи посплю. Дякую, що не здалися.¦Уже… легче. Только ещё немного посплю. Спасибо, что не сдались.¦It's… easier already. I'll just sleep a little longer. Thank you for not giving up."
+    show scotchell sorrow
+    "Барон відвертається до вікна. Плечі в нього трясуться. Усі раптом дуже уважно розглядають стелю.¦Барон отворачивается к окну. Плечи у него трясутся. Все вдруг очень внимательно рассматривают потолок.¦The Baron turns to the window. His shoulders are shaking. Everyone suddenly takes a great interest in the ceiling."
+    if not owns("tea"):
+        call awaken("tea")
+    else:
+        call awaken("luck")
+    call quest_close(37)
+    jump blue_egg
+
+
+label blue_egg:
+    play music shore_theme fadein 2.0
+    scene bg scotchell_house with Dissolve(1.0)
+    call quest_open(38)
+    show scotchell joy at left
+    show kaede shock at center
+    show toru shock at right
+    with dissolve
+    scotchell joy "Родинна реліквія. Чотири покоління клали її в комод і боялися чхнути. Прошу. У вас вона хоча б не нудьгуватиме!¦Семейная реликвия. Четыре поколения клали её в комод и боялись чихнуть. Прошу. У вас она хотя бы не заскучает!¦A family heirloom. Four generations kept it in a chest of drawers and were afraid to sneeze. Please. At least it won't be bored with you!"
+    $ take("egg_blue")
+    "Блідо-блакитне яйце лягає Тору в долоні. Воно прохолодне, і всередині плескає. Тору, звісно, його гладить.¦Бледно-голубое яйцо ложится Тору в ладони. Оно прохладное, и внутри плещется. Тору, конечно, его гладит.¦The pale blue egg settles into Toru's palms. It is cool, and something splashes inside. Toru, of course, strokes it."
+    me scared "Тору. Ти пам’ятаєш, що тепер буває, коли ти когось гладиш?¦Тору. Ты помнишь, что теперь бывает, когда ты кого-то гладишь?¦Toru. Do you remember what happens now when you pet things?"
+    play sound snap
+    with hpunch
+    play sound splash
+    hide scotchell
+    $ drop("egg_blue")
+    show sharkling joy at floating(0.24, 0.32) with dissolve
+    "Крак. Із яйця випливає кругле, блакитне, із плавцем і поглядом, у якому немає жодної думки. Жодної. Повний штиль.¦Крак. Из яйца выплывает круглое, голубое, с плавником и взглядом, в котором нет ни одной мысли. Ни одной. Полный штиль.¦Crack. Out of the egg floats something round and blue, with a fin and a gaze without a single thought in it. Not one. Dead calm."
+    "«Буль-буль», — повідомляє воно. І всім раптом стає добре.¦«Буль-буль», — сообщает оно. И всем вдруг становится хорошо.¦“Glub-glub,” it announces. And all at once everyone feels fine."
+    frau shock "Воно… пусте всередині! Я заглянула! Там море!¦Оно… пустое внутри! Я заглянула! Там море!¦It's… empty inside! I looked! There's an ocean in there!"
+    menu:
+        "Акуленя дивиться на вас. Або крізь вас. Або на обід.¦Акулёнок смотрит на вас. Или сквозь вас. Или на обед.¦The little shark is looking at you. Or through you. Or at lunch."
+        "Назвати його Буль: він сам представився¦Назвать его Буль: он сам представился¦Name it Glub: it did introduce itself":
+            $ shark_name = _("Буль¦Буль¦Glub")
+            "«Буль», — погоджується Буль. Найкоротша церемонія в історії.¦«Буль», — соглашается Буль. Самая короткая церемония в истории.¦“Glub,” agrees Glub. The shortest ceremony in history."
+            $ bond("toru", 8)
+        "Нехай назве Каеде¦Пусть назовёт Каэдэ¦Let Kaede name it":
+            show kaede thoughtful
+            kaede grateful "Мрія! Бо коли дивишся на нього, нічого більше не хочеться!¦Мечта! Потому что когда смотришь на него, ничего больше не хочется!¦Dream! Because when you look at it, you don't want anything else!"
+            $ shark_name = _("Мрія¦Мечта¦Dream")
+            $ bond("kaede", 12)
+    show panta joy at floating(0.5, 0.22) with dissolve
+    play sound purr
+    "[panta_name!t] обнюхує новенького. Розуке розплющує одне око на руці Тору. Акуленя каже «буль», і за хвилину сплять усі: пухнасте, димчасте, мокре, барон і капітан Орлос стоячи.¦[panta_name!t] обнюхивает новенького. Розуке открывает один глаз на руке Тору. Акулёнок говорит «буль», и через минуту спят все: пушистое, дымчатое, мокрое, барон и капитан Орлос стоя.¦[panta_name!t] sniffs the newcomer. On Toru's hand Rozuke opens one eye. The little shark says “glub”, and a minute later everyone is asleep: the fluffy one, the smoky one, the wet one, the Baron, and Captain Orlos standing up."
+    hide panta
+    hide sharkling
+    if drops == "clean":
+        show anna joy at left with dissolve
+        anna joy "Не будіть їх! Ходімо снідати! Я не сиділа за столом із весни! Ви мені все розкажете. І про стіну теж!¦Не будите их! Пойдёмте завтракать! Я не сидела за столом с весны! Вы мне всё расскажете. И про стену тоже!¦Don't wake them! Let's have breakfast! I haven't sat at a table since spring! You'll tell me everything. The wall, too!"
+        "За столом Анна сміється так, що кухар виходить із кухні послухати. Він каже, у цьому домі давно не було такого шуму.¦За столом Анна смеётся так, что повар выходит из кухни послушать. Он говорит, в этом доме давно не было такого шума.¦At the table Anna laughs so hard that the cook comes out of the kitchen to listen. He says the house hasn't been this loud in a long time."
+    else:
+        "Анна ще спить, і ви снідаєте пошепки. Каеде лишає біля її дверей тарілку. За пів години тарілка порожня, а на ній записка: «ЩЕ, БУДЬ ЛАСКА».¦Анна ещё спит, и вы завтракаете шёпотом. Каэдэ оставляет у её двери тарелку. Через полчаса тарелка пуста, а на ней записка: «ЕЩЁ, ПОЖАЛУЙСТА».¦Anna is still asleep, so you have breakfast in whispers. Kaede leaves a plate by her door. Half an hour later the plate is empty, and on it is a note: “MORE, PLEASE.”"
+    if not owns("language"):
+        call awaken("language")
+    else:
+        call awaken("charm")
+    jump palace_carriage
+
+
+label palace_carriage:
+    play sound carriage
+    play music capital_theme fadein 1.5
+    scene bg scotchell_house with turn("page")
+    show scotchell laugh at left
+    show orlos determined at center behind scotchell
+    show toru scared at right
+    with dissolve
+    "Під вікном стає карета. Золота. Із шістьма білими кіньми й одним дуже серйозним килимом.¦Под окном останавливается карета. Золотая. С шестью белыми лошадьми и одним очень серьёзным ковром.¦A carriage stops under the window. A golden one. With six white horses and one very serious carpet."
+    orlos determined "Її Величність Королева Григіта запрошує вас до палацу. Сьогодні. Я мав сказати ще вчора, але ваша риба мене приспала.¦Её Величество Королева Григита приглашает вас во дворец. Сегодня. Я должен был сказать ещё вчера, но ваша рыба меня усыпила.¦Her Majesty the Queen of Grigit invites you to the palace. Today. I was meant to tell you yesterday, but your fish put me to sleep."
+    toru scared "Можна ми пішки? І не туди?¦Можно мы пешком? И не туда?¦Could we walk? And not there?"
+    scotchell laugh "Не можна, любий мій! Я їй уже все розповів. Двічі. З вашою подушкою в головній ролі!¦Нельзя, дорогой мой! Я ей уже всё рассказал. Дважды. С вашей подушкой в главной роли!¦Certainly not, my dear boy! I've already told her everything. Twice. With your pillow in the leading role!"
+    call quest_close(38)
+    $ hud_on = False
+    window hide
+    stop ambience fadeout 1.0
+    play music menu_theme fadein 2.0
+    scene bg hall with turn("portal")
+    show elia thoughtful at center with dissolve
+    "Тієї ночі, нагорі. Елія шукає в архіві наказ про вантажівку. Вона перерила вже сорок тисяч папок. У кишені печиво.¦Той ночью, наверху. Элия ищет в архиве приказ о грузовике. Она перерыла уже сорок тысяч папок. В кармане печенье.¦That night, above. Elia is searching the archive for the order about the truck. She has gone through forty thousand folders. There is a cookie in her pocket."
+    show archivist thoughtful at right with dissolve
+    archivist thoughtful "Ви не там шукаєте, пані. Це не в «Помилках». Це в «Затверджено».¦Вы не там ищете, госпожа. Это не в «Ошибках». Это в «Утверждено».¦You are looking in the wrong place, my lady. It isn't under “Errors”. It's under “Approved”."
+    show elia shock
+    play sound page
+    "Тонка папка. Один аркуш. Наказ, печатка, дата. Унизу підпис, і він не круглий. Він квапливий, із кляксою у формі печива.¦Тонкая папка. Один лист. Приказ, печать, дата. Внизу подпись, и она не круглая. Она торопливая, с кляксой в форме печенья.¦A thin folder. One sheet. An order, a seal, a date. There is a signature at the bottom, and it isn't round. It is hurried, with a blot in the shape of a cookie."
+    elia scared "Але це ж… Ні. Ні-ні-ні. Я б запам’ятала!¦Но это же… Нет. Нет-нет-нет. Я бы запомнила!¦But that's… No. No, no, no. I would have remembered!"
+    "Папка зачиняється сама. На обкладинці з’являється круглий завиток: «ЩЕ НЕ ЧАС. СПЕРШУ ДРУГИЙ. — Д.»¦Папка закрывается сама. На обложке появляется круглый завиток: «ЕЩЁ НЕ ВРЕМЯ. СНАЧАЛА ВТОРОЙ. — Д.»¦The folder shuts by itself. A round curl appears on the cover: “NOT YET. THE SECOND ONE FIRST. — D.”"
+    window hide
+    stop music fadeout 3.0
+    $ quick_menu = False
+    call screen chapter_card(_("Кінець розділу 12¦Конец главы 12¦End of Chapter 12"))
+    call chapter(_("Розділ 13¦Глава 13¦Chapter 13"), _("Королева плаче першою¦Королева плачет первой¦The Queen Cries First"), "bg grigit_palace", "page", _("Далі буде¦Продолжение следует¦To be continued"))
+    pause 1.5
+    $ quick_menu = True
+    return

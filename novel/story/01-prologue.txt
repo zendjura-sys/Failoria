@@ -22,6 +22,8 @@ define flamira = Character(_("Фламіра¦Фламира¦Flamira"), image="
 
 default hero = ""
 default goblin_way = ""
+default herbs_lost = False  # гоблін утік надто далеко: половина трав пропала
+default kitchen = ""        # як ставляться до твоєї кухні: joke — сміються, ban — не пускають, taught — навчили
 
 define TORU_ROWS = [
     (_("Ім’я¦Имя¦Name"), _("Тору Ейбан¦Тору Эйбан¦Toru Eiban")),
@@ -159,7 +161,12 @@ label meadow:
     mind worried "Кхм… [hero], живий? Поправка на вітер! Десь поруч твоя Сумка новачка. Вилазь, поки корови не сприйняли тебе за вечерю!¦Кхм… [hero], живой? Поправка на ветер! Где-то рядом твоя Сумка новичка. Вылезай, пока коровы не приняли тебя за ужин!¦Ahem… [hero], alive? Slight wind error! Your Beginner's Bag is nearby. Get out before the cows take you for dinner!"
     window hide
     call screen search
-    $ take("potion", 2)
+    if late:
+        $ take("potion")
+        "Поки ти риєшся в сіні, корова знаходить Сумку першою. Вона випиває одне зілля, бадьоро мукає й перестрибує паркан. Із двох зілль лишилося одне.¦Пока ты роешься в сене, корова находит Сумку первой. Она выпивает одно зелье, бодро мычит и перепрыгивает забор. Из двух зелий осталось одно.¦While you dig through the hay, a cow finds the Bag first. It drinks one potion, moos with vigour and jumps the fence. Of two potions, one is left."
+        mind laugh "Запишу: «Перша жертва героя — графік». Наступного разу ворушися, бо корова візьме й меч!¦Запишу: «Первая жертва героя — график». В следующий раз шевелись, а то корова возьмёт и меч!¦I'll note it down: “The hero's first victim: the schedule.” Move faster next time, or the cow takes the sword too!"
+    else:
+        $ take("potion", 2)
     "Під сумкою лежить меч. А трохи далі, у прим’ятій траві, — тонка срібна каблучка. Поруч свіжі сліди: хтось жбурнув її з усієї сили.¦Под сумкой лежит меч. А чуть дальше, в примятой траве, — тонкое серебряное кольцо. Рядом свежие следы: кто-то швырнул его изо всех сил.¦A sword lies under the bag. A little further, in the trampled grass, is a thin silver ring. Fresh footprints: someone hurled it with all their might."
     mind joy "Ого, каблучка! Ще й зі слідом чужої мани… Хтось недавно влаштував тут драму. Забирай! Викинуті каблучки завжди ведуть до гарного сюжету.¦Ого, кольцо! Да ещё со следом чужой маны… Кто-то недавно устроил здесь драму. Забирай! Выброшенные кольца всегда ведут к хорошему сюжету.¦Ooh, a ring! With a trace of someone's mana… There was drama here recently. Take it! Discarded rings always lead to a good plot."
     mind thoughtful "А тепер зазирни в Систему. Візьми меч у руки й випий зілля, бо ти забився.¦А теперь загляни в Систему. Возьми меч в руки и выпей зелье, ты же ушибся.¦Now open the System. Take the sword in hand and drink a potion, you're bruised."
@@ -278,7 +285,10 @@ label road:
     me proud "Відро, кажете? Далеко не втече.¦Ведро, говорите? Далеко не убежит.¦A bucket, you say? He won't get far."
     hide merchant with dissolve
     call chase_goblin
-    if owns("dash"):
+    if late:
+        $ herbs_lost = True
+        "Не встиг! Гоблін уже біля лісу. Та відро сповзає йому на очі, він вітається з сосною й котиться назад. Мішок тріснув. Половина трав лишилася на дорозі.¦Не успел! Гоблин уже у леса. Но ведро сползает ему на глаза, он здоровается с сосной и катится обратно. Мешок треснул. Половина трав осталась на дороге.¦Too late! The goblin is almost in the woods. Then the bucket slips over his eyes, he greets a pine tree and rolls back. The sack has split. Half the herbs are left on the road."
+    elif owns("dash"):
         "Блискавичний Ривок — і ти вже стоїш у гобліна на дорозі. Він в’їжджає відром тобі в груди.¦Молниеносный Рывок — и ты уже стоишь у гоблина на пути. Он въезжает ведром тебе в грудь.¦Lightning Dash, and you're already in the goblin's way. He rams his bucket into your chest."
     else:
         "Ти хапаєш мішок. Гоблін ще кілька кроків біжить на місці й лише тоді помічає.¦Ты хватаешь мешок. Гоблин ещё несколько шагов бежит на месте и только потом замечает.¦You grab the sack. The goblin runs on the spot for a few steps before he notices."
@@ -311,10 +321,15 @@ label road:
     call awaken("dash")
 
     show merchant joy at right with dissolve
-    merchant "Мої трави! Рятівнику! Ось мапа, перепустка в Лівіо й вісімдесят монет. Від щирого серця!¦Мои травы! Спаситель! Вот карта, пропуск в Ливио и восемьдесят монет. От чистого сердца!¦My herbs! My saviour! Here's a map, a pass to Livio and eighty coins. From the bottom of my heart!"
+    if herbs_lost:
+        merchant "Половина… Аптекарка мене засмажить. Ось мапа й перепустка в Лівіо. І сорок монет. Решту, вибач, з’їла дорога.¦Половина… Аптекарша меня зажарит. Вот карта и пропуск в Ливио. И сорок монет. Остальное, прости, съела дорога.¦Half of it… The apothecary will roast me. Here's the map and a pass to Livio. And forty coins. The road ate the rest, sorry."
+    else:
+        merchant "Мої трави! Рятівнику! Ось мапа, перепустка в Лівіо й вісімдесят монет. Від щирого серця!¦Мои травы! Спаситель! Вот карта, пропуск в Ливио и восемьдесят монет. От чистого сердца!¦My herbs! My saviour! Here's a map, a pass to Livio and eighty coins. From the bottom of my heart!"
     if owns("charm"):
         "Ти скромно відмахуєшся. Чарівність Скромняги діє: торговець червоніє й додає ще жменю.¦Ты скромно отмахиваешься. Обаяние Скромняги действует: торговец краснеет и добавляет ещё горсть.¦You wave it off modestly. Humble Charm works: the merchant blushes and adds another handful."
     call quest_close(3)
+    if herbs_lost:
+        $ pay(40)
     jump livio
 
 

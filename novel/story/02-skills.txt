@@ -193,6 +193,34 @@ define QUESTS = [
         [("contract", _("Контракт із короною¦Контракт с короной¦Contract with a crown"))], 120, 0),
     (_("Її Величність під землею¦Её Величество под землёй¦Her Majesty Underground"), _("Гніздо Мурах Смерті¦Гнездо Муравьёв Смерти¦The Death Ant nest"),
         [("medal", _("Зірка Героя¦Звезда Героя¦Hero's star"))], 320, 700000000, True),
+    (_("Мільярд за крила¦Миллиард за крылья¦A Billion for a Pair of Wings"), _("Закритий аукціон¦Закрытый аукцион¦Closed auction"),
+        [], 120, 0),
+    (_("Печиво миру¦Печенье мира¦Cookies of Peace"), _("Готель у столиці¦Гостиница в столице¦Inn in the capital"),
+        [("cookies", _("Мигдальне печиво¦Миндальное печенье¦Almond cookies"))], 90, 0),
+    (_("Кімната в кишені¦Комната в кармане¦A Room in a Pocket"), _("Гільдія Столиці¦Гильдия Столицы¦Guild of the capital"),
+        [], 90, 0),
+    (_("Меч, який передумав¦Меч, который передумал¦The Sword That Changed Its Mind"), _("Храм у Григіті¦Храм в Григите¦Temple in Grigit"),
+        [], 150, 0),
+    (_("Слово «маленька»¦Слово «маленькая»¦The Word “Small”"), _("Ліс Григіта¦Лес Григита¦Forest of Grigit"),
+        [], 140, 4000),
+    (_("Прибиральник заввишки чотири метри¦Уборщик ростом четыре метра¦A Four-Metre Janitor"), _("Сховане село фей¦Скрытая деревня фей¦Hidden village of the fairies"),
+        [("scroll", _("Сувій Папау¦Свиток Папау¦Papau's scroll"))], 220, 0, True),
+    (_("Коло, що веде на біду¦Круг, который ведёт к беде¦The Circle That Leads to Trouble"), _("Старий коридор¦Старый коридор¦Old corridor"),
+        [], 100, 0),
+    (_("Той, кого кинули¦Тот, кого бросили¦The One They Left Behind"), _("Нортстар¦Нортстар¦Northstar"),
+        [], 320, 9000, True),
+    (_("Булка, що підморгнула¦Булка, которая подмигнула¦The Bun That Winked"), _("Паттанг, південь Григіта¦Паттанг, юг Григита¦Pattang, south of Grigit"),
+        [("bun", _("Ведмежа булочка¦Медвежья булочка¦Bear bun"))], 90, 0),
+    (_("Двері на триста поколінь¦Дверь на триста поколений¦A Door for Three Hundred Generations"), _("Ельфійське село й Біла Вежа¦Эльфийская деревня и Белая Башня¦Elf village and the White Tower"),
+        [("scroll", _("Сувій захисту лісу¦Свиток защиты леса¦Forest ward scroll"))], 200, 0),
+    (_("Одна мочі, не більше¦Одна моти, не больше¦One Mochi, No More"), _("Свято ельфів¦Праздник эльфов¦Elf feast"),
+        [("mochi", _("Картопляна мочі¦Картофельная моти¦Potato mochi"))], 80, 0),
+    (_("Зуб Білого¦Зуб Белого¦The White One's Tooth"), _("Кришталева печера¦Хрустальная пещера¦Crystal cave"),
+        [("crystal", _("Кришталь печери¦Кристалл пещеры¦Cave crystal"))], 220, 0, True),
+    (_("Рівно три краплі¦Ровно три капли¦Exactly Three Drops"), _("Руїни й дім барона¦Руины и дом барона¦The ruins and the Baron's house"),
+        [], 150, 0),
+    (_("Буль-буль¦Буль-буль¦Glub-Glub"), _("Дім барона Скотчелла¦Дом барона Скотчелла¦Baron Scotchell's house"),
+        [("invitation", _("Запрошення до палацу¦Приглашение во дворец¦Palace invitation"))], 120, 500000),
 ]
 
 define ITEMS = {
@@ -219,6 +247,19 @@ define ITEMS = {
     "candy": (_("Смугаста цукерка¦Полосатая конфета¦Striped candy"), _("Така сама зникла в кишені покоївки. Вона це заперечує.¦Такая же исчезла в кармане горничной. Она это отрицает.¦One just like it vanished into a maid's pocket. She denies it.")),
     "medal": (_("Зірка Героя Армана¦Звезда Героя Армана¦Star of the Hero of Arman"), _("Золота. Сейн віддав би за неї все, крім дзеркала.¦Золотая. Сэйн отдал бы за неё всё, кроме зеркала.¦Golden. Sein would trade anything for it, except his mirror.")),
     "contract": (_("Контракт із короною¦Контракт с короной¦Contract with a crown"), _("Дрібним шрифтом: «Мурахи — ваш клопіт».¦Мелким шрифтом: «Муравьи — ваша забота».¦In small print: “The ants are your problem.”")),
+    "cookies": (_("Мигдальне печиво¦Миндальное печенье¦Almond cookies"), _("Валюта, за яку можна найняти фею. Курс зростає.¦Валюта, за которую можно нанять фею. Курс растёт.¦A currency that hires fairies. The rate is going up.")),
+    "armor": (_("Обладунок Того, Хто Носить¦Доспех Того, Кто Носит¦Armour of the One Who Carries"), _("Колись був мечем. Йому подобається прикривати, а не різати.¦Когда-то был мечом. Ему нравится прикрывать, а не резать.¦It used to be a sword. It prefers covering to cutting.")),
+    "mead": (_("Медовий напій фей¦Медовый напиток фей¦Fairy honey drink"), _("Без хмелю. Але ноги танцюють самі.¦Без хмеля. Но ноги танцуют сами.¦No alcohol in it. Your feet dance all the same.")),
+    "scroll": (_("Сувій «Не хвилююся»¦Свиток «Не волнуюсь»¦The “Not Worried” scroll"), _("Папау просив Фрау записувати кожен день. Сторінки вже пахнуть печивом.¦Папау просил Фрау записывать каждый день. Страницы уже пахнут печеньем.¦Papau asked Frau to write down every day. The pages already smell of cookies.")),
+    "locket": (_("Медальйон Лізи¦Медальон Лизы¦Lisa's locket"), _("Двоє дітей і одна парасолька. Віддати, коли вона згадає.¦Двое детей и один зонтик. Отдать, когда она вспомнит.¦Two children and one umbrella. To be returned when she remembers.")),
+    "bun": (_("Ведмежа булочка¦Медвежья булочка¦Bear bun"), _("Пахне корицею. Дивиться в душу.¦Пахнет корицей. Смотрит в душу.¦Smells of cinnamon. Stares into your soul.")),
+    "key_any": (_("Ключ від усього¦Ключ от всего¦Key to Everything"), _("На вигляд дротинка. Двері вдають, що не бояться.¦На вид проволочка. Двери делают вид, что не боятся.¦Looks like a bit of wire. Doors pretend not to be afraid.")),
+    "arrow": (_("Стріла Алуші¦Стрела Алуши¦Alusha's arrow"), _("Пролетіла рівно посередині. Так і було задумано.¦Пролетела ровно посередине. Так и было задумано.¦Flew exactly down the middle. As planned.")),
+    "scroll": (_("Сувій захисту лісу¦Свиток защиты леса¦Forest ward scroll"), _("Читати не догори ногами.¦Читать не вверх ногами.¦Do not read upside down.")),
+    "mochi": (_("Картопляна мочі¦Картофельная моти¦Potato mochi"), _("У листі сріблянки. Гасить ліхтарі.¦В листьях сребрянки. Гасит фонари.¦Wrapped in silverleaf. Puts out lanterns.")),
+    "crystal": (_("Кришталь печери¦Кристалл пещеры¦Cave crystal"), _("Схожий на кролика. Або на хмару.¦Похож на кролика. Или на облако.¦Looks like a rabbit. Or a cloud.")),
+    "egg_blue": (_("Блакитне яйце¦Голубое яйцо¦Pale blue egg"), _("Усередині плескає.¦Внутри плещется.¦Something splashes inside.")),
+    "invitation": (_("Запрошення до палацу¦Приглашение во дворец¦Palace invitation"), _("Відмовитися можна. Якщо втекти від килима.¦Отказаться можно. Если убежать от ковра.¦You may decline. If you can outrun the carpet.")),
 }
 
 # Слова бою.
@@ -286,9 +327,9 @@ define MUTTERS = [
 
 # Кому герой до вподоби. Порядок — як у підсумку розділу.
 define FRIENDS = {"toru": _("Тору¦Тору¦Toru"), "kaede": _("Каеде¦Каэдэ¦Kaede"), "flamira": _("Фламіра¦Фламира¦Flamira"), "mia": _("Мія¦Мия¦Mia"),
-    "marianna": _("Маріанна¦Марианна¦Marianna"), "urara": _("Урара¦Урара¦Urara"), "elia": _("Елія¦Элия¦Elia")}
+    "marianna": _("Маріанна¦Марианна¦Marianna"), "urara": _("Урара¦Урара¦Urara"), "elia": _("Елія¦Элия¦Elia"), "frau": _("Фрау¦Фрау¦Frau"), "alusha": _("Алуша¦Алуша¦Alusha")}
 # Романтика — лише дорослі. Каеде 16: вона молодша сестричка загону й сюди не входить.
-define LOVES = ("flamira", "mia", "marianna", "urara", "elia")
+define LOVES = ("flamira", "mia", "marianna", "urara", "elia", "alusha")
 define FRIEND_RANKS = [_("Знайомі¦Знакомые¦Acquaintances"), _("Товариші¦Товарищи¦Companions"), _("Вірні друзі¦Верные друзья¦True friends"), _("Не розлити водою¦Не разлей вода¦Thick as thieves"), _("Одна родина¦Одна семья¦One family")]
 define LOVE_RANKS = [_("Знайомі¦Знакомые¦Acquaintances"), _("Товариші¦Товарищи¦Companions"), _("Особлива довіра¦Особое доверие¦Special trust"), _("Закоханість¦Влюблённость¦In love"), _("Союз сердець¦Союз сердец¦Union of hearts")]
 # Як зветься малюнок у загоні й чия це довіра.
@@ -296,7 +337,8 @@ define TEAM_KEYS = {"mirel": "mia"}
 
 # Вороги розділів 2–5. pack — хто й скільки здоров’я; tall — зріст на екрані; один у зграї — бос. Чого немає в words, береться з BOSS і BRAWL.
 define STAND_FOE = {"rat": ("dog", "#d8b890"), "wolfrider": ("dog", "#b8d8a0"), "skeleton": ("goblin", "#bcd8ff"), "minotaur": ("demon", "#e0a070"), "demon_soldier": ("demon", "#d0a0ff"),
-    "kraken": ("slime", "#8ff0e0"), "mushroom": ("goblin", "#e0a0ff"), "golem": ("mimic", "#d8f0ff"), "ant": ("dog", "#ff9a8a"), "ant_queen": ("dragon", "#ff8a9a")}
+    "kraken": ("slime", "#8ff0e0"), "mushroom": ("goblin", "#e0a0ff"), "golem": ("mimic", "#d8f0ff"), "ant": ("dog", "#ff9a8a"), "ant_queen": ("dragon", "#ff8a9a"),
+    "bio_golem": ("golem", "#9fd0ff"), "demon_general": ("demon_soldier", "#c79aff"), "white_alligator": ("dragon", "#e8f4ff")}
 define BRAWL = {
     "start": _("Вороги кружляють. Стеж за тим, хто готується.¦Враги кружат. Следи за тем, кто готовится.¦The enemies are circling. Watch the one getting ready."),
     "leap": _("Один замахується щосили: ухиляйся!¦Один замахивается изо всех сил: уклоняйся!¦One of them winds up with all its might: dodge!"),
@@ -362,6 +404,42 @@ define FOES = {
             "strike": _("Удар! Панцир гуде, як дзвін на ратуші.¦Удар! Панцирь гудит, как колокол на ратуше.¦A hit! The shell rings like a town hall bell.")},
         "growls": [_("«На коліна! Їх у мене шість, і я не втомлююся!»¦«На колени! У меня их шесть, и я не устаю!»¦“Kneel! I have six knees and I never tire!”"), _("«Де моя варта? Знову на перерві?!»¦«Где моя стража? Опять на перерыве?!»¦“Where are my guards? On break again?!”"), _("«Корону не чіпай, це моє обличчя!»¦«Корону не трогай, это моё лицо!»¦“Don't touch the crown, that's my face!”")],
         "grumbles": [_("Дух: «Королева. Кланятися не буду, в мене колін немає».¦Дух: «Королева. Кланяться не буду, у меня колен нет».¦Spirit: “A queen. I'm not bowing, I have no knees.”"), _("Дух: «Зелене — не лимонад!»¦Дух: «Зелёное — не лимонад!»¦Spirit: “The green stuff is not lemonade!”"), _("Дух: «Новенький на твоїй руці хропе. Під час бою. Поважаю».¦Дух: «Новенький на твоей руке храпит. Во время боя. Уважаю».¦Spirit: “The newbie on your hand is snoring. Mid-battle. Respect.”")]},
+    "riders": {"pack": [("wolfrider", 55), ("wolfrider", 60), ("wolfrider", 55)], "tall": 560, "voice": "howl",
+        "words": {
+            "start": _("Вершники кружляють між стовбурами. Вовки гарчать, гобліни лічать, хто перший.¦Всадники кружат между стволами. Волки рычат, гоблины считают, кто первый.¦The riders circle between the trunks. The wolves growl, the goblins argue who goes first."),
+            "leap": _("Вершник пришпорює вовка: зараз наскочить! Вбік!¦Всадник пришпоривает волка: сейчас наскочит! В сторону!¦A rider spurs his wolf: here he comes! Jump aside!")},
+        "growls": [_("«Я за кермом!»¦«Я за рулём!»¦“I'm driving!”"), _("«Сфоткай, як я герой!»¦«Сфоткай, как я герой!»¦“Somebody paint me, I look heroic!”"), _("Вовк: «Він важкий і без вечері».¦Волк: «Он тяжёлый и без ужина».¦Wolf: “He's heavy and he forgot my dinner.”")],
+        "grumbles": [_("Дух: «Вовки тут розумніші. Бий верхнього».¦Дух: «Волки тут умнее. Бей верхнего».¦Spirit: “The wolves are the clever half. Hit the top one.”"), _("Дух: «Фея кидає шишки. Влучно. Мені соромно за тебе».¦Дух: «Фея кидает шишки. Метко. Мне стыдно за тебя».¦Spirit: “The fairy is throwing pine cones. She hits. I'm ashamed of you.”"), _("Дух: «Проїзд без квитка! Штраф!»¦Дух: «Проезд без билета! Штраф!»¦Spirit: “Riding without a ticket! That's a fine!”")]},
+    "bio_golem": {"pack": [("bio_golem", 360)], "tall": 620, "voice": "rubble",
+        "words": {
+            "start": _("Голем перехоплює мітлу. Око червоне — збий навичкою або стрибай убік!¦Голем перехватывает метлу. Глаз красный — сбей навыком или прыгай в сторону!¦The golem shifts its grip on the broom. Red eye: interrupt with a skill or jump aside!"),
+            "leap": _("Око спалахує червоним: зараз підмете!¦Глаз вспыхивает красным: сейчас подметёт!¦The eye flares red: it's about to sweep!"),
+            "bite": _("Голем шукає совок. Бий, доки нахилився!¦Голем ищет совок. Бей, пока наклонился!¦The golem is looking for its dustpan. Strike while it's bending!"),
+            "crash": _("Мітла застрягла між колонами. Голем чемно смикає.¦Метла застряла между колоннами. Голем вежливо дёргает.¦The broom is stuck between two pillars. The golem tugs politely."),
+            "broken": _("Збито! «ПОМИЛКА ПРИБИРАННЯ. ПЕРЕЗАПУСК».¦Сбито! «ОШИБКА УБОРКИ. ПЕРЕЗАПУСК».¦Interrupted! “CLEANING ERROR. RESTARTING.”"),
+            "strike": _("Удар! З лози сиплеться пелюстя.¦Удар! С лозы сыплются лепестки.¦A hit! Petals fall from the vines.")},
+        "growls": [_("«ВИТИРАЙТЕ НОГИ».¦«ВЫТИРАЙТЕ НОГИ».¦“WIPE YOUR FEET.”"), _("«ПИЛ ВИЯВЛЕНО. ПИЛ — ЦЕ ВИ».¦«ПЫЛЬ ОБНАРУЖЕНА. ПЫЛЬ — ЭТО ВЫ».¦“DUST DETECTED. YOU ARE THE DUST.”"), _("«НЕ ХОДІТЬ ПО МОКРОМУ».¦«НЕ ХОДИТЕ ПО МОКРОМУ».¦“CAUTION: WET FLOOR.”")],
+        "grumbles": [_("Дух: «Він прибирає три тисячі років. А ти вчора не склав ковдру».¦Дух: «Он убирает три тысячи лет. А ты вчера не сложил одеяло».¦Spirit: “It's been cleaning for three thousand years. You didn't even fold your blanket.”"), _("Дух: «Мітлу! Бий по мітлі!»¦Дух: «Метлу! Бей по метле!»¦Spirit: “The broom! Go for the broom!”"), _("Дух: «Я з ним згоден. Ти справді запилився».¦Дух: «Я с ним согласен. Ты правда запылился».¦Spirit: “I agree with it. You really are dusty.”")]},
+    "general": {"pack": [("demon_general", 400)], "tall": 620, "voice": "roar",
+        "words": {
+            "start": _("Генерал підіймає меч. Тінь росте — збивай навичкою або вбік!¦Генерал поднимает меч. Тень растёт — сбивай навыком или в сторону!¦The General raises his sword. The shadow grows: interrupt it or jump aside!"),
+            "leap": _("Тінь накриває площу: зараз рубоне!¦Тень накрывает площадь: сейчас рубанёт!¦The shadow covers the square: he's about to cut!"),
+            "bite": _("Генерал спирається на меч і поправляє плащ. Бий!¦Генерал опирается на меч и поправляет плащ. Бей!¦The General leans on his sword and adjusts his cloak. Strike!"),
+            "crash": _("Меч розсікає сніг. Генерал по коліна в заметі.¦Меч рассекает снег. Генерал по колено в сугробе.¦The sword splits the snow. The General is knee-deep in a drift."),
+            "broken": _("Замах збито! Генерал здивовано дивиться на руку.¦Замах сбит! Генерал удивлённо смотрит на руку.¦Swing broken! The General looks at his own arm in surprise."),
+            "strike": _("Удар! Тінь тріскає, як крига.¦Удар! Тень трескается, как лёд.¦A hit! The shadow cracks like ice.")},
+        "growls": [_("«Сто п’ятдесятий рівень! І мене б’ють на очах у снігу!»¦«Сто пятидесятый уровень! И меня бьют на глазах у снега!»¦“Level one hundred and fifty! Beaten in front of the snow!”"), _("«Хто з вас герой? Той утік? А ви хто?!»¦«Кто из вас герой? Тот сбежал? А вы кто?!»¦“Which of you is the hero? He ran? Then who are YOU?!”"), _("«Плащ щойно з хімчистки!»¦«Плащ только что из химчистки!»¦“This cloak just came back from the cleaner's!”")],
+        "grumbles": [_("Дух: «Грійся об нього. Він гарячий».¦Дух: «Грейся об него. Он горячий».¦Spirit: “Warm yourself on him. He's hot.”"), _("Дух: «Хлопець із сокирою простояв десять хвилин. Ти простоїш п’ять?»¦Дух: «Парень с топором простоял десять минут. Ты простоишь пять?»¦Spirit: “The axe fellow held out for ten minutes. Can you manage five?”"), _("Дух: «Тору сердитий. Я б на місці генерала вже писав заповіт».¦Дух: «Тору сердит. Я бы на месте генерала уже писал завещание».¦Spirit: “Toru is angry. If I were the General I'd be writing my will.”")]},
+    "alligator": {"pack": [("white_alligator", 340)], "tall": 600, "voice": "roar",
+        "words": {
+            "start": _("Білий роззявляє пащу, як ворота. Збий навичкою або відстрибни!¦Белый разевает пасть, как ворота. Сбей навыком или отпрыгни!¦The White One opens his jaws like a gate. Interrupt with a skill or jump aside!"),
+            "leap": _("Паща ширшає: зараз клацне!¦Пасть всё шире: сейчас щёлкнет!¦The jaws open wider: he's about to snap!"),
+            "bite": _("Білий закрив пащу й сопе. Бий!¦Белый закрыл пасть и сопит. Бей!¦The White One shuts his mouth and huffs. Strike!"),
+            "crash": _("Клац! Він укусив сталактит. Сталактит переміг.¦Щёлк! Он укусил сталактит. Сталактит победил.¦Snap! He bit a stalactite. The stalactite won."),
+            "broken": _("Пащу закрито ударом! Він проковтнув власний рик.¦Пасть закрыта ударом! Он проглотил собственный рык.¦Jaws shut with a blow! He swallowed his own roar."),
+            "strike": _("Удар! Луска дзвенить, як сервіз.¦Удар! Чешуя звенит, как сервиз.¦A hit! His scales ring like a tea set.")},
+        "growls": [_("«Чотириста років! І жодного стоматолога!»¦«Четыреста лет! И ни одного стоматолога!»¦“Four hundred years! And not one dentist!”"), _("«Хто кусає залізо, той я!»¦«Кто кусает железо, тот я!»¦“Who bites iron? I do!”"), _("«Моя печера! Мої кролики! Тобто кристали!»¦«Моя пещера! Мои кролики! То есть кристаллы!»¦“My cave! My rabbits! I mean crystals!”")],
+        "grumbles": [_("Дух: «З нього вийде довгий килим».¦Дух: «Из него выйдет длинный ковёр».¦Spirit: “He'd make a long carpet.”"), _("Дух: «Не клади руку до рота. Чуєш, Тору?»¦Дух: «Не клади руку в рот. Слышишь, Тору?»¦Spirit: “Don't put your hand in his mouth. Hear me, Toru?”"), _("Дух: «Ельфійка кричить за всіх. Економно».¦Дух: «Эльфийка кричит за всех. Экономно».¦Spirit: “The elf is screaming for all of us. Efficient.”")]},
 }
 
 # Погоня: підказка, ліворуч, праворуч, правильний бік.

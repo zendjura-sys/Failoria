@@ -207,20 +207,45 @@ label deeper:
         "Хто варить суп?¦Кто варит суп?¦Who's making the soup?"
         "«Дайте мені казанок і відійдіть»¦«Дайте мне котелок и отойдите»¦“Hand me the pot and stand back”":
             $ soup = "me"
+            if kitchen == "ban":
+                toru calm "Кухар у Лівіо просив не пускати тебе до вогню. Я… постою поруч. Просто постою.¦Повар в Ливио просил не пускать тебя к огню. Я… постою рядом. Просто постою.¦The cook in Livio asked me not to let you near a fire. I'll… just stand here. I'm only standing."
+            elif kitchen == "joke":
+                kaede laugh "Хазяїне, а суп теж буде можна поставити на полицю?¦Хозяин, а суп тоже можно будет поставить на полку?¦Master, can we put the soup on a shelf too?"
             $ tries = 0
             label .salt:
                 call screen grab(1.3 + 0.3 * tries, 0.1 + 0.05 * tries, "images/item/potion.png", _("Сіль! Кинь, коли пляшечка буде в золотому полі!¦Соль! Брось, когда бутылочка будет в золотом поле!¦Salt! Throw it in when the bottle is in the golden zone!"), _("Сип!¦Сыпь!¦Pour!"))
-                if not _return and tries < 2:
+                if not _return and tries < 2 and not late:
                     $ tries += 1
                     play sound splash
                     "Повз. Сіль отримав Тору. Він каже, що теж непогано.¦Мимо. Соль получил Тору. Он говорит, что тоже неплохо.¦Missed. Toru got the salt. He says it's not bad either."
                     jump .salt
-            play sound splash
-            show kaede joy
-            kaede joy "Смачно! Хвіст сам виляє, я ні до чого!¦Вкусно! Хвост сам виляет, я ни при чём!¦It's delicious! The tail is wagging by itself, it's not me!"
-            $ bond("kaede")
-            $ bond("toru")
-            call awaken("chef")
+            if _return:
+                play sound splash
+                show kaede joy
+                kaede joy "Смачно! Хвіст сам виляє, я ні до чого!¦Вкусно! Хвост сам виляет, я ни при чём!¦It's delicious! The tail is wagging by itself, it's not me!"
+                $ bond("kaede")
+                $ bond("toru")
+                call awaken("chef")
+                if kitchen:
+                    $ kitchen = "taught"
+                    "Тору коштує ще раз. І мовчки віддає тобі ополоник. Назовсім.¦Тору пробует ещё раз. И молча отдаёт тебе половник. Насовсем.¦Toru has another taste. And without a word he hands you the ladle. For keeps."
+            else:
+                play sound splash
+                show kaede scared
+                if late:
+                    "Поки ти цілився, вода википіла. У казанку лежить сіль. Просто сіль. Трохи підсмажена.¦Пока ты целился, вода выкипела. В котелке лежит соль. Просто соль. Немного поджаренная.¦While you were taking aim, the water boiled away. There is salt in the pot. Only salt. Lightly fried."
+                else:
+                    "У суп летить уся сільниця. Разом із кришкою. Ложка стоїть у казанку сама.¦В суп летит вся солонка. Вместе с крышкой. Ложка стоит в котелке сама.¦The whole salt cellar goes into the soup, lid and all. The spoon stands up in the pot by itself."
+                if kitchen != "ban" and near("kaede", 30):
+                    $ kitchen = "joke"
+                    show toru laugh
+                    kaede laugh "Солоно-о-о! Хазяїне, тепер я знаю, чому море плаче!¦Солоно-о-о! Хозяин, теперь я знаю, почему море плачет!¦So salty! Master, now I know why the sea cries!"
+                    "Вона п’є воду й сміється, доки не гикає. Тору дістає сир і хліб. Найкраща вечеря під землею.¦Она пьёт воду и смеётся, пока не икает. Тору достаёт сыр и хлеб. Лучший ужин под землёй.¦She drinks water and laughs until she hiccups. Toru gets out the bread and cheese. It is the best dinner underground."
+                    $ bond("kaede", 3)
+                else:
+                    $ kitchen = "ban"
+                    toru indifferent "Правило загону номер один. Ти не чергуєш біля казана.¦Правило отряда номер один. Ты не дежуришь у котла.¦Rule number one of this party. You don't take a turn at the pot."
+                    "Він каже це без злості. Від цього тільки гірше. Вечеряєте сухарями, і кожен хрустить на свій бік.¦Он говорит это без злости. От этого только хуже. Ужинаете сухарями, и каждый хрустит в свою сторону.¦He says it without anger, which makes it worse. You have dry rusks for dinner, each crunching in a different direction."
         "«Тору, ти ж п’ятдесятого рівня в усьому…»¦«Тору, ты же пятидесятого уровня во всём…»¦“Toru, you're level fifty at everything…”":
             $ soup = "toru"
             show toru thoughtful
@@ -361,11 +386,18 @@ label core_hall:
     $ tries = 0
     label .touch:
         call screen grab(1.1 + 0.3 * tries, 0.1 + 0.05 * tries, "images/item/ring.png", _("Три долоні водночас! Торкнись, коли каблучка буде в золотому полі!¦Три ладони одновременно! Коснись, когда кольцо будет в золотом поле!¦Three hands at once! Touch when the ring is in the golden zone!"), _("Три!¦Три!¦Three!"))
-        if not _return and tries < 2:
+        if not _return and tries < 2 and not late:
             $ tries += 1
             play sound wood
             "Зарано. Кристал терпляче кашляє й чекає ще раз.¦Рано. Кристалл терпеливо кашляет и ждёт ещё раз.¦Too early. The crystal coughs patiently and waits again."
             jump .touch
+    if not _return:
+        core "ЧАС ВИЙШОВ. ЗАРАХОВУЮ ДВІ З ПОЛОВИНОЮ ДОЛОНІ.¦ВРЕМЯ ВЫШЛО. ЗАСЧИТЫВАЮ ДВЕ С ПОЛОВИНОЙ ЛАДОНИ.¦TIME IS UP. COUNTING IT AS TWO AND A HALF PALMS."
+        if near("kaede", 46):
+            show kaede laugh
+            kaede laugh "Хазяїне, ви — половинка! Нічого, ми вас доповнимо!¦Хозяин, вы — половинка! Ничего, мы вас дополним!¦Master, you're the half! Don't worry, we'll make up the rest!"
+        else:
+            kaede thoughtful "Наступного разу рахую я. Уголос. І тримаю вас за рукав.¦В следующий раз считаю я. Вслух. И держу вас за рукав.¦Next time I do the counting. Out loud. And I hold your sleeve."
     play sound name_glow
     with Fade(0.1, 0.4, 0.8, color="#d8f0ff")
     core "ПІДЗЕМЕЛЛЯ ПРОЙДЕНО. НАГОРОДА: ТРИ ПЕРСНІ. ОСОБЛИВА НАГОРОДА: УСЕ ПІДЗЕМЕЛЛЯ.¦ПОДЗЕМЕЛЬЕ ПРОЙДЕНО. НАГРАДА: ТРИ КОЛЬЦА. ОСОБАЯ НАГРАДА: ВСЁ ПОДЗЕМЕЛЬЕ.¦DUNGEON CLEARED. REWARD: THREE RINGS. SPECIAL REWARD: THE ENTIRE DUNGEON."

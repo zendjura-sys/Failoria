@@ -1521,3 +1521,52 @@ Light: narrow beams of red light
 Style: Modern anime visual novel art for a bright comedic fantasy adventure: clean confident line art, soft cel shading, rich jewel colours, small gold details. Original design, not based on any existing character, artist, book, anime or studio.
 Technical rules: landscape 16:9, at least 1920x1080, painted from edge to edge. The lower third is calm and a little darker: the text window lies there, so no faces and no important details in it. No people and no animals, eye-level camera, free space in the middle for characters. No text, letters, logo, watermark or frame.
 ```
+
+## Часть 7. Замахи и удары монстров
+
+Как в наборе `90_Legacy_Attacks_I`. Пёс, дракон, слизь и мимик уже есть. Без этих картинок монстр показывает злую позу.
+
+- Гоблин: `goblin_windup.png`, `goblin_attack.png` · приложи `novel/game/images/goblin.webp`
+- Крыса: `rat_windup.png`, `rat_attack.png` · приложи `novel/game/images/rat.webp`
+- Всадник на волке: `wolfrider_windup.png`, `wolfrider_attack.png` · приложи `novel/game/images/wolfrider.webp`
+- Скелет: `skeleton_windup.png`, `skeleton_attack.png` · приложи `novel/game/images/skeleton.webp`
+- Минотавр: `minotaur_windup.png`, `minotaur_attack.png` · приложи `novel/game/images/minotaur.webp`
+- Голем: `golem_windup.png`, `golem_attack.png` · приложи `novel/game/images/golem.webp`
+- Гриб: `mushroom_windup.png`, `mushroom_attack.png` · приложи `novel/game/images/mushroom.webp`
+- Кракен: `kraken_windup.png`, `kraken_attack.png` · приложи `novel/game/images/kraken.webp`
+- Королева муравьёв: `ant_queen_windup.png`, `ant_queen_attack.png` · приложи `novel/game/images/ant_queen.webp`
+- Демон: `demon_windup.png`, `demon_attack.png` · приложи `novel/game/images/demon.webp`
+- Солдат демонов: `demon_soldier_windup.png`, `demon_soldier_attack.png` · приложи `novel/game/images/demon_soldier.webp`
+- Голем-уборщик: `bio_golem_windup.png`, `bio_golem_attack.png` · приложи готовый `bio_golem.png` из части 5
+- Генерал демонов: `demon_general_windup.png`, `demon_general_attack.png` · приложи готовый `demon_general.png` из части 5
+- Белый аллигатор: `white_alligator_windup.png`, `white_alligator_attack.png` · приложи готовый `white_alligator.png` из части 5
+- Орк: `orc_windup.png`, `orc_attack.png` · приложи готовый `orc.png` из части 5
+
+Один запрос на одного монстра. Приложи его картинку, вместо `NAME` поставь имя файла, вместо `WINDUP` и `ATTACK` — слова из списка ниже.
+
+```
+Draw TWO separate images of the SAME creature as in the attached picture: NAME_windup.png and NAME_attack.png.
+Keep the same body, colours, clothes, size, light, facing direction and art style. Change only the pose.
+1. NAME_windup.png, the moment before the blow: WINDUP
+2. NAME_attack.png, the blow itself: ATTACK
+No motion lines, no impact flash, no victim: the game draws those.
+Technical rules: portrait 3:4, at least 1500 px high. The whole creature is in the picture, centred, with a margin on every side. Not scary for a teenager: no blood, no gore. Eye-level camera, same direction as in the attached picture, light from the right. Background: one flat bright magenta (#FF00FF) colour with no gradient, shadow, floor or glow; this colour must not appear on the character. Sharp clean outer edge. Hands have five fingers. No text, logo, watermark, frame, second character or character sheet.
+```
+
+```
+goblin: windup: leans far back, the weapon pulled behind the shoulder. attack: lunges forward, the weapon swung to the end of its arc.
+rat: windup: crouches low, tail raised, teeth bared. attack: jumps forward, front paws and open mouth first.
+wolfrider: windup: the wolf crouches, the rider lifts the weapon high. attack: the wolf leaps, the rider strikes downwards.
+skeleton: windup: lifts the sword behind the head with both hands. attack: strikes forward, one foot far ahead.
+minotaur: windup: lowers the horns, one hoof scrapes the ground, axe pulled back. attack: charges, horns first, the axe in a wide swing.
+golem: windup: lifts both stone fists over the head. attack: smashes both fists down in front of itself.
+mushroom: windup: puffs up, holding its breath. attack: blows out a cloud of spores, body bent forward.
+kraken: windup: two tentacles rise high and curl back. attack: the same two tentacles slam down forward.
+ant_queen: windup: rises on the back legs, front claws spread. attack: strikes down with both front claws.
+demon: windup: pulls a fist back, dark violet light gathers in it. attack: punches forward, the light bursts from the fist.
+demon_soldier: windup: holds the weapon behind the back in both hands. attack: a wide cut from right to left.
+bio_golem: windup: lifts a giant broom over the shoulder. attack: sweeps the broom low across the ground.
+demon_general: windup: raises a great dark sword with both hands. attack: the sword cuts down to the ground, the cloak flies.
+white_alligator: windup: the jaws open as wide as a gate, body curled back. attack: the jaws snap shut, body stretched forward.
+orc: windup: lifts the club over the head. attack: slams the club down in front of him.
+```

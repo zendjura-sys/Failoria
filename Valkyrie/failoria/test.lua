@@ -8,6 +8,8 @@ local function click(id)
  end
  error('No '..id..' at '..S.screen..' '..(S.current or 0))
 end
+-- The last two routes never make it in time: every small game must lead on by its other branch.
+local lazy,lates=route>=5,0
 local checkpoints=0
 function update(dt)
  if done then return end
@@ -19,10 +21,12 @@ function update(dt)
  elseif frame==3 then clickId='close'
  elseif k=='title' then
   if frame>4 then
-   assert(checkpoints==6,'Missing chapter ends: '..checkpoints)
+   assert(checkpoints==13,'Missing chapter ends: '..checkpoints)
+   assert(not lazy or lates>=10,'Small games without an end by the clock: '..lates)
    done=true;A.mode('complete',false);return
   end
   clickId='new'
+ elseif lazy and patience() then S.start=S.start-90;if ticks+1-S.start>=patience()*60 then lates=lates+1 end
  elseif k=='name' then typed='Марко';press=true
  elseif k=='menu' then clickId='choice'..(1+((route-1)%#S.options))
  elseif k=='skill_select' then

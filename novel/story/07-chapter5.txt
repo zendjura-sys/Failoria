@@ -83,7 +83,7 @@ label eye_fails:
     window hide
     play sound snap
     with hpunch
-    call screen alien_note(_("ОКО ЗВАБЛЕННЯ: ВІДМОВА¦ГЛАЗ ОБОЛЬЩЕНИЯ: ОТКАЗ¦EYE OF ALLURE: DENIED"), [_("Рівень цілі вищий за ваш.¦Уровень цели выше вашего.¦The target's level is higher than yours."), _("Порада: спробуйте бути приємною людиною.¦Совет: попробуйте быть приятным человеком.¦Tip: try being a nice person.")])
+    call screen alien_note(_("ОКО ЗВАБЛЕННЯ: ВІДМОВА¦ГЛАЗ ОБОЛЬЩЕНИЯ: ОТКАЗ¦EYE OF ALLURE: DENIED"), [_("Рівень цілі вищий за ваш.¦Уровень цели выше вашего.¦The target's level is higher than yours."), _("Порада: спробуйте бути приємною людиною.¦Совет: попробуйте быть приятным человеком.¦Tip: try being a nice person.")], "eye")
     sein rage "Вища?! Графська лялька?! Хто її НАВЧИВ?!¦Выше?! Графская кукла?! Кто её НАУЧИЛ?!¦Higher?! A count's doll?! Who TAUGHT her?!"
     marianna proud "Друзі. Двері он там, пане з віією.¦Друзья. Дверь вон там, господин с ресницей.¦Friends. The door is over there, Mister Eyelash."
     hide marianna
@@ -153,16 +153,28 @@ label purple_soup:
     $ tries = 0
     label .stop:
         call screen grab(1.1 + 0.3 * tries, 0.1 + 0.05 * tries, "images/skill/truck.png", _("Він мчить на тебе! Стій до останнього й крикни в золотому полі!¦Он мчится на тебя! Стой до последнего и крикни в золотом поле!¦It's charging you! Stand firm and shout in the golden zone!"), _("Стій!¦Стой!¦Stop!"))
-        if not _return and tries < 2:
+        if not _return and tries < 2 and not late:
             $ tries += 1
             play sound wood
             "Зарано! Він лише здивувався. Зате трохи пригальмував.¦Рано! Он только удивился. Зато немного притормозил.¦Too soon! It's merely surprised. But it slows down a little."
             jump .stop
-    play sound honk
-    show ceratops scared
-    with vpunch
-    "БІ-БІ-И-ИП!¦БИ-БИ-И-ИП!¦HO-O-ONK!"
-    call awaken("truck")
+    if _return:
+        play sound honk
+        show ceratops scared
+        with vpunch
+        "БІ-БІ-И-ИП!¦БИ-БИ-И-ИП!¦HO-O-ONK!"
+        call awaken("truck")
+    else:
+        play sound hit
+        with vpunch
+        show toru rage
+        "Ти не встиг крикнути. Ящір не встиг загальмувати. Між вами виростає Тору й бере його за ріг. Однією рукою. У другій — ти, догори ногами. І миска.¦Ты не успел крикнуть. Ящер не успел затормозить. Между вами вырастает Тору и берёт его за рог. Одной рукой. В другой — ты, вверх ногами. И миска.¦You didn't shout in time. The lizard didn't brake in time. Toru appears between you and takes it by the horn. With one hand. In the other hand is you, upside down. And the bowl."
+        if near("toru", 60):
+            toru sorrow "Не лякай мене так. Вантажівка в тебе вже була. Вистачить.¦Не пугай меня так. Грузовик у тебя уже был. Хватит.¦Don't scare me like that. You've already had your truck. One is enough."
+            $ bond("toru", 3)
+        else:
+            toru angry "Стій позаду мене. Поки не навчишся відскакувати.¦Стой позади меня. Пока не научишься отскакивать.¦Stay behind me. Until you learn to jump aside."
+        "Так і не посигналив. Десь глибоко всередині ображено замовкає клаксон.¦Так и не посигналил. Где-то глубоко внутри обиженно замолкает клаксон.¦You never did honk. Somewhere deep inside a horn falls silent, hurt."
     show ceratops confused
     with dissolve
     "Ящір гальмує всіма чотирма. Сідає. Нюхає миску. Їсть суп. Виляє хвостом і зносить сосну.¦Ящер тормозит всеми четырьмя. Садится. Нюхает миску. Ест суп. Виляет хвостом и сносит сосну.¦The lizard brakes with all four feet. It sits down. Sniffs the bowl. Eats the soup. Wags its tail and knocks down a pine."
@@ -455,7 +467,5 @@ label throne_room:
     stop music fadeout 3.0
     $ quick_menu = False
     call screen chapter_card(_("Кінець першої дії¦Конец первого акта¦End of Act One"))
-    call chapter(_("Дія друга¦Акт второй¦Act Two"), _("Богиня з доставкою¦Богиня с доставкой¦Goddess, Delivered"), "bg capital_gate", "portal", _("Далі буде¦Продолжение следует¦To be continued"))
-    pause 1.5
-    $ quick_menu = True
-    return
+    call chapter(_("Дія друга¦Акт второй¦Act Two"), _("Богиня з доставкою¦Богиня с доставкой¦Goddess, Delivered"), "bg capital_gate", "portal")
+    jump chapter_six

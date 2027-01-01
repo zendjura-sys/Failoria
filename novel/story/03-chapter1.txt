@@ -196,7 +196,10 @@ label pharmacy:
     "Воїн трьохсотого рівня дістає запотиличника. Аптекарці для цього довелося стати на табурет.¦Воин трёхсотого уровня получает подзатыльник. Аптекарше для этого пришлось встать на табурет.¦A level 300 warrior gets a smack on the head. The apothecary had to climb on a stool for it."
     play sound coins
     healer joy "Готово, ще тепле! А луску беру всю. Вона тягне на тридцять мільйонів. Ось золото, ось вексель.¦Готово, ещё тёплое! А чешую беру всю. Она тянет на тридцать миллионов. Вот золото, вот вексель.¦Done, still warm! And I'm taking all the scales. They're worth thirty million. Here's the gold, here's the bill."
-    me shock "Тридцять… За мішок трав мені дали вісімдесят!¦Тридцать… За мешок трав мне дали восемьдесят!¦Thirty… I got eighty for a sack of herbs!"
+    if herbs_lost:
+        me shock "Тридцять… За мішок трав мені дали сорок!¦Тридцать… За мешок трав мне дали сорок!¦Thirty… I got forty for a sack of herbs!"
+    else:
+        me shock "Тридцять… За мішок трав мені дали вісімдесят!¦Тридцать… За мешок трав мне дали восемьдесят!¦Thirty… I got eighty for a sack of herbs!"
     healer scared "Тільки нікому ні слова! Дізнається варта — місто на радощах рознесуть!¦Только никому ни слова! Узнает стража — город на радостях разнесут!¦Not a word to anyone! If the guards hear, they'll tear the town apart celebrating!"
     call quest_close(5)
     jump breakfast
@@ -235,14 +238,34 @@ label breakfast:
             $ perfect = _return
             $ quick_menu = True
             $ renpy.block_rollback()
-            play sound chime
+            if late:
+                play sound fire
+            else:
+                play sound chime
             if perfect:
                 cook cry "Скоринка… сік… Майстре! Візьміть мене в учні! Мені лише п’ятдесят!¦Корочка… сок… Мастер! Возьмите меня в ученики! Мне всего пятьдесят!¦That crust… those juices… Master! Take me as your apprentice! I'm only fifty!"
+            elif late:
+                show kaede shock
+                "Час вийшов. Стейк теж. На пательні лежить вугілля у формі стейка й тихо димить. Уся зала обертається.¦Время вышло. Стейк тоже. На сковороде лежит уголь в форме стейка и тихо дымит. Весь зал оборачивается.¦Time's up. So is the steak. A steak-shaped piece of coal lies smoking in the pan. The whole room turns to look."
+                if near("toru", 25) or near("kaede", 25):
+                    $ kitchen = "joke"
+                    show toru laugh
+                    show kaede laugh
+                    toru laugh "Триста рівнів броні… і я не можу це вкусити!¦Триста уровней брони… и я не могу это укусить!¦Three hundred levels of armour… and I can't bite through it!"
+                    "Сміється Каеде. Сміються візники, кухар, навіть кішка. Вугілля ставлять на полицю з табличкою «ГЕРОЙ ГОТУВАВ САМ». Тебе плескають по плечу.¦Смеётся Каэдэ. Смеются извозчики, повар, даже кошка. Уголь ставят на полку с табличкой «ГЕРОЙ ГОТОВИЛ САМ». Тебя хлопают по плечу.¦Kaede laughs. The cart drivers laugh, the cook laughs, even the cat. The coal goes on a shelf with a sign: “COOKED BY THE HERO HIMSELF”. Somebody claps you on the shoulder."
+                    $ bond("toru", 3)
+                else:
+                    $ kitchen = "ban"
+                    show toru confused
+                    cook gloomy "Відійди від плити. Повільно. Руки так, щоб я бачив.¦Отойди от плиты. Медленно. Руки так, чтобы я видел.¦Step away from the stove. Slowly. Keep your hands where I can see them."
+                    "За столами шепочуться: «До кухні його краще не підпускати». Ніхто не сміється. Каеде ввічливо відсуває від тебе сільничку.¦За столами шепчутся: «К кухне его лучше не подпускать». Никто не смеётся. Каэдэ вежливо отодвигает от тебя солонку.¦People whisper at the tables, “Better keep that one out of the kitchen.” Nobody laughs. Kaede politely moves the salt cellar away from you."
+                "Решту м’яса рятує кухар. Виходить справді смачно. Тільки тебе до плити вже не кличуть.¦Остальное мясо спасает повар. Получается правда вкусно. Только тебя к плите уже не зовут.¦The cook saves the rest of the meat. It turns out delicious. But nobody calls you back to the stove."
             else:
                 me proud "Трохи підгоріло. На моїй батьківщині це зветься «з димком» і коштує вдвічі дорожче.¦Немного подгорело. На моей родине это называется «с дымком» и стоит вдвое дороже.¦Slightly burnt. Where I come from it's called “smoky” and costs twice as much."
                 cook laugh "З димком! Запишу! Ні, викарбую!¦С дымком! Запишу! Нет, выгравирую!¦“Smoky”! I'll write that down! No, I'll engrave it!"
-            call awaken("chef")
-            $ bond("kaede")
+            if not late:
+                call awaken("chef")
+                $ bond("kaede")
         "Зачекати за столом разом із Тору¦Подождать за столом вместе с Тору¦Wait at the table with Toru":
             toru thoughtful "Знаєш, я роками їв сам. Або стоячи, або на бігу.¦Знаешь, я годами ел один. Или стоя, или на бегу.¦You know, I ate alone for years. Standing up, or on the run."
             me smile "Звикай. Тепер у нас є стіл.¦Привыкай. Теперь у нас есть стол.¦Get used to it. We have a table now."

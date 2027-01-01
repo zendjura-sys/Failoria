@@ -1,0 +1,236 @@
+# Розділ 8 за сценарієм власника, припасований до нашої історії.
+# Медовий напій фей — без хмелю: Каеде 16, і на святі вона танцює з усіма, як молодша сестричка.
+# Нитки сюжету: годинник без стрілок і третій напис; Сейн витягає меч разом із п’єдесталом, бо допоміг Неї.
+
+define papau = Character(_("Папау¦Папау¦Papau"), image="papau", color="#a9c8ff")
+define fairy_elder = Character(_("Староста фей¦Староста фей¦Fairy elder"), image="fairy_elder", color="#f0d0a0")
+define balsea_king = Character(_("Король Бальсея¦Король Бальсея¦King of Balsea"), image="balsea_king", color="#d9a0a8")
+
+
+label chapter_eight:
+    $ hud_on = False
+    window hide
+    play music shore_theme fadein 1.5
+    call chapter(_("Розділ 8¦Глава 8¦Chapter 8"), _("Село, якого немає на мапі¦Деревня, которой нет на карте¦The Village That Isn't on the Map"), "bg grigit_forest", "page", _("мед, танці й прибиральник заввишки чотири метри¦мёд, танцы и уборщик ростом четыре метра¦honey, dancing and a four-metre janitor"))
+    $ hud_on = True
+    $ quick_menu = True
+    $ health = MAX_HEALTH
+    play ambience forest fadein 1.5
+    scene bg grigit_forest with turn("page")
+    call quest_open(29)
+    show toru calm at right
+    show kaede joy at center behind toru
+    show frau proud at floating(0.22, 0.34)
+    with dissolve
+    frau proud "Далі мій ліс, мої правила! Перше: слухатися мене. Друге: печиво мені. Третє… потім вигадаю!¦Дальше мой лес, мои правила! Первое: слушаться меня. Второе: печенье мне. Третье… потом придумаю!¦From here on it's my forest and my rules! One: do as I say. Two: cookies go to me. Three… I'll think of one!"
+    toru smile "Фрау, далі краще разом. Ти маленька.¦Фрау, дальше лучше вместе. Ты маленькая.¦Frau, let's stay together from here. You're small."
+    show frau rage
+    play sound glass
+    "Слово «маленька» висить у повітрі. Каеде заплющує очі. Тору ще не зрозумів.¦Слово «маленькая» висит в воздухе. Каэдэ закрывает глаза. Тору ещё не понял.¦The word “small” hangs in the air. Kaede closes her eyes. Toru hasn't understood yet."
+    frau rage "МАЛЕНЬКА?! Дивись, як працює МАЛЕНЬКА!¦МАЛЕНЬКАЯ?! Смотри, как работает МАЛЕНЬКАЯ!¦SMALL?! Watch how SMALL does it!"
+    play sound wings
+    hide frau with moveinright
+    "Зелена блискавка зникає між дерев. За мить звідти чути: «Ага!», «Ой!» і вовче виття.¦Зелёная молния исчезает между деревьев. Через миг оттуда слышно: «Ага!», «Ой!» и волчий вой.¦A green streak vanishes among the trees. A moment later you hear “Aha!”, “Ow!” and the howling of wolves."
+    play sound howl
+    play music chase_theme fadein 0.5
+    show wolfrider rage at beast(0.24, 0.6) with moveinleft
+    "Гобліни верхи на вовках. Двох Фрау вже збила шишками. Решта десять образилися за тих двох.¦Гоблины верхом на волках. Двоих Фрау уже сбила шишками. Остальные десять обиделись за тех двоих.¦Goblins riding wolves. Frau has already knocked down two with pine cones. The other ten have taken it personally."
+    me angry "Вона зробила свою частину. Тепер наша!¦Она сделала свою часть. Теперь наша!¦She's done her part. Now for ours!"
+    label .riders:
+        scene bg grigit_forest
+        play music battle_theme fadein 0.5
+        call battle("riders", ["toru angry", "kaede angry"], "again_riders")
+    play music road_theme fadein 1.5
+    scene bg grigit_forest
+    show toru sorrow at right
+    show kaede sad at center behind toru
+    show frau sad at floating(0.22, 0.4)
+    with dissolve
+    "Фрау сидить на грибі. Одне крило зім’яте. Вона дивиться вбік і дуже старається не плакати.¦Фрау сидит на грибе. Одно крыло помято. Она смотрит в сторону и очень старается не плакать.¦Frau sits on a mushroom. One wing is crumpled. She looks away and is trying very hard not to cry."
+    frau sad "Вдома я найкраща розвідниця. А мене спіймали сачком. САЧКОМ. Хай хоч тут було б… не дарма.¦Дома я лучшая разведчица. А меня поймали сачком. САЧКОМ. Пусть хоть тут было бы… не зря.¦At home I'm the best scout there is. And they caught me with a butterfly net. A NET. I wanted at least this to… count for something."
+    menu:
+        "Крило розправиться до вечора. Із рештою складніше.¦Крыло расправится к вечеру. С остальным сложнее.¦The wing will straighten by evening. The rest is harder."
+        "«Ти збила двох і попередила нас. Це і є розвідка»¦«Ты сбила двоих и предупредила нас. Это и есть разведка»¦“You took down two and warned us. That's what scouting is”":
+            show frau shy
+            frau shy "…Двох із половиною. Третій сам упав, але від страху.¦…Двоих с половиной. Третий сам упал, но от страха.¦…Two and a half. The third one fell by himself, but out of fear."
+            $ bond("frau", 15)
+        "«Мене вантажівкою збило. Сачок — це ще з повагою»¦«Меня грузовиком сбило. Сачок — это ещё с уважением»¦“I got hit by a truck. A net is practically a compliment”":
+            show frau laugh
+            frau laugh "ВАНТАЖІВКОЮ?! Ха! Ти програв сильніше!¦ГРУЗОВИКОМ?! Ха! Ты проиграл сильнее!¦A TRUCK?! Ha! You lost way worse!"
+            $ bond("frau", 12)
+    kaede thoughtful "А ще ми сердимося. Бо злякалися. Наступного разу лети попереду. Але щоб ми тебе бачили. Добре?¦А ещё мы сердимся. Потому что испугались. В следующий раз лети впереди. Но чтобы мы тебя видели. Хорошо?¦We're also cross with you. Because we were scared. Next time, fly ahead. But where we can see you. All right?"
+    show frau shock
+    "Фрау дивиться на дівчинку, яка у вісім разів більша за неї й на сто років молодша. І раптом киває.¦Фрау смотрит на девочку, которая больше её в восемь раз и младше на сто лет. И вдруг кивает.¦Frau looks at a girl eight times her size and a hundred years her junior. And suddenly she nods."
+    $ bond("kaede", 10)
+    if not owns("dash"):
+        call awaken("dash")
+    else:
+        call awaken("flurry")
+    call quest_close(29)
+    jump fairy_village
+
+
+label again_riders:
+    scene bg hall with turn("flame")
+    show elia cry with dissolve
+    elia cry "Тебе стоптав ВОВК! Навіть не вантажівка!¦Тебя затоптал ВОЛК! Даже не грузовик!¦You got trampled by a WOLF! Not even a truck!"
+    elia proud "Хто замахується — від того вбік! Хто підкрадається — тому першим у лоба! Перемотую!¦Кто замахивается — от того в сторону! Кто подкрадывается — того первым в лоб! Перематываю!¦If one winds up, dodge! If one sneaks closer, hit first! Rewinding!"
+    scene bg grigit_forest with turn("portal")
+    return
+
+
+label fairy_village:
+    play music friends_theme fadein 2.0
+    scene bg fairy_village with turn("portal")
+    call quest_open(30)
+    show papau indifferent at floating(0.3, 0.32)
+    show frau joy at floating(0.66, 0.34)
+    with dissolve
+    "За третім дубом, якщо двічі чхнути, починається Сховане село. Вікна завбільшки з монету. Ліхтарі зі світлячків. Світлячки на зарплаті.¦За третьим дубом, если дважды чихнуть, начинается Скрытая деревня. Окна размером с монету. Фонари из светлячков. Светлячки на зарплате.¦Behind the third oak, if you sneeze twice, the Hidden Village begins. Its windows are the size of coins. Its lanterns are fireflies. The fireflies are on the payroll."
+    papau calm "Фрау Найшвидша. Вас не було сорок один день. Я вів облік. Я не хвилювався. Ось графік того, як я не хвилювався.¦Фрау Самая Быстрая. Вас не было сорок один день. Я вёл учёт. Я не волновался. Вот график того, как я не волновался.¦Frau the Swiftest. You were gone for forty-one days. I kept a record. I was not worried. Here is a chart of how I was not worried."
+    "Графік займає три сувої. Останній мокрий.¦График занимает три свитка. Последний мокрый.¦The chart takes up three scrolls. The last one is damp."
+    show frau shy
+    frau shy "Папау… я теж сумувала. По печиву. І трохи по вас.¦Папау… я тоже скучала. По печенью. И немножко по вам.¦Papau… I missed it too. The cookies. And you, a bit."
+    hide frau
+    show fairy_elder smile at floating(0.66, 0.36) with dissolve
+    play sound chime
+    fairy_elder smile "Вклоніться, діти. У цього хлопця очі дракона. А в того на плечі…¦Поклонитесь, дети. У этого парня глаза дракона. А у того на плече…¦Bow, children. That lad has a dragon's eyes. And on the other one's shoulder…"
+    show elia_mini joy at floating(0.48, 0.22) with dissolve
+    "Двісті фей завмирають. Міні-Елія розправляє плечі. Німб сяє. Вона чекала на це шість розділів.¦Двести фей замирают. Мини-Элия расправляет плечи. Нимб сияет. Она ждала этого шесть глав.¦Two hundred fairies freeze. Mini-Elia squares her shoulders. Her halo shines. She has waited six chapters for this."
+    fairy_elder laugh "…Крихти. Богине, у вас крихти на щоці.¦…Крошки. Богиня, у вас крошки на щеке.¦…Crumbs. Goddess, you have crumbs on your cheek."
+    show elia_mini shy
+    play sound rubble
+    with vpunch
+    play music danger fadein 0.6
+    hide elia_mini
+    show papau scared
+    papau scared "Руїни за селом! Воно прокинулося! Знову! За графіком мало спати ще двісті років!¦Руины за деревней! Оно проснулось! Опять! По графику должно было спать ещё двести лет!¦The ruins behind the village! It's awake! Again! According to the chart it should have slept another two hundred years!"
+    jump golem_fight
+
+
+label golem_fight:
+    scene bg golem_ruins with turn("flame")
+    show bio_golem rage at beast(0.5, 0.95) with dissolve
+    play sound roar
+    with vpunch
+    "Чотири метри білого каменю на живих синіх лозах. Одне кругле око. У руці — колода. Ні. Це мітла.¦Четыре метра белого камня на живых синих лозах. Один круглый глаз. В руке — бревно. Нет. Это метла.¦Four metres of white stone over living blue vines. One round eye. In its hand, a log. No. It's a broom."
+    if owns("language"):
+        "«РЕЖИМ: ГЕНЕРАЛЬНЕ ПРИБИРАННЯ. ОБ’ЄКТ: СЕЛО. ПОЧАТОК ЧЕРЕЗ ТРИ… ДВА…»¦«РЕЖИМ: ГЕНЕРАЛЬНАЯ УБОРКА. ОБЪЕКТ: ДЕРЕВНЯ. НАЧАЛО ЧЕРЕЗ ТРИ… ДВА…»¦“MODE: DEEP CLEANING. TARGET: VILLAGE. STARTING IN THREE… TWO…”"
+    else:
+        "Воно гуде, рахує вголос і дивиться на село так, як кухар дивиться на брудну сковороду.¦Оно гудит, считает вслух и смотрит на деревню так, как повар смотрит на грязную сковороду.¦It hums, counts out loud and looks at the village the way a cook looks at a dirty pan."
+    me angry "Воно хоче ПРИБРАТИ село. Тору, нас четверо, а воно одне!¦Оно хочет УБРАТЬ деревню. Тору, нас четверо, а оно одно!¦It wants to CLEAN UP the village. Toru, there are four of us and one of it!"
+    toru angry "Там вікна завбільшки з монету. Назад — ні кроку.¦Там окна размером с монету. Назад — ни шагу.¦There are windows the size of coins back there. Not one step back."
+    label .bio:
+        scene bg golem_ruins
+        play music boss_theme fadein 0.5
+        call battle("bio_golem", ["toru angry", "kaede angry"], "again_bio")
+    stop music fadeout 1.0
+    play sound rubble
+    scene bg golem_ruins
+    show toru calm at right
+    show kaede thoughtful at center behind toru
+    with dissolve
+    "Тору розрубує мітлу. Голем дивиться на дві половинки. Сідає. Око блимає: синє, жовте, зелене.¦Тору разрубает метлу. Голем смотрит на две половинки. Садится. Глаз мигает: синий, жёлтый, зелёный.¦Toru cuts the broom in two. The golem looks at the halves. It sits down. Its eye blinks: blue, yellow, green."
+    play sound chime
+    "«ІНСТРУМЕНТ ВІДСУТНІЙ. ЗМІНУ ЗАВЕРШЕНО. ДЯКУЮ». І воно засинає, обережно склавши руки на колінах.¦«ИНСТРУМЕНТ ОТСУТСТВУЕТ. СМЕНА ЗАВЕРШЕНА. СПАСИБО». И оно засыпает, осторожно сложив руки на коленях.¦“TOOL MISSING. SHIFT COMPLETE. THANK YOU.” And it falls asleep, hands folded neatly on its knees."
+    toru sorrow "Три тисячі років без вихідного. Хай поспить.¦Три тысячи лет без выходного. Пусть поспит.¦Three thousand years without a day off. Let it sleep."
+    if not owns("detector"):
+        call awaken("detector")
+    else:
+        call awaken("shield")
+    $ bond("toru")
+    jump fairy_feast
+
+
+label again_bio:
+    scene bg hall with turn("flame")
+    show elia shock with dissolve
+    elia shock "Тебе ПІДМЕЛИ! Буквально! Мітлою!¦Тебя ПОДМЕЛИ! Буквально! Метлой!¦You were SWEPT UP! Literally! With a broom!"
+    elia proud "Око стало червоним — збивай навичкою або стрибай убік! Потім бий, доки він шукає совок! Перемотую!¦Глаз стал красным — сбивай навыком или прыгай в сторону! Потом бей, пока он ищет совок! Перематываю!¦When the eye turns red, interrupt with a skill or jump aside! Then hit it while it looks for the dustpan! Rewinding!"
+    scene bg golem_ruins with turn("portal")
+    return
+
+
+label fairy_feast:
+    play music feast_theme fadein 2.0
+    play ambience night fadein 2.0
+    scene bg fairy_feast with turn("clock")
+    show toru laugh at right
+    show kaede joy at center behind toru
+    show frau joy at floating(0.22, 0.32)
+    with dissolve
+    "Свято триває від заходу до «ой, уже ранок». Медовий напій фей солодкий, теплий і зовсім не хмільний. Від нього просто дуже хочеться танцювати.¦Праздник длится от заката до «ой, уже утро». Медовый напиток фей сладкий, тёплый и совсем не хмельной. От него просто очень хочется танцевать.¦The feast lasts from sunset until “oh, it's morning”. Fairy honey drink is sweet, warm and has no alcohol in it at all. It simply makes you want to dance."
+    $ take("mead")
+    "Каеде танцює з Тору, зі старостою й із сонним світлячком. Потім хапає за руки вас обох. «Мої! Обидва! Нікому не віддам!»¦Каэдэ танцует с Тору, со старостой и с сонным светлячком. Потом хватает за руки вас обоих. «Мои! Оба! Никому не отдам!»¦Kaede dances with Toru, with the elder and with a sleepy firefly. Then she grabs you both by the hands. “Mine! Both of you! And nobody else gets you!”"
+    $ bond("kaede", 10)
+    menu:
+        "Папау подає тобі сувій: «Список танців. Ви не внесені. Це ганьба».¦Папау подаёт тебе свиток: «Список танцев. Вы не внесены. Это позор».¦Papau hands you a scroll: “List of dances. You are not on it. This is a disgrace.”"
+        "Танцювати з Фрау в повітрі: вона веде, ти стрибаєш¦Танцевать с Фрау в воздухе: она ведёт, ты прыгаешь¦Dance with Frau in the air: she leads, you jump":
+            play sound wings
+            show frau laugh
+            frau laugh "Вище! Ще вище! Ні, люди справді дуже важкі!¦Выше! Ещё выше! Нет, люди правда очень тяжёлые!¦Higher! Even higher! No, people really are terribly heavy!"
+            "На третьому колі вас підхоплює дванадцятеро фей. Ти летиш. Недовго. Але летиш.¦На третьем круге вас подхватывают двенадцать фей. Ты летишь. Недолго. Но летишь.¦On the third round twelve fairies pick you up. You fly. Not for long. But you fly."
+            $ bond("frau", 15)
+        "Запросити Папау: хай хоч раз утратить рахунок¦Пригласить Папау: пусть хоть раз собьётся со счёта¦Invite Papau: let him lose count for once":
+            show papau shock at floating(0.46, 0.3) with dissolve
+            papau shock "Мене? Я… раз, два, три, раз… Я збився! Я ЗБИВСЯ! Фрау, занотуй: це приємно!¦Меня? Я… раз, два, три, раз… Я сбился! Я СБИЛСЯ! Фрау, запиши: это приятно!¦Me? I… one, two, three, one… I've lost count! I HAVE LOST COUNT! Frau, write this down: it's nice!"
+            hide papau with dissolve
+            $ bond("frau", 10)
+        "Посидіти з Елією на найвищій гілці¦Посидеть с Элией на самой высокой ветке¦Sit with Elia on the highest branch":
+            hide frau
+            show elia_mini sweet at floating(0.22, 0.32) with dissolve
+            mini sweet "Згори воно все таке маленьке. А звідси — велике. Я більше не хочу дивитися згори.¦Сверху это всё такое маленькое. А отсюда — большое. Я больше не хочу смотреть сверху.¦From above it all looks so small. From here it's big. I don't want to look from above any more."
+            if heart_elia:
+                "Вона сідає тобі на долоню. Важить як одна монета. Гріє як ціла піч.¦Она садится тебе на ладонь. Весит как одна монета. Греет как целая печь.¦She sits down on your palm. She weighs as much as a coin. She is as warm as a whole stove."
+            $ bond("elia", 15)
+    stop music fadeout 1.5
+    stop ambience fadeout 1.5
+    jump circle_found
+
+
+label circle_found:
+    play music stone_theme fadein 2.0
+    scene bg circle_hall with turn("portal")
+    show fairy_elder thoughtful at floating(0.26, 0.34)
+    show toru thoughtful at right
+    with dissolve
+    "Уранці староста веде вас туди, де спав голем. Двері. Сходи. Зала, посеред якої тихо світиться коло.¦Утром староста ведёт вас туда, где спал голем. Дверь. Лестница. Зал, посреди которого тихо светится круг.¦In the morning the elder leads you to where the golem slept. A door. A stairway. A hall with a softly glowing circle in the middle."
+    fairy_elder thoughtful "Він його не охороняв. Він тримав тут чистоту. Чекав, що господарі повернуться.¦Он его не охранял. Он держал здесь чистоту. Ждал, что хозяева вернутся.¦It wasn't guarding this. It was keeping it clean. It was waiting for its masters to come home."
+    "На стіні годинник без стрілок. Під ним знайомий круглий почерк.¦На стене часы без стрелок. Под ними знакомый круглый почерк.¦On the wall there is a clock without hands. Below it, familiar round handwriting."
+    "«КОЛО ВЕДЕ НЕ КУДИ ХОЧЕШ, А ДЕ НА ТЕБЕ ЧЕКАЮТЬ. ВДЯГНІТЬСЯ ТЕПЛО».¦«КРУГ ВЕДЁТ НЕ КУДА ХОЧЕШЬ, А ГДЕ ТЕБЯ ЖДУТ. ОДЕНЬТЕСЬ ТЕПЛО».¦“THE CIRCLE TAKES YOU NOT WHERE YOU WANT, BUT WHERE YOU ARE NEEDED. DRESS WARMLY.”"
+    me confused "Може бути скарб. А може бути біда.¦Может быть сокровище. А может быть беда.¦It could be treasure. It could be trouble."
+    show frau determined at floating(0.5, 0.3) with dissolve
+    frau determined "А печиво там є? Байдуже. Куди ви — туди і я.¦А печенье там есть? Неважно. Куда вы — туда и я.¦Are there cookies there? Never mind. Where you go, I go."
+    play sound chime
+    hide fairy_elder
+    show papau sad at floating(0.26, 0.34) with dissolve
+    papau sad "Лишіться. Хоч на тридцять років. Гаразд, на двадцять дев’ять.¦Останьтесь. Хоть на тридцать лет. Ладно, на двадцать девять.¦Stay. Just for thirty years. All right, twenty-nine."
+    "Він дає Фрау чистий сувій. Угорі акуратно виведено: «День перший. Не хвилююся».¦Он даёт Фрау чистый свиток. Вверху аккуратно выведено: «День первый. Не волнуюсь».¦He gives Frau a blank scroll. At the top, in neat letters: “Day one. Not worried.”"
+    call quest_close(30)
+    jump sein_pedestal
+
+
+# Тим часом: меч нарешті виходить. Не сам.
+label sein_pedestal:
+    $ hud_on = False
+    window hide
+    play music villain_theme fadein 1.0
+    scene bg balsea_temple with turn("clock")
+    show balsea_king angry at right
+    show sein scared at center
+    show nei gloomy at left
+    with dissolve
+    balsea_king angry "Третя доба. Ви мешкаєте в моєму храмі. Ви сушите на священному мечі шкарпетки.¦Третьи сутки. Вы живёте в моём храме. Вы сушите на священном мече носки.¦Day three. You are living in my temple. You are drying your socks on the sacred sword."
+    sein scared "Ваша Величносте, це… стратегія. Він звикає!¦Ваше Величество, это… стратегия. Он привыкает!¦Your Majesty, it's… a strategy. It's getting used to me!"
+    balsea_king indifferent "На півночі горить Нортстар. Або ви йдете туди героєм, або йдете звідси ніким.¦На севере горит Нортстар. Либо вы идёте туда героем, либо уходите отсюда никем.¦Northstar is burning in the north. Either you go there as a hero, or you leave here as nobody."
+    hide balsea_king
+    with dissolve
+    "Двері зачиняються. Сейн смикає меч востаннє. Поруч мовчки стає Неї. Береться обома руками не за меч. За камінь.¦Дверь закрывается. Сэйн дёргает меч в последний раз. Рядом молча встаёт Неи. Берётся обеими руками не за меч. За камень.¦The doors close. Sein tugs at the sword one last time. Without a word Nei steps up beside him. He takes hold with both hands. Not of the sword. Of the stone."
+    play sound rubble
+    with vpunch
+    show sein shock
+    "Тріск. Меч піднімається. Разом із п’єдесталом, шматком підлоги й однією шкарпеткою.¦Треск. Меч поднимается. Вместе с пьедесталом, куском пола и одним носком.¦A crack. The sword rises. Together with the pedestal, a piece of the floor and one sock."
+    sein laugh "ВІН МЕНЕ ОБРАВ! Усі бачили?! САМ!¦ОН МЕНЯ ВЫБРАЛ! Все видели?! САМ!¦IT CHOSE ME! Did everyone see?! ALL BY ITSELF!"
+    nei thoughtful "…Раніше хтось казав мені «дякую». Щоразу. Хто?¦…Раньше кто-то говорил мне «спасибо». Каждый раз. Кто?¦…Somebody used to say “thank you” to me. Every time. Who was it?"
+    call screen chapter_card(_("Кінець розділу 8¦Конец главы 8¦End of Chapter 8"))
+    jump chapter_nine

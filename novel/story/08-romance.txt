@@ -5,6 +5,10 @@
 
 # Книга «Близькі»: що людина любить і які спогади вже є. Спогад відкрито, коли умова виконана; поради бере screens.lua.
 define ROMANCE = {
+    "alusha": ("alusha", _("Чесні слова, картоплю й коли хтось вартує замість неї.¦Честные слова, картошку и когда кто-то сторожит вместо неё.¦Honest words, potatoes and someone taking over her watch."), [
+        ("heart_alusha", _("Друга половина танцю¦Вторая половина танца¦The other half of the dance"))]),
+    "frau": ("frau", _("Мигдальне печиво, швидкість і коли її не звуть маленькою.¦Миндальное печенье, скорость и когда её не зовут маленькой.¦Almond cookies, speed and not being called small."), [
+        ("frau_way", _("Печиво миру¦Печенье мира¦Cookies of Peace"))]),
     "mia": ("mirel", _("Листи, чорнило й людей, які не брешуть в анкетах.¦Письма, чернила и людей, которые не врут в анкетах.¦Letters, ink and people who don't lie on forms."), [
         ("date_mia", _("Листи, які ніхто не забрав¦Письма, которые никто не забрал¦Letters nobody collected")), ("date_mia_two", _("Звіт про траву¦Отчёт о траве¦A report on the grass")), ("heart_mia", _("Лист без конверта¦Письмо без конверта¦A letter without an envelope"))]),
     "marianna": ("marianna", _("Ліхтарі, мапи з порожніми місцями й сміливі слова.¦Фонари, карты с пустыми местами и смелые слова.¦Lanterns, maps with empty spots and brave words."), [

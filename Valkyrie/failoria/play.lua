@@ -228,7 +228,7 @@ local function action(id)
   local key=id:sub(6);table.insert(S.found,key);give(key,1);sound('chime');if #S.found==3 then proceed() end
  elseif k=='chase_goblin' then
   if S.track<=3 then
-   if D.TRACKS[S.track][2]==(id=='left' and 0 or 1) then S.track=S.track+1;sound('chime') else S.misses=(S.misses or 0)+1;sound('wood') end
+   if D.TRACKS[S.track][2]==(id=='left' and 0 or 1) then S.track=S.track+1;S.start=ticks;sound('chime') else S.misses=(S.misses or 0)+1;sound('wood') end
    if S.track>3 then
     if own('dash') then proceed() else S.tries=0;S.start=ticks end
    end
@@ -413,6 +413,20 @@ function update(dt)
    elseif not touch then id=(k=='chase_goblin' and S.track==4) and 'catch' or ({title=resume and 'continue' or 'new',battle='strike',skill_select='confirm',sys_menu='leave',grab='catch'})[k] end
   elseif k=='say' and (auto and ticks>=timeout and not typing() or skip and seen[S.last] and ticks%4==0) then id='next'
   elseif k=='chapter' and ticks-S.start>=(P[S.current][6] and 276 or 228) or k=='pause' and ticks-S.start>60*P[S.current][2] then id='next' end
+ end
+ local wait=patience()
+ if wait then
+  if overlay or intro then S.start=S.start+1
+  else
+   local left=wait*60-(ticks-S.start)
+   if left>0 and left<=180 and left%60==0 then sound('wood') end
+   -- Time is up: the story goes on, but another way.
+   if left<=0 and not id then
+    S.late=true;S._return=false;sound('chisel')
+    if k=='search' then for _,key in ipairs({'bag','sword','ring'}) do if not index(S.found,key) then give(key,1) end end;S.found={'bag','sword','ring'} end
+    proceed();wait=nil
+   end
+  end
  end
  if id then action(id) end
  if previous~=overlay or k~=S.screen or touch or id=='prev' or id=='more' then selected=nil end

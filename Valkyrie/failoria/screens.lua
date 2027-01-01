@@ -117,20 +117,28 @@ local function motes(count,petals,from)
   A.draw{'image','gui/icon/petal.svg',(i*233+40*math.sin(frame/130+i*1.7)+frame*.15)%1340-30,y,d,d,fade(0xffffffd8,veil),22,angle=(i*57+frame*.5)%360}
  end
 end
-local function portrait(name,mood)
+local portrait
+function portrait(name,mood)
  -- Festive clothes come by themselves as soon as their pictures are in the game.
- local ball=images[name..'_ball.webp'] and S.current and S.current>=labels.day_tailor and S.current<labels.lantern_start
- if ball then name=name..'_ball'
+ local at=S.current or 0
+ local function has(kind) return images[name..'_'..kind..'.webp'] end
+ if at>=labels.day_tailor and at<labels.chapter_six and has('ball') then name=name..'_ball'
+ elseif (S.outfit or '')~='' and has(S.outfit) then name=name..'_'..S.outfit
+ elseif name=='toru' and S.armored and has('armor') then name='toru_armor'
+ elseif name=='nei' and at>=labels.chapter_nine and has('wounded') then name='nei_wounded'
  elseif (name=='kaede' and S.travel) or (name=='marianna' and S.trousers) then name=name..'_travel' end
  local path='pose/'..name..'/'..(mood or '')..'.webp'
- local alt=({angry='smug',confused='scared',calm='indifferent'})[mood]
+ local alt=({angry='smug',confused='scared',calm='indifferent',windup='rage',attack='rage',cry='sad',tired='gloomy',shock='scared',determined='angry',sweet='joy'})[mood]
  if not images[path] and alt then path='pose/'..name..'/'..alt..'.webp' end
  if not images[path] then path=name..'.webp' end
- return images[path] and 'images/'..path
+ if images[path] then return 'images/'..path end
+ -- No picture yet: somebody of the same build stands there as a dark shape.
+ local other=D.NEWCOMERS[name] or D.STAND_FOE[name]
+ if other and other[1]~=name then return portrait(other[1],mood),other[2] and 0x3a3468ff or nil end
 end
 local function actor(name,mood,x,y,h,limit,flip,tone)
- local path=portrait(name,mood)
- if path then A.draw{'actor',path,x,y,limit or 0,h,fade(tone or white,veil),22,flipX=flip or false} end
+ local path,shape=portrait(name,mood)
+ if path then A.draw{'actor',path,x,y,limit or 0,h,fade(shape and shape-255+(tone or white)%256 or tone or white,veil),22,flipX=flip or false} end
 end
 -- Pictures of the next lines: the engine decodes them while the player is reading this one.
 local foreseen
@@ -183,7 +191,7 @@ local library,dlcItems,episode,node,episodeBg={},{},nil,nil,nil
 local modsTab,modNotice='mods',''
 local dlActive,dlDone,dlTotal,dlItemsDone,dlItemsTotal,dlItem=false,0,0,0,0,''
 local cloud,lastCloudStatus={},''
-local GAME_VERSION,ENGINE_VERSION='0.27','1.0.0'
+local GAME_VERSION,ENGINE_VERSION='0.28','1.0.0'
 local syncedDlcCsv=nil
 local function disabledDlcCsv()
  local ids={}
@@ -405,6 +413,46 @@ local function window(x,y,w,h,title,closing)
  if title then txt(title,x+38,y+18,w-76-(closing and 130 or 0),58,33,navy,closing and 'boldLeft' or 'bold') end
  if closing then cross(x+w-78,y+18) end
 end
+-- Windows that come from the story have an owner, and the owner is seen at once:
+-- own — the System of the hero, toru — the dragon's one, eye — the cursed eye of Sein, guild — a parchment of the guild,
+-- heaven — a form of the goddess's office.
+local tones={
+ own={0x16306ce6,0x0a1240f0,0x7fd6ffff,0xeef8ffff,0x9fdcffff,0x8ea8e8ff},
+ toru={0x541a14ec,0x1c0809f4,0xff9a5cff,0xffeedcff,0xffb98aff,0xc79a98ff},
+ eye={0x50164cec,0x1b0724f4,0xff74c8ff,0xffe9f8ff,0xff9bd8ff,0xc79acfff},
+ guild={0xfff4d6fa,0xf0d9a8f6,0xb07a30ff,0x4a2f16ff,0x94591aff,0xe8d4b0ff},
+ heaven={0xfffdf2fa,0xefe9fff4,0xd9a741ff,0x37346aff,0xa8751cff,0xded8f6ff}}
+-- corners, a second thin line and the tag with the owner's name; returns the colours.
+local function systemFrame(tone,x,y,w,h,tag,accent)
+ local t=tones[tone]
+ local edge=accent or t[3]
+ local dark=tone=='own' or tone=='toru' or tone=='eye'
+ local radius=tone=='guild' and 8 or tone=='heaven' and 26 or 14
+ A.draw{'glass','',x,y,w,h,t[1],radius,to=t[2],edge=edge,shadow=22,fade=veil}
+ plate(x+9,y+9,w-18,h-18,math.max(4,radius-6),0xffffff00,fade(edge,.45))
+ if dark then
+  -- A torn or a straight bracket in every corner.
+  for _,c in ipairs{{x-5,y-5,1,1},{x+w+5,y-5,-1,1},{x-5,y+h+5,1,-1},{x+w+5,y+h+5,-1,-1}} do
+   local px,py=c[1],c[2]
+   box(c[3]>0 and px or px-46,c[4]>0 and py or py-4,46,4,edge)
+   box(c[3]>0 and px or px-4,c[4]>0 and py or py-46,4,46,edge)
+  end
+  -- The light that runs down the window.
+  if options.motion then
+   local run=(ticks*1.6)%(h+160)-80
+   if run>10 and run<h-34 then shade(x+12,y+run,w-24,22,fade(edge,0),fade(edge,.16)) end
+  end
+ else
+  for _,c in ipairs{{x+22,y+22},{x+w-22,y+22},{x+22,y+h-22},{x+w-22,y+h-22}} do icon('star',c[1]-8,c[2]-8,16,edge) end
+ end
+ if tag then
+  local tw=wide(tag,17,'bold')+64
+  plate(x+w/2-tw/2,y-20,tw,40,tone=='guild' and 6 or 20,dark and 0x0b1030ff or edge,edge,10)
+  icon(tone=='eye' and 'eye' or tone=='guild' and 'quest' or tone=='heaven' and 'star' or tone=='toru' and 'quick' or 'target',x+w/2-tw/2+14,y-9,18,dark and edge or white)
+  txt(tag,x+w/2-tw/2+36,y-20,tw-46,40,17,dark and t[4] or white,'bold')
+ end
+ return t[4],t[5],dark
+end
 -- Places under an open sky get a light evening tint, a few lights and petals.
 local sky={}
 for name in ('meadow road mountain_road mountains crossroads market capital_gate gate roan_house crater_day luntatta einark tavern camp_forest'):gmatch('%S+') do sky[name]=true end
@@ -433,21 +481,21 @@ local empty={ant=.285,demon_soldier=.144,dog=.08,dragonling=.145,foxfire=.04,mim
 local build={merchant=.9,demon=1.03,elia_mini=1}
 -- A face in a round frame. The place of the face comes from the same table as the cut-in portraits.
 local function face(name,mood,x,y,d)
- local path=portrait(name,mood)
+ local path,shape=portrait(name,mood)
  if not path then return end
  local at=D.FACES_AT[name] or {380,90}
  plate(x-3,y-3,d+6,d+6,(d+6)/2,0xeef1ffff,white,6)
  local side=300
  if path:find('hero_ball',1,true) then at={278,0};side=400 -- The head is in one place on all of them.
  elseif name=='hero' then at=D.HERO_AT[mood or 'smile'] or {285,0};side=400 else at={at[1]-30,math.max(0,at[2]-30)} end
- A.draw{'image',path,x,y,d,d,fade(white,veil),22,src={at[1],at[2],side,side},radius=d/2}
+ A.draw{'image',path,x,y,d,d,fade(shape or white,veil),22,src={at[1],at[2],side,side},radius=d/2}
 end
 -- ---- the scene ------------------------------------------------------------
 -- The chapter that is going on at this instruction.
 local chapterPages={}
 function chapterAt(pc,stack)
  -- Dates and the ball are called from different chapters: the call site knows which one it is.
- if pc>=labels.day_luntatta and pc<labels.lantern_start and stack and #stack>0 then
+ if pc>=labels.day_luntatta and pc<labels.chapter_six and stack and #stack>0 then
   pc=stack[1]-1
  end
  local known=chapterPages[pc]
@@ -697,7 +745,7 @@ local function chapterView(o,elapsed)
  backdrop(S.bg,1+.12*(1-reveal(0,9)))
  local veilTone=({flame=0x330d12,clock=0x1c1240,portal=0x0d1c44,page=0x2c1c14})[o[5]]<<8
  shade(-10,-10,1300,370,veilTone+0xd8,veilTone+0x90);shade(-10,360,1300,370,veilTone+0x90,veilTone+0xe0)
- A.draw{'image','images/magic_circle.png',304,24,672,672,fade(tone,.3),22,angle=options.motion and elapsed*.1 or 0}
+ A.draw{'image','gui/icon/circle.png',304,24,672,672,fade(tone,.3),22,angle=options.motion and elapsed*.1 or 0}
  motes(18,0)
  local offset=o[6] and -30 or 0
  txt(text(o[2]),195,184+offset,890,63,34,fade(tone,reveal(.9,1.1)),'title')
@@ -707,7 +755,7 @@ local function chapterView(o,elapsed)
  if o[6] then txt(text(o[6]),160,448+offset,960,68,28,fade(cream,reveal(2.4,1.1))) end
 end
 local function summary(o)
- melt()
+ melt(tones.heaven[6])
  local trusted={}
  for _,k in ipairs(friends) do if S.trust[k] then trusted[#trusted+1]=k end end
  local all=clone(S.skills);for _,k in ipairs(S.awakened) do all[#all+1]=k end
@@ -715,7 +763,7 @@ local function summary(o)
  local lines=math.ceil(#trusted/3)
  local h=math.min(672,268+rows*64+lines*70)
  local y=(720-h)/2
- window(150,y,980,h)
+ systemFrame('heaven',150,y,980,h)
  txt(text(o[2]),190,y+16,900,66,42,navy,'title')
  txt(S.hero..'   ·   '..tr('рівень ','уровень ','level ')..(1+S.xp//60)..'   ·   '..tr('монет: ','монет: ','coins: ')..format(S.coins),190,y+78,900,38,24,soft)
  divider(190,y+130,900,0x434b7470)
@@ -734,26 +782,40 @@ local function summary(o)
  end
  button('next',tr('Далі','Дальше','Next'),520,y+h-82,240,62,true)
 end
+-- A block of its own: Lua allows 200 locals in one.
+local battleView
+do
 -- ---- battle ---------------------------------------------------------------
-local foeNames={rat='Щур¦Крыса¦Rat',dog='Дикий пес¦Дикий пёс¦Wild dog',goblin='Гоблін¦Гоблин¦Goblin',ant='Мураха¦Муравей¦Ant',ant_queen='Королева мурах¦Королева муравьёв¦Ant Queen',
+local foeNames={white_alligator='Білий алігатор¦Белый аллигатор¦White alligator',rat='Щур¦Крыса¦Rat',dog='Дикий пес¦Дикий пёс¦Wild dog',goblin='Гоблін¦Гоблин¦Goblin',ant='Мураха¦Муравей¦Ant',bio_golem='Голем-прибиральник¦Голем-уборщик¦Janitor golem',demon_general='Генерал демонів¦Генерал демонов¦Demon General',ant_queen='Королева мурах¦Королева муравьёв¦Ant Queen',
  skeleton='Скелет¦Скелет¦Skeleton',golem='Голем¦Голем¦Golem',slime='Слиз¦Слизень¦Slime',mushroom='Гриб¦Гриб¦Mushroom',minotaur='Мінотавр¦Минотавр¦Minotaur',mimic='Мімік¦Мимик¦Mimic',
  kraken='Кракен¦Кракен¦Kraken',demon='Демон¦Демон¦Demon',demon_soldier='Солдат демонів¦Солдат демонов¦Demon soldier',wolfrider='Вершник на вовку¦Всадник на волке¦Wolf rider',
  dragon='Дракон¦Дракон¦Dragon',ceratops='Цератопс¦Цератопс¦Ceratops',bandit='Розбійник¦Разбойник¦Bandit'}
 -- What has just happened: numbers that fly up, cuts, a shake of the hero. Only for the eyes, never saved.
 local fx={}
+local windup,lunge=21,16 -- Frames: the wind-up and the blow itself.
 local function watchBlows(b)
- if fx.fight~=b then fx={fight=b,foes={},marks={},health=S.health};for i,f in ipairs(b.pack) do fx.foes[i]=f[2] end end
+ if fx.fight~=b then fx={fight=b,foes={},marks={},health=S.health,blow=b.blow};for i,f in ipairs(b.pack) do fx.foes[i]=f[2] end end
  for i,f in ipairs(b.pack) do
   local lost=(fx.foes[i] or f[2])-f[2]
   if lost>0 then fx.marks[#fx.marks+1]={at=ticks,foe=i,n=lost,last=f[2]<=0} end
   fx.foes[i]=f[2]
  end
+ -- The foe winds up, leaps at the party and only then it hurts.
+ if b.blow~=fx.blow then
+  fx.blow=b.blow
+  fx.strike=b.blow and {at=ticks,foe=b.blow.foe,leap=b.blow.kind=='leap',voice=b.blow.voice,hurt=b.blow.hurt} or nil
+ end
+ local hit=fx.strike
+ if hit and not hit.done and (ticks-hit.at>=windup or not options.motion) then
+  hit.done=true
+  if hit.leap then sound(hit.voice) end
+  sound(hit.hurt and 'wood' or 'swing')
+ end
  local change=S.health-fx.health
- if change~=0 then fx.marks[#fx.marks+1]={at=ticks,n=-change} end
- fx.health=S.health
+ if change~=0 and (change>0 or not hit or hit.done) then fx.marks[#fx.marks+1]={at=ticks,n=-change};fx.health=S.health end
  for i=#fx.marks,1,-1 do if ticks-fx.marks[i].at>46 then table.remove(fx.marks,i) end end
 end
-local function battleView()
+function battleView()
  local b=S.fight
  watchBlows(b)
  local hurt
@@ -779,19 +841,37 @@ local function battleView()
    if (f[2]>0 or gone) and i%2==row then
     local x=boss and 930 or left+(i-.5)*step
     local y=boss and 572 or row==0 and 528 or 570
-    local air=empty[f[1]] or 0
+    local other=not images[f[1]..'.webp'] and D.STAND_FOE[f[1]]
+    local air=empty[other and other[1] or f[1]] or 0
     local tall=math.min(boss and 400 or 300,(spec and spec.tall or 610)*.7)*(row==0 and not boss and .88 or 1)
     local limit=boss and 640 or math.min(330,step*1.12)
     -- Wide pictures are limited by their width: the bar must still lie right above the head.
-    local aspect=({ant=1.266,ant_queen=1.792,ceratops=1.825,dog=1.333,dragon=1.778,kraken=1.776,rat=1.605,mushroom=1.3,wolfrider=1.277,skeleton=1.2,golem=1.168,mimic=.75,slime=.75,goblin=.75})[f[1]] or 1
+    local aspect=({ant=1.266,ant_queen=1.792,ceratops=1.825,dog=1.333,dragon=1.778,kraken=1.776,rat=1.605,mushroom=1.3,bio_golem=1.168,white_alligator=1.778,wolfrider=1.277,skeleton=1.2,golem=1.168,mimic=.75,slime=.75,goblin=.75})[f[1]] or 1
     local h=math.min(tall/(1-air),limit/aspect)
     local mood=b.open[i] and 'confused' or i~=b.attacker and 'indifferent' or b.intent=='leap' and 'rage' or 'angry'
+    -- The blow in motion: back, then forward at the party, then home. A foe without these two poses uses its usual ones.
+    local hit,dx,dy,swell=fx.strike,0,0,1
+    local age=hit and hit.foe==i and options.motion and ticks-hit.at
+    if age and age<windup+lunge+12 then
+     local forward=team>0 and -1 or 0
+     if age<windup then
+      local t=age/windup
+      mood='windup';dx=-forward*26*t;dy=6*t;swell=1-.03*t
+     elseif age<windup+lunge then
+      local t=(age-windup)/lunge
+      local far=math.sin(math.min(1,t*1.6)*math.pi/2)
+      mood='attack';dx=forward*(hit.leap and 190 or 110)*far;dy=(team>0 and -26 or 34)*math.sin(t*math.pi)+(team>0 and 0 or 20*far);swell=1+(team>0 and .05 or .22)*far
+     else
+      local t=1-(age-windup-lunge)/12
+      mood='angry';dx=forward*(hit.leap and 190 or 110)*t;swell=1+(team>0 and .05 or .22)*t
+     end
+    elseif mood=='rage' then mood='windup' end
     local bob=options.motion and math.sin(ticks*.055+i)*2 or 0
     local push=0
     for _,m in ipairs(fx.marks) do if m.foe==i and ticks-m.at<12 then push=8*math.sin((ticks-m.at)*1.3)*(1-(ticks-m.at)/12) end end
     local body=math.min(limit,h*aspect)
-    draw('image','images/shadow.png',x-body*.42,y-h*.07,body*.84,h*.12,fade(white,gone or 1))
-    actor(f[1],mood,x+push,y+bob,h,limit,team>0,fade(white,gone or 1))
+    draw('image','images/shadow.png',x+dx-body*.42,y-h*.07,body*.84,h*.12,fade(white,gone or 1))
+    actor(f[1],mood,x+push+dx,y+bob+dy,h*swell,limit*swell,team>0,fade(white,gone or 1))
     if not gone then
      plates[#plates+1]={i,f,x,math.max(104,y-h*(1-air)-58)}
      local hit=boss and limit or step
@@ -835,8 +915,8 @@ local function battleView()
  glass(30,20,316,68,24,'strong')
  face('hero',S.health<35 and 'scared' or 'angry',42,28,52)
  txt(S.hero~='' and S.hero or tr('Герой','Герой','Hero'),108,24,140,32,21,navy,'boldLeft')
- txt(S.health..' / 100',232,24,96,32,18,soft)
- bar(108,58,220,16,S.health/100,S.health<35 and 0xf0566fff or 0x45c98bff)
+ txt(fx.health..' / 100',232,24,96,32,18,soft)
+ bar(108,58,220,16,fx.health/100,fx.health<35 and 0xf0566fff or 0x45c98bff)
  glass(362,20,888,68,24,'strong')
  txt(fightText(b),386,20,840,68,23,navy)
  local moves={{'strike',tr('Удар','Удар','Strike'),'item/sword'},{'dodge',tr('Ухил','Уклон','Dodge'),'item/dodge'}}
@@ -859,17 +939,20 @@ local function battleView()
  end
  button('pause','',1186,100,54,54,false,'menu',24,'round')
 end
+end
 -- ---- skills and the bag ---------------------------------------------------
 local function skills()
- melt()
- txt(tr('Обери шість навичок','Выбери шесть навыков','Choose six skills'),60,10,560,62,34,navy,'boldLeft')
- txt(#S.skills..' / 6',1096,10,130,62,34,navy,'bold')
+ melt(0x6f86d8ff)
+ box(0,0,1280,720,0x0a1240a0)
+ A.draw{'image','gui/icon/circle.png',290,10,700,700,0x7fd6ff50,22,angle=options.motion and ticks*.1 or 0}
+ txt(tr('Обери шість навичок','Выбери шесть навыков','Choose six skills'),60,10,560,62,34,white,'boldLeft')
+ txt(#S.skills..' / 6',1096,10,130,62,34,white,'bold')
  -- How often every rank comes.
  local x=640
  for i=10,1,-1 do
   local rank=rankOrder[i]
   badge(rank,x,20,24)
-  txt(D.CHANCES[rank][1]..'%',x-6,45,46,24,16,navy,'bold')
+  txt(D.CHANCES[rank][1]..'%',x-6,45,46,24,16,0xcfe6ffff,'bold')
   x=x+45
  end
  local age=options.motion and ticks-(S.start or 0) or 1000
@@ -880,9 +963,9 @@ local function skills()
   -- The simplest card opens first, the best one last.
   local open=math.max(0,math.min(1,(age-(12-i)*5)/14))
   local rare=index(rankOrder,data[1])>=7
-  glass(x,y,286,130,20,on and 'strong' or 'light',on and 1 or 1.1)
-  if rare then plate(x,y,286,130,20,fade(ranks[data[1]][1],.14),fade(ranks[data[1]][1],.9)) end
-  if on then plate(x,y,286,130,20,0x3f62d800,blue) end
+  A.draw{'glass','',x,y,286,130,on and 0x2b57b8f0 or 0x16306cd8,14,to=on and 0x17338af0 or 0x0a1240e4,edge=on and 0xffffffff or 0x7fd6ff90,shadow=12,fade=veil}
+  if rare then plate(x,y,286,130,14,fade(ranks[data[1]][1],.14),fade(ranks[data[1]][1],.9)) end
+  if on then plate(x,y,286,130,14,0x3f62d800,0xbfeaffff) end
   focusRing('pick'..i,x,y,286,130,20)
   local was=veil
   veil=was*open
@@ -892,14 +975,14 @@ local function skills()
   end
   img('images/skill/'..key..'.webp',x+14,y+28,74,74)
   badge(data[1],x+100,y+12,24)
-  txt(lang(data[2]),x+100,y+38,176,82,21,navy,'textLeft')
+  txt(lang(data[2]),x+100,y+38,176,82,21,white,'textLeft')
   if on then plate(x+244,y+12,30,30,15,blue);icon('check',x+249,y+17,20,white) end
   veil=was
   hot('pick'..i,x,y,286,130)
  end
- glass(48,516,1186,92,20,'strong')
- txt(lang(D.SKILLS[S.highlight or S.offer[1]][3]),80,520,1122,84,23,navy)
- button('confirm',tr('Підтвердити','Подтвердить','Confirm'),490,628,300,68,#S.skills>=1,nil,26)
+ systemFrame('own',48,518,1186,90)
+ txt(lang(D.SKILLS[S.highlight or S.offer[1]][3]),80,520,1122,84,23,white)
+ button('confirm',tr('Підтвердити','Подтвердить','Confirm'),490,628,300,68,#S.skills>=1,nil,26,#S.skills>=1 and 'main' or 'night')
 end
 local function itemPicture(k)
  local file='item/'..k..'.webp'
@@ -1213,7 +1296,10 @@ local function conflictWindow()
 end
 -- The keyboard of a phone takes the lower half, so the field stays at the top.
 local function nameWindow(title,id,word)
- window(270,40,740,300,title)
+ if id=='next' then
+  local ink=systemFrame('heaven',270,40,740,300,tr('НЕБЕСНА КАНЦЕЛЯРІЯ','НЕБЕСНАЯ КАНЦЕЛЯРИЯ','HEAVENLY OFFICE'))
+  txt(title,308,60,664,54,33,ink,'title')
+ else window(270,40,740,300,title) end
  plate(320,118,640,82,20,white,blue)
  txt(S.edit..((not options.motion or ticks%60<34) and '|' or ' '),336,118,608,82,37,navy)
  button(id,word,460,232,360,72,S.edit~='',nil,26)
@@ -1253,6 +1339,9 @@ local function episodeView()
   for i,c in ipairs(node.choices) do button('branch'..i,lang(c.text),104+(i-1)*width,604,width-14,70,false,nil,23) end
  else button('advance',node.next==0 and tr('Завершити','Завершить','Finish') or tr('Далі','Далее','Next'),470,604,340,70,true,nil,25) end
 end
+-- The same for the book of friends.
+local peopleWindow
+do
 -- The book of the people who are near, and of everything the hero can do.
 local function stageOf(who)
  local p=S.trust[who] or 0
@@ -1275,7 +1364,7 @@ local function advice(who)
  if (S.trust[who] or 0)<46 then return tr('Для танцю на балу треба 46 довіри.','Для танца на балу нужно 46 доверия.','A dance at the ball needs 46 trust.') end
  return tr('На Балу Героїв простягни їй руку.','На Балу Героев протяни ей руку.','Offer her your hand at the Heroes’ Ball.')
 end
-local function peopleWindow()
+function peopleWindow()
  window(70,34,1140,652)
  segment({{'bookTab:people',tr('Близькі','Близкие','Close ones')},{'bookTab:skills',tr('Навички','Навыки','Skills')}},110,54,440,54,'bookTab:'..bookTab,23)
  cross(1132,52)
@@ -1308,17 +1397,20 @@ local function peopleWindow()
   bookWho=met[1]
   for _,k in ipairs(met) do if (S.trust[k] or 0)>S.trust[bookWho] then bookWho=k end end
  end
+ local step=math.min(76,536/#met)
+ local tall=step-8
  for i,k in ipairs(met) do
-  local y=124+(i-1)*76
+  local y=124+(i-1)*step
   local on=bookWho==k
-  plate(108,y,440,68,18,on and 0xffffffff or 0xffffff78,on and blue or 0xffffffc8,on and 8 or 0)
-  focusRing('who:'..k,108,y,440,68,18)
-  face(D.ROMANCE[k][1],nil,120,y+7,54)
-  txt(lang(D.FRIENDS[k]),190,y+4,170,34,22,navy,'boldLeft')
-  local step,word=stageOf(k)
-  txt(word,190,y+35,210,26,17,soft,'textLeft')
-  for n=1,5 do icon('heart',402+(n-1)*27,y+22,23,n<=step and (index(D.LOVES,k) and 0xe0567eff or blue) or 0x434b7440) end
-  hot('who:'..k,108,y,440,70)
+  plate(108,y,440,tall,18,on and 0xffffffff or 0xffffff78,on and blue or 0xffffffc8,on and 8 or 0)
+  focusRing('who:'..k,108,y,440,tall,18)
+  local d=math.min(54,tall-8)
+  face(D.ROMANCE[k][1],nil,147-d/2,y+(tall-d)/2,d)
+  txt(lang(D.FRIENDS[k]),190,y+tall/2-30,170,34,22,navy,'boldLeft')
+  local stage,word=stageOf(k)
+  txt(word,190,y+tall/2+1,210,26,17,soft,'textLeft')
+  for n=1,5 do icon('heart',402+(n-1)*27,y+tall/2-12,23,n<=stage and (index(D.LOVES,k) and 0xe0567eff or blue) or 0x434b7440) end
+  hot('who:'..k,108,y,440,tall)
  end
  local who=bookWho
  local spec=D.ROMANCE[who]
@@ -1344,6 +1436,7 @@ local function peopleWindow()
  end
  plate(590,586,350,64,16,0xffffffc0,0xffffffe0)
  txt(advice(who),604,588,322,60,17,navy,'textLeft')
+end
 end
 local function popup()
  if overlay=='episode' and episodeBg then episodeView();return end
@@ -1386,7 +1479,16 @@ local function popup()
 end
 -- ---- windows of the System: as large as their contents --------------------
 local function systemWindow(o,k)
- melt()
+ local tone=k=='quest_close' and 'guild' or k=='conflict' and 'toru' or 'own'
+ local tag=k=='quest_close' and tr('ЗАВДАННЯ ВИКОНАНО','ЗАДАНИЕ ВЫПОЛНЕНО','QUEST COMPLETE') or k=='awaken' and tr('ПРОБУДЖЕННЯ','ПРОБУЖДЕНИЕ','AWAKENING')
+  or k=='inspect' and tr('СИСТЕМНИЙ ОГЛЯД','СИСТЕМНЫЙ ОСМОТР','SYSTEM SCAN') or k=='conflict' and tr('СТОРОННЯ СИСТЕМА','ЧУЖАЯ СИСТЕМА','FOREIGN SYSTEM')
+ local last=#o
+ if k=='alien_note' then
+  tone='toru'
+  if tones[o[last]] then tone=o[last];last=last-1 end
+  tag=tone=='eye' and tr('ДЕМОНІЧНЕ ОКО','ДЕМОНИЧЕСКИЙ ГЛАЗ','DEMONIC EYE') or tone=='toru' and tr('СИСТЕМА ТОРУ','СИСТЕМА ТОРУ','TORU’S SYSTEM') or tr('СИСТЕМА','СИСТЕМА','SYSTEM')
+ end
+ melt(tones[tone][6])
  local head,rows,pic,mark='',{},nil,nil
  local w,size=820,25
  if k=='awaken' then
@@ -1404,12 +1506,12 @@ local function systemWindow(o,k)
   if S.reward[1]>0 then rows[1]={'star','+'..S.reward[1]..' XP'} end
   if S.reward[2]>0 then rows[#rows+1]={'coin','+'..format(S.reward[2])} end
   for _,p in ipairs(q[3]) do pic[#pic+1]=itemPicture(p[1]) end
- elseif k=='alien_note' then head=text(o[2]);for i=3,#o do rows[#rows+1]={'mark',text(o[i])} end
+ elseif k=='alien_note' then head=text(o[2]);for i=3,last do rows[#rows+1]={tone=='eye' and 'close' or 'mark',text(o[i])} end
  elseif k=='inspect' then
   head=tr('Загін «Ікла»','Отряд «Клыки»','The Fangs party');w=980
   for _,r in ipairs(D.FANGS) do rows[#rows+1]={r[1],lang(r[2]),r[3],lang(r[4]),lang(r[5])} end
  elseif k=='conflict' then
-  head=tr('Чужа Система','Чужая Система','A foreign System');w=900;size=22
+  head=tr('Помилка: ціль має власну Систему','Ошибка: у цели своя Система','Error: the target has its own System');w=900;size=22
   for _,r in ipairs(D.TORU_ROWS) do rows[#rows+1]={'pair',lang(r[1]),lang(r[2])} end
   rows[#rows+1]=lang(D.TORU_TALENTS)
  end
@@ -1425,11 +1527,22 @@ local function systemWindow(o,k)
  if k=='quest_close' then sum=#rows>0 and 76 or 0 end
  local hh=math.min(690,84+(pic and 116 or 0)+sum+96)
  local x,y=640-w/2,360-hh/2
- window(x,y,w,hh)
- plate(x+w/2-96,y-19,192,38,19,blue,white,8)
- txt(k=='quest_close' and tr('ЗАВДАННЯ ВИКОНАНО','ЗАДАНИЕ ВЫПОЛНЕНО','QUEST COMPLETE') or k=='awaken' and tr('ПРОБУДЖЕННЯ','ПРОБУЖДЕНИЕ','AWAKENING') or tr('СИСТЕМА','СИСТЕМА','SYSTEM'),x+w/2-88,y-19,176,38,16,white,'bold')
- txt(head,x+40,y+26,w-80,54,33,navy,'bold')
+ local tint=mark and ranks[mark][1]
+ if k=='awaken' then
+  -- The circle of summoning turns behind the window in the colour of the rank.
+  local turn=options.motion and ticks*.25 or 0
+  A.draw{'image','gui/icon/circle.png',640-400,360-400,800,800,fade(tint,.55),22,angle=turn}
+ elseif k=='conflict' or k=='alien_note' and tone~='own' then
+  -- A foreign window does not sit still: its shadow slips aside.
+  local slip=options.motion and ticks%150<9 and (ticks%4<2 and 10 or -8) or 5
+  plate(x+slip,y+7,w,hh,14,fade(tones[tone][3],.22),fade(tones[tone][3],.5))
+ end
+ local ink,quiet,dark=systemFrame(tone,x,y,w,hh,tag,tint)
+ local low=dark and 0xffffff14 or 0xffffff90
+ local rim=dark and fade(tones[tone][3],.35) or fade(tones[tone][3],.45)
+ txt(head,x+40,y+28,w-80,54,33,ink,k=='quest_close' and 'title' or 'bold')
  local at=y+90
+ if mark then local pulse=options.motion and 8*math.sin(ticks*.07) or 0;draw('image','gui/icon/glow.svg',640-95-pulse/2,at-45-pulse/2,190+pulse,190+pulse,tint) end
  if pic then for i,p in ipairs(pic) do img(p,640-#pic*58+(i-1)*116+8,at,100,100) end;at=at+116 end
  if mark then badge(mark,x+w/2+62,y+92,34) end
  if k=='quest_close' then
@@ -1438,36 +1551,62 @@ local function systemWindow(o,k)
   local cx=640-(total-14)/2
   for _,r in ipairs(rows) do
    local rw=wide(r[2],28,'bold')+76
-   plate(cx,at,rw,58,29,0xffffffc0,0xffffffe0);icon(r[1],cx+18,at+15,28,r[1]=='coin' and 0xb57a10ff or blue);txt(r[2],cx+54,at,rw-60,58,28,navy,'boldLeft')
+   plate(cx,at,rw,58,8,low,rim);icon(r[1],cx+18,at+15,28,quiet);txt(r[2],cx+54,at,rw-60,58,28,ink,'boldLeft')
    cx=cx+rw+14
   end
  else
   for i,r in ipairs(rows) do
    local h=heights[i]
    if k=='inspect' then
-    plate(x+36,at,w-72,h,18,0xffffff90,0xffffffc8)
+    plate(x+36,at,w-72,h,12,low,rim)
     face(r[1],({sein='smug',lisa='proud',nei='joy',soara='proud'})[r[1]],x+50,at+12,68)
-    txt(r[2]..'  ·  '..r[4],x+138,at+10,500,36,24,navy,'boldLeft')
-    txt(r[5],x+138,at+46,w-200,34,20,soft,'textLeft')
-    txt(tr('рівень ','уровень ','level ')..r[3],x+w-226,at+10,170,36,21,blue,'bold')
+    txt(r[2]..'  ·  '..r[4],x+138,at+10,500,36,24,ink,'boldLeft')
+    txt(r[5],x+138,at+46,w-200,34,20,quiet,'textLeft')
+    txt(tr('рівень ','уровень ','level ')..r[3],x+w-226,at+10,170,36,21,quiet,'bold')
    elseif type(r)=='table' and r[1]=='pair' then
-    txt(r[2],x+60,at,200,h,size,soft,'textLeft');txt(r[3],x+250,at,w-310,h,size,navy,'boldLeft');box(x+60,at+h+4,w-120,1,0x434b7438)
+    txt(r[2],x+60,at,200,h,size,quiet,'textLeft');txt(r[3],x+250,at,w-310,h,size,ink,'boldLeft');box(x+60,at+h+4,w-120,1,rim)
    elseif type(r)=='table' then
-    plate(x+40,at,w-80,h,16,0xffffff90,0xffffffc8);icon(r[1],x+58,at+h/2-13,26,blue);txt(r[2],x+98,at,w-160,h,size,navy,'textLeft')
-   else txt(r,x+56,at,w-112,h,size,navy) end
+    plate(x+40,at,w-80,h,10,low,rim);icon(r[1],x+58,at+h/2-13,26,quiet);txt(r[2],x+98,at,w-160,h,size,ink,'textLeft')
+   else txt(r,x+56,at,w-112,h,size,ink) end
    at=at+h+10
   end
  end
- button('next',tr('Далі','Далее','Next'),520,y+hh-82,240,62,true,nil,25)
+ button('next',tr('Далі','Далее','Next'),520,y+hh-84,240,62,not dark,nil,25,dark and 'night' or nil)
+ if k=='quest_close' then
+  -- The wax seal of the guild falls on the paper.
+  local age=options.motion and ticks-(S.start or 0) or 100
+  local d=age<12 and 88+(12-age)*8 or 88
+  local cx,cy=x+w-104,y+hh-70
+  veil=math.min(1,age/10)
+  plate(cx-d/2,cy-d/2,d,d,d/2,0xa3222cff,0x7c141eff,10);plate(cx-d*.36,cy-d*.36,d*.72,d*.72,d*.36,0xc2343cff,0xe8808060)
+  icon('check',cx-d*.2,cy-d*.2,d*.4,0xffe4d4ff)
+  veil=1
+ end
+end
+-- The clock of a small game: a round dial that empties and turns red at the end.
+local function countdown(x,y)
+ local all=patience()
+ local left=math.max(0,all-(ticks-(S.start or 0))/60)
+ local part=left/all
+ local c=left<=3 and 0xff5566ff or left<=all/2 and 0xffc24aff or 0x6fe0b0ff
+ local beat=left<=3 and options.motion and 4*math.abs(math.sin(ticks*.1047)) or 0
+ plate(x-44-beat,y-44-beat,88+beat*2,88+beat*2,44+beat,0x0a1240f0,c,14)
+ for i=0,23 do
+  local a=(i/24)*2*math.pi-math.pi/2
+  local on=i/24<part
+  plate(x+36*math.cos(a)-3,y+36*math.sin(a)-3,6,6,3,on and c or 0xffffff28)
+ end
+ txt(tostring(math.ceil(left)),x-40,y-34,80,68,34,white,'bold')
 end
 local function catching(words,pic,word)
- melt()
- window(150,120,980,440)
- txt(words,200,146,880,112,28,navy)
- plate(290,322,700,24,12,0x3c426e70)
+ melt(tones.own[6])
+ local ink=systemFrame('own',150,120,980,440,tr('МИТЬ','МИГ','MOMENT'),0xffc24aff)
+ txt(words,260,150,760,112,28,ink)
+ plate(290,322,700,24,12,0xffffff30,0xffffff50)
  plate(640-S.width*700,296,S.width*1400,76,18,0xffc24ac0,0xfff0c0ff)
  img(pic,250+700*S.marker-10,284,100,100)
  button('catch',word,440,430,400,86,true,nil,32)
+ countdown(1078,178)
 end
 function render()
  controls={}
@@ -1507,6 +1646,7 @@ function render()
    end
    glass(390,26,500,66,24,'strong')
    txt(tr('Знайди три речі','Найди три вещи','Find three items')..'   '..#S.found..' / 3',400,26,480,66,28,navy,'bold')
+   countdown(960,60)
   elseif k=='sys_menu' then bag()
   elseif k=='chapter_card' then summary(o)
   elseif k=='grab' then
@@ -1519,7 +1659,8 @@ function render()
    if S.track<=3 then
     melt()
     window(150,140,980,400)
-    txt(S.track..' / 3',1000,160,90,40,22,soft)
+    txt(S.track..' / 3',960,160,90,40,22,soft)
+    countdown(1092,172)
     txt(text(D.TRACKS[S.track][1]),210,176,800,180,29,navy)
     local hint=own('detector')
     button('left',tr('Ліворуч','Налево','Left'),240,404,380,86,hint and D.TRACKS[S.track][2]==0,'prev',28)

@@ -85,7 +85,7 @@ label eye_fails:
     window hide
     play sound snap
     with hpunch
-    call screen alien_note(_("ОКО ЗВАБЛЕННЯ: ВІДМОВА"), [_("Рівень цілі вищий за ваш."), _("Порада: спробуйте бути приємною людиною.")])
+    call screen alien_note(_("ОКО ЗВАБЛЕННЯ: ВІДМОВА"), [_("Рівень цілі вищий за ваш."), _("Порада: спробуйте бути приємною людиною.")], "eye")
     sein rage "Вища?! Графська лялька?! Хто її НАВЧИВ?!"
     marianna proud "Друзі. Двері он там, пане з віією."
     hide marianna
@@ -155,16 +155,28 @@ label purple_soup:
     $ tries = 0
     label .stop:
         call screen grab(1.1 + 0.3 * tries, 0.1 + 0.05 * tries, "images/skill/truck.png", _("Він мчить на тебе! Стій до останнього й крикни в золотому полі!"), _("Стій!"))
-        if not _return and tries < 2:
+        if not _return and tries < 2 and not late:
             $ tries += 1
             play sound wood
             "Зарано! Він лише здивувався. Зате трохи пригальмував."
             jump .stop
-    play sound honk
-    show ceratops scared
-    with vpunch
-    "БІ-БІ-И-ИП!"
-    call awaken("truck")
+    if _return:
+        play sound honk
+        show ceratops scared
+        with vpunch
+        "БІ-БІ-И-ИП!"
+        call awaken("truck")
+    else:
+        play sound hit
+        with vpunch
+        show toru rage
+        "Ти не встиг крикнути. Ящір не встиг загальмувати. Між вами виростає Тору й бере його за ріг. Однією рукою. У другій — ти, догори ногами. І миска."
+        if near("toru", 60):
+            toru sorrow "Не лякай мене так. Вантажівка в тебе вже була. Вистачить."
+            $ bond("toru", 3)
+        else:
+            toru angry "Стій позаду мене. Поки не навчишся відскакувати."
+        "Так і не посигналив. Десь глибоко всередині ображено замовкає клаксон."
     show ceratops confused
     with dissolve
     "Ящір гальмує всіма чотирма. Сідає. Нюхає миску. Їсть суп. Виляє хвостом і зносить сосну."
@@ -457,7 +469,5 @@ label throne_room:
     stop music fadeout 3.0
     $ quick_menu = False
     call screen chapter_card(_("Кінець першої дії"))
-    call chapter(_("Дія друга"), _("Богиня з доставкою"), "bg capital_gate", "portal", _("Далі буде"))
-    pause 1.5
-    $ quick_menu = True
-    return
+    call chapter(_("Дія друга"), _("Богиня з доставкою"), "bg capital_gate", "portal")
+    jump chapter_six

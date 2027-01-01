@@ -1,0 +1,230 @@
+# Розділ 10 за сценарієм власника, припасований до нашої історії.
+# Алуша — доросла ельфійка. Романтика з нею лише за бажанням; Каеде й Фрау — подруги загону.
+# Нитки сюжету: велике яйце хропе у Вежі; круглий почерк уперше пише «вибач»; двері Вежі або зачинені, або ні.
+
+define baker = Character(_("Пекар Паттанга¦Пекарь Паттанга¦Baker of Pattang"), image="cook", color="#f2c9a0")
+define alusha = Character(_("Алуша¦Алуша¦Alusha"), image="alusha", color="#ffe08a")
+define elf_elder = Character(_("Староста ельфів¦Староста эльфов¦Elf elder"), image="elf_elder", color="#cfe8c0")
+default tower_way = ""     # як відчинили Білу Вежу: open, stuck
+default alusha_word = ""   # перша відповідь Алуші: scout, hands
+
+
+label chapter_ten:
+    $ hud_on = False
+    window hide
+    play music road_theme fadein 1.5
+    call chapter(_("Розділ 10¦Глава 10¦Chapter 10"), _("Стріла перед носом¦Стрела перед носом¦An Arrow Under Your Nose"), "bg grigit_forest", "page", _("булки, дротинка й двері, що ображалися триста поколінь¦булки, проволочка и дверь, которая обижалась триста поколений¦buns, a bit of wire and a door that sulked for three hundred generations"))
+    $ hud_on = True
+    $ quick_menu = True
+    $ health = MAX_HEALTH
+    play ambience market fadein 1.5
+    scene bg pattang with turn("page")
+    call quest_open(33)
+    show toru calm at right
+    show kaede joy at center behind toru
+    show frau joy at floating(0.22, 0.34)
+    with dissolve
+    "Паттанг, південь Григіта. Тут продають різьблених ведмедів, магніти з ведмедями й ведмежі булочки. Булочки мають обличчя. Обличчя щось знають.¦Паттанг, юг Григита. Здесь продают резных медведей, магниты с медведями и медвежьи булочки. У булочек есть лица. Лица что-то знают.¦Pattang, in the south of Grigit. They sell carved bears here, bear magnets and bear buns. The buns have faces. The faces know something."
+    hide frau
+    show cook joy at left behind kaede with dissolve
+    baker joy "Беріть гарячу! Не дивіться їй в очі, і все буде добре!¦Берите горячую! Не смотрите ей в глаза, и всё будет хорошо!¦Take a hot one! Don't look it in the eyes and you'll be fine!"
+    kaede shock "Хазяїне… вона мені підморгнула.¦Хозяин… она мне подмигнула.¦Master… it winked at me."
+    if kitchen == "ban":
+        "Пекар дивиться на твої руки й мовчки ставить між тобою та піччю стілець. Чутки про тебе йдуть швидше, ніж ви.¦Пекарь смотрит на твои руки и молча ставит между тобой и печью стул. Слухи о тебе идут быстрее, чем вы.¦The baker looks at your hands and silently puts a chair between you and the oven. The rumours about you travel faster than you do."
+    elif kitchen == "joke":
+        "На прилавку окремо лежить чорний камінець із підписом «Рецепт Героя». Його тут уже продають як сувенір.¦На прилавке отдельно лежит чёрный камешек с подписью «Рецепт Героя». Его здесь уже продают как сувенир.¦A black pebble lies on the counter by itself, labelled “The Hero's Recipe”. They already sell it here as a souvenir."
+    elif kitchen == "taught":
+        "Ти питаєш, скільки хвилин тримати тісто. Пекар розквітає: «Нарешті хтось питає! Усі тільки кричать, що воно на них дивиться».¦Ты спрашиваешь, сколько минут держать тесто. Пекарь расцветает: «Наконец кто-то спрашивает! Все только кричат, что оно на них смотрит».¦You ask how long to bake the dough. The baker beams: “Finally someone asks! Everyone else just screams that it's looking at them.”"
+    hide cook
+    menu:
+        "На полиці лишився останній різьблений ведмідь. Він тримає табличку «ВІТАЮ» догори ногами.¦На полке остался последний резной медведь. Он держит табличку «ПРИВЕТ» вверх ногами.¦One last carved bear is left on the shelf. It holds a “WELCOME” sign upside down."
+        "Купити Каеде: «Він такий самий ввічливий, як ти»¦Купить Каэдэ: «Он такой же вежливый, как ты»¦Buy it for Kaede: “He's as polite as you are”":
+            show kaede grateful
+            kaede grateful "Я назву його Тору-другий! Він теж мовчить і все тримає!¦Я назову его Тору-второй! Он тоже молчит и всё держит!¦I'll call him Toru the Second! He's quiet too, and he holds things!"
+            $ pay(30)
+            $ bond("kaede", 12)
+        "Купити для Неї: у Нортстарі йому потрібен хтось, хто слухає¦Купить для Неи: в Нортстаре ему нужен кто-то, кто слушает¦Buy it for Nei: up in Northstar he needs someone who listens":
+            show toru smile
+            if nei_word == "name":
+                toru smile "Дев’ятеро дітей дадуть ведмедю десять імен. Він зрадіє. Неї, не ведмідь. Хоча обидва.¦Девять детей дадут медведю десять имён. Он обрадуется. Неи, не медведь. Хотя оба.¦Nine children will give that bear ten names. He'll be happy. Nei, I mean, not the bear. Well, both."
+            else:
+                toru smile "Він такий самий: зроблений сокирою й тримається. Йому сподобається.¦Он такой же: сделан топором и держится. Ему понравится.¦It's just like him: made with an axe and still standing. He'll like it."
+            $ pay(30)
+            $ bond("toru", 12)
+    call quest_close(33)
+    jump skill_box
+
+
+label skill_box:
+    play ambience crowd fadein 1.5
+    scene bg pattang_cafe with turn("clock")
+    show toru calm at right
+    show kaede joy at center behind toru
+    with dissolve
+    "Вечеря. Тору підносить ложку до рота. Усередині Тору щось дзвенить, наче на підлогу впала вітрина.¦Ужин. Тору подносит ложку ко рту. Внутри Тору что-то звенит, будто на пол упала витрина.¦Dinner. Toru lifts a spoon to his mouth. Something rings inside Toru, as if a shop window had just hit the floor."
+    play sound glass
+    with hpunch
+    show toru shock
+    window hide
+    call screen alien_note(_("СКАРБНИЧКА НАВИЧОК: РОЗБИТО¦КОПИЛКА НАВЫКОВ: РАЗБИТА¦SKILL PIGGY BANK: SMASHED"), [_("Накопичено за п’ять років носіння сумок.¦Накоплено за пять лет ношения сумок.¦Saved up over five years of carrying bags."), _("Отримано: «Око дракона», «Гладь улюбленця — він сильнішає».¦Получено: «Глаз дракона», «Гладь питомца — он сильнее».¦Received: “Dragon's Eye”, “Pet the Pet, It Gets Stronger”."), _("Отримано: «Ключ від усього». На вигляд дротинка.¦Получено: «Ключ от всего». На вид проволочка.¦Received: “Key to Everything”. Looks like a bit of wire.")])
+    $ take("key_any")
+    toru confused "«Від усього». А від чого саме?¦«От всего». А от чего именно?¦“To everything.” To what exactly?"
+    show panta joy at floating(0.26, 0.26) with dissolve
+    "[panta_name!t] мостить голову йому під долоню. Тору гладить. Подушка збільшується вдвічі й задоволено продавлює лаву.¦[panta_name!t] подсовывает голову ему под ладонь. Тору гладит. Подушка увеличивается вдвое и довольно продавливает лавку.¦[panta_name!t] pushes her head under his palm. Toru strokes her. The pillow doubles in size and contentedly flattens the bench."
+    me laugh "Досить гладити! Нас виселять разом із підлогою!¦Хватит гладить! Нас выселят вместе с полом!¦Stop petting her! They'll evict us along with the floor!"
+    hide panta
+    hide panta
+    show elia_mini joy at floating(0.24, 0.3) with dissolve
+    mini joy "А дротинка справжня! Таку видають раз на епоху! Минулого разу нею відчинили варення. Богам. Був скандал.¦А проволочка настоящая! Такую выдают раз в эпоху! В прошлый раз ею открыли варенье. У богов. Был скандал.¦The wire is real! They issue one per age! Last time it was used to open the jam. The gods' jam. There was a scandal."
+    me thoughtful "Чиє варення — не питаю. Хто відчинив — здогадуюся.¦Чьё варенье — не спрашиваю. Кто открыл — догадываюсь.¦I won't ask whose jam. I can guess who opened it."
+    show elia_mini shy
+    if not owns("storage"):
+        call awaken("storage")
+    else:
+        call awaken("sync")
+    jump alusha_arrow
+
+
+label alusha_arrow:
+    stop music fadeout 1.0
+    play ambience forest fadein 2.0
+    scene bg grigit_forest with turn("page")
+    call quest_open(34)
+    show toru calm at right
+    show kaede smile at center behind toru
+    with dissolve
+    "Над лісом стоїть Біла Вежа. Шпиль із червоним каменем ловить ранкове сонце. Ти робиш крок, щоб роздивитися краще.¦Над лесом стоит Белая Башня. Шпиль с красным камнем ловит утреннее солнце. Ты делаешь шаг, чтобы рассмотреть лучше.¦The White Tower stands above the forest. A red stone on its spire catches the morning sun. You take a step to get a better look."
+    play sound swing
+    with vpunch
+    play music danger fadein 0.5
+    "Дзвень. Між твоїм носом і носом Тору дрижить стріла. Вона пролетіла рівно посередині. Це або попередження, або дуже висока майстерність.¦Дзынь. Между твоим носом и носом Тору дрожит стрела. Она пролетела ровно посередине. Это либо предупреждение, либо очень высокое мастерство.¦Twang. An arrow quivers between your nose and Toru's. It flew exactly down the middle. It is either a warning or remarkable skill."
+    $ take("arrow")
+    show alusha angry at left behind kaede with dissolve
+    alusha angry "Ще крок, люди, і наступна не промахнеться!¦Ещё шаг, люди, и следующая не промахнётся!¦One more step, humans, and the next one won't miss!"
+    "З гілки зістрибує ельфійка. Золота коса до пояса, лук, пряма спина. І листок у волоссі, про який їй ніхто не скаже.¦С ветки спрыгивает эльфийка. Золотая коса до пояса, лук, прямая спина. И листок в волосах, о котором ей никто не скажет.¦An elf jumps down from a branch. A golden braid to her waist, a bow, a straight back. And a leaf in her hair that nobody is going to mention."
+    menu:
+        "Лук натягнутий знову. Вуха в неї тремтять. Здається, вона давно не говорила з чужими.¦Лук снова натянут. Уши у неё дрожат. Кажется, она давно не говорила с чужими.¦The bow is drawn again. Her ears are trembling. It seems she hasn't talked to strangers for a long while."
+        "«Чудовий постріл. Рівно посередині. Ти навіть нікого не образила»¦«Отличный выстрел. Ровно посередине. Ты даже никого не обидела»¦“Great shot. Exactly in the middle. You managed not to offend either of us”":
+            $ alusha_word = "scout"
+            show alusha shock
+            alusha shock "Це… я цілилася в… Так! Посередині! Саме так і було задумано!¦Это… я целилась в… Да! Посередине! Именно так и было задумано!¦That… I was aiming at… Yes! The middle! That was precisely the plan!"
+            $ bond("alusha", 12)
+        "Повільно підняти руки й показати кошик: «Ми з булочками»¦Медленно поднять руки и показать корзинку: «Мы с булочками»¦Slowly raise your hands and show the basket: “We come with buns”":
+            $ alusha_word = "hands"
+            show alusha thoughtful
+            alusha thoughtful "Ваша здоба… на мене дивиться. Це загроза?¦Ваша сдоба… на меня смотрит. Это угроза?¦Your pastry is… looking at me. Is that a threat?"
+            kaede smile "Вона на всіх так дивиться. Вона добра.¦Она на всех так смотрит. Она добрая.¦It looks at everyone like that. It's friendly."
+            $ bond("alusha", 10)
+    hide kaede
+    show frau rage at floating(0.5, 0.34) with moveinright
+    play sound wings
+    play music friends_theme fadein 1.0
+    frau rage "АЛУШО! Опусти палицю з мотузкою! Це МОЇ люди! Вони годовані й не кусаються!¦АЛУША! Опусти палку с верёвкой! Это МОИ люди! Они накормлены и не кусаются!¦ALUSHA! Put down that stick with a string! These are MY humans! They've been fed and they don't bite!"
+    show alusha shock
+    alusha shock "Фрау?! Жива?! Я сорок ночей стояла на тому дубі! Я думала, тебе…¦Фрау?! Жива?! Я сорок ночей стояла на том дубе! Я думала, тебя…¦Frau?! You're alive?! I stood on that oak for forty nights! I thought you'd been…"
+    "Вона замовкає й дуже швидко дивиться вбік. Ось чому стріла. Минулого разу люди прийшли з сачком.¦Она замолкает и очень быстро смотрит в сторону. Вот почему стрела. В прошлый раз люди пришли с сачком.¦She falls silent and quickly looks away. So that explains the arrow. Last time, the humans came with a net."
+    frau shy "…А вони купили мене за мільярд і відпустили. Бо дурні. Найкращі.¦…А они купили меня за миллиард и отпустили. Потому что глупые. Лучшие.¦…And these ones bought me for a billion and let me go. Because they're silly. The best kind."
+    show alusha shy
+    alusha shy "За мільярд… і відпустили? …У мене листок у волоссі, так? Чому ніхто не сказав?!¦За миллиард… и отпустили? …У меня листок в волосах, да? Почему никто не сказал?!¦For a billion… and let you go? …There's a leaf in my hair, isn't there? Why did nobody say so?!"
+    $ bond("frau", 8)
+    jump elf_bet
+
+
+label elf_bet:
+    play ambience crowd fadein 1.5
+    scene bg elf_village with turn("page")
+    show elf_elder proud at left
+    show alusha thoughtful at center behind elf_elder
+    show toru calm at right
+    with dissolve
+    elf_elder proud "Гості хочуть оглянути Вежу? Прошу. Двері там. Вони зачинені триста поколінь. Якщо відчините — дивіться скільки завгодно.¦Гости хотят осмотреть Башню? Прошу. Дверь там. Она закрыта триста поколений. Если откроете — смотрите сколько угодно.¦Our guests wish to see the Tower? Please do. The door is over there. It has been locked for three hundred generations. Open it, and look all you like."
+    "Ельфи чемно хихикають. Хтось виносить стільці. Схоже, ламання дверей тут — головна розвага на свята.¦Эльфы вежливо хихикают. Кто-то выносит стулья. Похоже, взлом двери здесь — главное развлечение по праздникам.¦The elves giggle politely. Someone brings out chairs. Attempting the door appears to be the local holiday entertainment."
+    me smile "Тору?¦Тору?¦Toru?"
+    toru thoughtful "Дротинка?¦Проволочка?¦The wire?"
+    me proud "Дротинка.¦Проволочка.¦The wire."
+    hide elf_elder
+    hide alusha
+    window hide
+    scene bg white_tower with turn("page")
+    show toru thoughtful at right
+    with dissolve
+    $ tries = 0
+    label .lock:
+        call screen grab(1.2 + 0.3 * tries, 0.1 + 0.05 * tries, "images/item/lock.png", _("Тору крутить дротинку. Скажи «Зараз!», коли замок буде в золотому полі!¦Тору крутит проволочку. Скажи «Сейчас!», когда замок будет в золотом поле!¦Toru is turning the wire. Say “Now!” when the lock is in the golden zone!"), _("Зараз!¦Сейчас!¦Now!"))
+        if not _return and tries < 2 and not late:
+            $ tries += 1
+            play sound chisel
+            "Замок скрипить: «Майже». Стільці присуваються ближче.¦Замок скрипит: «Почти». Стулья придвигаются ближе.¦The lock creaks: “Nearly.” The chairs shuffle closer."
+            jump .lock
+    show alusha shock at left with dissolve
+    if _return:
+        $ tower_way = "open"
+        play sound chime
+        "КЛАЦ. Двері відчиняються тихо, наче щойно змащені. Триста поколінь ельфів разом роняють щелепи.¦ЩЁЛК. Дверь открывается тихо, будто только что смазана. Триста поколений эльфов вместе роняют челюсти.¦CLICK. The door swings open as softly as if it had just been oiled. Three hundred generations of elves drop their jaws at once."
+        alusha shock "Це… дротинка. Мій дід тридцять років читав їй вірші!¦Это… проволочка. Мой дед тридцать лет читал ей стихи!¦That's… a bit of wire. My grandfather recited poetry to that door for thirty years!"
+        $ bond("alusha", 8)
+    else:
+        $ tower_way = "stuck"
+        play sound crash
+        with vpunch
+        "Запізно. Дротинка клацає не туди. Двері ображено зітхають і… відпадають. Разом із завісами. Триста поколінь стояли, а тут ви.¦Поздно. Проволочка щёлкает не туда. Дверь обиженно вздыхает и… отваливается. Вместе с петлями. Триста поколений стояла, а тут вы.¦Too late. The wire clicks the wrong way. The door gives an offended sigh and… falls off. Hinges and all. It stood for three hundred generations, and then you came."
+        if near("toru", 71):
+            show toru laugh
+            toru laugh "Технічно… відчинено. Я потримаю. Я вмію тримати.¦Технически… открыто. Я подержу. Я умею держать.¦Technically… it's open. I'll hold it. I'm good at holding things."
+            alusha laugh "Він тримає двері вежі. Однією рукою. І ВИБАЧАЄТЬСЯ перед ними!¦Он держит дверь башни. Одной рукой. И ИЗВИНЯЕТСЯ перед ней!¦He's holding the tower door. With one hand. And he's APOLOGISING to it!"
+        else:
+            show toru sorrow
+            toru sorrow "Ти сказав «зараз» запізно. Тепер тут щоночі хтось стоятиме. Через нас.¦Ты сказал «сейчас» слишком поздно. Теперь здесь каждую ночь кто-то будет стоять. Из-за нас.¦You said “now” too late. Somebody will have to stand here every night. Because of us."
+            alusha angry "Вітаю. Я щойно отримала нічну варту. Довічно.¦Поздравляю. Я только что получила ночную стражу. Пожизненно.¦Congratulations. I've just been given the night watch. For life."
+    jump tower_inside
+
+
+label tower_inside:
+    stop ambience fadeout 1.5
+    play music stone_theme fadein 2.0
+    scene bg white_tower_inside with turn("portal")
+    show toru shock at right
+    show kaede shock at center behind toru
+    show frau shock at floating(0.22, 0.34)
+    with dissolve
+    play sound purr
+    "Посеред зали лежить яйце завбільшки з хату. Воно тепле. Воно хропе. У такт йому тихо хропе Розуке на руці Тору.¦Посреди зала лежит яйцо величиной с дом. Оно тёплое. Оно храпит. В такт ему тихо храпит Розуке на руке Тору.¦In the middle of the hall lies an egg the size of a cottage. It is warm. It is snoring. On Toru's hand Rozuke quietly snores along."
+    kaede smile "Тихо-тихо. Малюк спить.¦Тихо-тихо. Малыш спит.¦Hush. The baby's sleeping."
+    me shock "Якщо це малюк — я не хочу знайомитися з мамою.¦Если это малыш — я не хочу знакомиться с мамой.¦If that's the baby, I don't want to meet the mother."
+    show frau thoughtful
+    "На полицях — сувої, якими ельфи колись ховали ліс від війни. Алуша торкається одного кінчиками пальців, наче той може прокинутися.¦На полках — свитки, которыми эльфы когда-то прятали лес от войны. Алуша касается одного кончиками пальцев, будто он может проснуться.¦On the shelves are the scrolls the elves once used to hide the forest from war. Alusha touches one with her fingertips, as if it might wake."
+    $ take("scroll")
+    hide frau
+    show alusha sad at left behind kaede with dissolve
+    alusha sad "Бабуся казала: «У Вежі лежить те, що нас береже». А я щороку приводила сюди молодших і брехала їм, що пам’ятаю, що саме.¦Бабушка говорила: «В Башне лежит то, что нас бережёт». А я каждый год приводила сюда младших и врала им, что помню, что именно.¦Grandmother used to say, “What protects us lies in the Tower.” Every year I brought the little ones here and lied that I remembered what it was."
+    menu:
+        "Вона тримає сувій догори ногами й не помічає.¦Она держит свиток вверх ногами и не замечает.¦She is holding the scroll upside down and hasn't noticed."
+        "«Ти берегла двері, не знаючи навіщо. Це важче, ніж знаючи»¦«Ты берегла дверь, не зная зачем. Это труднее, чем зная»¦“You guarded that door without knowing why. That's harder than knowing”":
+            show alusha shy
+            alusha shy "Люди завжди так говорять? Просто… беруть і кажуть?¦Люди всегда так говорят? Просто… берут и говорят?¦Do humans always talk like that? Just… come out and say it?"
+            $ bond("alusha", 15)
+        "Перевернути сувій у її руках і прочитати перший рядок разом¦Перевернуть свиток в её руках и прочесть первую строку вместе¦Turn the scroll round in her hands and read the first line together":
+            "«Якщо забули слова — не біда. Ліс пам’ятає тих, хто приходить щоранку». Алуша читає це тричі.¦«Если забыли слова — не беда. Лес помнит тех, кто приходит каждое утро». Алуша читает это трижды.¦“If you've forgotten the words, don't worry. The forest remembers those who come every morning.” Alusha reads it three times."
+            show alusha smile
+            $ bond("alusha", 15)
+    play sound name_glow
+    scene bg circle_hall with turn("portal")
+    show toru calm at right
+    show alusha shock at left
+    with dissolve
+    "Четвертий поверх. Ще одне коло, і воно теж світиться. Поруч годинник без стрілок. Під ним круглий почерк.¦Четвёртый этаж. Ещё один круг, и он тоже светится. Рядом часы без стрелок. Под ними круглый почерк.¦The fourth floor. Another circle, and this one glows too. Beside it, a clock without hands. Below it, round handwriting."
+    "«ЯЙЦЕ НЕ БУДИТИ. ДВЕРІ НЕ ЛАМАТИ. І… ВИБАЧТЕ ЗА ВАНТАЖІВКУ. — Д.»¦«ЯЙЦО НЕ БУДИТЬ. ДВЕРЬ НЕ ЛОМАТЬ. И… ПРОСТИТЕ ЗА ГРУЗОВИК. — Д.»¦“DO NOT WAKE THE EGG. DO NOT BREAK THE DOOR. AND… SORRY ABOUT THE TRUCK. — D.”"
+    if tower_way == "stuck":
+        me confused "Про двері вона дізналася раніше за нас. Могла б і підказати.¦Про дверь она узнала раньше нас. Могла бы и подсказать.¦She knew about the door before we did. She could have warned us."
+    else:
+        me thoughtful "Вона вибачається. Вперше. Отже, вона не просто підписує листівки.¦Она извиняется. Впервые. Значит, она не просто подписывает открытки.¦She's apologising. For the first time. So she doesn't just sign postcards."
+    if not owns("detector"):
+        call awaken("detector")
+    else:
+        call awaken("hidden")
+    show alusha proud
+    alusha proud "Староста каже, сьогодні свято. Ви… прийдете? Це не запрошення. Це наказ варти.¦Староста говорит, сегодня праздник. Вы… придёте? Это не приглашение. Это приказ стражи.¦The elder says there's a feast tonight. Will you… come? This isn't an invitation. It's an order from the guard."
+    call quest_close(34)
+    window hide
+    call screen chapter_card(_("Кінець розділу 10¦Конец главы 10¦End of Chapter 10"))
+    jump chapter_eleven

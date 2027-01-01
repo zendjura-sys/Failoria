@@ -1,0 +1,224 @@
+# Розділ 6 за сценарієм власника, припасований до нашої історії. Початок другої дії.
+# Фрау — крихітна фея, лише подруга. Каеде й далі молодша сестричка загону.
+# Нитки сюжету: третій ключ «спуститься сам» і любить солодощі; круглий почерк; Сейн губить своїх одного за одним.
+
+define frau = Character(_("Фрау¦Фрау¦Frau"), image="frau", color="#c9f0a0")
+define auctioneer = Character(_("Ведучий аукціону¦Ведущий аукциона¦Auctioneer"), image="auctioneer", color="#e6c0ff")
+define noble_lady = Character(_("Пихата дама¦Надменная дама¦Haughty lady"), image="noble_lady", color="#d9b0e8")
+define orc = Character(_("Орк¦Орк¦Orc"), image="orc", color="#b8cf9a")
+default outfit = ""        # вбрання на один вихід: auction, summer
+default armored = False    # Тору носить священні обладунки
+default frau_way = ""      # як познайомилися з Фрау: door, cookie
+
+
+label chapter_six:
+    $ hud_on = False
+    window hide
+    $ travel = True
+    $ trousers = False
+    stop ambience fadeout 1.0
+    play music villain_theme fadein 1.5
+    call chapter(_("Розділ 6¦Глава 6¦Chapter 6"), _("Мільярд за крила¦Миллиард за крылья¦A Billion for a Pair of Wings"), "bg auction", "flame", _("маски, печиво й дуже мала богиня¦маски, печенье и очень маленькая богиня¦masks, cookies and a very small goddess"))
+    play ambience cave fadein 1.0
+    scene bg forest_dungeon with turn("flame")
+    show sein smug at center
+    show lisa gloomy at left
+    show nei gloomy at right
+    with dissolve
+    "Тим часом. Ліс за столицею. Сейн знайшов підземелля, про яке ніхто не знав. Табличку «Не заходь» він теж знайшов.¦Тем временем. Лес за столицей. Сэйн нашёл подземелье, о котором никто не знал. Табличку «Не входи» он тоже нашёл.¦Meanwhile, in the forest beyond the capital. Sein has found a dungeon nobody knew about. He has also found the sign saying “Keep out”."
+    sein smug "Іншим дають медалі за мурах. Мурах! Я принесу королю дещо краще. План простий: я йду попереду й сяю.¦Другим дают медали за муравьёв. Муравьёв! Я принесу королю кое-что получше. План простой: я иду впереди и сияю.¦Others get medals for ants. Ants! I'll bring the king something better. The plan is simple: I walk in front and shine."
+    nei thoughtful "А якщо їх багато?¦А если их много?¦And if there are many of them?"
+    sein smug "Тоді сяятиму сильніше.¦Тогда буду сиять сильнее.¦Then I shall shine harder."
+    play sound roar
+    with vpunch
+    hide lisa
+    show orc rage at beast(0.24, 0.72) with moveinleft
+    orc rage "Гості! Без бахіл!¦Гости! Без бахил!¦Guests! And no shoe covers!"
+    "З кожного коридору виходить по троє. План закінчується на другій хвилині. Раніше тут сказали б: «Тору, прикрий лівий бік». Зараз лівий бік просто порожній.¦Из каждого коридора выходит по трое. План заканчивается на второй минуте. Раньше тут сказали бы: «Тору, прикрой левый бок». Теперь левый бок просто пуст.¦Three step out of every corridor. The plan ends in its second minute. Someone used to say here, “Toru, cover the left.” Now the left is simply empty."
+    show sein scared
+    play sound splash
+    with hpunch
+    "Сейн відступає з гідністю. Просто в яму. Яма повна слизу, і слиз незадоволений.¦Сэйн отступает с достоинством. Прямо в яму. Яма полна слизи, и слизь недовольна.¦Sein retreats with dignity. Straight into a pit. The pit is full of slime, and the slime is not pleased."
+    hide orc
+    show lisa thoughtful at left with dissolve
+    "За годину вони сидять біля струмка. Ліза й Неї — за десять кроків від нього. За вітром. Не змовляючись.¦Через час они сидят у ручья. Лиза и Неи — в десяти шагах от него. С наветренной стороны. Не сговариваясь.¦An hour later they sit by a stream. Lisa and Nei are ten steps away from him. Upwind. Without a word of agreement."
+    sein rage "Це ВСЕ через нього! Якби він не пішов, я б його не вигнав!¦Это ВСЁ из-за него! Если бы он не ушёл, я бы его не выгнал!¦This is ALL his fault! If he hadn't left, I wouldn't have thrown him out!"
+    lisa thoughtful "…¦…¦…"
+    "Ліза дивиться на воду. Вона намагається пригадати, хто раніше прав плащі. І чому їй так соромно.¦Лиза смотрит на воду. Она пытается вспомнить, кто раньше стирал плащи. И почему ей так стыдно.¦Lisa looks at the water. She is trying to remember who used to wash the cloaks. And why she feels so ashamed."
+    jump star_auction
+
+
+label star_auction:
+    $ hud_on = True
+    $ quick_menu = True
+    $ outfit = "auction"
+    play ambience night fadein 2.0
+    play music prank_theme fadein 1.5
+    scene bg auction_outside with turn("clock")
+    call quest_open(25)
+    show toru confused at right
+    show kaede joy at center behind toru
+    with dissolve
+    "Лист графа Роана відчиняє двері, яких немає на жодній мапі. Закритий аукціон. Опівночі. У масках.¦Письмо графа Роана открывает двери, которых нет ни на одной карте. Закрытый аукцион. В полночь. В масках.¦Count Roan's letter opens a door that is on no map. A closed auction. At midnight. In masks."
+    toru confused "Я у масці. А подушка — ні. Нас упізнають.¦Я в маске. А подушка — нет. Нас узнают.¦I have a mask. The pillow doesn't. We'll be recognised."
+    show panta joy at floating(0.24, 0.24) with dissolve
+    "[panta_name!t] негайно отримує власну маску. Вона надягає її на хвіст.¦[panta_name!t] немедленно получает собственную маску. Она надевает её на хвост.¦[panta_name!t] is given a mask at once. She puts it on her tail."
+    kaede laugh "Тепер ніхто не здогадається, де в неї перед!¦Теперь никто не догадается, где у неё перед!¦Now nobody will guess which end is the front!"
+    stop ambience fadeout 1.0
+    play music capital_theme fadein 1.5
+    scene bg auction with turn("portal")
+    show auctioneer joy at center with dissolve
+    play sound wood
+    auctioneer joy "Пані й панове без імен! Лот перший: меч, яким ніхто нікого не вбив! Нова річ!¦Дамы и господа без имён! Лот первый: меч, которым никто никого не убил! Новая вещь!¦Ladies and gentlemen without names! Lot one: a sword that has never killed anyone! Good as new!"
+    "Знать позіхає. Меч купує дідусь, якому треба чимось різати сир.¦Знать зевает. Меч покупает дедушка, которому нужно чем-то резать сыр.¦The nobles yawn. The sword goes to an old man who needs something for cutting cheese."
+    auctioneer proud "А тепер те, чого не бачив ніхто з вас. Просто з лісів Григіта!¦А теперь то, чего не видел никто из вас. Прямо из лесов Григита!¦And now something none of you has ever seen. Straight from the forests of Grigit!"
+    show frau angry at floating(0.24, 0.36) with dissolve
+    play sound chime
+    "Виносять скляний ліхтар. У ліхтарі — фея. Двадцять сантиметрів обурення й чотири прозорі крила.¦Выносят стеклянный фонарь. В фонаре — фея. Двадцать сантиметров возмущения и четыре прозрачных крыла.¦They bring out a glass lantern. In the lantern is a fairy. Twenty centimetres of outrage and four clear wings."
+    frau rage "Я НЕ ЛОТ! Я розвідниця! Я запам’ятала ВСІ ваші черевики!¦Я НЕ ЛОТ! Я разведчица! Я запомнила ВСЕ ваши ботинки!¦I am NOT a lot! I'm a scout! I have memorised ALL of your shoes!"
+    hide auctioneer
+    show noble_lady smug at right with dissolve
+    noble_lady smug "Сто мільйонів. Поставлю її на камін. Крила, звісно, приколемо, щоб не тріпотіли.¦Сто миллионов. Поставлю её на камин. Крылья, конечно, приколем, чтобы не трепетали.¦A hundred million. She'll go on my mantelpiece. We'll pin the wings, of course, so they don't flutter."
+    "Фея замовкає. Уперше за вечір. Вона обіймає себе крилами.¦Фея замолкает. Впервые за вечер. Она обнимает себя крыльями.¦The fairy falls silent for the first time that evening. She wraps her wings around herself."
+    me angry "Тору. Скільки в нас після мурах?¦Тору. Сколько у нас после муравьёв?¦Toru. How much do we have left from the ants?"
+    toru calm "Не знаю. Багато. Мені байдуже.¦Не знаю. Много. Мне всё равно.¦I don't know. A lot. I don't care."
+    play music chase_theme fadein 0.5
+    toru rage "ВІСІМСОТ МІЛЬЙОНІВ!¦ВОСЕМЬСОТ МИЛЛИОНОВ!¦EIGHT HUNDRED MILLION!"
+    play sound glass
+    "Хтось упускає келих. Здається, Тору. Він ніколи раніше не казав таких слів угору.¦Кто-то роняет бокал. Кажется, Тору. Он никогда раньше не говорил таких слов вслух.¦Somebody drops a glass. Toru, by the look of it. He has never said words like that out loud."
+    show noble_lady rage
+    noble_lady rage "Дев’ятсот! Ви хто такий узагалі?!¦Девятьсот! Вы кто вообще такой?!¦Nine hundred! Who do you think you are?!"
+    menu:
+        "Молоток завис. Зала не дихає. Час для блефу.¦Молоток завис. Зал не дышит. Время для блефа.¦The hammer hangs in the air. The hall holds its breath. Time to bluff."
+        "«Я колекціоную камінні полиці. Вашу теж куплю»¦«Я коллекционирую каминные полки. Вашу тоже куплю»¦“I collect mantelpieces. I'll buy yours too”":
+            show noble_lady shock
+            me proud "Мільярд сто. І запакуйте, будь ласка, камін.¦Миллиард сто. И заверните, пожалуйста, камин.¦One billion one hundred. And do wrap up the fireplace, please."
+            "Зала регоче. На зачісці дами хитається кораблик. Здається, він теж сміється.¦Зал хохочет. На причёске дамы качается кораблик. Кажется, он тоже смеётся.¦The hall roars with laughter. The little ship on the lady's hair rocks. It seems to be laughing too."
+            call awaken("charm")
+        "Позіхнути, глянути на годинник і підняти табличку¦Зевнуть, глянуть на часы и поднять табличку¦Yawn, glance at the clock and raise the paddle":
+            me indifferent "Мільярд сто. Вибачте, у мене ще вечеря.¦Миллиард сто. Простите, у меня ещё ужин.¦One billion one hundred. Forgive me, I have dinner waiting."
+            show noble_lady scared
+            "Дама рахує на пальцях. Потім на пальцях сусіда. Потім сідає.¦Дама считает на пальцах. Потом на пальцах соседа. Потом садится.¦The lady counts on her fingers. Then on her neighbour's fingers. Then she sits down."
+            if not owns("magnet"):
+                call awaken("magnet")
+            else:
+                call awaken("charm")
+    play sound wood
+    hide noble_lady
+    show auctioneer love at center with dissolve
+    auctioneer love "ПРОДАНО панові, який поспішає на вечерю!¦ПРОДАНО господину, который спешит на ужин!¦SOLD to the gentleman who is late for dinner!"
+    play sound applause
+    show frau shock
+    frau shock "Мільярд?! Я стільки не їм! Тобто… їм, але не за один раз!¦Миллиард?! Я столько не ем! То есть… ем, но не за один раз!¦A billion?! I don't eat that much! I mean… I do, but not in one sitting!"
+    jump elixir_sale
+
+
+label elixir_sale:
+    scene bg auction
+    show toru sorrow at right
+    show kaede thoughtful at center behind toru
+    with dissolve
+    kaede thoughtful "Хазяїне… а ми тепер бідні?¦Хозяин… а мы теперь бедные?¦Master… are we poor now?"
+    toru sorrow "Трохи. Зате на камін нікого не поставлять.¦Немного. Зато на камин никого не поставят.¦A little. But nobody is going on a mantelpiece."
+    me smile "У мене в сумці веселка в пляшці. Берегли на чорний день. Сьогодні, здається, він.¦У меня в сумке радуга в бутылке. Берегли на чёрный день. Сегодня, кажется, он.¦I have a rainbow in a bottle in my bag. We were saving it for a rainy day. I think this is it."
+    window hide
+    call screen alien_note(_("СИСТЕМНИЙ ОГЛЯД: ЕЛІКСИР¦СИСТЕМНЫЙ ОСМОТР: ЭЛИКСИР¦SYSTEM SCAN: ELIXIR"), [_("Лікує все, крім жадібності.¦Лечит всё, кроме жадности.¦Cures everything except greed."), _("На світі лишилося: дуже мало.¦В мире осталось: очень мало.¦Left in the world: very few."), _("Порада: не кажи ціну першим.¦Совет: не называй цену первым.¦Advice: never name the price first.")], "own")
+    play sound wood
+    show auctioneer shock at left with dissolve
+    auctioneer shock "Е… Еліксир?! Справжній?! Пані й панове, прошу, не бі…¦Э… Эликсир?! Настоящий?! Дамы и господа, прошу, не бе…¦An… an Elixir?! A real one?! Ladies and gentlemen, please do not ru…"
+    play sound crash
+    with vpunch
+    "Вони біжать. Знать Армана б’ється табличками. Дідусь із сирним мечем тримає вихід. Хтось кусається.¦Они бегут. Знать Армана дерётся табличками. Дедушка с сырным мечом держит выход. Кто-то кусается.¦They run. The nobility of Arman fights with paddles. The old man with the cheese sword holds the exit. Somebody bites."
+    play sound coins
+    $ coins += 2000000000
+    $ drop("elixir")
+    auctioneer joy "ТРИ МІЛЬЯРДИ СТО! Продано! Лікаря! І тому панові бинт!¦ТРИ МИЛЛИАРДА СТО! Продано! Врача! И тому господину бинт!¦THREE BILLION ONE HUNDRED! Sold! A doctor! And a bandage for that gentleman!"
+    kaede joy "Хазяїне! Ми знову не бідні!¦Хозяин! Мы снова не бедные!¦Master! We're not poor again!"
+    call quest_close(25)
+    jump cookie_truce
+
+
+label cookie_truce:
+    $ outfit = ""
+    stop ambience fadeout 1.0
+    play music evening_theme fadein 2.0
+    scene bg inn room with turn("page")
+    call quest_open(26)
+    show kaede thoughtful at right
+    show frau angry at floating(0.3, 0.42)
+    with dissolve
+    "Готель у столиці. Ліхтар стоїть на столі. Дверцята відчинено ще годину тому. Фея сидить усередині й виходити не збирається.¦Гостиница в столице. Фонарь стоит на столе. Дверца открыта ещё час назад. Фея сидит внутри и выходить не собирается.¦An inn in the capital. The lantern stands on the table. Its door has been open for an hour. The fairy sits inside and has no intention of coming out."
+    frau angry "Я знаю людей. Спершу «ми тебе не скривдимо», а потім камін.¦Я знаю людей. Сначала «мы тебя не обидим», а потом камин.¦I know people. First it's “we won't hurt you”, then it's the mantelpiece."
+    kaede sorrow "Мене теж колись продавали. Потім прийшов хазяїн. Він не купив мене. Він спитав, чи я їла.¦Меня тоже когда-то продавали. Потом пришёл хозяин. Он не купил меня. Он спросил, ела ли я.¦I was for sale once, too. Then Master came. He didn't buy me. He asked if I had eaten."
+    show frau thoughtful
+    menu:
+        "Фея дивиться на відчинене вікно. Потім на тебе. Потім на коробку в твоїх руках.¦Фея смотрит на открытое окно. Потом на тебя. Потом на коробку у тебя в руках.¦The fairy looks at the open window. Then at you. Then at the box in your hands."
+        "«Вікно відчинене. Мапу до Григіта я намалював»¦«Окно открыто. Карту до Григита я нарисовал»¦“The window is open. I've drawn you a map to Grigit”":
+            $ frau_way = "door"
+            show frau shock
+            frau shock "Ти… віддав мільярд, щоб я ПОЛЕТІЛА?! Ти дурний?¦Ты… отдал миллиард, чтобы я УЛЕТЕЛА?! Ты глупый?¦You… paid a billion so that I could LEAVE?! Are you stupid?"
+            me smile "Кажуть, так. Печиво візьми в дорогу.¦Говорят, да. Печенье возьми в дорогу.¦So I'm told. Take some cookies for the road."
+            "Вона долітає до вікна. Висить там. Потім повертається по печиво. Потім ще раз. За третім разом забуває, навіщо летіла.¦Она долетает до окна. Висит там. Потом возвращается за печеньем. Потом ещё раз. На третий раз забывает, зачем летела.¦She flies to the window and hovers there. Then she comes back for a cookie. Then again. The third time she forgets why she was leaving."
+            $ bond("frau", 20)
+        "Мовчки поставити коробку з печивом і відвернутися¦Молча поставить коробку с печеньем и отвернуться¦Put down the box of cookies without a word and turn away":
+            $ frau_way = "cookie"
+            play sound wood
+            "Тиша. Хрум. Тиша. Хрум-хрум-хрум.¦Тишина. Хрум. Тишина. Хрум-хрум-хрум.¦Silence. Crunch. Silence. Crunch-crunch-crunch."
+            frau proud "Не думай, що підкупив мене! …Мигдальні є?¦Не думай, что подкупил меня! …Миндальные есть?¦Don't think you've bribed me! …Any almond ones?"
+            $ bond("frau", 15)
+    show panta joy at floating(0.56, 0.28) with dissolve
+    play sound chime
+    "«Кюї!» — каже [panta_name!t] і обережно нюхає крило. Фея нюхає подушку. За п’ять хвилин вони ганяють кімнатою наввипередки.¦«Кюи!» — говорит [panta_name!t] и осторожно нюхает крыло. Фея нюхает подушку. Через пять минут они носятся по комнате наперегонки.¦“Kyui!” says [panta_name!t] and carefully sniffs a wing. The fairy sniffs the pillow. Five minutes later they are racing around the room."
+    frau laugh "Фрау! Мене звати Фрау! Найшвидша розвідниця Григіта! Ай! Ця подушка жульничає!¦Фрау! Меня зовут Фрау! Самая быстрая разведчица Григита! Ай! Эта подушка жульничает!¦Frau! My name is Frau! The fastest scout in Grigit! Ow! This pillow is cheating!"
+    if not owns("language"):
+        call awaken("language")
+    else:
+        call awaken("storage")
+    hide panta
+    hide kaede
+    stop music fadeout 1.0
+    play sound name_glow
+    with Fade(0.1, 0.2, 0.6, color="#fff0c0")
+    show elia_mini joy at floating(0.62, 0.34) with dissolve
+    play music menu_theme fadein 1.5
+    mini joy "ТА-ДАМ! Канал тепер широкий! Я навіть пролізла! [hero], у тебе такий ГУЧНИЙ світ! А це що? Це ПЕЧИВО?!¦ТА-ДАМ! Канал теперь широкий! Я даже пролезла! [hero], у тебя такой ГРОМКИЙ мир! А это что? Это ПЕЧЕНЬЕ?!¦TA-DAH! The channel is wide now! I even fit through! [hero], your world is so LOUD! And what's this? Is this a COOKIE?!"
+    "Богиня долі обіймає печиво обома руками. Воно більше за її голову. Вона відкушує. Завмирає.¦Богиня судеб обнимает печенье обеими руками. Оно больше её головы. Она откусывает. Замирает.¦The goddess of fates hugs the cookie with both arms. It is bigger than her head. She takes a bite. She freezes."
+    show elia_mini cry
+    mini cry "Воно… з корицею. Я сорок тисяч років дивилася, як їх їдять. Чому ніхто не написав, що воно ТАКЕ?¦Оно… с корицей. Я сорок тысяч лет смотрела, как их едят. Почему никто не написал, что оно ТАКОЕ?¦It… has cinnamon. I have watched people eat these for forty thousand years. Why did nobody write down that it's LIKE THIS?"
+    $ bond("elia", 15)
+    frau shock "Стоп. Чому в нього на плечі БОГИНЯ? І чому вона їсть МОЄ печиво?!¦Стоп. Почему у него на плече БОГИНЯ? И почему она ест МОЁ печенье?!¦Wait. Why is there a GODDESS on his shoulder? And why is she eating MY cookie?!"
+    hide frau
+    show toru confused at right
+    show kaede confused at left
+    with dissolve
+    toru confused "Яка богиня? Де?¦Какая богиня? Где?¦What goddess? Where?"
+    kaede confused "Фрау, там порожньо. Тільки крихти падають угору.¦Фрау, там пусто. Только крошки падают вверх.¦Frau, there's nothing there. Just crumbs falling upwards."
+    menu:
+        "Феї бачать богів. Люди — ні. Усі дивляться на тебе.¦Феи видят богов. Люди — нет. Все смотрят на тебя.¦Fairies can see gods. People can't. Everyone is looking at you."
+        "Розповісти правду: «Це Елія. Вона мене сюди й відправила»¦Рассказать правду: «Это Элия. Она меня сюда и отправила»¦Tell the truth: “This is Elia. She's the one who sent me here”":
+            show toru thoughtful
+            "Тору довго мовчить. Потім бере стілець і ставить його до столу. Ще один. Для маленької гості.¦Тору долго молчит. Потом берёт стул и ставит его к столу. Ещё один. Для маленькой гостьи.¦Toru is silent for a long time. Then he takes a chair and sets it at the table. One more. For a small guest."
+            toru calm "Якщо вона їсть — значить, сидить із нами.¦Если она ест — значит, сидит с нами.¦If she eats, she sits with us."
+            show elia_mini shy
+            $ bond("toru", 10)
+            $ bond("elia", 10)
+        "«Це… дуже виховане привидіння»¦«Это… очень воспитанное привидение»¦“It's… a very well-mannered ghost”":
+            show elia_mini angry
+            mini angry "ПРИВИДІННЯ?! Я запишу це в особову справу!¦ПРИВИДЕНИЕ?! Я запишу это в личное дело!¦A GHOST?! That is going in your file!"
+            show kaede joy
+            kaede joy "Добрий вечір, пані привидіння! Хочете молока?¦Добрый вечер, госпожа привидение! Хотите молока?¦Good evening, Miss Ghost! Would you like some milk?"
+            show elia_mini joy
+            "Особову справу негайно забуто.¦Личное дело немедленно забыто.¦The file is forgotten at once."
+            $ bond("kaede", 10)
+    call quest_close(26)
+    hide toru
+    hide kaede
+    play music evening_theme fadein 2.0
+    "Уночі ти знаходиш у порожній коробці листівку. Круглий почерк, завиток над «Д».¦Ночью ты находишь в пустой коробке открытку. Круглый почерк, завиток над «Д».¦At night you find a card in the empty box. Round handwriting, a curl over the “D”."
+    "«ДЯКУЮ, ЩО НАГОДУВАЛИ. ТРЕТІЙ КЛЮЧ ЛЮБИТЬ МИГДАЛЬНЕ».¦«СПАСИБО, ЧТО НАКОРМИЛИ. ТРЕТИЙ КЛЮЧ ЛЮБИТ МИНДАЛЬНОЕ».¦“THANK YOU FOR FEEDING HER. THE THIRD KEY PREFERS ALMOND.”"
+    show elia_mini sweet
+    me confused "Еліє… а ти точно богиня?¦Элия… а ты точно богиня?¦Elia… are you quite sure you're a goddess?"
+    "Вона спить на цукорниці. З кишені маленької сукні стирчить мигдаль.¦Она спит на сахарнице. Из кармана маленького платья торчит миндаль.¦She is asleep on the sugar bowl. An almond is sticking out of the pocket of her tiny dress."
+    window hide
+    call screen chapter_card(_("Кінець розділу 6¦Конец главы 6¦End of Chapter 6"))
+    jump chapter_seven

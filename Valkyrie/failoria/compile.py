@@ -11,7 +11,7 @@ novel = here.parents[1] / 'novel'
 game = novel / 'game'
 out = here.parent / 'build-failoria'
 out.mkdir(exist_ok=True)
-sources = sorted((novel / 'story').glob('0[1345678]*.txt'))
+sources = [p for p in sorted((novel / 'story').glob('[01]*.txt')) if p.name[:2] not in ('00','02')]
 people, tags, labels, script = {}, {}, {}, []
 # What Lua plays by itself; the story adds its own.
 sounds, music = {'blade','swing','chime','wood','chisel','name_glow','splash','fire','growl'}, set()
@@ -47,7 +47,7 @@ def definitions(path, keys=None):
 
 definitions(novel/'story/02-skills.txt')
 definitions(game/'system.rpy',{'STAND_IN'})
-definitions(game/'look.rpy',{'FACES_AT','CALM','PLACES','HERO_AT'})
+definitions(game/'look.rpy',{'FACES_AT','CALM','PLACES','HERO_AT','NEWCOMERS'})
 definitions(novel/'story/08-romance.txt',{'ROMANCE'})
 data['SKILLS'] |= data.pop('EXTRA_SKILLS')
 data['CHANCES'] = {rank: [card, stay] for rank, card, stay in data['RANK_ODDS']}
@@ -223,22 +223,26 @@ data['CREDITS']=[
   "OpenGameArt: Bobjt, TinyWorlds, rubberduck, Kenney.",
   "Записи зібрано в наборі FSD50K, E. Fonseca, X. Favory, J. Pons, F. Font, X. Serra. CC BY 4.0.¦Записи собраны в наборе FSD50K, E. Fonseca, X. Favory, J. Pons, F. Font, X. Serra. CC BY 4.0.¦The recordings come from the dataset FSD50K, E. Fonseca, X. Favory, J. Pons, F. Font, X. Serra. CC BY 4.0."]]
 # What came with this engine only; the older game does not have it.
-data['updates'].insert(0,['0.27',"Бал Героїв у картинах¦Бал Героев в картинах¦The Heroes' Ball, painted",[
+data['updates'].insert(0,['0.28',"Дія друга: сім нових глав¦Второй акт: семь новых глав¦Act Two: seven new chapters",[
+  "Глави 6–12: аукціон, фея за мільярд, храм із мечем, сховане село, Нортстар, ельфи та Буль-буль.¦Главы 6–12: аукцион, фея за миллиард, храм с мечом, скрытая деревня, Нортстар, эльфы и Буль-буль.¦Chapters 6–12: the auction, a fairy for a billion, the sword temple, a hidden village, Northstar, the elves and Glub-Glub.",
+  "У міні-іграх іде час. Не встиг — програв, і далі історія йде інакше.¦В мини-играх идёт время. Не успел — проиграл, и дальше история идёт иначе.¦The small games run against the clock. Too late means you lose, and the story goes another way.",
+  "Вороги замахуються й б’ють на очах. У кожного вікна Системи свій вигляд.¦Враги замахиваются и бьют на глазах. У каждого окна Системы свой вид.¦Foes wind up and strike before your eyes. Every System window has a look of its own."]])
+data['updates'].insert(1,['0.27',"Бал Героїв у картинах¦Бал Героев в картинах¦The Heroes' Ball, painted",[
   "Одинадцять великих картин: п’ять танців, п’ять освідчень і спільний танець загону.¦Одиннадцать больших картин: пять танцев, пять признаний и общий танец отряда.¦Eleven full paintings: five dances, five confessions and one dance for the whole party.",
   "Герой, Тору й Каеде приходять на бал у святковому вбранні.¦Герой, Тору и Каэдэ приходят на бал в праздничной одежде.¦The hero, Toru and Kaede come to the ball in festive clothes.",
   "П’ять нових місць: зброярня, пекарня, кондитерська, кафе гільдії та крамниця спорядження.¦Пять новых мест: оружейная, пекарня, кондитерская, кафе гильдии и лавка снаряжения.¦Five new places: an armoury, a bakery, a sweet shop, the guild café and a travel shop."]])
-data['updates'].insert(1,['0.26',"Побачення намальовані¦Свидания нарисованы¦The dates are painted",[
+data['updates'].insert(2,['0.26',"Побачення намальовані¦Свидания нарисованы¦The dates are painted",[
   "Десять великих картин: по дві з Мією, Маріанною, Урарою, Фламірою та Елією.¦Десять больших картин: по две с Мией, Марианной, Урарой, Фламирой и Элией.¦Ten full paintings: two each with Mia, Marianna, Urara, Flamira and Elia.",
   "На картинах відповіді стоять нижче й не закривають облич.¦На картинах ответы стоят ниже и не закрывают лица.¦Over the paintings the answers stand lower and leave the faces in view."]])
-data['updates'].insert(2,['0.25',"Гра заговорила звуками¦Игра заговорила звуками¦The game finds its voice",[
+data['updates'].insert(3,['0.25',"Гра заговорила звуками¦Игра заговорила звуками¦The game finds its voice",[
   "Понад тридцять живих звуків: вантажівка й удар, вовки, гобліни, дракон, ярмарок, багаття, нічні цвіркуни.¦Больше тридцати живых звуков: грузовик и удар, волки, гоблины, дракон, ярмарка, костёр, ночные сверчки.¦Over thirty real sounds: the truck and the crash, wolves, goblins, the dragon, the market, campfires and night crickets.",
   "Чотири нові мелодії: вальс для балу, тема побачень, бій із Королевою та весела погоня.¦Четыре новые мелодии: вальс для бала, тема свиданий, бой с Королевой и весёлая погоня.¦Four new tunes: a waltz for the ball, a theme for dates, the battle with the Queen and a merry chase.",
   "У боях вороги подають голос. Автори записів — у вікні «Про гру».¦В боях враги подают голос. Авторы записей — в окне «Об игре».¦Foes have voices in battle. The authors are listed under About."]])
-data['updates'].insert(3,['0.24',"Романтика й ранги навичок¦Романтика и ранги навыков¦Romance and skill ranks",[
+data['updates'].insert(4,['0.24',"Романтика й ранги навичок¦Романтика и ранги навыков¦Romance and skill ranks",[
   "Вільні дні, десять побачень і Бал Героїв: освідчення, танець і книга «Близькі» з ваших спогадів.¦Свободные дни, десять свиданий и Бал Героев: признание, танец и книга «Близкие» с вашими воспоминаниями.¦Free days, ten dates and the Heroes' Ball: a confession, a dance and a book of your memories.",
   "Навички мають десять рангів: від F до EX. Прості трапляються часто, найсильніші — рідко.¦У навыков десять рангов: от F до EX. Простые попадаются часто, сильнейшие — редко.¦Skills have ten ranks, from F to EX. Simple ones are common, the strongest are rare.",
   "Двадцять чотири нові навички, і кожна справді допомагає: у бою, у гаманці чи в дружбі.¦Двадцать четыре новых навыка, и каждый правда помогает: в бою, в кошельке или в дружбе.¦Twenty-four new skills, and each one truly helps: in battle, with money or with friends."]])
-data['updates'].insert(2,['0.23',"Гра в новому вигляді¦Игра в новом виде¦A new look for the game",[
+data['updates'].insert(3,['0.23',"Гра в новому вигляді¦Игра в новом виде¦A new look for the game",[
   "Усі екрани стали світлими й скляними: меню, розмови, бій, сумка, збереження. Літери й кнопки більші.¦Все экраны стали светлыми и стеклянными: меню, разговоры, бой, сумка, сохранения. Буквы и кнопки крупнее.¦Every screen is bright glass now: menu, talks, battle, bag and saves. Letters and buttons are larger.",
   "Окрема гучність для музики, природи й ефектів, швидкість і розмір тексту.¦Отдельная громкость для музыки, природы и эффектов, скорость и размер текста.¦Separate volume for music, ambience and effects, and text speed and size.",
   "Збереження показують місце, розділ і час. З’явилися нагороди.¦Сохранения показывают место, главу и время. Появились награды.¦Saves show the place, chapter and time. Awards are here.",
@@ -363,7 +367,8 @@ def validate_story():
         elif op in ('battle', 'branch', 'jump', 'call'):
             require(row[-1] in labels, f'unknown label {row[-1]}')
         elif op == 'show' and row[1] != 'sparks':
-            require(row[1]+'.webp' in images, f'missing character {row[1]}')
+            body = data['NEWCOMERS'].get(row[1], data['STAND_FOE'].get(row[1], ['']))[0]
+            require(row[1]+'.webp' in images or body+'.webp' in images, f'missing character {row[1]}')
         elif op == 'scene' and row[1] not in ('black', 'white'):
             name = row[1]
             if f'bg {name}.jpg' not in images:
@@ -401,6 +406,9 @@ bundle['renamed'] = {}
 for label, who, old, new in RENAMED:
     pc = next(pc for pc, op in enumerate(script, 1) if op[0]=='say' and op[1]==who and op[3].startswith(new))
     bundle['renamed'][token([label, 'say', [who, old]])] = bundle['anchors'][pc]
+# Act two used to end the story with «To be continued»: whoever stopped there goes on from the same title.
+act_two = next(pc for pc, op in enumerate(script, 1) if op[0]=='chapter' and op[1].startswith('Дія друга'))
+bundle['renamed'][token(['throne_room', 'chapter', ['Дія друга', 'Богиня з доставкою', 'bg capital_gate', 'portal', 'Далі буде']])] = bundle['anchors'][act_two]
 with (out/'game.lua').open('w',encoding='utf8') as f:
     for k,v in bundle.items():
         f.write('local '+k+'='+lua(v)+'\n')

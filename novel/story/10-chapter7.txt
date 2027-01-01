@@ -1,0 +1,228 @@
+# Розділ 7 за сценарієм власника, припасований до нашої історії.
+# Нитки сюжету: кімната в кишені стає домом загону; обладунок пам’ятає попереднього героя; Сейн і меч, що не дається.
+
+define secretary = Character(_("Секретар Гільдії¦Секретарь Гильдии¦Guild secretary"), image="guard", color="#e0b27a")
+default room_first = ""    # що першим поставили в кімнаті: table, window
+
+
+label chapter_seven:
+    $ hud_on = False
+    window hide
+    play music guild_theme fadein 1.5
+    call chapter(_("Розділ 7¦Глава 7¦Chapter 7"), _("Кімната, що влізла в кишеню¦Комната, которая влезла в карман¦A Room That Fits in a Pocket"), "bg pocket_room", "portal", _("і меч, який передумав бути мечем¦и меч, который передумал быть мечом¦and a sword that changed its mind about being one"))
+    $ hud_on = True
+    $ quick_menu = True
+    $ health = MAX_HEALTH
+    play ambience crowd fadein 1.5
+    scene bg guild with turn("page")
+    call quest_open(27)
+    show toru scared at right
+    show kaede shock at center behind toru
+    with dissolve
+    "Гільдія Столиці. Ви зайшли взяти дрібне доручення. Хтось шепоче: «Це ж вони». І стає дуже тихо.¦Гильдия Столицы. Вы зашли взять мелкое поручение. Кто-то шепчет: «Это же они». И становится очень тихо.¦The Guild of the capital. You came in for a small errand. Somebody whispers, “It's them.” And everything goes very quiet."
+    play sound applause
+    with hpunch
+    play music chase_theme fadein 0.4
+    "А потім дуже гучно. Автографи! Руки! Хтось просить Тору потримати дитину. Хтось просить Тору потримати коня.¦А потом очень громко. Автографы! Руки! Кто-то просит Тору подержать ребёнка. Кто-то просит Тору подержать лошадь.¦And then very loud. Autographs! Handshakes! Someone asks Toru to hold a baby. Someone asks Toru to hold a horse."
+    toru scared "Я тримаю дві дитини й коня. Допоможи.¦Я держу двух детей и лошадь. Помоги.¦I am holding two babies and a horse. Help."
+    show frau rage at floating(0.22, 0.3) with dissolve
+    frau rage "Руки від крил! Крила не на пам’ять!¦Руки от крыльев! Крылья не на память!¦Hands off the wings! They are not souvenirs!"
+    menu:
+        "До дверей двадцять кроків і сорок шанувальників.¦До дверей двадцать шагов и сорок поклонников.¦Twenty steps to the door, and forty admirers in between."
+        "Крикнути: «Дивіться, там СПРАВЖНІ герої!» — і показати в інший бік¦Крикнуть: «Смотрите, там НАСТОЯЩИЕ герои!» — и показать в другую сторону¦Shout “Look, the REAL heroes!” and point the other way":
+            play sound steps
+            "Натовп біжить за двірником. Двірник тікає. Двірника звати Петро, і завтра він буде легендою.¦Толпа бежит за дворником. Дворник убегает. Дворника зовут Пётр, и завтра он станет легендой.¦The crowd chases a street sweeper. The sweeper flees. His name is Peter, and tomorrow he will be a legend."
+            call awaken("hidden")
+        "Підписати все, що дають, і задкувати¦Подписывать всё, что дают, и пятиться¦Sign everything they hand you while walking backwards":
+            "Ти підписуєш мечі, шоломи, коня й чужий рахунок за обід. Рахунок виявляється на сорок монет.¦Ты подписываешь мечи, шлемы, лошадь и чужой счёт за обед. Счёт оказывается на сорок монет.¦You sign swords, helmets, the horse and somebody's lunch bill. The bill turns out to be forty coins."
+            $ pay(40)
+            call awaken("dash")
+    stop ambience fadeout 0.6
+    scene bg capital_gate
+    show toru sorrow at right
+    show kaede laugh at center behind toru
+    with dissolve
+    toru sorrow "Я хочу туди, де нікого немає. І де є стіл.¦Я хочу туда, где никого нет. И где есть стол.¦I want to be somewhere with nobody in it. And with a table."
+    play sound snap
+    show toru shock
+    window hide
+    call screen alien_note(_("ВЛАДА: ПІДЗЕМЕЛЛЯ¦ВЛАСТЬ: ПОДЗЕМЕЛЬЕ¦AUTHORITY: DUNGEON"), [_("Запит прийнято: «туди, де нікого немає».¦Запрос принят: «туда, где никого нет».¦Request accepted: “somewhere with nobody in it”."), _("Переміститися в «Мою кімнату»?¦Переместиться в «Мою комнату»?¦Move to “My Room”?"), _("Столу немає. Вибачте.¦Стола нет. Извините.¦There is no table. Sorry.")])
+    me joy "Тиснемо «Так»! За руки! Усі! Подушку тримай!¦Жмём «Да»! За руки! Все! Подушку держи!¦Press “Yes”! Hold hands! Everybody! Grab the pillow!"
+    jump pocket_room
+
+
+label pocket_room:
+    play sound name_glow
+    with Fade(0.2, 0.3, 0.8, color="#cfe0ff")
+    play music shore_theme fadein 2.0
+    scene bg pocket_room with turn("portal")
+    show toru shock at right
+    show kaede joy at center behind toru
+    show elia_mini joy at floating(0.2, 0.28)
+    with dissolve
+    "Величезна зала. Над головою зорі, хоча надворі полудень. Посередині тихо світиться старе знайоме Ядро.¦Огромный зал. Над головой звёзды, хотя снаружи полдень. Посередине тихо светится старое знакомое Ядро.¦A vast hall. There are stars overhead, though it is noon outside. In the middle an old friend, the Core, glows softly."
+    core "«Добрий день. Тут нарешті є з ким поговорити».¦«Добрый день. Тут наконец есть с кем поговорить».¦“Good day. There is someone to talk to here at last.”"
+    me shock "Тору. У тебе в кишені — будинок.¦Тору. У тебя в кармане — дом.¦Toru. You have a house in your pocket."
+    toru sorrow "Я п’ять років ночував на сумках. Своєї кімнати в мене ще не було.¦Я пять лет ночевал на сумках. Своей комнаты у меня ещё не было.¦I slept on the luggage for five years. I've never had a room of my own."
+    menu:
+        "Порожньо й тихо. Що тут має з’явитися найперше?¦Пусто и тихо. Что здесь должно появиться первым?¦It is empty and quiet. What should come first?"
+        "Довгий стіл. Такий, щоб вистачило місця тим, кого ще немає¦Длинный стол. Такой, чтобы хватило места тем, кого ещё нет¦A long table, with room for those who aren't here yet":
+            $ room_first = "table"
+            "Ядро думає. Підлога підіймається й стає столом. Десять стільців. Одинадцятий — крихітний, із драбинкою.¦Ядро думает. Пол поднимается и становится столом. Десять стульев. Одиннадцатый — крошечный, с лесенкой.¦The Core thinks. The floor rises and becomes a table. Ten chairs. The eleventh is tiny and has a ladder."
+            show elia_mini shy
+            mini shy "Це… мені?¦Это… мне?¦Is that… for me?"
+            $ bond("toru", 10)
+            $ bond("elia", 10)
+        "Кухня з вікном. Каеде має бачити зорі, коли готує¦Кухня с окном. Каэдэ должна видеть звёзды, когда готовит¦A kitchen with a window, so Kaede can see the stars while she cooks":
+            $ room_first = "window"
+            show kaede grateful
+            kaede grateful "Мою власну кухню? І ніхто не кричатиме, що вона вибухнула?¦Мою собственную кухню? И никто не будет кричать, что она взорвалась?¦My very own kitchen? And nobody will shout when it explodes?"
+            "За дві хвилини вона вибухає. Ніхто не кричить.¦Через две минуты она взрывается. Никто не кричит.¦Two minutes later it explodes. Nobody shouts."
+            $ bond("kaede", 15)
+    if beloved():
+        "На полиці біля входу ти ставиш перше своє: лист, який пахне домом. [__(FRIENDS[beloved()[0]])] колись побачить цю кімнату. Ти вже вигадуєш, як її показати.¦На полку у входа ты ставишь первое своё: письмо, которое пахнет домом. [__(FRIENDS[beloved()[0]])] однажды увидит эту комнату. Ты уже придумываешь, как её показать.¦On the shelf by the door you put the first thing of your own: a letter that smells of home. [__(FRIENDS[beloved()[0]])] will see this room one day. You're already planning the tour."
+    if kitchen == "ban" or kitchen == "joke":
+        call kitchen_lesson
+    show frau proud at floating(0.36, 0.34) with dissolve
+    frau proud "Підсумуємо: нудьга скасована, шанувальники теж. Летимо в Григіт! Там мій ліс. І останній Храм Священної Зброї.¦Подведём итог: скука отменяется, поклонники тоже. Летим в Григит! Там мой лес. И последний Храм Священного Оружия.¦To sum up: boredom is cancelled, and so are admirers. We're off to Grigit! My forest is there. And the last Temple of Sacred Arms."
+    call quest_close(27)
+    jump grigit_road
+
+
+# Лише для тих, у кого згорів стейк чи википів суп: Тору вчить готувати.
+label kitchen_lesson:
+    play ambience cauldron fadein 1.0
+    if kitchen == "ban":
+        "На дверях нової кухні вже висить табличка: твій силует, перекреслений двічі. Почерк Каеде. Завитки старанні.¦На двери новой кухни уже висит табличка: твой силуэт, перечёркнутый дважды. Почерк Каэдэ. Завитки старательные.¦There is already a sign on the door of the new kitchen: your silhouette, crossed out twice. Kaede's handwriting. Very careful curls."
+        show toru thoughtful
+        toru thoughtful "Знімемо. Але спершу навчу. Ніхто не народжується з ополоником.¦Снимем. Но сначала научу. Никто не рождается с половником.¦We'll take it down. But first I'll teach you. Nobody is born holding a ladle."
+    else:
+        "На почесному місці в новій кухні лежить той самий вугільний шедевр. Каеде возила його з собою. Увесь цей час.¦На почётном месте в новой кухне лежит тот самый угольный шедевр. Каэдэ возила его с собой. Всё это время.¦In the place of honour in the new kitchen lies that same charcoal masterpiece. Kaede has carried it with her. All this time."
+        show toru laugh
+        toru laugh "Давай зробимо ще одну спробу. Про всяк випадок я приніс два відра води.¦Давай сделаем ещё одну попытку. На всякий случай я принёс два ведра воды.¦Let's give it another try. I brought two buckets of water, just in case."
+    window hide
+    call screen grab(1.6, 0.13, "images/skill/chef.png", _("Тору тримає твій лікоть. Зніми млинець у золотому полі!¦Тору держит твой локоть. Сними блин в золотом поле!¦Toru is steadying your elbow. Take the pancake off in the golden zone!"), _("Знімай!¦Снимай!¦Now!"))
+    if _return:
+        $ kitchen = "taught"
+        play sound chime
+        show kaede shock
+        kaede shock "Він… золотий. Він КРУГЛИЙ! Хазяїне, це млинець!¦Он… золотой. Он КРУГЛЫЙ! Хозяин, это блин!¦It's… golden. It's ROUND! Master, that's a pancake!"
+        "Каеде йде до дверей і чіпляє нову табличку: «МОЖНА». Тору вдає, що щось потрапило в око.¦Каэдэ идёт к двери и вешает новую табличку: «МОЖНО». Тору делает вид, что что-то попало в глаз.¦Kaede goes to the door and hangs up a new sign: “ALLOWED”. Toru pretends there is something in his eye."
+        call awaken("chef")
+        $ bond("toru", 15)
+        $ bond("kaede", 10)
+    else:
+        play sound fire
+        "Млинець прилипає до стелі. Зорі над ним поблажливо мерехтять.¦Блин прилипает к потолку. Звёзды над ним снисходительно мерцают.¦The pancake sticks to the ceiling. The stars above it twinkle indulgently."
+        show toru laugh
+        toru laugh "Гаразд. Ти ріжеш хліб. Хтось мусить різати хліб. Це дуже важлива посада.¦Ладно. Ты режешь хлеб. Кто-то должен резать хлеб. Это очень важная должность.¦All right. You slice the bread. Somebody has to slice the bread. It's a very important post."
+        $ bond("toru", 8)
+    stop ambience fadeout 1.0
+    return
+
+
+label grigit_road:
+    play ambience forest fadein 2.0
+    play music road_theme fadein 2.0
+    scene bg grigit_forest with turn("page")
+    call quest_open(28)
+    show toru calm at right
+    show kaede joy at center behind toru
+    if owns("oath"):
+        show flamira joy at left behind kaede
+    with dissolve
+    "Григіт. Дерева тут вищі за ратушу, а мох м’якший за готельну постіль. Ви перевіряєте. Тричі.¦Григит. Деревья здесь выше ратуши, а мох мягче гостиничной постели. Вы проверяете. Трижды.¦Grigit. The trees here are taller than a town hall, and the moss is softer than a bed at the inn. You check. Three times."
+    if owns("oath"):
+        flamira joy "Гарний ліс. Не палитиму. Навіть трішки. Ціную себе за це.¦Хороший лес. Жечь не буду. Даже чуть-чуть. Ценю себя за это.¦A nice forest. I won't burn it. Not even slightly. I respect myself for that."
+    kaede thoughtful "Хазяїне, дерева перешіптуються. Кажуть: «Той самий, що носить».¦Хозяин, деревья перешёптываются. Говорят: «Тот самый, который носит».¦Master, the trees are whispering. They say, “It's the one who carries.”"
+    toru confused "Що ношу?¦Что ношу?¦Carries what?"
+    kaede smile "Не знаю. Але вони зраділи.¦Не знаю. Но они обрадовались.¦I don't know. But they sounded glad."
+    stop ambience fadeout 1.5
+    play music stone_theme fadein 2.0
+    scene bg sacred_temple with turn("portal")
+    show toru thoughtful at right
+    show kaede shock at center behind toru
+    with dissolve
+    "Храм заріс білим мохом. Крізь вітражі падає світло. На п’єдесталі стоїть меч і, здається, чекає на когось конкретного.¦Храм зарос белым мхом. Сквозь витражи падает свет. На пьедестале стоит меч и, кажется, ждёт кого-то конкретного.¦The temple is overgrown with white moss. Light falls through stained glass. A sword stands on a pedestal and seems to be waiting for someone in particular."
+    toru sorrow "Минулого разу я витяг меч і він зник. Може, краще не чіпати?¦В прошлый раз я вытащил меч, и он исчез. Может, лучше не трогать?¦Last time I pulled out a sword, it vanished. Maybe I shouldn't touch it?"
+    me smile "Минулого разу він зник у тебе. Це називається «переїхав».¦В прошлый раз он исчез в тебе. Это называется «переехал».¦Last time it vanished into you. That's called moving in."
+    menu:
+        "Рука Тору завмирає над руків’ям.¦Рука Тору замирает над рукоятью.¦Toru's hand stops above the hilt."
+        "Стати поруч і мовчки покласти руку йому на плече¦Встать рядом и молча положить руку ему на плечо¦Stand beside him and put a hand on his shoulder":
+            show toru smile
+            "Він видихає. І бере меч так, як беруть чужу важку сумку: просто щоб комусь стало легше.¦Он выдыхает. И берёт меч так, как берут чужую тяжёлую сумку: просто чтобы кому-то стало легче.¦He breathes out. And he takes the sword the way one takes somebody's heavy bag: simply so that someone has less to carry."
+            $ bond("toru", 15)
+        "«Спитай його, чого ВІН хоче»¦«Спроси его, чего ОН хочет»¦“Ask it what IT wants”":
+            toru confused "Ем. Добрий день. Чого ви хочете?¦Эм. Добрый день. Чего вы хотите?¦Um. Good day. What would you like?"
+            "Меч дзвенить. Здається, за три тисячі років його спитали вперше.¦Меч звенит. Кажется, за три тысячи лет его спросили впервые.¦The sword rings. It seems nobody has asked in three thousand years."
+            $ bond("toru", 10)
+            $ bond("kaede", 5)
+    window hide
+    $ tries = 0
+    label .pull:
+        call screen grab(1.2 + 0.3 * tries, 0.1 + 0.05 * tries, "images/item/sword.png", _("Меч дихає. Скажи «Витягай!», коли світло буде в золотому полі!¦Меч дышит. Скажи «Вытаскивай!», когда свет будет в золотом поле!¦The sword is breathing. Say “Pull!” when the light is in the golden zone!"), _("Витягай!¦Вытаскивай!¦Pull!"))
+        if not _return and tries < 2 and not late:
+            $ tries += 1
+            play sound chisel
+            "Меч ображено скрегоче. Він ще не вдихнув.¦Меч обиженно скрежещет. Он ещё не вдохнул.¦The sword grates, offended. It hadn't breathed in yet."
+            jump .pull
+    if not _return:
+        "Меч перестає дихати. Образився. У храмі дуже тихо, лише десь капає вода.¦Меч перестаёт дышать. Обиделся. В храме очень тихо, только где-то капает вода.¦The sword stops breathing. It is offended. The temple is very quiet; somewhere water drips."
+        if near("toru", 71):
+            toru smile "Він просто засинає, коли довго чекає. Як ти. Гей. Прокидайся, ми обидва тут.¦Он просто засыпает, когда долго ждёт. Как ты. Эй. Просыпайся, мы оба здесь.¦It just falls asleep when it waits too long. Like you. Hey. Wake up, we're both here."
+        else:
+            toru thoughtful "Я сам. Не підказуй. …Гей. Вибач, що довго. Три тисячі років — це довго.¦Я сам. Не подсказывай. …Эй. Прости, что долго. Три тысячи лет — это долго.¦I'll do it myself. Don't prompt me. …Hey. Sorry it took so long. Three thousand years is a long time."
+    play sound blade_draw
+    with Fade(0.2, 0.4, 1.0, color="#ffffff")
+    $ armored = True
+    $ take("armor")
+    show toru shock
+    "Меч виходить легко, спалахує й розсипається світлом. Світло лягає Тору на плечі. Застібається. Саме.¦Меч выходит легко, вспыхивает и рассыпается светом. Свет ложится Тору на плечи. Застёгивается. Само.¦The sword slides out, flares and scatters into light. The light settles on Toru's shoulders. It buckles itself."
+    me shock "Меч став обладунком?! Він передумав бути мечем?!¦Меч стал доспехом?! Он передумал быть мечом?!¦The sword became armour?! It changed its mind about being a sword?!"
+    toru thoughtful "Він каже: «Ріжуть усі. А прикрити нікому».¦Он говорит: «Режут все. А прикрыть некому».¦It says, “Everyone cuts. No one covers.”"
+    show kaede grateful
+    kaede grateful "Хазяїне… вам так личить. Ви тепер як з книжки. Із хорошої.¦Хозяин… вам так идёт. Вы теперь как из книжки. Из хорошей.¦Master… it suits you so well. You look like someone from a book. A good one."
+    "На внутрішньому боці наплічника видряпано: «НОСИВ СУМКИ. ПОТІМ — УСІХ ІНШИХ». І дата. Три тисячі років тому.¦На внутренней стороне наплечника нацарапано: «НОСИЛ СУМКИ. ПОТОМ — ВСЕХ ОСТАЛЬНЫХ». И дата. Три тысячи лет назад.¦Scratched on the inside of the shoulder plate: “CARRIED THE BAGS. THEN CARRIED EVERYONE ELSE.” And a date. Three thousand years ago."
+    show toru love
+    toru love "…То нас було двоє.¦…Значит, нас было двое.¦…So there were two of us."
+    if not owns("luck"):
+        call awaken("luck")
+    else:
+        call awaken("sync")
+    call quest_close(28)
+    jump sein_day
+
+
+# Тим часом: доба Сейна в храмі Бальсея.
+label sein_day:
+    $ hud_on = False
+    window hide
+    play music villain_theme fadein 1.0
+    stop ambience fadeout 1.0
+    scene bg guild with turn("clock")
+    show guard indifferent at right
+    show sein smug at left
+    with dissolve
+    sein smug "«Біле Ікло». Ви, звісно, чекали.¦«Белый Клык». Вы, конечно, ждали.¦“The White Fang.” You have, of course, been expecting me."
+    secretary indifferent "Загальна черга ліворуч. Дошка доручень праворуч. Є вигул собак.¦Общая очередь слева. Доска поручений справа. Есть выгул собак.¦The general queue is on the left. The notice board is on the right. There's some dog walking."
+    "За спиною Сейна гуде вся зала. Мурахи. Королева. Зірка Героя. Ім’я вимовляють правильно: «Тору Ейбан».¦За спиной Сэйна гудит весь зал. Муравьи. Королева. Звезда Героя. Имя произносят правильно: «Тору Эйбан».¦Behind Sein the whole hall is buzzing. The ants. The Queen. The Hero's Star. They pronounce the name correctly: “Toru Eiban.”"
+    show sein shock
+    play sound horn
+    scene bg balsea_temple with turn("clock")
+    show sein rage at center
+    show lisa gloomy at left
+    show nei gloomy at right
+    with dissolve
+    "Бальсей. Королівський храм. Година перша. Сейн тягне священний меч, красиво відставивши ногу.¦Бальсей. Королевский храм. Час первый. Сэйн тянет священный меч, красиво отставив ногу.¦Balsea. The royal temple. Hour one. Sein pulls at the sacred sword, one leg elegantly extended."
+    "Година дев’ята. Нога вже не красива.¦Час девятый. Нога уже не красивая.¦Hour nine. The leg is no longer elegant."
+    "Година двадцять четверта. Меч не зрушив ані на міліметр. Зате жрець устиг пообідати двічі.¦Час двадцать четвёртый. Меч не сдвинулся ни на миллиметр. Зато жрец успел пообедать дважды.¦Hour twenty-four. The sword hasn't moved a millimetre. The priest, however, has had lunch twice."
+    window hide
+    play sound snap
+    with hpunch
+    call screen alien_note(_("ОКО ЗВАБЛЕННЯ: МЕЧ НЕ КЛІПАЄ¦ГЛАЗ ОБОЛЬЩЕНИЯ: МЕЧ НЕ МОРГАЕТ¦EYE OF ALLURE: THE SWORD DOES NOT BLINK"), [_("Ціль не має очей.¦У цели нет глаз.¦The target has no eyes."), _("Ціль має смак.¦У цели есть вкус.¦The target has taste.")], "eye")
+    sein rage "ЩЕ ДОБУ!¦ЕЩЁ СУТКИ!¦ANOTHER DAY!"
+    nei thoughtful "Сейне… а хто тримав щит, коли ми били того мінотавра?¦Сэйн… а кто держал щит, когда мы били того минотавра?¦Sein… who held the shield when we fought that minotaur?"
+    show sein scared
+    "Око спалахує рожевим. Неї замовкає на півслові. Але забуває вже не так швидко, як раніше.¦Глаз вспыхивает розовым. Неи замолкает на полуслове. Но забывает уже не так быстро, как раньше.¦The Eye flares pink. Nei stops mid-sentence. But he no longer forgets as quickly as he used to."
+    call screen chapter_card(_("Кінець розділу 7¦Конец главы 7¦End of Chapter 7"))
+    jump chapter_eight

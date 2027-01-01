@@ -49,7 +49,7 @@ def verify(tmp):
             assert proc.returncode == 0 and 'save-test-ok' in output, output
 
     # Commands added since the v1 samples were taken: slot 1 stands in chapter 1, the others in the prologue.
-    added = '24,3,3,3'
+    added = '69,3,9,9'
     first = compile_story(1)
     run(first, f"local ADDED={{{added}}}" + """
 for i=1,4 do

@@ -103,6 +103,11 @@ local function bonus(kind)
  for key,e in pairs(D.SKILL_EFFECTS) do if e[1]==kind and own(key) then sum=sum+e[2] end end
  return sum
 end
+-- How long a small game waits, in seconds. The clock stands still while a window lies over it.
+local function patience()
+ local k=S.screen
+ if k=='grab' then return 9 elseif k=='chase_goblin' then return S.track==4 and 9 or 14 elseif k=='search' then return 24 end
+end
 local function near(key,n) return (S.trust[key] or 0)>=(n or 46) end
 local function beloved(n)
  for _,who in ipairs(D.LOVES) do if near(who,n or 71) then return true end end
@@ -130,6 +135,8 @@ local function test(c)
  end
  if not c or c=='' then return true end
  if c=='not _return and tries < 2' then return not S._return and S.tries<2 end
+ local few,most=c:match('^([%w_]+) < (%d+)$')
+ if few then return (S[few] or 0)<tonumber(most) end
  if c:find(' or ') then return test(c:match('^(.-) or ')) or test(c:match(' or (.*)$')) end
  if c:find(' and ') then return test(c:match('^(.-) and ')) and test(c:match(' and (.*)$')) end
  if c:sub(1,4)=='not ' then return not test(c:sub(5)) end

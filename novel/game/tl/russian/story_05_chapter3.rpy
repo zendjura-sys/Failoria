@@ -77,643 +77,697 @@ translate russian chapter_three_catch_c226b28b:
     # "Ти обіймаєш сосну. Сосна проти."
     "Ты обнимаешь сосну. Сосна против."
 
-# game/story_05_chapter3.rpy:75
+# game/story_05_chapter3.rpy:76
 translate russian chapter_three_catch_68657bae:
 
     # "Мить — і ти вже стоїш перед ним, спершись на його ж меч."
     "Миг — и ты уже стоишь перед ним, опираясь на его же меч."
 
-# game/story_05_chapter3.rpy:78
+# game/story_05_chapter3.rpy:79
 translate russian chapter_three_catch_55977d5b:
 
     # bandit cry "Я взагалі кондитер! Мене змусила оренда!"
     bandit cry "Я вообще кондитер! Меня заставила аренда!"
 
-# game/story_05_chapter3.rpy:80
+# game/story_05_chapter3.rpy:81
 translate russian chapter_three_catch_905472c2:
 
     # me smile "В Ейнарку, кажуть, повно крамниць із солодощами. Іди працювати. Меч лиши."
     me smile "В Эйнарке, говорят, полно лавок со сладостями. Иди работать. Меч оставь."
 
+# game/story_05_chapter3.rpy:84
+translate russian chapter_three_catch_d484bcb9:
+
+    # bandit laugh "Ха! Повільний! Я взагалі кондитер, і то швидший!"
+    bandit laugh "Ха! Медленный! Я вообще кондитер, и то быстрее!"
+
 # game/story_05_chapter3.rpy:86
+translate russian chapter_three_catch_fefa7606:
+
+    # "Він зникає між сосон. Разом із твоїм гаманцем на дрібні витрати. П’ять тисяч монет побігли пекти тістечка."
+    "Он исчезает между сосен. Вместе с твоим кошельком на мелкие расходы. Пять тысяч монет побежали печь пирожные."
+
+# game/story_05_chapter3.rpy:89
+translate russian chapter_three_catch_e9e8ea37:
+
+    # toru laugh "Хай біжить. За хвилину він згадає, що восьмеро його людей висять на деревах."
+    toru laugh "Пусть бежит. Через минуту он вспомнит, что восемь его людей висят на деревьях."
+
+# game/story_05_chapter3.rpy:91
+translate russian chapter_three_catch_c8e7b963:
+
+    # toru thoughtful "Наступного разу ловитиму я. Ти… обіймай дерева. У тебе виходить."
+    toru thoughtful "В следующий раз ловить буду я. Ты… обнимай деревья. У тебя получается."
+
+# game/story_05_chapter3.rpy:97
 translate russian chapter_three_catch_0cf25c9a:
 
     # marianna joy "Це було ДИВОВИЖНО! Ви з’явилися, як у книжці! Тільки в книжці ніхто не обіймав сосну!"
     marianna joy "Это было ПОТРЯСАЮЩЕ! Вы появились, как в книжке! Только в книжке никто не обнимал сосну!"
 
-# game/story_05_chapter3.rpy:87
+# game/story_05_chapter3.rpy:98
 translate russian chapter_three_catch_7b4bb197:
 
     # "Із карети вистрибує дівчина в рожевій сукні. За нею нечутно, як тінь, виходить покоївка в чорному."
     "Из кареты выпрыгивает девушка в розовом платье. За ней неслышно, как тень, выходит горничная в чёрном."
 
-# game/story_05_chapter3.rpy:91
+# game/story_05_chapter3.rpy:102
 translate russian chapter_three_catch_c89dd800:
 
     # urara indifferent "Панно Маріанно. Ви обіцяли сидіти під лавкою."
     urara indifferent "Госпожа Марианна. Вы обещали сидеть под скамейкой."
 
-# game/story_05_chapter3.rpy:92
+# game/story_05_chapter3.rpy:103
 translate russian chapter_three_catch_2d46f615:
 
     # marianna shy "Я сиділа! Одним оком."
     marianna shy "Я сидела! Одним глазом."
 
-# game/story_05_chapter3.rpy:93
+# game/story_05_chapter3.rpy:104
 translate russian chapter_three_catch_aae41c42:
 
     # "Ти помічаєш: у колесах, у дверцятах і в капелюсі отамана, що лежить на дорозі, стирчать тонкі срібні голки. Не менше сотні."
     "Ты замечаешь: в колёсах, в дверцах и в шляпе главаря, лежащей на дороге, торчат тонкие серебряные иглы. Не меньше сотни."
 
-# game/story_05_chapter3.rpy:94
+# game/story_05_chapter3.rpy:105
 translate russian chapter_three_catch_4b8a2c0a:
 
     # me shock "Вони б до карети й не дійшли, так?"
     me shock "Они бы до кареты и не дошли, да?"
 
-# game/story_05_chapter3.rpy:95
+# game/story_05_chapter3.rpy:106
 translate russian chapter_three_catch_4e3bd82f:
 
     # urara smile "Мене звати Урара. Я подаю чай. І прибираю."
     urara smile "Меня зовут Урара. Я подаю чай. И убираю."
 
-# game/story_05_chapter3.rpy:96
+# game/story_05_chapter3.rpy:107
 translate russian chapter_three_catch_8ad57ac0:
 
     # mind scared "Це колишній S-ранг! «Прибираю»! Не став при ній чашку повз блюдце!"
     mind scared "Это бывший S-ранг! «Убираю»! Не ставь при ней чашку мимо блюдца!"
 
-# game/story_05_chapter3.rpy:97
+# game/story_05_chapter3.rpy:108
 translate russian chapter_three_catch_c48385db:
 
     # marianna smile "Я Маріанна Роан. Мій тато — граф Ейнарка. Ви їдете до нас. Це не запитання!"
     marianna smile "Я Марианна Роан. Мой папа — граф Эйнарка. Вы едете к нам. Это не вопрос!"
 
-# game/story_05_chapter3.rpy:111
+# game/story_05_chapter3.rpy:122
 translate russian mattress_e929e4d7:
 
     # "Особняк графа. Троянди пострижені під лінійку. Дворецький, здається, теж."
     "Особняк графа. Розы подстрижены по линейке. Дворецкий, кажется, тоже."
 
-# game/story_05_chapter3.rpy:112
+# game/story_05_chapter3.rpy:123
 translate russian mattress_73956578:
 
     # sebas smile "Себас, до ваших послуг. Обід о другій. Капці — за розміром душі."
     sebas smile "Себас, к вашим услугам. Обед в два. Тапочки — по размеру души."
 
-# game/story_05_chapter3.rpy:117
+# game/story_05_chapter3.rpy:128
 translate russian mattress_6707aa35:
 
     # "У гостьовій кімнаті стоїть ліжко. Воно займає половину кімнати й частину майбутнього."
     "В гостевой комнате стоит кровать. Она занимает половину комнаты и часть будущего."
 
-# game/story_05_chapter3.rpy:118
+# game/story_05_chapter3.rpy:129
 translate russian mattress_225215b3:
 
     # kaede joy "Хазяїне! Воно пружинить! Можна?! Один раз?!"
     kaede joy "Хозяин! Она пружинит! Можно?! Один раз?!"
 
-# game/story_05_chapter3.rpy:119
+# game/story_05_chapter3.rpy:130
 translate russian mattress_24f68059:
 
     # toru calm "Один раз."
     toru calm "Один раз."
 
-# game/story_05_chapter3.rpy:123
+# game/story_05_chapter3.rpy:134
 translate russian mattress_87e64ff7:
 
     # "Каеде стрибає. Хвіст розкривається, як парашут, і вона дуже повільно спускається. Себас мовчки ставить їй оцінку: дев’ять."
     "Каэдэ прыгает. Хвост раскрывается, как парашют, и она очень медленно спускается. Себас молча ставит ей оценку: девять."
 
-# game/story_05_chapter3.rpy:131
+# game/story_05_chapter3.rpy:142
 translate russian mattress_83ad1726:
 
     # "Тору обережно підстрибує. Ліжко проходить крізь підлогу. З кухні знизу чемно: «Обід уже летить?»"
     "Тору осторожно подпрыгивает. Кровать проходит сквозь пол. Из кухни снизу вежливо: «Обед уже летит?»"
 
-# game/story_05_chapter3.rpy:133
+# game/story_05_chapter3.rpy:144
 translate russian mattress_57f47117:
 
     # toru sorrow "Я обережно. Я ДУЖЕ обережно."
     toru sorrow "Я осторожно. Я ОЧЕНЬ осторожно."
 
-# game/story_05_chapter3.rpy:137
+# game/story_05_chapter3.rpy:148
 translate russian mattress_0833c5c0:
 
     # "Ти стрибаєш, відчуваєш себе хмаринкою і в польоті зустрічаєш погляд Урари в дверях. Вона стоїть там уже хвилину."
     "Ты прыгаешь, чувствуешь себя облачком и в полёте встречаешь взгляд Урары в дверях. Она стоит там уже минуту."
 
-# game/story_05_chapter3.rpy:139
+# game/story_05_chapter3.rpy:150
 translate russian mattress_87c773c2:
 
     # urara smile "Панна Маріанна стрибає вище."
     urara smile "Госпожа Марианна прыгает выше."
 
-# game/story_05_chapter3.rpy:148
+# game/story_05_chapter3.rpy:159
 translate russian mattress_b6457ab9:
 
     # marianna joy "Ейнарк! Половині каменів тут три тисячі років, а другій половині соромно!"
     marianna joy "Эйнарк! Половине камней здесь три тысячи лет, а второй половине стыдно!"
 
-# game/story_05_chapter3.rpy:149
+# game/story_05_chapter3.rpy:160
 translate russian mattress_c496096f:
 
     # "Зі старих стін на вас дивляться кам’яні обличчя. «Місто, де камінь має обличчя». Ви переглядаєтеся з Каеде."
     "Из старых стен на вас смотрят каменные лица. «Город, где у камня есть лицо». Вы с Каэдэ переглядываетесь."
 
-# game/story_05_chapter3.rpy:150
+# game/story_05_chapter3.rpy:161
 translate russian mattress_ca1a0a81:
 
     # marianna gloomy "Мені можна гуляти до фонтана. За фонтаном починається «небезпечно». Мені двадцять, а я жодного разу не була ЗА фонтаном."
     marianna gloomy "Мне можно гулять до фонтана. За фонтаном начинается «опасно». Мне двадцать, а я ни разу не была ЗА фонтаном."
 
-# game/story_05_chapter3.rpy:163
+# game/story_05_chapter3.rpy:174
 translate russian mattress_70f70b8f:
 
     # "Смугаста цукерка в чорній рукавичці. Урара дивиться на неї так, наче це виклик на дуель."
     "Полосатая конфета в чёрной перчатке. Урара смотрит на неё так, будто это вызов на дуэль."
 
-# game/story_05_chapter3.rpy:164
+# game/story_05_chapter3.rpy:175
 translate russian mattress_f6b336f3:
 
     # urara shy "Я на службі. Служба солодкого не їсть."
     urara shy "Я на службе. Служба сладкого не ест."
 
-# game/story_05_chapter3.rpy:165
+# game/story_05_chapter3.rpy:176
 translate russian mattress_5d2ef4c4:
 
     # me smile "То віддай її тій, хто не на службі. Після шостої."
     me smile "Тогда отдай её той, кто не на службе. После шести."
 
-# game/story_05_chapter3.rpy:166
+# game/story_05_chapter3.rpy:177
 translate russian mattress_404350ed:
 
     # "Цукерка зникає. Ніхто не бачив як. Кінчики вух в Урари рожеві."
     "Конфета исчезает. Никто не видел как. Кончики ушей у Урары розовые."
 
-# game/story_05_chapter3.rpy:175
+# game/story_05_chapter3.rpy:186
 translate russian mattress_6b106c22:
 
     # marianna love "Це татів прадід. Він не переміг жодного чудовиська. Він просто щоночі ставив на мур ліхтар, щоб подорожні не губилися."
     marianna love "Это папин прадед. Он не победил ни одного чудовища. Он просто каждую ночь ставил на стену фонарь, чтобы путники не терялись."
 
-# game/story_05_chapter3.rpy:176
+# game/story_05_chapter3.rpy:187
 translate russian mattress_75e8ac3c:
 
     # me thoughtful "То він найкращий герой, про якого я тут чув."
     me thoughtful "Тогда он лучший герой, о котором я тут слышал."
 
-# game/story_05_chapter3.rpy:177
+# game/story_05_chapter3.rpy:188
 translate russian mattress_d8f7ada3:
 
     # "Маріанна довго мовчить. Потім тихо каже: «Ти перший, хто не засміявся»."
     "Марианна долго молчит. Потом тихо говорит: «Ты первый, кто не засмеялся»."
 
-# game/story_05_chapter3.rpy:192
+# game/story_05_chapter3.rpy:203
 translate russian collapse_9d56c854:
 
     # "Бруківка здригається. Статуя графського прадіда хитається, ніби щось згадала."
     "Мостовая вздрагивает. Статуя графского прадеда качается, будто что-то вспомнила."
 
-# game/story_05_chapter3.rpy:200
+# game/story_05_chapter3.rpy:211
 translate russian collapse_5502de89:
 
     # "Площа провалюється. З ями вистрілюють довгі сині щупальця: хапають ліхтар, вивіску, трьох торговців… і Маріанну."
     "Площадь проваливается. Из ямы выстреливают длинные синие щупальца: хватают фонарь, вывеску, трёх торговцев… и Марианну."
 
-# game/story_05_chapter3.rpy:201
+# game/story_05_chapter3.rpy:212
 translate russian collapse_bb778241:
 
     # marianna scared "Я ЗА ФОНТАНОМ! Не так я це уявля-а-а!.."
     marianna scared "Я ЗА ФОНТАНОМ! Не так я это представля-а-а!.."
 
-# game/story_05_chapter3.rpy:204
+# game/story_05_chapter3.rpy:215
 translate russian collapse_eaa40de7:
 
     # "Дванадцять голок летять у темряву. Щупальце відпускає вивіску. Але не Маріанну."
     "Двенадцать игл летят в темноту. Щупальце отпускает вывеску. Но не Марианну."
 
-# game/story_05_chapter3.rpy:205
+# game/story_05_chapter3.rpy:216
 translate russian collapse_d4bda9b8:
 
     # urara scared "Я… запізнилася. На пів секунди. Я ніколи не запізнююся."
     urara scared "Я… опоздала. На полсекунды. Я никогда не опаздываю."
 
-# game/story_05_chapter3.rpy:206
+# game/story_05_chapter3.rpy:217
 translate russian collapse_88899bc7:
 
     # me angry "Тоді надолужимо. Каеде, вітер униз. Урара, показуй, куди тягне слиз."
     me angry "Тогда наверстаем. Каэдэ, ветер вниз. Урара, показывай, куда тянет слизь."
 
-# game/story_05_chapter3.rpy:216
+# game/story_05_chapter3.rpy:227
 translate russian collapse_5a4fc4e2:
 
     # "Під містом друге місто. Білі колони, блакитні лінії, статуї без облич. І широкий слизький слід."
     "Под городом второй город. Белые колонны, голубые линии, статуи без лиц. И широкий скользкий след."
 
-# game/story_05_chapter3.rpy:217
+# game/story_05_chapter3.rpy:228
 translate russian collapse_c66f2f1c:
 
     # urara sad "Три роки тому я була авантюристкою S-рангу. На останньому завданні я теж прийшла на пів секунди пізніше. Відтоді я ношу фартух."
     urara sad "Три года назад я была авантюристкой S-ранга. На последнем задании я тоже пришла на полсекунды позже. С тех пор я ношу фартук."
 
-# game/story_05_chapter3.rpy:218
+# game/story_05_chapter3.rpy:229
 translate russian collapse_01df57d9:
 
     # me thoughtful "Сьогодні нас четверо. На кожного по одній восьмій секунди. Впораємось."
     me thoughtful "Сегодня нас четверо. На каждого по одной восьмой секунды. Справимся."
 
-# game/story_05_chapter3.rpy:223
+# game/story_05_chapter3.rpy:234
 translate russian collapse_d8ec8832:
 
     # "Стеля тріскає. Просто над Урарою. Вона дивиться на слід і не бачить."
     "Потолок трескается. Прямо над Урарой. Она смотрит на след и не видит."
 
-# game/story_05_chapter3.rpy:230
+# game/story_05_chapter3.rpy:241
 translate russian collapse_3b5decdd:
 
     # "Ти стаєш над нею. Каміння не долітає: над тобою вже стоїть Тору. Ви навіть не домовлялися."
     "Ты встаёшь над ней. Камни не долетают: над тобой уже стоит Тору. Вы даже не договаривались."
 
-# game/story_05_chapter3.rpy:231
+# game/story_05_chapter3.rpy:242
 translate russian collapse_51044df0:
 
     # urara shy "Ви… могли не встигнути."
     urara shy "Вы… могли не успеть."
 
-# game/story_05_chapter3.rpy:232
+# game/story_05_chapter3.rpy:243
 translate russian collapse_f5b48dcc:
 
     # me smile "Міг. Але ти б тоді не дізналася, що встигати можна й гуртом."
     me smile "Мог. Но ты бы тогда не узнала, что успевать можно и вместе."
 
-# game/story_05_chapter3.rpy:238
+# game/story_05_chapter3.rpy:249
 translate russian collapse_de4215a2:
 
     # "Чорна блискавка. Урара вже за колоною, а в кожному уламку стирчить по голці. Вона дивиться на свої руки."
     "Чёрная молния. Урара уже за колонной, а в каждом обломке торчит по игле. Она смотрит на свои руки."
 
-# game/story_05_chapter3.rpy:239
+# game/story_05_chapter3.rpy:250
 translate russian collapse_054aa741:
 
     # urara smile "Встигла."
     urara smile "Успела."
 
-# game/story_05_chapter3.rpy:250
+# game/story_05_chapter3.rpy:261
 translate russian collapse_043b287d:
 
     # "Міст через підземний канал. На мості два десятки демонів у чорних обладунках. У бойовому порядку й дуже нудьгують."
     "Мост через подземный канал. На мосту два десятка демонов в чёрных доспехах. В боевом порядке и очень скучают."
 
-# game/story_05_chapter3.rpy:252
+# game/story_05_chapter3.rpy:263
 translate russian collapse_b5058d91:
 
     # "Згори долинає задоволений голос Фламіри: вона лишилася ловити щупальця, які лізуть у пекарні."
     "Сверху доносится довольный голос Фламиры: она осталась ловить щупальца, которые лезут в пекарни."
 
-# game/story_05_chapter3.rpy:253
+# game/story_05_chapter3.rpy:264
 translate russian collapse_53c0c202:
 
     # kaede rage "Не чіпайте нашу Маріанну! Вона обіцяла показати мені бібліотеку!"
     kaede rage "Не трогайте нашу Марианну! Она обещала показать мне библиотеку!"
 
-# game/story_05_chapter3.rpy:258
+# game/story_05_chapter3.rpy:269
 translate russian collapse_9b1fe2fe:
 
     # "Віяло розкривається. Канал встає дибки й замерзає двома стінами. Демони замерзають разом із ним, по пояс. Дехто навіть зручно сперся."
     "Веер раскрывается. Канал встаёт на дыбы и замерзает двумя стенами. Демоны замерзают вместе с ним, по пояс. Кое-кто даже удобно опёрся."
 
-# game/story_05_chapter3.rpy:264
+# game/story_05_chapter3.rpy:275
 translate russian collapse_628ef4bb:
 
     # kaede sad "Ой. Вибачте. Я хотіла просто підлогу зробити слизькою."
     kaede sad "Ой. Извините. Я хотела просто пол сделать скользким."
 
-# game/story_05_chapter3.rpy:265
+# game/story_05_chapter3.rpy:276
 translate russian collapse_784048df:
 
     # toru calm "Слизька підлога. Наше все."
     toru calm "Скользкий пол. Наше всё."
 
-# game/story_05_chapter3.rpy:277
+# game/story_05_chapter3.rpy:288
 translate russian bomber_hall_a2a136ae:
 
     # "Чорні прапори. Бочки. На стінах плани з написом «ГЕНІАЛЬНО». За спиною офіцера булькає гора синього желе. З неї визирають містяни й дуже сердита Маріанна."
     "Чёрные флаги. Бочки. На стенах планы с надписью «ГЕНИАЛЬНО». За спиной офицера булькает гора синего желе. Из неё выглядывают горожане и очень сердитая Марианна."
 
-# game/story_05_chapter3.rpy:279
+# game/story_05_chapter3.rpy:290
 translate russian bomber_hall_87bab46b:
 
     # marianna angry "Він уже годину розповідає про себе! Рятуйте не мене, рятуйте мої вуха!"
     marianna angry "Он уже час рассказывает о себе! Спасайте не меня, спасайте мои уши!"
 
-# game/story_05_chapter3.rpy:280
+# game/story_05_chapter3.rpy:291
 translate russian bomber_hall_c9a1b560:
 
     # bomber smug "Тремтіть! Перед вами командир саперів Армії Короля Демонів! Рівень… СІМДЕСЯТ!"
     bomber smug "Трепещите! Перед вами командир сапёров Армии Короля Демонов! Уровень… СЕМЬДЕСЯТ!"
 
-# game/story_05_chapter3.rpy:281
+# game/story_05_chapter3.rpy:292
 translate russian bomber_hall_8edf3244:
 
     # "Пауза. Він чекає. Тору ввічливо киває. Каеде тихенько плескає, щоб він не образився."
     "Пауза. Он ждёт. Тору вежливо кивает. Каэдэ тихонько хлопает, чтобы он не обиделся."
 
-# game/story_05_chapter3.rpy:282
+# game/story_05_chapter3.rpy:293
 translate russian bomber_hall_926eb317:
 
     # bomber smug "Я довго йшов до цієї величі. Усе почалося в дитинстві, коли моя перша бомба…"
     bomber smug "Я долго шёл к этому величию. Всё началось в детстве, когда моя первая бомба…"
 
-# game/story_05_chapter3.rpy:286
+# game/story_05_chapter3.rpy:297
 translate russian bomber_hall_b9ce627d:
 
     # me proud "Вибач, що перебиваю. У нас тут дехто носить триста й соромиться казати."
     me proud "Извини, что перебиваю. У нас тут кое-кто носит триста и стесняется сказать."
 
-# game/story_05_chapter3.rpy:290
+# game/story_05_chapter3.rpy:301
 translate russian bomber_hall_9955a732:
 
     # "Удар! Дванадцять аркушів розлітаються по залі. Підривник ловить свою промову, а не меч."
     "Удар! Двенадцать листов разлетаются по залу. Подрывник ловит свою речь, а не меч."
 
-# game/story_05_chapter3.rpy:293
+# game/story_05_chapter3.rpy:304
 translate russian bomber_hall_f981c0b8:
 
     # me thoughtful "А ваш начальник це цінує? Мабуть, у відпустку вас не пускає?"
     me thoughtful "А ваш начальник это ценит? Наверное, в отпуск вас не пускает?"
 
-# game/story_05_chapter3.rpy:295
+# game/story_05_chapter3.rpy:306
 translate russian bomber_hall_b210dd02:
 
     # bomber sad "Жодного разу. «Копай, — каже, — шукай другий ключ». А хто похвалить? Шостий Генерал навіть імені мого не пам’ятає."
     bomber sad "Ни разу. «Копай, — говорит, — ищи второй ключ». А кто похвалит? Шестой Генерал даже имени моего не помнит."
 
-# game/story_05_chapter3.rpy:296
+# game/story_05_chapter3.rpy:307
 translate russian bomber_hall_4c3ab8e4:
 
     # "Половину слів він каже демонською. Ти раптом розумієш, що розумієш."
     "Половину слов он говорит на демоническом. Ты вдруг понимаешь, что понимаешь."
 
-# game/story_05_chapter3.rpy:298
+# game/story_05_chapter3.rpy:309
 translate russian bomber_hall_6c0edc57:
 
     # bomber angry "…Стривай. Ти мене ДОПИТУЄШ?!"
     bomber angry "…Погоди. Ты меня ДОПРАШИВАЕШЬ?!"
 
-# game/story_05_chapter3.rpy:300
+# game/story_05_chapter3.rpy:311
 translate russian bomber_hall_38b078df:
 
     # bomber rage "Досить! Желе! Руки вгору! УСІ!"
     bomber rage "Хватит! Желе! Руки вверх! ВСЕ!"
 
-# game/story_05_chapter3.rpy:311
+# game/story_05_chapter3.rpy:322
 translate russian bomber_hall_fight_b9b7ddcf:
 
     # "Желе розтікається калюжею й дивиться знизу сумними очима. Містяни сідають рядочком на бочки. Не ті бочки."
     "Желе растекается лужей и смотрит снизу грустными глазами. Горожане садятся рядком на бочки. Не те бочки."
 
-# game/story_05_chapter3.rpy:312
+# game/story_05_chapter3.rpy:323
 translate russian bomber_hall_fight_20110615:
 
     # bomber rage "Ха! Це міни! Моя найкраща серія! Прощавайте, я йду в історію!"
     bomber rage "Ха! Это мины! Моя лучшая серия! Прощайте, я ухожу в историю!"
 
-# game/story_05_chapter3.rpy:319
+# game/story_05_chapter3.rpy:330
 translate russian bomber_hall_fight_bb7e269b:
 
     # "Спалах летить просто в тебе… і раптом передумує."
     "Вспышка летит прямо в тебя… и вдруг передумывает."
 
-# game/story_05_chapter3.rpy:323
+# game/story_05_chapter3.rpy:334
 translate russian bomber_hall_fight_8159e16f:
 
     # "Вибух чемно повертається до власника. Мундир у диму, роги в сажі, а промова — у конфеті."
     "Взрыв вежливо возвращается к владельцу. Мундир в дыму, рога в саже, а речь — в конфетти."
 
-# game/story_05_chapter3.rpy:325
+# game/story_05_chapter3.rpy:336
 translate russian bomber_hall_fight_beeb165b:
 
     # marianna love "Ти став переді мною. Навіть не подумав."
     marianna love "Ты встал передо мной. Даже не подумал."
 
-# game/story_05_chapter3.rpy:326
+# game/story_05_chapter3.rpy:337
 translate russian bomber_hall_fight_14535dd5:
 
     # me shy "Думати я збирався одразу після."
     me shy "Думать я собирался сразу после."
 
-# game/story_05_chapter3.rpy:330
+# game/story_05_chapter3.rpy:341
 translate russian bomber_hall_fight_d272363b:
 
     # "Тору згрібає всі бочки в оберемок, наче дрова, і накриває собою."
     "Тору сгребает все бочки в охапку, как дрова, и накрывает собой."
 
-# game/story_05_chapter3.rpy:333
+# game/story_05_chapter3.rpy:344
 translate russian bomber_hall_fight_bd73765f:
 
     # "Пшик. Із-під Тору виходить кілечко диму."
     "Пшик. Из-под Тору выходит колечко дыма."
 
-# game/story_05_chapter3.rpy:334
+# game/story_05_chapter3.rpy:345
 translate russian bomber_hall_fight_397dc942:
 
     # toru confused "Лоскотно."
     toru confused "Щекотно."
 
-# game/story_05_chapter3.rpy:336
+# game/story_05_chapter3.rpy:347
 translate russian bomber_hall_fight_f096cb6d:
 
     # bomber sad "Моя найкраща серія…"
     bomber sad "Моя лучшая серия…"
 
-# game/story_05_chapter3.rpy:344
+# game/story_05_chapter3.rpy:355
 translate russian bomber_hall_fight_2565e7e0:
 
     # "Урара зв’язує його фартушною стрічкою. Бантиком. Міцнішого вузла в королівстві немає."
     "Урара связывает его лентой от фартука. Бантиком. Крепче узла в королевстве нет."
 
-# game/story_05_chapter3.rpy:345
+# game/story_05_chapter3.rpy:356
 translate russian bomber_hall_fight_fcd5d4ab:
 
     # marianna thoughtful "А як ми піднімемо звідси вісімнадцять людей? Драбини немає."
     marianna thoughtful "А как мы поднимем отсюда восемнадцать человек? Лестницы нет."
 
-# game/story_05_chapter3.rpy:347
+# game/story_05_chapter3.rpy:358
 translate russian bomber_hall_fight_969cffab:
 
     # toru smile "Є мотузка. Зробимо гірлянду."
     toru smile "Есть верёвка. Сделаем гирлянду."
 
-# game/story_05_chapter3.rpy:360
+# game/story_05_chapter3.rpy:371
 translate russian bomber_hall_fight_5b12f719:
 
     # "Із ями вилітає гірлянда з вісімнадцяти містян і рівненько сідає на лавки. Площа плескає."
     "Из ямы вылетает гирлянда из восемнадцати горожан и ровненько садится на скамейки. Площадь хлопает."
 
-# game/story_05_chapter3.rpy:362
+# game/story_05_chapter3.rpy:375
+translate russian bomber_hall_fight_cf3391bd:
+
+    # "Ти рахував надто довго. Гірлянда злітає сама й чіпляється за ратушу. Вісімнадцять містян висять рівненько, як прапорці до свята."
+    "Ты считал слишком долго. Гирлянда взлетает сама и цепляется за ратушу. Восемнадцать горожан висят ровненько, как флажки к празднику."
+
+# game/story_05_chapter3.rpy:377
+translate russian bomber_hall_fight_b40cdeb3:
+
+    # marianna laugh "Їм звідти ВСЕ ВИДНО! Дивіться, пекар махає!"
+    marianna laugh "Им оттуда ВСЁ ВИДНО! Смотрите, пекарь машет!"
+
+# game/story_05_chapter3.rpy:378
+translate russian bomber_hall_fight_a6192390:
+
+    # "Площа регоче, і висячі теж. Знімають їх до вечора. Із піснями."
+    "Площадь хохочет, и висящие тоже. Снимают их до вечера. С песнями."
+
+# game/story_05_chapter3.rpy:380
+translate russian bomber_hall_fight_d66c5d6c:
+
+    # urara indifferent "Драбину. Три штуки. І відведіть героя подалі від мотузок."
+    urara indifferent "Лестницу. Три штуки. И отведите героя подальше от верёвок."
+
+# game/story_05_chapter3.rpy:381
+translate russian bomber_hall_fight_4d5c49a7:
+
+    # "Містян знімають мовчки. Один дякує. Другий питає, чи є інші герої."
+    "Горожан снимают молча. Один благодарит. Второй спрашивает, есть ли другие герои."
+
+# game/story_05_chapter3.rpy:383
 translate russian bomber_hall_fight_6b9b6c41:
 
     # "Із ями вилітає гірлянда з вісімнадцяти містян, робить коло над ратушею й сідає з другого разу. Площа плескає ще гучніше."
     "Из ямы вылетает гирлянда из восемнадцати горожан, делает круг над ратушей и садится со второго раза. Площадь хлопает ещё громче."
 
-# game/story_05_chapter3.rpy:363
+# game/story_05_chapter3.rpy:384
 translate russian bomber_hall_fight_2fc001db:
 
     # mind laugh "Я мільйон років на цій роботі й уперше бачу, щоб людей рятували ОПТОМ!"
     mind laugh "Я миллион лет на этой работе и впервые вижу, чтобы людей спасали ОПТОМ!"
 
-# game/story_05_chapter3.rpy:370
+# game/story_05_chapter3.rpy:391
 translate russian again_kraken_9cc03e78:
 
     # elia sorry "Тебе поклало ЖЕЛЕ. Я напишу в журналі «героїчно послизнувся», добре?"
     elia sorry "Тебя уложило ЖЕЛЕ. Я напишу в журнале «героически поскользнулся», хорошо?"
 
-# game/story_05_chapter3.rpy:371
+# game/story_05_chapter3.rpy:392
 translate russian again_kraken_eb7f8167:
 
     # elia angry "Коли воно піднімає ВСІ щупальця — збивай навичкою або стрибай убік! Перемотую!"
     elia angry "Когда оно поднимает ВСЕ щупальца — сбивай навыком или прыгай в сторону! Перематываю!"
 
-# game/story_05_chapter3.rpy:384
+# game/story_05_chapter3.rpy:405
 translate russian feast_01581337:
 
     # roan sorry "Ви повернули мені доньку й вісімнадцять платників податків. Просіть що завгодно."
     roan sorry "Вы вернули мне дочь и восемнадцать налогоплательщиков. Просите что угодно."
 
-# game/story_05_chapter3.rpy:385
+# game/story_05_chapter3.rpy:406
 translate russian feast_bc010ef7:
 
     # toru confused "Можна… хліба? Він дуже смачний."
     toru confused "Можно… хлеба? Он очень вкусный."
 
-# game/story_05_chapter3.rpy:387
+# game/story_05_chapter3.rpy:408
 translate russian feast_4dc1b1c2:
 
     # roan joy "І п’ятсот тисяч монет до хліба! Себасе, масла!"
     roan joy "И пятьсот тысяч монет к хлебу! Себас, масла!"
 
-# game/story_05_chapter3.rpy:390
+# game/story_05_chapter3.rpy:411
 translate russian feast_db548705:
 
     # marianna proud "Тату, я сьогодні була ЗА фонтаном! І ПІД ним!"
     marianna proud "Папа, я сегодня была ЗА фонтаном! И ПОД ним!"
 
-# game/story_05_chapter3.rpy:392
+# game/story_05_chapter3.rpy:413
 translate russian feast_f8ac6bef:
 
     # "Граф закриває обличчя долонею. З-під долоні видно усмішку."
     "Граф закрывает лицо ладонью. Из-под ладони видна улыбка."
 
-# game/story_05_chapter3.rpy:393
+# game/story_05_chapter3.rpy:414
 translate russian feast_0828c2c5:
 
     # roan smile "Під містом прокинулися старі механізми. Мої люди бояться. Я прошу вас спуститися глибше. Але спершу — десерт."
     roan smile "Под городом проснулись старые механизмы. Мои люди боятся. Я прошу вас спуститься глубже. Но сначала — десерт."
 
-# game/story_05_chapter3.rpy:413
+# game/story_05_chapter3.rpy:434
 translate russian evening_guests_82274576:
 
     # marianna thoughtful "Звідси видно дорогу до столиці. Я щовечора вибираю на ній місце, куди б дійшла."
     marianna thoughtful "Отсюда видно дорогу в столицу. Я каждый вечер выбираю на ней место, куда бы дошла."
 
-# game/story_05_chapter3.rpy:414
+# game/story_05_chapter3.rpy:435
 translate russian evening_guests_33bc17ae:
 
     # me smile "І куди дійшла сьогодні?"
     me smile "И куда дошла сегодня?"
 
-# game/story_05_chapter3.rpy:416
+# game/story_05_chapter3.rpy:437
 translate russian evening_guests_5f5664fb:
 
     # marianna shy "До того дуба. Але сьогодні я йшла не сама."
     marianna shy "До того дуба. Но сегодня я шла не одна."
 
-# game/story_05_chapter3.rpy:420
+# game/story_05_chapter3.rpy:441
 translate russian evening_guests_8c3c53e6:
 
     # "Вона знімає з кінчика стрічки нитку й зав’язує тобі на зап’ясті. «Це щоб не загубився. Прадід ставив ліхтар, а я — отак»."
     "Она снимает с кончика ленты нитку и завязывает тебе на запястье. «Это чтобы не потерялся. Прадед ставил фонарь, а я — вот так»."
 
-# game/story_05_chapter3.rpy:424
+# game/story_05_chapter3.rpy:445
 translate russian evening_guests_1b3aa908:
 
     # "Урара стоїть перед мідною каструлею й тренує усмішку. У відбитку вийшло чотири з десяти. На столі папірець від смугастої цукерки."
     "Урара стоит перед медной кастрюлей и тренирует улыбку. В отражении вышло четыре из десяти. На столе фантик от полосатой конфеты."
 
-# game/story_05_chapter3.rpy:425
+# game/story_05_chapter3.rpy:446
 translate russian evening_guests_5cc4bece:
 
     # urara shy "Панна Маріанна каже, що я лякаю гостей. Ви цього не бачили."
     urara shy "Госпожа Марианна говорит, что я пугаю гостей. Вы этого не видели."
 
-# game/story_05_chapter3.rpy:426
+# game/story_05_chapter3.rpy:447
 translate russian evening_guests_e0bfacab:
 
     # me laugh "Думай не про усмішку. Думай про обличчя отамана за прилавком."
     me laugh "Думай не об улыбке. Думай о лице главаря за прилавком."
 
-# game/story_05_chapter3.rpy:428
+# game/story_05_chapter3.rpy:449
 translate russian evening_guests_fa684a62:
 
     # "Урара пирскає в рукавичку. Каструля чесно показує десять із десяти."
     "Урара прыскает в перчатку. Кастрюля честно показывает десять из десяти."
 
-# game/story_05_chapter3.rpy:432
+# game/story_05_chapter3.rpy:453
 translate russian evening_guests_95f678f7:
 
     # urara love "Сьогодні ви стояли між мною й камінням. Я не звикла, щоб між мною й камінням хтось стояв. Це… незручно. Не припиняйте."
     urara love "Сегодня вы стояли между мной и камнями. Я не привыкла, чтобы между мной и камнями кто-то стоял. Это… неудобно. Не прекращайте."
 
-# game/story_05_chapter3.rpy:436
+# game/story_05_chapter3.rpy:457
 translate russian evening_guests_99be1925:
 
     # flamira joy "Я спіймала сорок два щупальця й один кренделик! Кренделик здався сам!"
     flamira joy "Я поймала сорок два щупальца и один крендель! Крендель сдался сам!"
 
-# game/story_05_chapter3.rpy:438
+# game/story_05_chapter3.rpy:459
 translate russian evening_guests_35ba3b1f:
 
     # flamira thoughtful "Ці люди махали мені. Не тікали. Махали. Я не знала, що робити, і теж помахала. Хвостом. Вибач за дах."
     flamira thoughtful "Эти люди махали мне. Не убегали. Махали. Я не знала, что делать, и тоже помахала. Хвостом. Извини за крышу."
 
-# game/story_05_chapter3.rpy:442
+# game/story_05_chapter3.rpy:463
 translate russian evening_guests_ee0bc239:
 
     # "Вона простягає тобі пів кренделика. Для дракона це більше, ніж половина скарбу."
     "Она протягивает тебе половину кренделя. Для дракона это больше, чем половина сокровищ."
 
-# game/story_05_chapter3.rpy:446
+# game/story_05_chapter3.rpy:467
 translate russian evening_guests_07447517:
 
     # toru thoughtful "Нас сьогодні запросили за стіл. Не поставили біля дверей. Я два рази перевірив."
     toru thoughtful "Нас сегодня пригласили за стол. Не поставили у двери. Я два раза проверил."
 
-# game/story_05_chapter3.rpy:447
+# game/story_05_chapter3.rpy:468
 translate russian evening_guests_6e84f827:
 
     # me smile "Звикай. Далі буде гірше: торт, свічки й танці."
     me smile "Привыкай. Дальше будет хуже: торт, свечи и танцы."
 
-# game/story_05_chapter3.rpy:449
+# game/story_05_chapter3.rpy:470
 translate russian evening_guests_1eeacf7a:
 
     # toru laugh "Тільки не танці. Підлога не винна."
     toru laugh "Только не танцы. Пол не виноват."
 
-# game/story_05_chapter3.rpy:452
+# game/story_05_chapter3.rpy:473
 translate russian evening_guests_68058476:
 
     # mind thoughtful "Знаєш, я ніколи не бачила троянд знизу. Лише згори. Згори вони як крапки."
     mind thoughtful "Знаешь, я никогда не видела роз снизу. Только сверху. Сверху они как точки."
 
-# game/story_05_chapter3.rpy:453
+# game/story_05_chapter3.rpy:474
 translate russian evening_guests_6db38025:
 
     # "Ти довго дивишся на одну троянду й розповідаєш їй усе: колір, краплю, жука з важливим обличчям."
     "Ты долго смотришь на одну розу и рассказываешь ей всё: цвет, каплю, жука с важным лицом."
 
-# game/story_05_chapter3.rpy:454
+# game/story_05_chapter3.rpy:475
 translate russian evening_guests_b82fbddd:
 
     # mind love "Жука запиши обов’язково. …Дякую, [hero]. Я тепер теж там трошки була."
@@ -781,99 +835,99 @@ translate russian strings:
     old "Ривок!"
     new "Рывок!"
 
-    # game/story_05_chapter3.rpy:125
+    # game/story_05_chapter3.rpy:136
     old "Тору дивиться на ліжко. Він ніколи не стрибав на ліжку."
     new "Тору смотрит на кровать. Он никогда не прыгал на кровати."
 
-    # game/story_05_chapter3.rpy:127
+    # game/story_05_chapter3.rpy:138
     old "«Твоя черга, триста рівнів»"
     new "«Твоя очередь, триста уровней»"
 
-    # game/story_05_chapter3.rpy:135
+    # game/story_05_chapter3.rpy:146
     old "Стрибнути самому, поки Себас не бачить"
     new "Прыгнуть самому, пока Себас не видит"
 
-    # game/story_05_chapter3.rpy:156
+    # game/story_05_chapter3.rpy:167
     old "Крамниця солодощів. За прилавком — знайома пов’язка на оці. Кондитер робить вигляд, що ви незнайомі."
     new "Лавка сладостей. За прилавком — знакомая повязка на глазу. Кондитер делает вид, что вы незнакомы."
 
-    # game/story_05_chapter3.rpy:158
+    # game/story_05_chapter3.rpy:169
     old "Купити всім. І Урарі теж"
     new "Купить всем. И Ураре тоже"
 
-    # game/story_05_chapter3.rpy:173
+    # game/story_05_chapter3.rpy:184
     old "Розпитати Маріанну про статую на площі"
     new "Расспросить Марианну о статуе на площади"
 
-    # game/story_05_chapter3.rpy:224
+    # game/story_05_chapter3.rpy:235
     old "Пів секунди."
     new "Полсекунды."
 
-    # game/story_05_chapter3.rpy:226
+    # game/story_05_chapter3.rpy:237
     old "Закрити її собою"
     new "Закрыть её собой"
 
-    # game/story_05_chapter3.rpy:236
+    # game/story_05_chapter3.rpy:247
     old "Крикнути «Ліворуч!» і довіритися їй"
     new "Крикнуть «Влево!» и довериться ей"
 
-    # game/story_05_chapter3.rpy:283
+    # game/story_05_chapter3.rpy:294
     old "Промова на дванадцяти аркушах. Він гортає перший."
     new "Речь на двенадцати листах. Он листает первый."
 
-    # game/story_05_chapter3.rpy:285
+    # game/story_05_chapter3.rpy:296
     old "Урвати його: «Сімдесят? Серйозно?»"
     new "Прервать его: «Семьдесят? Серьёзно?»"
 
-    # game/story_05_chapter3.rpy:292
+    # game/story_05_chapter3.rpy:303
     old "Послухати й тихенько розпитати, хто його начальник"
     new "Послушать и тихонько расспросить, кто его начальник"
 
-    # game/story_05_chapter3.rpy:313
+    # game/story_05_chapter3.rpy:324
     old "Ґніт шипить. Маріанна стоїть найближче."
     new "Фитиль шипит. Марианна стоит ближе всех."
 
-    # game/story_05_chapter3.rpy:315
+    # game/story_05_chapter3.rpy:326
     old "Стати перед Маріанною"
     new "Встать перед Марианной"
 
-    # game/story_05_chapter3.rpy:328
+    # game/story_05_chapter3.rpy:339
     old "Гукнути Тору: «Лови!»"
     new "Крикнуть Тору: «Лови!»"
 
-    # game/story_05_chapter3.rpy:349
+    # game/story_05_chapter3.rpy:360
     old "Раз, два… Смикай, коли гірлянда буде в золотому полі!"
     new "Раз, два… Дёргай, когда гирлянда будет в золотом поле!"
 
-    # game/story_05_chapter3.rpy:349
+    # game/story_05_chapter3.rpy:360
     old "Тягни!"
     new "Тяни!"
 
-    # game/story_05_chapter3.rpy:400
+    # game/story_05_chapter3.rpy:421
     old "Кінець розділу 3"
     new "Конец главы 3"
 
-    # game/story_05_chapter3.rpy:409
+    # game/story_05_chapter3.rpy:430
     old "Вечір пахне трояндами. Особняк затихає. Куди підеш?"
     new "Вечер пахнет розами. Особняк затихает. Куда пойдёшь?"
 
-    # game/story_05_chapter3.rpy:411
+    # game/story_05_chapter3.rpy:432
     old "На балкон, де світиться рожева стрічка"
     new "На балкон, где светится розовая лента"
 
-    # game/story_05_chapter3.rpy:422
+    # game/story_05_chapter3.rpy:443
     old "На кухню: там хтось не спить і гострить голки"
     new "На кухню: там кто-то не спит и точит иглы"
 
-    # game/story_05_chapter3.rpy:434
+    # game/story_05_chapter3.rpy:455
     old "На дах, звідки тягне димком"
     new "На крышу, откуда тянет дымком"
 
-    # game/story_05_chapter3.rpy:444
+    # game/story_05_chapter3.rpy:465
     old "Лишитися з Тору й поганими жартами"
     new "Остаться с Тору и плохими шутками"
 
-    # game/story_05_chapter3.rpy:451
+    # game/story_05_chapter3.rpy:472
     old "Просто лягти на траву й поговорити з Елією"
     new "Просто лечь на траву и поговорить с Элией"
 

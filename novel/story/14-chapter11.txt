@@ -1,0 +1,238 @@
+# Розділ 11 за сценарієм власника, припасований до нашої історії.
+# Вечір з Алушею — розмова й танець, усі дорослі й усі одягнені. Каеде просто соромиться свого хвоста.
+# Нитки сюжету: Ліза бачить свій медальйон у чужих руках; Сейн уперше каже про Соару «зайвий».
+
+default mochi_way = ""     # як вийшли мочі: good, smoky
+default heart_alusha = False
+
+
+label chapter_eleven:
+    $ hud_on = False
+    window hide
+    play music villain_theme fadein 1.5
+    call chapter(_("Розділ 11¦Глава 11¦Chapter 11"), _("Картопля з характером¦Картошка с характером¦Potatoes with Attitude"), "bg crystal_cave", "flame", _("сто луків, дев’ять мочі й один дуже розчарований алігатор¦сто луков, девять моти и один очень разочарованный аллигатор¦a hundred bows, nine mochi and one very disappointed alligator"))
+    scene bg balsea_temple with turn("clock")
+    show balsea_king angry at right
+    show sein scared at center
+    show lisa gloomy at left
+    with dissolve
+    "Тим часом. Бальсей. Король читає вголос донесення з Нортстара. З виразом. Другий раз.¦Тем временем. Бальсей. Король читает вслух донесение из Нортстара. С выражением. Второй раз.¦Meanwhile, in Balsea. The King reads the dispatch from Northstar aloud. With feeling. For the second time."
+    balsea_king angry "«Герой Сейн вийшов на площу, сказав промову й залишив місто о пів на третю. Воїна свого теж залишив». Це правда?¦«Герой Сэйн вышел на площадь, произнёс речь и покинул город в половине третьего. Воина своего тоже оставил». Это правда?¦“The hero Sein stepped onto the square, made a speech and left the city at half past two. He left his warrior, too.” Is this true?"
+    sein scared "О пів на ТРЕТЮ? Наклеп! Була чверть!¦В половине ТРЕТЬЕГО? Клевета! Была четверть!¦Half past TWO? Slander! It was a quarter past!"
+    lisa thoughtful "Неї лишився… А ми пішли. Чому ми пішли?¦Неи остался… А мы ушли. Почему мы ушли?¦Nei stayed… And we left. Why did we leave?"
+    show sein smug
+    "Око блимає. Ліза замовкає. Але рука сама тягнеться до шиї, де колись щось висіло.¦Глаз мигает. Лиза замолкает. Но рука сама тянется к шее, где когда-то что-то висело.¦The Eye flickers. Lisa falls silent. But her hand rises by itself to her neck, where something used to hang."
+    sein smug "Ельфи щойно відчинили свою Вежу. Там скарби. Я позичу один. Назавжди. І знову стану героєм!¦Эльфы только что открыли свою Башню. Там сокровища. Я одолжу одно. Навсегда. И снова стану героем!¦The elves have just opened their Tower. There are treasures in there. I'll borrow one. For good. And I'll be a hero again!"
+    stop music fadeout 1.0
+    play ambience night fadein 1.0
+    play music prank_theme fadein 1.0
+    scene bg white_tower with turn("clock")
+    show sein smug at center
+    show soara sad at left
+    show lisa gloomy at right
+    with dissolve
+    "Ніч. Сейн крадеться до Вежі навшпиньки. У білому плащі. Під повним місяцем. Він сяє, бо забув вимкнути сяйво.¦Ночь. Сэйн крадётся к Башне на цыпочках. В белом плаще. Под полной луной. Он сияет, потому что забыл выключить сияние.¦Night. Sein tiptoes towards the Tower. In a white cloak. Under a full moon. He is glowing, because he forgot to turn the glow off."
+    play sound chime
+    if tower_way == "stuck":
+        "Двері приперто стільцем. На стільці сидить нічна варта. За нею друга. За другою — ще дев’яносто вісім: зламані двері бережуть старанніше за цілі.¦Дверь подпёрта стулом. На стуле сидит ночная стража. За ней вторая. За второй — ещё девяносто восемь: сломанную дверь берегут старательнее целой.¦The door is propped up with a chair. On the chair sits the night watch. Behind it, another. Behind that, ninety-eight more: a broken door is guarded far better than a whole one."
+    else:
+        "Двері зачинено. Сейн дістає відмичку й чує, як за спиною хтось ввічливо кашляє. Сто разів. Із сотні боків.¦Дверь закрыта. Сэйн достаёт отмычку и слышит, как за спиной кто-то вежливо кашляет. Сто раз. Со ста сторон.¦The door is locked. Sein takes out a lockpick and hears someone cough politely behind him. A hundred times. From a hundred directions."
+    hide sein
+    show alusha angry at center with dissolve
+    hide sein
+    alusha angry "Сто стріл. Одне сяйво. Дуже зручно цілитися, дякую.¦Сто стрел. Одно сияние. Очень удобно целиться, спасибо.¦A hundred arrows. One glow. Very convenient for aiming, thank you."
+    window hide
+    play sound snap
+    call screen alien_note(_("ОКО ЗВАБЛЕННЯ: ПЕРЕВАНТАЖЕНО¦ГЛАЗ ОБОЛЬЩЕНИЯ: ПЕРЕГРУЗКА¦EYE OF ALLURE: OVERLOAD"), [_("Цілей: 100. Очей: 1.¦Целей: 100. Глаз: 1.¦Targets: 100. Eyes: 1."), _("Порада: бігти.¦Совет: бежать.¦Advice: run.")], "eye")
+    play sound steps
+    hide alusha
+    show sein rage at center with dissolve
+    hide alusha
+    "Він біжить. Лісом летить сяйво, за сяйвом стріли, за стрілами сміх. Жодна не влучає: ельфи дуже старанно мажуть.¦Он бежит. По лесу летит сияние, за сиянием стрелы, за стрелами смех. Ни одна не попадает: эльфы очень старательно мажут.¦He runs. Through the forest flies the glow, after the glow fly the arrows, after the arrows flies the laughter. Not one hits him: the elves are missing with great care."
+    show soara sorrow
+    soara sorrow "Сейне, зачекай! У мене туфлі… я не встигаю!¦Сэйн, подожди! У меня туфли… я не успеваю!¦Sein, wait! My shoes… I can't keep up!"
+    sein rage "Ти весь час не встигаєш! Зайвий тягар!¦Ты всё время не успеваешь! Лишний груз!¦You can never keep up! Dead weight!"
+    "Ліза повільно повертає голову. Слово «зайвий» вона вже десь чула. Того дня був дощ. І хтось ніс мішок.¦Лиза медленно поворачивает голову. Слово «лишний» она уже где-то слышала. В тот день шёл дождь. И кто-то нёс мешок.¦Slowly Lisa turns her head. She has heard those words before. It was raining that day. And someone was carrying a sack."
+    jump elf_feast
+
+
+label elf_feast:
+    $ hud_on = True
+    $ quick_menu = True
+    $ health = MAX_HEALTH
+    play ambience campfire fadein 1.5
+    play music feast_theme fadein 2.0
+    scene bg elf_feast with turn("clock")
+    call quest_open(35)
+    show toru smile at right
+    show kaede joy at center behind toru
+    show frau joy at floating(0.22, 0.32)
+    with dissolve
+    "Тим самим вечором, трохи раніше. Ліхтарі на гілках, довгі столи, сто ельфів. Усі дивляться на вас і чемно вдають, що не дивляться.¦Тем же вечером, чуть раньше. Фонари на ветках, длинные столы, сто эльфов. Все смотрят на вас и вежливо делают вид, что не смотрят.¦The same evening, a little earlier. Lanterns in the branches, long tables, a hundred elves. They are all watching you and politely pretending not to."
+    hide frau
+    show alusha proud at left with dissolve
+    alusha proud "Картопляні мочі в листі сріблянки. Їх готує варта. Чужим не довіряємо. …Але ти можеш перевернути. Одну.¦Картофельные моти в листьях сребрянки. Их готовит стража. Чужим не доверяем. …Но ты можешь перевернуть. Одну.¦Potato mochi in silverleaf. The guard cooks them. We don't trust strangers with it. …But you may turn one over. One."
+    if kitchen == "ban":
+        toru calm "Він уже… майже вміє. Відра з водою я поставив під столом.¦Он уже… почти умеет. Вёдра с водой я поставил под столом.¦He's… almost got the hang of it. I put the buckets of water under the table."
+    elif kitchen == "taught":
+        kaede joy "Він уміє! Його Тору навчив! У нього на дверях «МОЖНА»!¦Он умеет! Его Тору научил! У него на двери «МОЖНО»!¦He can do it! Toru taught him! His door says “ALLOWED”!"
+    window hide
+    $ tries = 0
+    label .mochi:
+        call screen grab(1.3 + 0.3 * tries, 0.1 + 0.05 * tries, "images/item/mochi.png", _("Мочі сичить. Перевертай, коли вона буде в золотому полі!¦Моти шипит. Переворачивай, когда она будет в золотом поле!¦The mochi is sizzling. Flip it when it's in the golden zone!"), _("Перевертай!¦Переворачивай!¦Flip!"))
+        if not _return and tries < 2 and not late:
+            $ tries += 1
+            play sound splash
+            "Мочі підстрибує й сідає назад. Тим самим боком. Вона вперта, як варта.¦Моти подпрыгивает и садится обратно. Тем же боком. Она упрямая, как стража.¦The mochi jumps up and lands again. On the same side. It is as stubborn as the guard."
+            jump .mochi
+    $ take("mochi")
+    if _return:
+        $ mochi_way = "good"
+        play sound chime
+        show alusha shock
+        alusha shock "Рівна. Золота. Я вчилася цього вісім років!¦Ровная. Золотая. Я училась этому восемь лет!¦Even. Golden. It took me eight years to learn that!"
+        "Староста куштує й мовчки пересувається на лаві. Тепер поруч із ним є місце. Кажуть, останній раз він так робив до війни.¦Староста пробует и молча подвигается на лавке. Теперь рядом с ним есть место. Говорят, последний раз он так делал до войны.¦The elder takes a bite and silently moves over on the bench. Now there is a seat next to him. They say he last did that before the war."
+        $ bond("alusha", 10)
+    else:
+        $ mochi_way = "smoky"
+        play sound fire
+        with vpunch
+        "Спалах. Мочі злітає, як маленька комета, і гасить найвищий ліхтар. Сто ельфів проводжають її поглядом.¦Вспышка. Моти взлетает, как маленькая комета, и гасит самый высокий фонарь. Сто эльфов провожают её взглядом.¦A flash. The mochi takes off like a tiny comet and puts out the highest lantern. A hundred elves follow it with their eyes."
+        if near("alusha", 46):
+            show alusha laugh
+            alusha laugh "Ліхтар! Із землі! Я стріляю сорок років і так не вмію!¦Фонарь! С земли! Я стреляю сорок лет и так не умею!¦The lantern! From the ground! I've been shooting for forty years and I can't do that!"
+            "За вартою починає сміятися весь стіл. До кінця вечора в ельфів нова гра: «Загаси ліхтар картоплею».¦За стражей начинает смеяться весь стол. До конца вечера у эльфов новая игра: «Погаси фонарь картошкой».¦First the guard laughs, then the whole table. By the end of the evening the elves have a new game: “Put out the lantern with a potato.”"
+            $ bond("alusha", 5)
+        else:
+            show alusha gloomy
+            alusha angry "Цей ліхтар горів двісті років. Сядь он там. Ні, далі. Ще далі.¦Этот фонарь горел двести лет. Сядь вон там. Нет, дальше. Ещё дальше.¦That lantern burned for two hundred years. Sit over there. No, further. Further than that."
+            "Тобі дають сире яблуко. Його неможливо спалити. Хоча хтось про всяк випадок відсуває свічку.¦Тебе дают сырое яблоко. Его невозможно сжечь. Хотя кто-то на всякий случай отодвигает свечу.¦They give you a raw apple. It is impossible to burn. Somebody moves the candle away, just in case."
+    jump alusha_evening
+
+
+label alusha_evening:
+    play music evening_theme fadein 2.0
+    scene bg elf_feast with Dissolve(1.0)
+    show alusha thoughtful at center with dissolve
+    "Пізно. Староста співає колискову бочці. Алуша сидить на низькій гілці, розчісує косу й дивиться, як Каеде вчить молодших ельфів танцювати.¦Поздно. Староста поёт колыбельную бочке. Алуша сидит на низкой ветке, расчёсывает косу и смотрит, как Каэдэ учит младших эльфов танцевать.¦It's late. The elder is singing a lullaby to a barrel. Alusha sits on a low branch, combing her braid and watching Kaede teach the younger elves to dance."
+    alusha thoughtful "Я завжди хмурюся. Варта мусить. Якщо всміхнутися, раптом вирішать, що можна не слухатися.¦Я всегда хмурюсь. Страже положено. Если улыбнуться, вдруг решат, что можно не слушаться.¦I always frown. A guard has to. If I smile, they might decide they needn't obey."
+    menu:
+        "Без лука вона не знає, куди подіти руки.¦Без лука она не знает, куда деть руки.¦Without her bow she doesn't know what to do with her hands."
+        "«Ти сорок ночей чекала подругу на дубі. Це й є сміливість. А усмішка тобі дуже личить»¦«Ты сорок ночей ждала подругу на дубе. Это и есть смелость. А улыбка тебе очень идёт»¦“You waited on an oak for your friend for forty nights. That's what courage is. And your smile really suits you”":
+            show alusha love
+            "Вуха червоніють раніше за щоки. Аж до кінчиків. Вона намагається прикрити їх косою, і коса не рятує.¦Уши краснеют раньше щёк. До самых кончиков. Она пытается прикрыть их косой, и коса не спасает.¦Her ears blush before her cheeks do. Right up to the tips. She tries to hide them behind her braid, and the braid doesn't help."
+            alusha shy "Це… заборонений прийом. У статуті є. Я завтра допишу.¦Это… запрещённый приём. В уставе есть. Я завтра допишу.¦That's… a forbidden technique. It's in the regulations. I'll add it tomorrow."
+            $ bond("alusha", 20)
+        "Сісти поруч і просто слухати ліс: «Відпочинь. Я пильную»¦Сесть рядом и просто слушать лес: «Отдохни. Я посторожу»¦Sit beside her and just listen to the forest: “Take a rest. I'll keep watch”":
+            show alusha smile
+            "Вона не вірить. Потім вірить. За хвилину варта лісу вперше за сорок ночей спить сидячи, спершись на стовбур.¦Она не верит. Потом верит. Через минуту стража леса впервые за сорок ночей спит сидя, прислонившись к стволу.¦She doesn't believe you. Then she does. A minute later the forest guard is asleep sitting up against the trunk, for the first time in forty nights."
+            $ bond("alusha", 15)
+    if near("alusha", 46):
+        play music love_theme fadein 2.0
+        show alusha shy
+        alusha shy "У нас танцюють так: один веде, другий довіряє. Я вмію тільки перше. Покажеш мені друге?¦У нас танцуют так: один ведёт, другой доверяет. Я умею только первое. Покажешь мне второе?¦This is how we dance: one leads, the other trusts. I only know the first part. Will you show me the second?"
+        "Ви танцюєте під одним згаслим ліхтарем. Вона тричі наступає тобі на ногу й щоразу каже: «Стій, хто йде».¦Вы танцуете под одним погасшим фонарём. Она трижды наступает тебе на ногу и каждый раз говорит: «Стой, кто идёт».¦You dance under the one lantern that has gone out. She steps on your foot three times, and each time she says, “Halt, who goes there?”"
+        $ heart_alusha = True
+        $ bond("alusha", 5)
+        if not owns("magnet"):
+            call awaken("magnet")
+    else:
+        alusha smile "Ти дивний. Завтра візьму вас до печери. Там гарно. І небезпечно. Але гарно.¦Ты странный. Завтра возьму вас в пещеру. Там красиво. И опасно. Но красиво.¦You're strange. Tomorrow I'll take you to the cave. It's beautiful there. And dangerous. But beautiful."
+    call quest_close(35)
+    jump crystal_cave
+
+
+label crystal_cave:
+    play ambience cave fadein 1.5
+    play music stone_theme fadein 2.0
+    scene bg crystal_cave with turn("page")
+    call quest_open(36)
+    show alusha proud at left
+    show toru calm at right
+    show kaede joy at center behind toru
+    with dissolve
+    "Гірське озеро, за ним печера. Стіни світяться блакитним. Фрау вже приміряє кристал як корону, дзеркало й обід.¦Горное озеро, за ним пещера. Стены светятся голубым. Фрау уже примеряет кристалл как корону, зеркало и обед.¦A mountain lake, and behind it a cave. The walls glow blue. Frau is already trying out a crystal as a crown, a mirror and a lunch."
+    alusha proud "Тихо. Тут живе Білий. Йому чотириста років, і він ненавидить гостей.¦Тихо. Здесь живёт Белый. Ему четыреста лет, и он ненавидит гостей.¦Quiet. The White One lives here. He's four hundred years old and he hates visitors."
+    play sound splash
+    with vpunch
+    play music danger fadein 0.4
+    hide kaede
+    hide alusha
+    hide kaede
+    show white_alligator rage at beast(0.33, 0.95) with moveinbottom
+    play sound roar
+    "Із води виривається щось біле й довге, як вулиця. Паща. Дуже багато зубів. Вони змикаються на руці Тору.¦Из воды вырывается что-то белое и длинное, как улица. Пасть. Очень много зубов. Они смыкаются на руке Тору.¦Something white and as long as a street bursts out of the water. A mouth. A great many teeth. They close on Toru's arm."
+    alusha shock "ТОРУ!!!¦ТОРУ!!!¦TORU!!!"
+    "Тиша. Крап. Крап. Білий стискає сильніше. Щось хрусь. Це зуб.¦Тишина. Кап. Кап. Белый сжимает сильнее. Что-то хрусь. Это зуб.¦Silence. Drip. Drip. The White One bites harder. Something goes crack. It is a tooth."
+    if armored:
+        toru calm "Обладунок каже, лоскотно. …Добрий день. Ви, мабуть, господар?¦Доспех говорит, щекотно. …Добрый день. Вы, наверное, хозяин?¦The armour says it tickles. …Good day. You must be the owner?"
+    else:
+        toru calm "…Добрий день. Ви, мабуть, господар?¦…Добрый день. Вы, наверное, хозяин?¦…Good day. You must be the owner?"
+    "Каеде нахиляється до стіни: «Хазяїне, дивіться, цей кристал схожий на кролика!» Фрау сперечається: на хмару.¦Каэдэ наклоняется к стене: «Хозяин, смотрите, этот кристалл похож на кролика!» Фрау спорит: на облако.¦Kaede leans towards the wall. “Master, look, this crystal looks like a rabbit!” Frau disagrees: a cloud."
+    alusha rage "Ч-ЧОМУ ВИ ТАКІ СПОКІЙНІ?! ЙОГО Ж ЇДЯТЬ!¦П-ПОЧЕМУ ВЫ ТАКИЕ СПОКОЙНЫЕ?! ЕГО ЖЕ ЕДЯТ!¦W-WHY ARE YOU SO CALM?! HE'S BEING EATEN!"
+    me smile "Його намагаються. У нас просто трохи зламані цифри. Стань за мною, зараз він образиться.¦Его пытаются. У нас просто немного сломаны цифры. Встань за мной, сейчас он обидится.¦He's being attempted. Our numbers are just slightly broken. Stand behind me, he's about to take offence."
+    label .jaws:
+        scene bg crystal_cave
+        play music boss_theme fadein 0.5
+        call battle("alligator", ["toru calm", "kaede angry"], "again_jaws")
+    stop music fadeout 1.0
+    play sound splash
+    scene bg crystal_cave
+    show white_alligator shock at beast(0.28, 0.8)
+    show toru calm at right
+    with dissolve
+    "Білий сідає на мілині й тримається лапою за щелепу. У нього вираз того, хто чотириста років був страшним, і раптом ні.¦Белый садится на мелководье и держится лапой за челюсть. У него вид того, кто четыреста лет был страшным, и вдруг нет.¦The White One sits down in the shallows, a paw to his jaw. He has the look of someone who was terrifying for four hundred years, and suddenly isn't."
+    if mochi_way == "good":
+        "Ти даєш йому останню золоту мочі. Він їсть її беззубим боком. Потім лапою підсуває вам найбільший кристал. І ще один. Здається, давно не було гостей із їжею.¦Ты даёшь ему последнюю золотую моти. Он ест её беззубым боком. Потом лапой подвигает вам самый большой кристалл. И ещё один. Кажется, давно не было гостей с едой.¦You give him the last golden mochi. He eats it on the toothless side. Then he pushes the biggest crystal over to you with a paw. And another one. It seems nobody has visited with food for a long time."
+        $ coins += 50000
+    elif mochi_way == "smoky":
+        "Ти пропонуєш йому свою мочі. Білий нюхає. Дивиться на тебе з новою повагою. І пірнає. Глибоко.¦Ты предлагаешь ему свою моти. Белый нюхает. Смотрит на тебя с новым уважением. И ныряет. Глубоко.¦You offer him your mochi. The White One sniffs it. He looks at you with new respect. And he dives. Deep."
+    $ take("crystal")
+    if not owns("dragon"):
+        call awaken("dragon")
+    else:
+        call awaken("shield")
+    jump kaede_scroll
+
+
+label again_jaws:
+    scene bg hall with turn("flame")
+    show elia shock with dissolve
+    elia shock "Тебе з’їли за лічені секунди! Він навіть не посолив!¦Тебя съели за считаные секунды! Он даже не посолил!¦You were eaten in seconds! He didn't even use salt!"
+    elia proud "Паща відчинилася — збивай навичкою або вбік! Закрилася — бий! Це просто дуже злі двері! Перемотую!¦Пасть открылась — сбивай навыком или в сторону! Закрылась — бей! Это просто очень злая дверь! Перематываю!¦When the jaws open, interrupt or jump aside! When they close, strike! He's just a very angry door! Rewinding!"
+    scene bg crystal_cave with turn("portal")
+    return
+
+
+label kaede_scroll:
+    play music friends_theme fadein 1.5
+    scene bg crystal_cave with Dissolve(0.8)
+    show alusha shock at left
+    show kaede scared at center
+    show toru smile at right
+    with dissolve
+    me confused "Каеде, а що ти ховаєш за спиною?¦Каэдэ, а что ты прячешь за спиной?¦Kaede, what's that behind your back?"
+    kaede shock "Н-нічого! Це не сувій!¦Н-ничего! Это не свиток!¦N-nothing! It's not a scroll!"
+    window hide
+    call screen alien_note(_("СИСТЕМНИЙ ОГЛЯД: НЕ СУВІЙ¦СИСТЕМНЫЙ ОСМОТР: НЕ СВИТОК¦SYSTEM SCAN: NOT A SCROLL"), [_("Сувій «Хвіст пахне ромашкою».¦Свиток «Хвост пахнет ромашкой».¦Scroll: “Tail Smells of Camomile”."), _("Куплено в Паттангу за власні заощадження.¦Куплено в Паттанге на свои сбережения.¦Bought in Pattang with her own savings."), _("Порада: зроби вигляд, що не бачив.¦Совет: сделай вид, что не видел.¦Advice: pretend you didn't see it.")], "own")
+    menu:
+        "Вуха в Каеде притиснуті. Хвіст намагається сховатися за Тору. Він не вміщується.¦Уши у Каэдэ прижаты. Хвост пытается спрятаться за Тору. Он не помещается.¦Kaede's ears are flat. Her tail is trying to hide behind Toru. It doesn't fit."
+        "«Системний огляд каже: там порожньо. Мабуть, зламався»¦«Системный осмотр говорит: там пусто. Наверное, сломался»¦“My scan says there's nothing there. Must be broken”":
+            show kaede grateful
+            kaede grateful "Так! Зламався! …Дякую.¦Да! Сломался! …Спасибо.¦Yes! Broken! …Thank you."
+            $ bond("kaede", 12)
+        "«Твій хвіст завжди пахне димом і супом. Домом»¦«Твой хвост всегда пахнет дымом и супом. Домом»¦“Your tail always smells of smoke and soup. Of home”":
+            show kaede joy
+            "Хвіст не витримує й збиває з ніг Алушу. Вона падає в м’яке. І якось не поспішає вставати.¦Хвост не выдерживает и сбивает с ног Алушу. Она падает в мягкое. И как-то не спешит вставать.¦The tail can't contain itself and knocks Alusha off her feet. She lands in something soft. And she is in no great hurry to get up."
+            $ bond("kaede", 12)
+            $ bond("alusha", 3)
+    alusha thoughtful "Ви не загін. Ви… дуже гучна родина. Я вас не розумію. Можна я ще побуду поруч? Щоб зрозуміти.¦Вы не отряд. Вы… очень громкая семья. Я вас не понимаю. Можно я ещё побуду рядом? Чтобы понять.¦You're not a party. You're… a very loud family. I don't understand you. May I stay near you a bit longer? So as to understand."
+    "Тору дістає із сумки другу ложку. Він тепер завжди носить запасні.¦Тору достаёт из сумки вторую ложку. Он теперь всегда носит запасные.¦Toru takes a second spoon out of the bag. He always carries spare ones now."
+    show alusha confused
+    alusha shock "Це що в тебе? Медальйон? Учора дівчина біля Сейна весь час торкалася шиї. Отак. Наче там чогось бракує.¦Это что у тебя? Медальон? Вчера девушка рядом с Сэйном всё время касалась шеи. Вот так. Будто там чего-то не хватает.¦What's that you've got? A locket? Last night the girl with Sein kept touching her neck. Like this. As if something were missing."
+    show toru love
+    toru sorrow "…Вона пам’ятає руками.¦…Она помнит руками.¦…Her hands remember."
+    call quest_close(36)
+    window hide
+    call screen chapter_card(_("Кінець розділу 11¦Конец главы 11¦End of Chapter 11"))
+    jump chapter_twelve

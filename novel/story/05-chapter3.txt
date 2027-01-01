@@ -63,19 +63,30 @@ label chapter_three:
     $ tries = 0
     label .catch:
         call screen grab(1.0 + 0.3 * tries + 0.3 * owns("dash"), 0.09 + 0.05 * tries, "images/item/sword.png", _("Він тікає до лісу! Перехопи в золотому полі!¦Он бежит к лесу! Перехвати в золотом поле!¦He's running for the forest! Cut him off in the golden zone!"), _("Ривок!¦Рывок!¦Dash!"))
-        if not _return and tries < 2:
+        if not _return and tries < 2 and not late:
             $ tries += 1
             play sound wood
             "Ти обіймаєш сосну. Сосна проти.¦Ты обнимаешь сосну. Сосна против.¦You hug a pine. The pine objects."
             jump .catch
-    play sound swing
-    with vpunch
-    "Мить — і ти вже стоїш перед ним, спершись на його ж меч.¦Миг — и ты уже стоишь перед ним, опираясь на его же меч.¦A blink, and you're standing in front of him, leaning on his own sword."
-    call awaken("dash")
-    show bandit cry
-    bandit cry "Я взагалі кондитер! Мене змусила оренда!¦Я вообще кондитер! Меня заставила аренда!¦I'm actually a pastry chef! The rent made me do it!"
-    if owns("language") or owns("charm"):
-        me smile "В Ейнарку, кажуть, повно крамниць із солодощами. Іди працювати. Меч лиши.¦В Эйнарке, говорят, полно лавок со сладостями. Иди работать. Меч оставь.¦They say Einark is full of sweet shops. Go and get a job. Leave the sword."
+    if _return:
+        play sound swing
+        with vpunch
+        "Мить — і ти вже стоїш перед ним, спершись на його ж меч.¦Миг — и ты уже стоишь перед ним, опираясь на его же меч.¦A blink, and you're standing in front of him, leaning on his own sword."
+        call awaken("dash")
+        show bandit cry
+        bandit cry "Я взагалі кондитер! Мене змусила оренда!¦Я вообще кондитер! Меня заставила аренда!¦I'm actually a pastry chef! The rent made me do it!"
+        if owns("language") or owns("charm"):
+            me smile "В Ейнарку, кажуть, повно крамниць із солодощами. Іди працювати. Меч лиши.¦В Эйнарке, говорят, полно лавок со сладостями. Иди работать. Меч оставь.¦They say Einark is full of sweet shops. Go and get a job. Leave the sword."
+    else:
+        show bandit laugh
+        bandit laugh "Ха! Повільний! Я взагалі кондитер, і то швидший!¦Ха! Медленный! Я вообще кондитер, и то быстрее!¦Ha! Slowpoke! I'm a pastry chef, and even I'm faster!"
+        play sound coins
+        "Він зникає між сосон. Разом із твоїм гаманцем на дрібні витрати. П’ять тисяч монет побігли пекти тістечка.¦Он исчезает между сосен. Вместе с твоим кошельком на мелкие расходы. Пять тысяч монет побежали печь пирожные.¦He vanishes among the pines. So does your purse for small expenses. Five thousand coins have run off to bake cakes."
+        $ pay(5000)
+        if near("toru", 46):
+            toru laugh "Хай біжить. За хвилину він згадає, що восьмеро його людей висять на деревах.¦Пусть бежит. Через минуту он вспомнит, что восемь его людей висят на деревьях.¦Let him run. In a minute he'll remember that eight of his men are hanging from the trees."
+        else:
+            toru thoughtful "Наступного разу ловитиму я. Ти… обіймай дерева. У тебе виходить.¦В следующий раз ловить буду я. Ты… обнимай деревья. У тебя получается.¦Next time I'll do the catching. You… hug the trees. You're good at it."
     hide bandit with moveoutleft
 
     play sound door
@@ -356,6 +367,16 @@ label bomber_hall:
     if garland:
         play sound applause
         "Із ями вилітає гірлянда з вісімнадцяти містян і рівненько сідає на лавки. Площа плескає.¦Из ямы вылетает гирлянда из восемнадцати горожан и ровненько садится на скамейки. Площадь хлопает.¦A garland of eighteen townsfolk flies out of the pit and lands neatly on the benches. The square applauds."
+    elif late:
+        play sound crash
+        with vpunch
+        "Ти рахував надто довго. Гірлянда злітає сама й чіпляється за ратушу. Вісімнадцять містян висять рівненько, як прапорці до свята.¦Ты считал слишком долго. Гирлянда взлетает сама и цепляется за ратушу. Восемнадцать горожан висят ровненько, как флажки к празднику.¦You counted for too long. The garland takes off by itself and catches on the town hall. Eighteen townsfolk hang in a neat row like festival flags."
+        if near("marianna", 30):
+            marianna laugh "Їм звідти ВСЕ ВИДНО! Дивіться, пекар махає!¦Им оттуда ВСЁ ВИДНО! Смотрите, пекарь машет!¦They can see EVERYTHING from up there! Look, the baker's waving!"
+            "Площа регоче, і висячі теж. Знімають їх до вечора. Із піснями.¦Площадь хохочет, и висящие тоже. Снимают их до вечера. С песнями.¦The whole square roars with laughter, and so do the ones hanging. It takes until evening to get them down. With songs."
+        else:
+            urara indifferent "Драбину. Три штуки. І відведіть героя подалі від мотузок.¦Лестницу. Три штуки. И отведите героя подальше от верёвок.¦A ladder. Three of them. And keep the hero away from ropes."
+            "Містян знімають мовчки. Один дякує. Другий питає, чи є інші герої.¦Горожан снимают молча. Один благодарит. Второй спрашивает, есть ли другие герои.¦The townsfolk are taken down in silence. One says thank you. Another asks if there are any other heroes."
     else:
         "Із ями вилітає гірлянда з вісімнадцяти містян, робить коло над ратушею й сідає з другого разу. Площа плескає ще гучніше.¦Из ямы вылетает гирлянда из восемнадцати горожан, делает круг над ратушей и садится со второго раза. Площадь хлопает ещё громче.¦A garland of eighteen townsfolk flies out of the pit, circles the town hall and lands on the second try. The square applauds even louder."
     mind laugh "Я мільйон років на цій роботі й уперше бачу, щоб людей рятували ОПТОМ!¦Я миллион лет на этой работе и впервые вижу, чтобы людей спасали ОПТОМ!¦A million years in this job and I've never seen people rescued WHOLESALE!"

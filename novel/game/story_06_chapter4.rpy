@@ -265,14 +265,25 @@ label sale:
     $ tries = 0
     label .towel:
         call screen grab(0.9 + 0.3 * tries, 0.1 + 0.05 * tries, "images/item/bag.png", _("Втікач у піні! Лови рушником у золотому полі!"), _("Лови!"))
-        if not _return and tries < 2:
+        if not _return and tries < 2 and not late:
             $ tries += 1
             play sound splash
             "Втікач проскакує між ніг у дворецького. Себас не ворухнувся. Лише ноги стали чистіші."
             jump .towel
-    show panta sleep at floating(0.5, 0.34)
-    show marianna laugh
-    "Загорнута в рушник подушка ображено сопе… і засинає. Вона чиста, і їй це подобається. Але вона нікому не скаже."
+    if _return:
+        show panta sleep at floating(0.5, 0.34)
+        show marianna laugh
+        "Загорнута в рушник подушка ображено сопе… і засинає. Вона чиста, і їй це подобається. Але вона нікому не скаже."
+    else:
+        show panta soap at floating(0.5, 0.2)
+        play sound glass
+        "Не спіймав. Мильна подушка летить до стелі, загортається в люстру й засинає там. З люстри капає піна. Дзень."
+        if near("marianna", 46):
+            show marianna laugh
+            marianna laugh "Тату, в нас тепер найчистіша люстра в королівстві! І вона хропе!"
+        else:
+            sebas indifferent "Кришталь. Двісті років. Три підвіски. Я внесу до рахунку. І, прошу, більше не допомагайте."
+            $ pay(20000)
     call quest_close(20)
     stop music fadeout 3.0
     window hide
