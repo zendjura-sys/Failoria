@@ -100,18 +100,41 @@ end
     workshop = """
 local onlineVersion='1'
 local bells=0
+local portalCmds={}
+local currentDlc={{id='bonus',name='Bonus Pack',size=2097152}}
+local progActive=false
+local seenText={}
+local origDraw=A.draw
+A.draw=function(layer)
+ if type(layer[2])=='string' then seenText[layer[2]]=true end
+ origDraw(layer)
+end
 options.sound=true
 A.sound=function(key) if key=='bell' then bells=bells+1 end end
-A.portal=function() return 'ready','Player',false,'',onlineVersion end
+A.portal=function(cmd)
+ if cmd and cmd~='' then portalCmds[#portalCmds+1]=cmd end
+ return 'ready','Player',false,'',onlineVersion
+end
+A.dlcList=function() return currentDlc end
+A.portalProgress=function()
+ if progActive then return true,524288,1048576,0,2,'bonus' end
+ return false,0,0,0,0,''
+end
+local sampleStory={start=1,nodes={{scene='market',effect='bell',text='Prompt',choices={{text='Left',target=2},{text='Right',target=3}}},
+       {text='Left',next=0},{text='Right',next=0}}}
+local customLibrary=nil
 A.library=function()
+ if customLibrary then return customLibrary end
  if onlineVersion=='3' then return {} end
  return {{id='sample',name='Sample',version=onlineVersion,blocked=onlineVersion=='2',
-   story={start=1,nodes={{scene='market',effect='bell',text='Prompt',choices={{text='Left',target=2},{text='Right',target=3}}},
-          {text='Left',next=0},{text='Right',next=0}}}}}
+   story=clone(sampleStory)}}
 end
 local tick=update
 function update(dt)
  readPortal()
+ -- Save base-game state in slot 1 to verify mod/DLC toggling never alters base progress.
+ start();step();S.hero='Марко';S.coins=777;save(1)
+ assert(readSave(1) and readSave(1).coins==777)
  action('mods')
  action('story1')
  assert(overlay=='episode' and node.text=='Prompt')
@@ -119,6 +142,14 @@ function update(dt)
  assert(node.text=='Right' and episodeBg=='market' and bells==1)
  action('advance')
  assert(overlay=='mods' and not episode)
+ -- Disable and re-enable mod without deletion; base-game save remains intact.
+ action('toggleMod:sample')
+ assert(options.disabledMods.sample==true)
+ action('story1')
+ assert(overlay=='mods' and modNotice~='')
+ assert(readSave(1) and readSave(1).coins==777)
+ action('toggleMod:sample')
+ assert(options.disabledMods.sample==nil)
  library[1].story.media={['images/valley.webp']='webp:AAAA',['audio/tap.ogg']='pcm:AAA'}
  local first=library[1].story.nodes[1]
  first.scene='images/valley.webp';first.effect='audio/tap.ogg'
@@ -131,11 +162,56 @@ function update(dt)
   assert(episodeBg=='webp:AAAA' and clips==1)
   action('advance')
  end
+ -- Missing dependency, outdated dependency, disabled dependency, version mismatch, and conflict checks.
+ customLibrary={{id='addon',name='Addon',version='1',blocked=false,requires={'core_lib'},story=clone(sampleStory)}}
+ onlineVersion='10';readPortal();action('story1')
+ assert(overlay=='mods' and modNotice:find('core_lib',1,true))
+ customLibrary={
+  {id='addon',name='Addon',version='1',blocked=false,requires={{id='core_lib',min_version='2'}},story=clone(sampleStory)},
+  {id='core_lib',name='Core',version='1',blocked=false,story=clone(sampleStory)}
+ }
+ onlineVersion='11';readPortal();action('story1')
+ assert(overlay=='mods' and modNotice:find('core_lib',1,true) and modNotice:find('v2',1,true))
+ customLibrary[2].version='2'
+ onlineVersion='12';readPortal();action('story1')
+ assert(overlay=='episode');action('close')
+ action('toggleMod:core_lib')
+ action('story1')
+ assert(overlay=='mods' and modNotice:find('core_lib',1,true))
+ action('toggleMod:core_lib')
+ customLibrary[1].requires=nil;customLibrary[1].min_game='0.99'
+ onlineVersion='13';readPortal();action('story1')
+ assert(overlay=='mods' and modNotice:find('0.99',1,true))
+ customLibrary[1].min_game='0.22';customLibrary[1].conflicts={'core_lib'}
+ onlineVersion='14';readPortal();action('story1')
+ assert(overlay=='mods' and modNotice:find('core_lib',1,true))
+ action('toggleMod:core_lib')
+ action('story1')
+ assert(overlay=='episode');action('close')
+ action('toggleMod:core_lib')
+ customLibrary=nil
+ -- DLC tab toggle sends dlc_off without deleting cache or touching base save.
+ action('modsTab:dlc')
+ assert(modsTab=='dlc')
+ action('toggleDlc:bonus')
+ assert(options.disabledDlc.bonus==true and portalCmds[#portalCmds]=='dlc_off:bonus')
+ assert(readSave(1) and readSave(1).coins==777)
+ action('toggleDlc:bonus')
+ assert(options.disabledDlc.bonus==nil and portalCmds[#portalCmds]=='dlc_off:')
+ action('modsTab:mods')
+ -- Active download progress renders in mods overlay.
+ progActive=true
  onlineVersion='2';readPortal();action('story1')
- assert(overlay=='mods' and library[1].blocked)
+ assert(overlay=='mods' and library[1].blocked and modNotice~='')
+ tick(dt)
+ local sawProgress=false
+ for txtLine in pairs(seenText) do
+  if txtLine:find('50%',1,true) and txtLine:find('bonus',1,true) then sawProgress=true end
+ end
+ assert(sawProgress,'missing download progress text')
+ progActive=false
  onlineVersion='3';readPortal()
  assert(#library==0)
- tick(dt)
  A.mode('library-ok',false)
 end
 """

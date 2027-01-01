@@ -93,10 +93,29 @@ inline void addCanvas(sol::state &lua, sol::table api, World &w, Input &in, cons
             w.online.value("first",false),w.online.value("code",""),w.online.value("revision",""));
     });
     api.set_function("hasDlc", [&w](const string &id) {
+        if (w.online.contains("disabledDlc"))
+            for (const auto &off : w.online.at("disabledDlc"))
+                if (off == id) return false;
         if (w.online.contains("dlc"))
             for (const auto &item : w.online.at("dlc"))
                 if (item.at("id") == id) return true;
         return false;
+    });
+    api.set_function("dlcList", [&w, &lua]() -> sol::object {
+        if (!w.online.contains("dlc") || !w.online.at("dlc").is_array()) return lua.create_table();
+        return libraryObject(lua, w.online.at("dlc"));
+    });
+    api.set_function("portalProgress", [&w]() {
+        if (!w.online.contains("progress") || !w.online.at("progress").is_object())
+            return std::make_tuple(false, uint64_t(0), uint64_t(0), uint32_t(0), uint32_t(0), string{});
+        const auto &p = w.online.at("progress");
+        return std::make_tuple(
+            p.value("active", false),
+            p.value("done", uint64_t(0)),
+            p.value("total", uint64_t(0)),
+            p.value("itemsDone", uint32_t(0)),
+            p.value("itemsTotal", uint32_t(0)),
+            p.value("item", string{}));
     });
     api.set_function("library", [&w,&lua]() -> sol::object {
         if (!w.online.contains("mods")) return lua.create_table();

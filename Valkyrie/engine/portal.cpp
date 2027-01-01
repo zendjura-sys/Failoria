@@ -37,6 +37,7 @@ Json parseReply(const string &data) {
 struct Transfer {
     std::ofstream file;
     size_t remaining;
+    PortalProgress *progress = nullptr;
 
     static size_t write(char *data,size_t size,size_t count,void *ctx) noexcept {
         auto &t=*static_cast<Transfer *>(ctx);
@@ -44,6 +45,7 @@ struct Transfer {
         auto n=size*count;
         if (!t.file.write(data,n)) return 0;
         t.remaining-=n;
+        if (t.progress) t.progress->done.fetch_add(n, std::memory_order_relaxed);
         return n;
     }
 };
@@ -85,6 +87,23 @@ void validateLibrary(const Json &data) {
         check(m.at("id").is_string() && m.at("name").is_string() && m.at("version").is_string() &&
             m.at("blocked").is_boolean() && nodes.is_array() && nodes.size()<=2048 &&
             target(m.at("story").at("start")),"Mod");
+        for (const char *optStr : {"min_game","max_game","game_version","min_engine","engine_version","reason"}) {
+            if (m.contains(optStr) && !m.at(optStr).is_null())
+                check(m.at(optStr).is_string() && m.at(optStr).get_ref<const string &>().size()<=128,"Mod compat");
+        }
+        for (const char *optArr : {"requires","conflicts"}) {
+            if (!m.contains(optArr)) continue;
+            const auto &arr=m.at(optArr);
+            check(arr.is_array() && arr.size()<=32,"Mod deps");
+            for (const auto &entry : arr) {
+                if (entry.is_string()) {
+                    check(!entry.get_ref<const string &>().empty() && entry.get_ref<const string &>().size()<=64,"Mod dep id");
+                } else {
+                    check(string(optArr)=="requires" && entry.is_object() && entry.at("id").is_string() &&
+                          (!entry.contains("min_version") || entry.at("min_version").is_string()),"Mod dep spec");
+                }
+            }
+        }
         const auto &story=m.at("story");
         if (story.contains("pack"))
             check(!story.at("media").empty(),"Empty pack");
@@ -146,39 +165,34 @@ bool verified(const fs::path &path,size_t size,const string &hash) {
     return file.eof() && EVP_DigestFinal_ex(ctx.get(),digest,nullptr)==1 && hex(digest)==hash;
 }
 
-Json requestLibrary(string base,string op,string token,string revision,string ca,fs::path home) {
+Json requestLibrary(string base,string op,string token,string revision,string ca,fs::path home,
+                    std::shared_ptr<PortalProgress> progress) {
+    struct ResetProgress {
+        std::shared_ptr<PortalProgress> p;
+        ~ResetProgress() {
+            if (p) {
+                p->active.store(false, std::memory_order_relaxed);
+                p->setItem("");
+            }
+        }
+    } guard{progress};
     auto reply=post(base+op,token,Json{{"revision",revision}}.dump(),ca);
     if (op!="sync" || !reply.contains("mods")) return reply;
     validateLibrary(reply);
     auto dir=home/"mod-packs";
-    auto fetch=[&](const Json &id,const Json &pack,const string &kind) {
-        string hash=pack.at("hash");
-        size_t size=pack.at("size");
-        fs::create_directories(dir);
-        auto path=dir/hash, tmp=dir/(hash+".part");
-        if (verified(path,size,hash)) return true;
-        try {
-            Transfer t{std::ofstream(tmp,std::ios::binary),size};
-            check(bool(t.file),"Pack storage");
-            auto result=post(base+"pack",token,Json{{"slug",id},{"hash",hash},{"kind",kind}}.dump(),ca,&t);
-            t.file.close();
-            if (result.value("expired",false)) {
-                fs::remove(tmp);
-                return false;
-            }
-            check(t.file && !t.remaining && verified(tmp,size,hash),"Damaged mod pack");
-            check(SDL_RenamePath(tmp.string().c_str(),path.string().c_str()),"Pack rename");
-        } catch (...) {
-            std::error_code ignored;
-            fs::remove(tmp,ignored);
-            throw;
-        }
-        return true;
-    };
+    struct Job { string id, hash, kind; size_t size; };
+    std::vector<Job> pendingJobs;
+    uint64_t totalBytes=0;
     for (const auto &mod:reply.at("mods")) {
         const auto &story=mod.at("story");
-        if (story.contains("pack") && !fetch(mod.at("id"),story.at("pack"),"mod"))
-            return {{"expired",true}};
+        if (story.contains("pack")) {
+            string hash=story.at("pack").at("hash");
+            size_t size=story.at("pack").at("size");
+            if (!verified(dir/hash,size,hash)) {
+                pendingJobs.push_back({mod.at("id").get<string>(),hash,"mod",size});
+                totalBytes+=size;
+            }
+        }
     }
     if (reply.contains("dlc")) {
         auto &items=reply.at("dlc");
@@ -189,7 +203,41 @@ Json requestLibrary(string base,string op,string token,string revision,string ca
                   id.find_first_not_of("abcdefghijklmnopqrstuvwxyz0123456789_-")==string::npos &&
                   validKey(item.at("hash")) && item.at("size").is_number_unsigned() &&
                   item.at("size")>8 && item.at("size")<=(256u<<20),"DLC descriptor");
-            if (!fetch(id,item,"dlc")) return {{"expired",true}};
+            string hash=item.at("hash");
+            size_t size=item.at("size");
+            if (!verified(dir/hash,size,hash)) {
+                pendingJobs.push_back({id,hash,"dlc",size});
+                totalBytes+=size;
+            }
+        }
+    }
+    if (progress && !pendingJobs.empty()) {
+        progress->done.store(0, std::memory_order_relaxed);
+        progress->total.store(totalBytes, std::memory_order_relaxed);
+        progress->itemsDone.store(0, std::memory_order_relaxed);
+        progress->itemsTotal.store(uint32_t(pendingJobs.size()), std::memory_order_relaxed);
+        progress->active.store(true, std::memory_order_relaxed);
+    }
+    for (const auto &job : pendingJobs) {
+        fs::create_directories(dir);
+        auto path=dir/job.hash, tmp=dir/(job.hash+".part");
+        if (progress) progress->setItem(job.id);
+        try {
+            Transfer t{std::ofstream(tmp,std::ios::binary),job.size,progress.get()};
+            check(bool(t.file),"Pack storage");
+            auto result=post(base+"pack",token,Json{{"slug",job.id},{"hash",job.hash},{"kind",job.kind}}.dump(),ca,&t);
+            t.file.close();
+            if (result.value("expired",false)) {
+                fs::remove(tmp);
+                return {{"expired",true}};
+            }
+            check(t.file && !t.remaining && verified(tmp,job.size,job.hash),"Damaged mod pack");
+            check(SDL_RenamePath(tmp.string().c_str(),path.string().c_str()),"Pack rename");
+            if (progress) progress->itemsDone.fetch_add(1, std::memory_order_relaxed);
+        } catch (...) {
+            std::error_code ignored;
+            fs::remove(tmp,ignored);
+            throw;
         }
     }
     return reply;
@@ -225,6 +273,22 @@ void store(const fs::path &path,const string &bytes) {
 }
 }
 
+void PlayerPortal::rebuildDlc(Json &view) {
+    auto index=std::make_shared<MediaIndex>();
+    if (view.contains("dlc") && view.at("dlc").is_array()) {
+        Files cache(home/"mod-packs");
+        for (const auto &item : view.at("dlc")) {
+            const string id=item.at("id").get<string>();
+            if (disabledDlc.contains(id)) continue;
+            indexMedia(cache,*index,item.at("hash"),"dlc/"+id+"/");
+        }
+    }
+    dlc=index;
+    Json off=Json::array();
+    for (const auto &id : disabledDlc) off.push_back(id);
+    view["disabledDlc"]=std::move(off);
+}
+
 void PlayerPortal::start(const Files &files,Json &view) {
     if (!fs::exists(files.root/"portal.json")) return;
     try {
@@ -246,13 +310,23 @@ void PlayerPortal::start(const Files &files,Json &view) {
 void PlayerPortal::tick(Json &view,string &command,bool inMenu) {
     if (origin.empty()) return;
     const auto now=SDL_GetTicks();
+    if (progress) {
+        view["progress"]={
+            {"active",progress->active.load(std::memory_order_relaxed)},
+            {"done",progress->done.load(std::memory_order_relaxed)},
+            {"total",progress->total.load(std::memory_order_relaxed)},
+            {"itemsDone",progress->itemsDone.load(std::memory_order_relaxed)},
+            {"itemsTotal",progress->itemsTotal.load(std::memory_order_relaxed)},
+            {"item",progress->currentItem()},
+        };
+    }
     if (inMenu && !menu && view.value("phase","")=="ready") next=0;
     menu=inMenu;
     if (!menu) return;
     auto submit=[&](string op, const string &secret) {
         request=op;
         worker=std::async(std::launch::async,requestLibrary,origin+"/api/failoria/device/",op,secret,
-            view.value("revision",""),ca,home);
+            view.value("revision",""),ca,home,progress);
     };
     auto clear=[&] {
         dlc.reset();
@@ -263,6 +337,25 @@ void PlayerPortal::tick(Json &view,string &command,bool inMenu) {
         fs::remove(home/"library.json");
         prunePacks(home,view);
     };
+    if (command.starts_with("dlc_off:")) {
+        string action=std::exchange(command,{});
+        disabledDlc.clear();
+        string list=action.substr(8);
+        size_t pos=0;
+        while (pos<list.size()) {
+            auto comma=list.find(',',pos);
+            auto part=list.substr(pos,comma==string::npos ? string::npos : comma-pos);
+            if (!part.empty() && part.size()<=48) disabledDlc.insert(part);
+            if (comma==string::npos) break;
+            pos=comma+1;
+        }
+        if (view.contains("dlc")) rebuildDlc(view);
+        else {
+            Json off=Json::array();
+            for (const auto &id : disabledDlc) off.push_back(id);
+            view["disabledDlc"]=std::move(off);
+        }
+    }
     bool actionFailed=false;
     try {
         if (worker.valid()) {
@@ -288,18 +381,12 @@ void PlayerPortal::tick(Json &view,string &command,bool inMenu) {
                     validateLibrary(reply);
                     auto grants=reply.value("dlc",Json::array());
                     reply.erase("dlc"); // An offline snapshot never grants access.
-                    auto index=std::make_shared<MediaIndex>();
-                    if (!grants.empty()) {
-                        Files cache(home/"mod-packs");
-                        for (const auto &item:grants)
-                            indexMedia(cache,*index,item.at("hash"),"dlc/"+item.at("id").get<string>()+"/");
-                    }
                     reply["owner"]=deviceKey(token);
                     store(home/"library.json",reply.dump());
-                    dlc=index;
                     view["dlc"]=std::move(grants);
                     view["mods"]=std::move(reply.at("mods"));
                     view["revision"]=reply.at("revision");
+                    rebuildDlc(view);
                     prunePacks(home,view);
                 } else check(reply.at("revision")==view.at("revision"),"Wrong revision");
                 view["phase"]="ready";

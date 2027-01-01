@@ -1,9 +1,20 @@
 local A=Valkyrie
 local S,history,logbook,overlay,page,ticks,timeout,mode={}, {}, {},nil,1,0,0,nil
 local settings=A.restore(9)
+local function validToggleMap(t)
+ if t==nil then return true end
+ if type(t)~='table' then return false end
+ local n=0
+ for k,v in pairs(t) do
+  n=n+1
+  if n>64 or type(k)~='string' or #k==0 or #k>64 or type(v)~='boolean' then return false end
+ end
+ return true
+end
 local function validSettings(o)
  if type(o)~='table' or not ({true,true,true})[o.lang] or type(o.speed)~='number' or o.speed<=0
     or type(o.sound)~='boolean' or type(o.motion)~='boolean' then return false end
+ if not validToggleMap(o.disabledMods) or not validToggleMap(o.disabledDlc) then return false end
  if o.profiles==nil and o.active==nil then return true end
  if type(o.profiles)~='table' or #o.profiles>3 then return false end
  for i in pairs(o.profiles) do
@@ -18,6 +29,8 @@ end
 local settingsProtected=settings~=nil and not validSettings(settings)
 local function storeSettings(o) return not settingsProtected and A.store(9,o) end
 local options=not settingsProtected and settings or {lang=1,sound=true,motion=true,speed=1}
+if not options.disabledMods then options.disabledMods={} end
+if not options.disabledDlc then options.disabledDlc={} end
 -- Existing saves remain with the original local player.
 local function profile()
  local id

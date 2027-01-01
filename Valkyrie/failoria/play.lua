@@ -43,8 +43,38 @@ local function action(id)
  elseif id=='catalog' then A.portal('catalog')
  elseif id:match('^story%d+$') then
   local m=library[n]
-  if m and not m.blocked then
-   episode=m;episodeBg='pier';enterNode(m.story.start);overlay='episode'
+  if m then
+   local ev=evaluateMod(m)
+   if ev.ok then
+    modNotice='';episode=m;episodeBg='pier';enterNode(m.story.start);overlay='episode'
+   else
+    modNotice=ev.reason
+   end
+  end
+ elseif id=='modsTab:mods' or id=='modsTab:dlc' then
+  modsTab=id:sub(9);page=1;modNotice=''
+ elseif id:find('^toggleMod:') then
+  local key=id:sub(11)
+  if key~='' then
+   options.disabledMods[key]=not options.disabledMods[key] or nil
+   storeSettings(options)
+   modNotice=options.disabledMods[key]
+    and tr('Мод вимкнено без видалення файлів. Збереження основної гри не змінено.',
+           'Мод выключен без удаления файлов. Сохранения основной игры не затронуты.',
+           'Mod disabled without deleting files. Base-game saves are untouched.')
+    or tr('Мод знову ввімкнено.','Мод снова включён.','Mod re-enabled.')
+  end
+ elseif id:find('^toggleDlc:') then
+  local key=id:sub(11)
+  if key~='' then
+   options.disabledDlc[key]=not options.disabledDlc[key] or nil
+   storeSettings(options)
+   syncDisabledDlc(true)
+   modNotice=options.disabledDlc[key]
+    and tr('DLC вимкнено без видалення кешу. Збереження основної гри не змінено.',
+           'DLC выключено без удаления кэша. Сохранения основной игры не затронуты.',
+           'DLC disabled without deleting cache. Base-game saves are untouched.')
+    or tr('DLC знову ввімкнено з локального кешу.','DLC снова включено из локального кэша.','DLC re-enabled from local cache.')
   end
  elseif id=='advance' or id:match('^branch%d+$') then
   local target=id=='advance' and node.next or node.choices[n].target
@@ -84,6 +114,7 @@ local function action(id)
  elseif id=='more' then page=page+1
  elseif id=='settings' or id=='history' or id=='load' or id=='save' or id=='updates' or id=='help' or id=='about' or id=='mods' or id=='bag' then
   overlay=id;auto=false;skip=false;page=1
+  if id=='mods' then modNotice='';if #library==0 and #dlcItems==0 and phase=='' then modsTab='mods' end end
   if id=='load' or id=='save' then
    for i=1,6 do
     local p=readSave(i)
@@ -164,6 +195,7 @@ function update(dt)
   end
   txt(title,121,355,1040,160,62,0x100b22cc,'menuText')
   txt(title,120,351,1040,160,62,0xfffbf6ff,'menuText')
+  if phase=='loading' and dlActive then drawProgressBar(240,520,800,34) end
   A.mode('title:0',false)
   return
  end
