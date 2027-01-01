@@ -3,7 +3,7 @@
 - SDL 3.2.10, zlib, https://github.com/libsdl-org/SDL
 - EnTT 3.15.0, MIT, https://github.com/skypjack/entt
 - Lua 5.4.8, MIT, https://www.lua.org/license.html
-- sol2 3.3.1, MIT, https://github.com/ThePhD/sol2
+- sol2 3.5.0, MIT, https://github.com/ThePhD/sol2
 - nlohmann/json 3.12.0, MIT, https://github.com/nlohmann/json
 - stb_image та stb_truetype, public domain, https://github.com/nothings/stb
 - Ілюстрації залу, лугу, обкладинка та логотип з Failoria, джерело novel/game,
