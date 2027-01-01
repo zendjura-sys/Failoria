@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { animate, stagger } from 'animejs';
 import {
+    ShieldCheck,
     ArrowRight,
     ArrowUpRight,
     BookOpen,
@@ -23,7 +24,8 @@ import {
     Users,
     X,
 } from 'lucide-react';
-import { copy, heroEmotions, heroMarks, heroRoles, heroes, languages } from './copy';
+import Characters from './characters';
+import { copy, languages } from './copy';
 import { page, portalCopy, releaseInfo, useAccount } from './portal-core';
 import { initAnalytics, trackEvent } from './firebase';
 import { CookieBanner, openCookieSettings } from './cookies';
@@ -78,13 +80,44 @@ function App() {
     });
     const [slide, setSlide] = useState(0);
     const [heroPaused, setHeroPaused] = useState(false);
-    const [activeHero, setActiveHero] = useState(0);
-    const [activeEmotion, setActiveEmotion] = useState(0);
+    const [anchor, setAnchor] = useState(location.hash.slice(1));
+    useEffect(() => {
+        const changed = () => setAnchor(location.hash.slice(1));
+        window.addEventListener('hashchange', changed);
+        return () => window.removeEventListener('hashchange', changed);
+    }, []);
     const [scrolled, setScrolled] = useState(false);
     const [sheetOpen, setSheetOpen] = useState(false);
     const [worldModal, setWorldModal] = useState(false);
+    const showDownload = portalSettings.show_app_page !== false;
     const [newsItems, setNewsItems] = useState([]);
     const introRef = useRef(null);
+    const dialogRef = useRef(null);
+
+    useEffect(() => {
+        const dialog = dialogRef.current;
+        if (!dialog) return;
+        const trigger = document.activeElement;
+        const overflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        dialog.querySelector('button')?.focus();
+        function keepFocus(event) {
+            if (event.key !== 'Tab') return;
+            const controls = dialog.querySelectorAll('button:not(:disabled), a[href]');
+            const first = controls[0];
+            const last = controls[controls.length - 1];
+            if (document.activeElement === (event.shiftKey ? first : last)) {
+                event.preventDefault();
+                (event.shiftKey ? last : first).focus();
+            }
+        }
+        dialog.addEventListener('keydown', keepFocus);
+        return () => {
+            dialog.removeEventListener('keydown', keepFocus);
+            document.body.style.overflow = overflow;
+            trigger?.focus({ preventScroll: true });
+        };
+    }, [sheetOpen, worldModal]);
 
     const t = Object.fromEntries(
         Object.entries(copy).map(([k, v]) => [k, v[lang].includes('|') ? v[lang].split('|') : v[lang]]),
@@ -206,7 +239,13 @@ function App() {
         );
     }
 
-    // Player-only top navigation (Developers lives cleanly in the footer & mobile More sheet)
+    const adminLabel = ['Керування сайтом', 'Управление сайтом', 'Site administration'][lang];
+    const adminLink = account.user?.can_admin && (
+        <a className="staff-link" href="https://admin.failoria.sbs/" title={adminLabel} aria-label={adminLabel}>
+            <ShieldCheck size={18} /><span>{adminLabel}</span>
+        </a>
+    );
+
     const navLinks = [
         { id: 'home', href: '/', label: t.nav[0] },
         { id: 'characters', href: '/#characters', label: t.nav[1] },
@@ -218,10 +257,10 @@ function App() {
     const isCurrent = (id) => {
         if (id === 'mods' && ['mods', 'mod-detail', 'mod-create'].includes(page)) return true;
         if (id === 'wiki' && ['wiki', 'community'].includes(page)) return true;
+        if (page === 'home' && ['characters', 'news'].includes(anchor)) return id === anchor;
         return page === id;
     };
 
-    const currentEmotions = heroEmotions[activeHero][lang];
 
     return (
         <>
@@ -237,7 +276,7 @@ function App() {
                         <img className="brand-failoria" src="/art/logo.webp" alt="Failoria" />
                     </a>
 
-                    <nav className="desktop-nav" aria-label="Primary">
+                    <nav className="desktop-nav" aria-label={t.menu}>
                         {navLinks.map((item) => (
                             <a
                                 key={item.id}
@@ -250,18 +289,10 @@ function App() {
                     </nav>
 
                     <div className="header-right">
-                        {portalSettings.discord_invite_url && (
-                            <a
-                                className="lang-pill"
-                                href={portalSettings.discord_invite_url}
-                                target="_blank"
-                                rel="noreferrer"
-                                title="Discord"
-                            >
-                                <span>Discord</span>
-                                <ArrowUpRight size={13} />
-                            </a>
+                        {showDownload && (
+                            <a className="header-download" href="/app" title={t.app} aria-label={t.app}><Download size={16} /><span>{t.app}</span></a>
                         )}
+                        {adminLink}
                         <label className="lang-pill">
                             <Globe size={15} />
                             <span>{lang === 0 ? 'UA' : languages[lang].toUpperCase()}</span>
@@ -282,7 +313,7 @@ function App() {
                         <a
                             className={'account-pill ' + (page === 'account' ? 'active' : '')}
                             href="/account"
-                            aria-label={account.user ? account.user.name : t.login}
+                            aria-label={account.user ? account.user.name : t.login} title={account.user?.name || t.login}
                         >
                             <UserRound size={15} />
                             <span>{account.user ? account.user.name : t.account}</span>
@@ -294,7 +325,7 @@ function App() {
             {page !== 'home' ? (
                 <div id="main-content" className="page-transition">
                     <Suspense fallback={<main className="subpage-shell"><div className="adm-loading">{t.check}</div></main>}>
-                        <Portal t={t} lang={lang} account={account} user={account.user} />
+                        <Portal t={t} lang={lang} account={account} user={account.user} showDownload={showDownload} />
                     </Suspense>
                 </div>
             ) : (
@@ -328,7 +359,7 @@ function App() {
                             <p className="hero-tagline" data-hero-stagger="">{t.tagline}</p>
                             <p className="hero-hook" data-hero-stagger="">{t.hook}</p>
                             <div className="hero-cta-row" data-hero-stagger="">
-                                <a
+                                {showDownload && <a
                                     className="btn gold lg"
                                     href="/app"
                                     onClick={() => trackEvent('download_click', { location: 'hero' })}
@@ -339,7 +370,7 @@ function App() {
                                         <Smartphone size={14} />
                                         <Monitor size={14} />
                                     </span>
-                                </a>
+                                </a>}
                                 <button type="button" className="btn ghost lg btn-hero-about" onClick={() => setWorldModal(true)}>
                                     <span>{t.about}</span>
                                     <ArrowRight size={17} />
@@ -383,7 +414,7 @@ function App() {
 
                     {/* 2. Asymmetric 3-Card Bento Strip */}
                     <section className="home-band bento-strip">
-                        <a className="bento-card wide reveal-item" data-reveal="" style={{ '--reveal-delay': '0ms' }} href="/app">
+                        <a className="bento-card wide reveal-item" data-reveal="" style={{ '--reveal-delay': '0ms' }} href={showDownload ? '/app' : '/wiki#lore'}>
                             <img className="bento-bg" src="/art/luntatta.webp" alt="" loading="lazy" />
                             <div className="bento-content">
                                 <span className="eyebrow-sm">Failoria · v{gameVersion}</span>
@@ -392,7 +423,7 @@ function App() {
                             </div>
                         </a>
 
-                        <a className="bento-card reveal-item" data-reveal="" style={{ '--reveal-delay': '80ms' }} href="/wiki">
+                        <a className="bento-card reveal-item" data-reveal="" style={{ '--reveal-delay': '80ms' }} href="/wiki#sim">
                             <div className="bento-head">
                                 <Sparkles size={19} className="cyan-ico" />
                             </div>
@@ -415,67 +446,13 @@ function App() {
                         </a>
                     </section>
 
-                    {/* 3. Open-Stage Character Showcase */}
-                    <section id="characters" className="char-stage reveal-item" data-reveal="">
-                        <div className="char-stage-inner">
-                            <div className="char-watermark" key={'wm-' + heroes[activeHero]} aria-hidden="true">
-                                {heroMarks[activeHero]}
-                            </div>
-
-                            <div className="char-info">
-                                <span className="eyebrow-sm">{t.nav[1]}</span>
-                                <h2 className="char-name" key={'nm-' + heroes[activeHero]}>{t.names[activeHero]}</h2>
-                                <div className="char-role">{heroRoles[activeHero][lang]}</div>
-                                <p className="char-bio">{t.bios[activeHero]}</p>
-
-                                <div className="emotion-pills">
-                                    {currentEmotions.map((emo, idx) => (
-                                        <button
-                                            type="button"
-                                            key={emo}
-                                            className={'emo-pill ' + (activeEmotion === idx ? 'active' : '')}
-                                            onClick={() => setActiveEmotion(idx)}
-                                        >
-                                            {emo}
-                                        </button>
-                                    ))}
-                                </div>
-
-                                <div className="char-avatars" role="tablist" aria-label={t.nav[1]}>
-                                    {heroes.map((id, idx) => (
-                                        <button
-                                            type="button"
-                                            role="tab"
-                                            aria-selected={activeHero === idx}
-                                            key={id}
-                                            className={'char-avatar-btn ' + (activeHero === idx ? 'active' : '')}
-                                            onClick={() => {
-                                                setActiveHero(idx);
-                                                setActiveEmotion(0);
-                                                trackEvent('character_view', { character: id });
-                                            }}
-                                        >
-                                            <span className="avatar-ring">
-                                                <img src={'/art/' + id + '.webp'} alt={t.shortNames[idx]} />
-                                            </span>
-                                            <small>{t.shortNames[idx]}</small>
-                                        </button>
-                                    ))}
-                                </div>
-                            </div>
-
-                            <div className="char-portrait" key={heroes[activeHero]}>
-                                <img src={'/art/' + heroes[activeHero] + '.webp'} alt={t.names[activeHero]} />
-                            </div>
-                        </div>
-                    </section>
+                    <Characters t={t} lang={lang} />
 
                     {/* 4. Lower Editorial Band: Mod Library Preview + News */}
                     <section className="home-band lower-editorial" id="news">
                         <div className="surface-card lower-mods reveal-item" data-reveal="" style={{ '--reveal-delay': '0ms' }}>
                             <div className="card-head">
                                 <div>
-                                    <span className="eyebrow-sm">{t.mods}</span>
                                     <h2>{t.mods}</h2>
                                 </div>
                                 <a className="inline-link" href="/mods">
@@ -484,20 +461,15 @@ function App() {
                             </div>
                             <p className="muted-copy">{t.install}</p>
                             <div className="home-mod-pair">
-                                <a className="mini-poster" href="/mods">
-                                    <img src="/art/lantern.jpg" alt={t.mod} loading="lazy" />
-                                    <div>
-                                        <strong>{t.mod}</strong>
-                                        <span>{lang === 2 ? 'Story expansion' : lang === 1 ? 'Сюжетное дополнение' : 'Сюжетне доповнення'}</span>
-                                    </div>
-                                </a>
-                                <a className="mini-poster" href="/mods">
-                                    <img src="/art/guild.webp" alt="" loading="lazy" />
-                                    <div>
-                                        <strong>{t.nav[2]}</strong>
-                                        <span>{lang === 2 ? 'Stories & themes' : lang === 1 ? 'Сюжеты и оформление' : 'Сюжети та оформлення'}</span>
-                                    </div>
-                                </a>
+                                {[
+                                    ['story', 'lantern.jpg', ['Нові історії', 'Новые истории', 'New stories']],
+                                    ['characters', 'guild.webp', ['Образи героїв', 'Образы героев', 'Character outfits']],
+                                ].map(([category, cover, title]) => (
+                                    <a className="mini-poster" key={category} href={'/mods?category=' + category}>
+                                        <img src={'/art/' + cover} alt="" loading="lazy" />
+                                        <div><strong>{title[lang]}</strong></div>
+                                    </a>
+                                ))}
                             </div>
                         </div>
 
@@ -565,7 +537,7 @@ function App() {
                     </div>
 
                     <div className="footer-legal">
-                        {portalSettings.show_app_page !== false && <a href="/app">{t.app}</a>}
+                        {showDownload && <a href="/app">{t.app}</a>}
                         {portalSettings.discord_invite_url && (
                             <a href={portalSettings.discord_invite_url} target="_blank" rel="noreferrer">
                                 Discord
@@ -584,12 +556,12 @@ function App() {
             </footer>
 
             {/* Mobile Thumb-Zone Bottom Tab Bar */}
-            <nav className="mobile-tabbar portal-tabbar" aria-label="Mobile navigation">
-                <a href="/" className={page === 'home' ? 'active' : ''}>
+            <nav className="mobile-tabbar portal-tabbar" aria-label={t.menu}>
+                <a href="/" className={isCurrent('home') ? 'active' : ''}>
                     <Home size={19} />
                     <span>{t.nav[0]}</span>
                 </a>
-                <a href="/#characters">
+                <a href="/#characters" className={isCurrent('characters') ? 'active' : ''}>
                     <Users size={19} />
                     <span>{t.nav[1]}</span>
                 </a>
@@ -601,7 +573,7 @@ function App() {
                     <Library size={19} />
                     <span>{t.wiki}</span>
                 </a>
-                <button type="button" className={sheetOpen ? 'active' : ''} onClick={() => setSheetOpen(!sheetOpen)}>
+                <button type="button" aria-expanded={sheetOpen} className={sheetOpen ? 'active' : ''} onClick={() => setSheetOpen(!sheetOpen)}>
                     <Menu size={19} />
                     <span>{t.menu}</span>
                 </button>
@@ -611,7 +583,7 @@ function App() {
             {sheetOpen && (
                 <div className="sheet-backdrop" onClick={() => setSheetOpen(false)}>
                     <div
-                        className="bottom-sheet"
+                        className="bottom-sheet" ref={dialogRef}
                         role="dialog"
                         aria-modal="true"
                         aria-label={t.menu}
@@ -620,12 +592,13 @@ function App() {
                         <div className="sheet-handle" />
                         <div className="sheet-head">
                             <strong>Failoria · {t.menu}</strong>
-                            <button type="button" className="icon-btn" onClick={() => setSheetOpen(false)}>
+                            <button type="button" aria-label={t.close} className="icon-btn" onClick={() => setSheetOpen(false)}>
                                 <X size={16} />
                             </button>
                         </div>
                         <div className="sheet-list">
-                            {portalSettings.show_app_page !== false && (
+                            {adminLink}
+                            {showDownload && (
                                 <a href="/app" onClick={() => setSheetOpen(false)}>
                                     <Download size={17} />
                                     <span>{t.app}</span>
@@ -658,10 +631,6 @@ function App() {
                                 <Code2 size={17} />
                                 <span>{lang === 2 ? 'For mod creators' : lang === 1 ? 'Для авторов модов' : 'Для авторів модів'}</span>
                             </a>
-                            <a href="/mods/create" onClick={() => setSheetOpen(false)}>
-                                <Sparkles size={17} />
-                                <span>{t.create}</span>
-                            </a>
                             <button
                                 type="button"
                                 onClick={() => {
@@ -692,21 +661,21 @@ function App() {
             {/* About World Modal */}
             {worldModal && (
                 <div className="sheet-backdrop center" onClick={() => setWorldModal(false)}>
-                    <article className="world-modal surface-card" onClick={(e) => e.stopPropagation()}>
+                    <article ref={dialogRef} role="dialog" aria-modal="true" aria-label={t.about} className="world-modal surface-card" onClick={(e) => e.stopPropagation()}>
                         <div className="card-head">
                             <h3>{t.about}</h3>
-                            <button type="button" className="icon-btn" onClick={() => setWorldModal(false)}>
+                            <button type="button" aria-label={t.close} className="icon-btn" onClick={() => setWorldModal(false)}>
                                 <X size={17} />
                             </button>
                         </div>
                         <p className="detail-prose">{t.aboutText}</p>
                         <p className="muted-copy">{t.chapters}</p>
                         <div className="spotlight-actions">
-                            <a className="btn gold" href="/app">
+                            {showDownload && <a className="btn gold" href="/app">
                                 <Download size={17} />
                                 {t.app}
-                            </a>
-                            <a className="btn outline" href="/wiki">
+                            </a>}
+                            <a className="btn outline" href="/wiki#sim">
                                 <Sparkles size={16} />
                                 {t.simTitle}
                             </a>

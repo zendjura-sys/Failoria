@@ -1,3 +1,4 @@
+import Characters from './characters';
 import { useMemo, useState } from 'react';
 import {
     ArrowUpRight,
@@ -80,7 +81,7 @@ function WikiAndSimulator({ t, lang }) {
         [starterPool],
     );
 
-    const [mode, setMode] = useState(page === 'community' || hashPicked.length > 0 ? 'sim' : 'sim');
+    const [mode, switchMode] = useState(['characters', 'all', 'lore'].includes(location.hash.slice(1)) ? location.hash.slice(1) : (location.pathname === '/wiki' && !location.hash ? 'characters' : 'sim'));
     const [rankFilter, setRankFilter] = useState('all');
     const [query, setQuery] = useState('');
     const [feedback, setFeedback] = useState('');
@@ -95,12 +96,21 @@ function WikiAndSimulator({ t, lang }) {
     });
     const [picked, setPicked] = useState(hashPicked);
 
+    function setMode(next) {
+        switchMode(next);
+        setQuery('');
+        setRankFilter('all');
+        setFeedback('');
+        const hash = next === 'sim' ? (picked.join(',') || 'sim') : next;
+        history.replaceState(null, '', location.pathname + (hash ? '#' + hash : ''));
+    }
+
     const reroll = () => {
         const nextRoll = rollTwelve(starterPool);
         setRolledIds(nextRoll);
         setPicked([]);
         setFeedback('');
-        history.replaceState(null, '', location.pathname);
+        history.replaceState(null, '', location.pathname + '#sim');
         trackEvent('summon_roll', { count: 12 });
     };
 
@@ -112,7 +122,7 @@ function WikiAndSimulator({ t, lang }) {
               : picked;
         setPicked(next);
         setFeedback('');
-        history.replaceState(null, '', location.pathname + (next.length ? '#' + next.join(',') : ''));
+        history.replaceState(null, '', location.pathname + (next.length ? '#' + next.join(',') : '#sim'));
     };
 
     const shareBuild = async () => {
@@ -150,19 +160,22 @@ function WikiAndSimulator({ t, lang }) {
                         <div className="crumb">
                             <a href="/">{t.nav[0]}</a> / <span>{t.wiki}</span>
                         </div>
-                        <h1>{l('Вікі та Симулятор призову', 'Вики и Симулятор призыва', 'Wiki & Summon Simulator')}</h1>
-                        <p className="lead-text">{t.share}</p>
+                        <h1>{l('Світ Failoria', 'Мир Failoria', 'World of Failoria')}</h1>
+                        <p className="lead-text">{mode === 'sim' ? t.share : l('Познайомтеся з героями, дослідіть світ і виберіть свої вміння.', 'Познакомьтесь с героями, изучите мир и выберите свои умения.', 'Meet the heroes, explore their world and choose your skills.')}</p>
                     </div>
                     <div className="seg-tabs">
-                        <button type="button" className={mode === 'sim' ? 'active' : ''} onClick={() => setMode('sim')}>
+                        <button type="button" aria-pressed={mode === 'characters'} className={mode === 'characters' ? 'active' : ''} onClick={() => setMode('characters')}>
+                            <Users size={15} />{t.nav[1]}
+                        </button>
+                        <button type="button" aria-pressed={mode === 'sim'} className={mode === 'sim' ? 'active' : ''} onClick={() => setMode('sim')}>
                             <Sparkles size={15} />
                             {l('Симулятор призову (6 із 12)', 'Симулятор призыва (6 из 12)', 'Summon Simulator (6/12)')}
                         </button>
-                        <button type="button" className={mode === 'all' ? 'active' : ''} onClick={() => setMode('all')}>
+                        <button type="button" aria-pressed={mode === 'all'} className={mode === 'all' ? 'active' : ''} onClick={() => setMode('all')}>
                             <Library size={15} />
                             {l('Усі 19 навичок', 'Все 19 навыков', 'All 19 skills')}
                         </button>
-                        <button type="button" className={mode === 'lore' ? 'active' : ''} onClick={() => setMode('lore')}>
+                        <button type="button" aria-pressed={mode === 'lore'} className={mode === 'lore' ? 'active' : ''} onClick={() => setMode('lore')}>
                             <BookOpen size={15} />
                             {l('Бої та довіра', 'Бои и доверие', 'Combat & bonds')}
                         </button>
@@ -170,7 +183,7 @@ function WikiAndSimulator({ t, lang }) {
                 </div>
             </div>
 
-            {mode === 'lore' ? (
+            {mode === 'characters' ? <Characters t={t} lang={lang} /> : mode === 'lore' ? (
                 <div className="lore-grid">
                     <article className="surface-card">
                         <h3>{l('Система довіри (0–100)', 'Система доверия (0–100)', 'Companion bond (0–100)')}</h3>
@@ -295,6 +308,7 @@ function WikiAndSimulator({ t, lang }) {
                                         <button
                                             type="button"
                                             key={idx}
+                                            disabled={!skill}
                                             className={'draft-slot ' + (skill ? 'filled' : '')}
                                             onClick={() => skill && togglePick(skill.id)}
                                             title={skill ? skill.name[lang] : ''}
@@ -593,7 +607,7 @@ function DevelopersHub({ t, lang }) {
 /* ============================================================================
    PORTAL ROUTER FOR SUBPAGES
    ============================================================================ */
-export function Portal({ t, lang, account, user }) {
+export function Portal({ t, lang, account, user, showDownload }) {
     if (page === 'mods') {
         return (
             <main className="page-container">
@@ -653,11 +667,11 @@ export function Portal({ t, lang, account, user }) {
                 <div className="docs-grid">
                     <section className="surface-card">
                         <h3>◆ {t.intro}</h3>
-                        <p className="detail-prose">{t.guide}</p>
-                        <a className="btn gold sm" href="/app">
+                        <p className="detail-prose">{showDownload ? t.guide : t.chapters}</p>
+                        {showDownload && <a className="btn gold sm" href="/app">
                             <Download size={16} />
                             {t.app}
-                        </a>
+                        </a>}
                     </section>
                     <section className="surface-card">
                         <h3>◆ {t.mods}</h3>
@@ -670,9 +684,9 @@ export function Portal({ t, lang, account, user }) {
                     <div className="directory-grid">
                         {Object.entries({
                             wiki: Library,
-                            mods: BookOpen,
+                            account: Users,
                             community: Users,
-                            developers: Code2,
+                            rules: BookOpen,
                             privacy: ShieldCheck,
                             terms: FileText,
                         }).map(([id, Icon]) => (

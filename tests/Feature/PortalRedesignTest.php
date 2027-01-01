@@ -427,16 +427,26 @@ class PortalRedesignTest extends TestCase
         ])->assertOk()->json('token');
 
         $creatorMe = $this->withToken($creatorToken)->getJson($api.'me')->assertOk();
-        $creatorMe->assertJsonPath('role', 'creator')->assertJsonPath('email', 'monsory@failoria.sbs');
+        $creatorMe->assertJsonPath('can_admin', true)->assertJsonPath('role', 'creator')->assertJsonPath('email', 'monsory@failoria.sbs');
         $creatorId = (int) $creatorMe->json('id');
         $modId = (int) $this->withToken($modToken)->getJson($api.'me')->json('id');
         $playerId = (int) $this->withToken($playerToken)->getJson($api.'me')->json('id');
 
+        $this->withToken($playerToken)->getJson($api.'me')->assertJsonPath('can_admin', false);
+        DB::table('users')->where('id', $playerId)->update(['role' => 'admin']);
+        $this->withToken($playerToken)->getJson($api.'me')->assertJsonPath('can_admin', true);
+        DB::table('users')->where('id', $playerId)->update(['role' => 'player']);
+        $this->withToken($playerToken)->getJson($api.'me')->assertJsonPath('can_admin', false);
+
         // Player updates email & subscription preference via PUT /api/failoria/profile
         $this->withToken($playerToken)->putJson($api.'profile', [
+            'name' => 'Ліора',
             'email' => 'player@failoria.sbs',
             'marketing_opt_in' => true,
         ])->assertOk()->assertJsonPath('email', 'player@failoria.sbs');
+
+        $this->withToken($playerToken)->getJson($api.'me')->assertJsonPath('name', 'Ліора');
+        $this->assertDatabaseHas('users', ['id' => $playerId, 'login' => 'RegularPlayer']);
 
         // One-click unsubscribe link turns marketing_opt_in off
         $unsubToken = DB::table('users')->where('id', $playerId)->value('unsubscribe_token');

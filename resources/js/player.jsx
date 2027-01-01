@@ -9,6 +9,7 @@ import {
     ChevronRight,
     Code2,
     Download,
+    Cloud,
     Eye,
     EyeOff,
     Laptop,
@@ -79,17 +80,17 @@ export const coverMap = {
 
 export const categoryMeta = [
     { id: 'story', label: ['Сюжет', 'Сюжет', 'Story'] },
-    { id: 'ui', label: ['Інтерфейс (UI)', 'Интерфейс (UI)', 'Interface (UI)'] },
+    { id: 'ui', label: ['Інтерфейс', 'Интерфейс', 'Interface'] },
     { id: 'characters', label: ['Персонажі', 'Персонажи', 'Characters'] },
-    { id: 'system', label: ['Системні можливості', 'Системные возможности', 'System tweaks'] },
-    { id: 'audio', label: ['Звук і музика', 'Звук и музыка', 'Audio & SFX'] },
+    { id: 'system', label: ['Ігровий процес', 'Игровой процесс', 'Gameplay'] },
+    { id: 'audio', label: ['Звук і музика', 'Звук и музыка', 'Music & sound'] },
 ];
 
 export const capabilityMeta = [
-    { id: 'ui_theme', label: ['UI-тема', 'UI-тема', 'UI theme'] },
-    { id: 'sprites', label: ['Спрайти', 'Спрайты', 'Sprites'] },
+    { id: 'ui_theme', label: ['Оформлення меню', 'Оформление меню', 'Menu theme'] },
+    { id: 'sprites', label: ['Образи героїв', 'Образы героев', 'Character art'] },
     { id: 'scenes_audio', label: ['Сцени і звук', 'Сцены и звук', 'Scenes & audio'] },
-    { id: 'system_hooks', label: ['Системні скрипти', 'Системные скрипты', 'System hooks'] },
+    { id: 'system_hooks', label: ['Ігрові механіки', 'Игровые механики', 'Game mechanics'] },
 ];
 
 export function readNsfwPref() {
@@ -145,6 +146,7 @@ export function useAccount(t, lang) {
         note('');
         try {
             await fn();
+            return true;
         } catch (e) {
             note(
                 e.message === '409'
@@ -153,6 +155,7 @@ export function useAccount(t, lang) {
                       ? l('Перевірте логін і пароль', 'Проверьте логин и пароль', 'Check login and password')
                       : t.error,
             );
+            return false;
         } finally {
             wait(false);
         }
@@ -368,6 +371,11 @@ export function useAccount(t, lang) {
 export function AccountPage({ account, lang, t }) {
     const l = pick(lang);
     const { user, device, busy, message, approveKey, dismiss, discord, revokeAllDevices, logout } = account;
+    const [section, setSection] = useState('game');
+    const [nameDraft, setNameDraft] = useState('');
+    const [reload, setReload] = useState(0);
+    const [loading, setLoading] = useState(true);
+    const [failed, setFailed] = useState([]);
     const [devices, setDevices] = useState([]);
     const [library, setLibrary] = useState([]);
     const [saves, setSaves] = useState({ slots: [], backups: [] });
@@ -380,25 +388,46 @@ export function AccountPage({ account, lang, t }) {
 
     useEffect(() => {
         if (!user) return;
+        setNameDraft(user.name);
         setEmailDraft(user.email || '');
         setOptIn(user.marketing_opt_in !== false);
-        let active = true;
-        api('devices')
-            .then((list) => active && setDevices(list))
-            .catch(() => {});
-        api('catalog')
-            .then((list) => active && setLibrary(list.filter((m) => m.installed)))
-            .catch(() => {});
-        api('saves')
-            .then((data) => active && setSaves({ slots: data.slots || [], backups: data.backups || [] }))
-            .catch(() => {});
-        return () => {
-            active = false;
-        };
     }, [user]);
 
+    useEffect(() => {
+        if (!user) return;
+        let active = true;
+        setLoading(true);
+        const requests = {
+            devices: setDevices,
+            catalog: (list) => setLibrary(list.filter((m) => m.installed)),
+            saves: (data) => setSaves({ slots: data.slots || [], backups: data.backups || [] }),
+        };
+        const errors = [];
+        Promise.all(Object.entries(requests).map(async ([path, update]) => {
+            try {
+                const data = await api(path);
+                if (active) update(data);
+            } catch {
+                errors.push(path);
+            }
+        })).then(() => {
+            if (!active) return;
+            setFailed(errors);
+            setLoading(false);
+        });
+        return () => { active = false; };
+    }, [user, reload, device]);
+
+    function loadStatus(path) {
+        if (loading) return <p role="status">{l('Завантаження…', 'Загрузка…', 'Loading…')}</p>;
+        if (!failed.includes(path)) return null;
+        return <div role="alert">{t.error} <button type="button" className="inline-link" onClick={() => setReload(reload + 1)}>
+            {l('Спробувати ще', 'Повторить', 'Retry')}
+        </button></div>;
+    }
+
     async function restoreBackup(backupId) {
-        if (restoringId) return;
+        if (restoringId || !confirm(l('Замінити поточне збереження цією копією?', 'Заменить текущее сохранение этой копией?', 'Replace the current save with this backup?'))) return;
         setRestoringId(backupId);
         setLocalMsg('');
         try {
@@ -420,11 +449,12 @@ export function AccountPage({ account, lang, t }) {
         setLocalMsg('');
         try {
             await api('profile', 'PUT', {
+                ...(nameDraft.trim() !== user.name && { name: nameDraft.trim() }),
                 email: emailDraft.trim() || null,
                 marketing_opt_in: optIn,
             });
             await account.refresh?.();
-            setLocalMsg(l('Пошту та налаштування сповіщень збережено.', 'Почта и настройки уведомлений сохранены.', 'Email and notification preferences saved.'));
+            setLocalMsg(l('Зміни збережено.', 'Изменения сохранены.', 'Changes saved.'));
         } catch (err) {
             setLocalMsg(
                 err.message === '409'
@@ -444,7 +474,7 @@ export function AccountPage({ account, lang, t }) {
                     <img src="/art/cover.jpg" alt="Failoria" />
                     <div className="auth-gate-caption">
                         <img src="/art/logo.webp" alt="Failoria" />
-                        <p>{l('Єдиний акаунт Failoria синхронізує вашу бібліотеку модів та доповнень після входу в грі.', 'Единый аккаунт Failoria синхронизирует вашу библиотеку модов и дополнений после входа в игре.', 'A single Failoria account syncs your mod library and DLC automatically when you sign in inside the game.')}</p>
+                        <p>{l('Єдиний акаунт Failoria синхронізує вашу бібліотеку модів та доповнень після входу в грі.', 'Единый аккаунт Failoria синхронизирует вашу библиотеку модов и дополнений после входа в игре.', 'A single Failoria account syncs your mod library and add-ons when you sign in to the game.')}</p>
                     </div>
                 </div>
             </div>
@@ -452,13 +482,24 @@ export function AccountPage({ account, lang, t }) {
     }
 
     async function revokeOne(code) {
-        await api('devices/' + code, 'DELETE');
+        try {
+            await api('devices/' + code, 'DELETE');
+        } catch {
+            setLocalMsg(t.error);
+            return;
+        }
         setDevices((prev) => prev.filter((d) => d.code !== code));
         setLocalMsg(l('Пристрій відкликано', 'Устройство отозвано', 'Device revoked'));
     }
 
     async function removeMod(slug) {
-        await api('library/' + slug, 'DELETE');
+        if (!confirm(l('Прибрати мод із бібліотеки та гри?', 'Убрать мод из библиотеки и игры?', 'Remove this mod from your library and game?'))) return;
+        try {
+            await api('library/' + slug, 'DELETE');
+        } catch {
+            setLocalMsg(t.error);
+            return;
+        }
         setLibrary((prev) => prev.filter((m) => m.id !== slug));
     }
 
@@ -467,38 +508,22 @@ export function AccountPage({ account, lang, t }) {
             {/* Profile Hero Banner */}
             <section className="acc-hero">
                 <div className="acc-hero-bg" aria-hidden="true">
-                    <img src="/art/cover.jpg" alt="" />
+                    <img src="/art/mountains.webp" alt="" />
                 </div>
                 <div className="acc-hero-content">
                     <div className="acc-identity">
                         <div className="acc-avatar">
-                            <img src="/art/elia.webp" alt={user.name} />
+                            <img src="/art/elia.webp" alt="" />
                         </div>
                         <div>
-                            <h2 className="acc-name">{user.name}</h2>
-                            <div className="acc-uid">ID #{user.id}</div>
-                            <div className="acc-badges">
-                                {user.firebase && (
-                                    <span className="pill cyan">
-                                        {l('Google підключено', 'Google подключён', 'Google connected')}
-                                    </span>
-                                )}
-                                {user.discord && (
-                                    <span className="pill cyan">
-                                        {l('Discord підключено', 'Discord подключён', 'Discord connected')}
-                                    </span>
-                                )}
-                                <span className="pill gold">
-                                    {library.length} / 32 {l('модів', 'модов', 'mods')}
-                                </span>
-                            </div>
+                            <h1 className="acc-name">{user.name}</h1>
+                            <div className="acc-uid">{l('Гравець', 'Игрок', 'Player')} № {user.id}</div>
                         </div>
                     </div>
                     <div className="acc-hero-actions">
-                        <a className="btn outline sm" href="/mods">
-                            <Library size={16} />
-                            {t.mods}
-                        </a>
+                        {user.can_admin && <a className="btn outline sm" href="https://admin.failoria.sbs/">
+                            <Shield size={16} />{l('Керування сайтом', 'Управление сайтом', 'Manage site')}
+                        </a>}
                         <button type="button" className="btn danger-outline sm" disabled={busy} onClick={logout}>
                             <LogOut size={16} />
                             {t.logout}
@@ -532,14 +557,129 @@ export function AccountPage({ account, lang, t }) {
 
             {(message || localMsg) && (
                 <div className="status-msg" role="status">
-                    {message || localMsg}
+                    {localMsg || message}
                 </div>
             )}
 
-            <div className="acc-grid">
-                <div className="acc-col">
-                    {/* Connected Game Devices */}
+            <nav className="profile-sections" aria-label={t.account}>
+                {[
+                    ['game', Library, l('Моя гра', 'Моя игра', 'My game')],
+                    ['security', Shield, l('Безпека', 'Безопасность', 'Security')],
+                    ['settings', UserRound, l('Профіль', 'Профиль', 'Profile')],
+                ].map(([id, Icon, label]) => (
+                    <button key={id} type="button" aria-pressed={section === id} onClick={() => setSection(id)}>
+                        <Icon size={18} aria-hidden="true" />{label}
+                    </button>
+                ))}
+            </nav>
+            {section === 'game' && (
+                <div className="acc-grid">
                     <section className="surface-card">
+                        {loadStatus('catalog') || (<>
+                        <div className="card-head">
+                            <h3>
+                                {l('Моя бібліотека модів', 'Моя библиотека модов', 'My mod library')} · {library.length} / 32
+                            </h3>
+                            <a className="inline-link" href="/mods">
+                                {l('Відкрити каталог', 'Открыть каталог', 'Browse mods')} <ArrowUpRight size={15} />
+                            </a>
+                        </div>
+                        {!library.length ? (
+                            <div className="empty-inline game-empty">
+                                <Library size={26} aria-hidden="true" />
+                                {l('У бібліотеці ще немає модів. Оберіть цікаві історії в каталозі.', 'В библиотеке пока нет модов. Выберите интересные истории в каталоге.', 'Your library is empty. Add mods from the catalog.')}
+                            </div>
+                        ) : (
+                            <div className="mini-mod-list">
+                                {library.map((m) => (
+                                    <div className="mini-mod-row" key={m.id}>
+                                        <a href={'/mods/' + m.id}>
+                                            <strong>{m.name}</strong>
+                                            <span>v{m.version}</span>
+                                        </a>
+                                        <div className="mini-mod-right">
+                                            <span className="pill cyan">{l('У бібліотеці', 'В библиотеке', 'In library')}</span>
+                                            <button
+                                                type="button"
+                                                className="icon-btn danger"
+                                                aria-label={l('Прибрати', 'Убрать', 'Remove') + ' ' + m.name}
+                                                title={l('Прибрати', 'Убрать', 'Remove')}
+                                                onClick={() => removeMod(m.id)}
+                                            >
+                                                <Trash2 size={15} />
+                                            </button>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                        </>)}
+                    </section>
+                    <section className="surface-card">
+                        {loadStatus('saves') || (<>
+                        <div className="card-head">
+                            <h3>
+                                {l('Хмарні збереження', 'Облачные сохранения', 'Cloud saves')} · {saves.slots.length}
+                            </h3>
+                        </div>
+                        {!saves.slots.length ? (
+                            <div className="empty-inline game-empty">
+                                <Cloud size={26} aria-hidden="true" />
+                                {l('Збережень у хмарі ще немає. Увійдіть в акаунт у грі, щоб переносити прогрес між ПК і телефоном.', 'Сохранений в облаке пока нет. Войдите в аккаунт в игре, чтобы переносить прогресс между ПК и телефоном.', 'No cloud saves yet. Sign in inside Failoria to carry your progress between PC and mobile.')}
+                            </div>
+                        ) : (
+                            <div className="mini-mod-list">
+                                {saves.slots.map((s) => (
+                                    <div className="mini-mod-row" key={`${s.profile}-${s.slot}`}>
+                                        <div>
+                                            <strong>
+                                                {l('Профіль', 'Профиль', 'Profile')} {s.profile} · {s.slot} — {s.chapter}
+                                            </strong>
+                                            <div className="adm-sub-txt">
+                                                {s.progress_pct}% · {(s.client_saved_at || s.updated_at || '').slice(0, 16).replace('T', ' ')}
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                        {saves.backups.length > 0 && (
+                            <div className="spaced-top">
+                                <span className="field-label">
+                                    {l('Резервні копії', 'Резервные копии', 'Backups')}
+                                </span>
+                                <div className="mini-mod-list">
+                                    {saves.backups.slice(0, 5).map((b) => (
+                                        <div className="mini-mod-row" key={b.id}>
+                                            <div>
+                                                <strong>
+                                                    {l('Профіль', 'Профиль', 'Profile')} {b.profile} · {b.chapter} ({b.progress_pct}%)
+                                                </strong>
+                                                <div className="adm-sub-txt">
+                                                    {l('Резервна копія', 'Резервная копия', 'Backup')} #{b.revision}
+                                                </div>
+                                            </div>
+                                            <button
+                                                type="button"
+                                                className="btn outline xs"
+                                                disabled={!!restoringId}
+                                                onClick={() => restoreBackup(b.id)}
+                                            >
+                                                {l('Відновити', 'Восстановить', 'Restore')}
+                                            </button>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+                        </>)}
+                    </section>
+                </div>
+            )}
+            {section === 'security' && (
+                <div className="acc-grid">
+                    <section className="surface-card">
+                        {loadStatus('devices') || (<>
                         <div className="card-head">
                             <h3>{l('Під’єднані пристрої', 'Подключённые устройства', 'Connected devices')}</h3>
                             {devices.length > 0 && (
@@ -548,8 +688,9 @@ export function AccountPage({ account, lang, t }) {
                                     className="text-danger-btn"
                                     disabled={busy}
                                     onClick={async () => {
-                                        await revokeAllDevices();
-                                        setDevices([]);
+                                        if (confirm(l('Відключити всі пристрої?', 'Отключить все устройства?', 'Disconnect all devices?')) && await revokeAllDevices()) {
+                                            setDevices([]);
+                                        }
                                     }}
                                 >
                                     {l('Відключити всі', 'Отключить все', 'Disconnect all')}
@@ -592,108 +733,8 @@ export function AccountPage({ account, lang, t }) {
                                 ))}
                             </div>
                         )}
+                        </>)}
                     </section>
-
-                    {/* Personal Mod Library */}
-                    <section className="surface-card">
-                        <div className="card-head">
-                            <h3>
-                                {l('Моя бібліотека модів', 'Моя библиотека модов', 'My mod library')} · {library.length} / 32
-                            </h3>
-                            <a className="inline-link" href="/mods">
-                                {l('Відкрити каталог', 'Открыть каталог', 'Browse mods')} <ArrowUpRight size={15} />
-                            </a>
-                        </div>
-                        {!library.length ? (
-                            <div className="empty-inline">
-                                {l('У бібліотеці ще немає модів. Оберіть цікаві історії в каталозі.', 'В библиотеке пока нет модов. Выберите интересные истории в каталоге.', 'Your library is empty. Add mods from the catalog.')}
-                            </div>
-                        ) : (
-                            <div className="mini-mod-list">
-                                {library.map((m) => (
-                                    <div className="mini-mod-row" key={m.id}>
-                                        <a href={'/mods/' + m.id}>
-                                            <strong>{m.name}</strong>
-                                            <span>v{m.version}</span>
-                                        </a>
-                                        <div className="mini-mod-right">
-                                            <span className="pill cyan">{l('У грі', 'В игре', 'Synced')}</span>
-                                            <button
-                                                type="button"
-                                                className="icon-btn danger"
-                                                title={l('Прибрати', 'Убрать', 'Remove')}
-                                                onClick={() => removeMod(m.id)}
-                                            >
-                                                <Trash2 size={15} />
-                                            </button>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        )}
-                    </section>
-
-                    {/* Cloud Saves */}
-                    <section className="surface-card">
-                        <div className="card-head">
-                            <h3>
-                                {l('Хмарні збереження', 'Облачные сохранения', 'Cloud saves')} · {saves.slots.length}
-                            </h3>
-                        </div>
-                        {!saves.slots.length ? (
-                            <div className="empty-inline">
-                                {l('Збережень у хмарі ще немає. Увійдіть в акаунт у грі, щоб переносити прогрес між ПК і телефоном.', 'Сохранений в облаке пока нет. Войдите в аккаунт в игре, чтобы переносить прогресс между ПК и телефоном.', 'No cloud saves yet. Sign in inside Failoria to carry your progress between PC and mobile.')}
-                            </div>
-                        ) : (
-                            <div className="mini-mod-list">
-                                {saves.slots.map((s) => (
-                                    <div className="mini-mod-row" key={`${s.profile}-${s.slot}`}>
-                                        <div>
-                                            <strong>
-                                                {l('Профіль', 'Профиль', 'Profile')} {s.profile} · {s.slot} — {s.chapter}
-                                            </strong>
-                                            <div className="adm-sub-txt">
-                                                {s.progress_pct}% · {(s.client_saved_at || s.updated_at || '').slice(0, 16).replace('T', ' ')}
-                                            </div>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        )}
-                        {saves.backups.length > 0 && (
-                            <div className="spaced-top">
-                                <span className="field-label">
-                                    {l('Резервні копії', 'Резервные копии', 'Backups')}
-                                </span>
-                                <div className="mini-mod-list">
-                                    {saves.backups.slice(0, 5).map((b) => (
-                                        <div className="mini-mod-row" key={b.id}>
-                                            <div>
-                                                <strong>
-                                                    {l('Профіль', 'Профиль', 'Profile')} {b.profile} · {b.chapter} ({b.progress_pct}%)
-                                                </strong>
-                                                <div className="adm-sub-txt">
-                                                    {l('Резервна копія', 'Резервная копия', 'Backup')} #{b.revision}
-                                                </div>
-                                            </div>
-                                            <button
-                                                type="button"
-                                                className="btn outline xs"
-                                                disabled={restoringId === b.id}
-                                                onClick={() => restoreBackup(b.id)}
-                                            >
-                                                {l('Відновити', 'Восстановить', 'Restore')}
-                                            </button>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        )}
-                    </section>
-                </div>
-
-                <div className="acc-col">
-                    {/* Sign-In Methods */}
                     <section className="surface-card">
                         <div className="card-head">
                             <h3>{l('Способи входу', 'Способы входа', 'Sign-in methods')}</h3>
@@ -749,13 +790,21 @@ export function AccountPage({ account, lang, t }) {
                             )}
                         </div>
                     </section>
-
-                    {/* Preferences, E-mail & 18+ Filter */}
+                </div>
+            )}
+            {section === 'settings' && (
+                <div className="acc-grid">
                     <section className="surface-card">
                         <div className="card-head">
-                            <h3>{l('Електронна пошта та налаштування', 'Электронная почта и настройки', 'Email & preferences')}</h3>
+                            <h3>{l('Особисті дані', 'Личные данные', 'Personal details')}</h3>
                         </div>
                         <form className="adm-form spaced-bottom" onSubmit={saveProfile}>
+                            <label>
+                                {l('Ім’я в грі', 'Имя в игре', 'Display name')}
+                                <input name="name" autoComplete="nickname" minLength={nameDraft === user.name ? undefined : 2} value={nameDraft} required maxLength={32}
+                                    onChange={(e) => setNameDraft(e.target.value)} />
+                                <small>{l('Логін для входу залишиться тим самим.', 'Логин для входа останется прежним.', 'Your sign-in name stays the same.')}</small>
+                            </label>
                             <label>
                                 {l('Електронна пошта (для новин та важливих сповіщень)', 'Электронная почта (для новостей и важных уведомлений)', 'E-mail address (for updates & important notices)')}
                                 <input
@@ -779,15 +828,15 @@ export function AccountPage({ account, lang, t }) {
                                     onChange={(e) => setOptIn(e.target.checked)}
                                 />
                             </label>
-                            <button type="submit" className="btn gold sm" disabled={savingProfile}>
+                            <button type="submit" className="btn gold sm" disabled={savingProfile || (nameDraft.trim() !== user.name && nameDraft.trim().length < 2)}>
                                 <Check size={15} />
-                                {l('Зберегти e-mail', 'Сохранить e-mail', 'Save e-mail')}
+                                {l('Зберегти зміни', 'Сохранить изменения', 'Save changes')}
                             </button>
                         </form>
                         {allowNsfw ? (
                             <label className="toggle-row">
                                 <div>
-                                    <strong>{l('Фільтр контенту 18+ у Бібліотеці модів', 'Фильтр контента 18+ в Библиотеке модов', 'Show 18+ adult mods in Mod Library')}</strong>
+                                    <strong>{l('Показувати моди 18+', 'Показывать моды 18+', 'Show 18+ adult mods in Mod Library')}</strong>
                                     <span>
                                         {l('За замовчуванням приховано. Увімкніть лише якщо вам є 18 років.', 'По умолчанию скрыто. Включайте только если вам исполнилось 18 лет.', 'Hidden by default. Enable only if you are 18 or older.')}
                                     </span>
@@ -816,7 +865,7 @@ export function AccountPage({ account, lang, t }) {
                         </div>
                     </section>
                 </div>
-            </div>
+            )}
         </div>
     );
 }
@@ -828,23 +877,33 @@ export function Catalog({ user, lang, t }) {
     const l = pick(lang);
     const [items, setItems] = useState([]);
     const [tab, setTab] = useState('all'); // all | mine | popular | new
-    const [cat, setCat] = useState('all');
+    const [cat, setCat] = useState(() => {
+        const value = new URLSearchParams(location.search).get('category');
+        return categoryMeta.some((item) => item.id === value) ? value : 'all';
+    });
     const [show18, setShow18] = useState(readNsfwPref);
     const [query, setQuery] = useState('');
     const [status, setStatus] = useState('');
     const [busy, setBusy] = useState('');
 
+    const [catalogState, setCatalogState] = useState('loading');
+    const [retry, setRetry] = useState(0);
     const load = () => api('catalog').then(setItems);
 
     useEffect(() => {
         let active = true;
+        setCatalogState('loading');
         api('catalog')
-            .then((data) => active && setItems(data))
-            .catch(() => active && setStatus(t.error));
+            .then((data) => {
+                if (!active) return;
+                setItems(data);
+                setCatalogState('ready');
+            })
+            .catch(() => active && setCatalogState('error'));
         return () => {
             active = false;
         };
-    }, [user]);
+    }, [user, retry]);
 
     async function toggleLibrary(mod) {
         if (!user) {
@@ -891,7 +950,7 @@ export function Catalog({ user, lang, t }) {
         return list;
     }, [items, tab, cat, show18, query]);
 
-    const spotlight = tab === 'all' && cat === 'all' && !query && shown.length > 0 ? shown[0] : null;
+    const spotlight = catalogState === 'ready' && tab === 'all' && cat === 'all' && !query && shown.length > 0 ? shown[0] : null;
     const gridItems = spotlight ? shown.slice(1) : shown;
 
     return (
@@ -909,22 +968,22 @@ export function Catalog({ user, lang, t }) {
                         <h1>{t.mods}</h1>
                         <p className="lead-text">
                             {l(
-                                'Сюжетні історії, теми інтерфейсу, образи персонажів та системні моди. Додані модифікації синхронізуються у грі автоматично.',
-                                'Сюжетные истории, темы интерфейса, образы персонажей и системные моды. Добавленные модификации синхронизируются в игре автоматически.',
-                                'Story branches, UI themes, character packs, and system tweaks. Added mods sync to your game automatically.',
+                                'Нові історії, образи героїв, теми меню та зміни в грі. Увійдіть у гру, щоб синхронізувати бібліотеку.',
+                                'Новые истории, образы героев, темы меню и изменения в игре. Войдите в игру, чтобы синхронизировать библиотеку.',
+                                'Explore new stories, outfits, menu themes and ways to play. Sign in to the game to sync your library.',
                             )}
                         </p>
                     </div>
                     <div className="sub-hero-right">
-                        <div className="sync-pill">
+                        {user && <div className="sync-pill">
                             <i className="dot cyan" />
                             <span>
                                 {l('Моя бібліотека', 'Моя библиотека', 'My library')}: <strong>{myCount} / 32</strong>
                             </span>
-                        </div>
+                        </div>}
                         <a className="btn gold sm" href={user ? '/mods/create' : '/account'}>
                             <Plus size={16} />
-                            {l('Завантажити мод', 'Загрузить мод', 'Upload mod')}
+                            {l('Опублікувати мод', 'Опубликовать мод', 'Publish mod')}
                         </a>
                     </div>
                 </div>
@@ -957,6 +1016,7 @@ export function Catalog({ user, lang, t }) {
                         <Search size={16} />
                         <input
                             type="search"
+                            aria-label={l('Пошук модів', 'Поиск модов', 'Search mods')}
                             value={query}
                             onChange={(e) => setQuery(e.target.value)}
                             placeholder={l('Пошук за назвою, сюжетом або автором…', 'Поиск по названию, сюжету или автору…', 'Search by title, plot, or author…')}
@@ -1012,7 +1072,7 @@ export function Catalog({ user, lang, t }) {
                             <a href={'/mods/' + spotlight.id}>{spotlight.name}</a>
                         </h2>
                         <div className="mod-meta-line">
-                            <span>{spotlight.id}</span> · <span>v{spotlight.version}</span> · <span>{spotlight.author}</span> ·{' '}
+                            <span>v{spotlight.version}</span> · <span>{spotlight.author}</span> ·{' '}
                             <span>Failoria {spotlight.portal?.game_version || 'v0.22+'}</span>
                         </div>
                         <p>{spotlight.portal?.description || spotlight.about || spotlight.plot}</p>
@@ -1053,35 +1113,36 @@ export function Catalog({ user, lang, t }) {
                 </article>
             )}
 
-            {/* Empty State (with official lantern.zip starter info) */}
-            {!shown.length && (
+            {catalogState === 'loading' && <p role="status">{l('Завантаження…', 'Загрузка…', 'Loading…')}</p>}
+            {catalogState === 'error' && (
+                <div className="status-msg" role="alert">
+                    {t.error} <button className="inline-link" onClick={() => setRetry(retry + 1)}>
+                        {l('Спробувати ще', 'Повторить', 'Retry')}
+                    </button>
+                </div>
+            )}
+            {catalogState === 'ready' && !shown.length && (
                 <div className="empty-catalog">
                     <img src="/art/lantern.jpg" alt="" />
                     <div>
-                        <h3>{l('Каталог чекає на перші моди', 'Каталог ждёт первые моды', 'No published mods match yet')}</h3>
-                        <p>
-                            {l(
-                                'Опублікуйте перший мод через конструктор сторінки мода або завантажте офіційний приклад «Ліхтар на причалі» у розділі для розробників.',
-                                'Опубликуйте первый мод через страницу оформления или скачайте официальный пример «Фонарь на причале» в разделе для разработчиков.',
-                                'Publish the first mod via the Mod Studio or download the official Lantern example in the Developers hub.',
-                            )}
-                        </p>
-                        <div className="spotlight-actions">
-                            <a className="btn gold sm" href={user ? '/mods/create' : '/account'}>
-                                <Plus size={16} />
-                                {l('Оформити сторінку мода', 'Оформить страницу мода', 'Create mod page')}
-                            </a>
-                            <a className="btn outline sm" href="/developers">
-                                <Code2 size={16} />
-                                {t.developers}
-                            </a>
-                        </div>
+                        {query.trim() || cat !== 'all' || tab === 'mine' ? (
+                            <>
+                                <h3>{tab === 'mine' && !myCount
+                                    ? l('Бібліотека поки порожня', 'Библиотека пока пуста', 'Your library is empty')
+                                    : t.nothing}</h3>
+                                <a className="btn outline sm" href="/mods">
+                                    {l('Показати всі моди', 'Показать все моды', 'Show all mods')}
+                                </a>
+                            </>
+                        ) : (
+                            <h3>{l('Опублікованих модів поки немає', 'Опубликованных модов пока нет', 'No mods have been published yet')}</h3>
+                        )}
                     </div>
                 </div>
             )}
 
             {/* Mod Cards Grid */}
-            {gridItems.length > 0 && (
+            {catalogState === 'ready' && gridItems.length > 0 && (
                 <div className="mod-grid">
                     {gridItems.map((m) => (
                         <article className="mod-card" key={m.id}>
@@ -1215,6 +1276,7 @@ export function ModDetailPage({ slug, user, lang, t }) {
 
     const portal = mod.portal || {};
     const coverSrc = coverMap[portal.cover] || coverMap.guild;
+    const modNames = (ids) => ids.map((id) => catalog.find((item) => item.id === id)?.name || id).join(', ');
     const allRequires = Array.from(new Set([...(mod.requires || []), ...(portal.extra_requires || [])]));
     const allConflicts = Array.from(new Set([...(mod.conflicts || []), ...(portal.extra_conflicts || [])]));
     const installedSet = new Set(catalog.filter((x) => x.installed).map((x) => x.id));
@@ -1270,8 +1332,7 @@ export function ModDetailPage({ slug, user, lang, t }) {
                         </div>
                         <div className="mod-meta-line">
                             <span>{l('Автор', 'Автор', 'Author')}: <strong>{mod.author}</strong></span> ·{' '}
-                            <span>{mod.installs || 0} {l('гравців', 'игроков', 'players')}</span> ·{' '}
-                            <code>{mod.id}</code>
+                            <span>{mod.installs || 0} {l('гравців', 'игроков', 'players')}</span>
                         </div>
                         <div className="tag-row">
                             {(portal.categories || ['story']).map((cid) => (
@@ -1302,21 +1363,15 @@ export function ModDetailPage({ slug, user, lang, t }) {
             )}
 
             <div className="mod-detail-grid">
-                {/* Left Column: Gallery & Tabs */}
+                {/* Mod information */}
                 <div className="mod-detail-main">
-                    <div className="mod-gallery-strip">
-                        <img src={coverSrc} alt={mod.name} />
-                        <img src="/art/luntatta.webp" alt="" />
-                        <img src="/art/guild.webp" alt="" />
-                    </div>
-
                     <div className="detail-tabs">
                         {[
                             ['about', l('Опис', 'Описание', 'Overview')],
-                            ['compat', l('Залежності та сумісність', 'Зависимости и совместимость', 'Dependencies & compatibility')],
-                            ['changelog', l('Історія змін', 'История изменений', 'Changelog')],
+                            ['compat', l('Сумісність', 'Совместимость', 'Compatibility')],
+                            ['changelog', l('Зміни', 'Изменения', 'Updates')],
                         ].map(([id, label]) => (
-                            <button type="button" key={id} className={tab === id ? 'active' : ''} onClick={() => setTab(id)}>
+                            <button type="button" key={id} aria-pressed={tab === id} className={tab === id ? 'active' : ''} onClick={() => setTab(id)}>
                                 {label}
                             </button>
                         ))}
@@ -1327,7 +1382,7 @@ export function ModDetailPage({ slug, user, lang, t }) {
                             <>
                                 <h3>{l('Про модифікацію', 'О модификации', 'About this mod')}</h3>
                                 <p className="detail-prose">{portal.description || mod.about || mod.plot}</p>
-                                {mod.plot && (
+                                {mod.plot && (mod.scenarios || (portal.description || mod.about) !== mod.plot) && (
                                     <>
                                         <h4>{l('Сюжет і сценарії', 'Сюжет и сценарии', 'Plot & scenarios')}</h4>
                                         <p className="detail-prose">{mod.plot}</p>
@@ -1353,15 +1408,15 @@ export function ModDetailPage({ slug, user, lang, t }) {
                                     </div>
                                     <div>
                                         <dt>{l('Потрібні моди', 'Требуемые моды', 'Required mods')}</dt>
-                                        <dd>{allRequires.length ? allRequires.join(', ') : l('Не потрібні', 'Не требуются', 'None')}</dd>
+                                        <dd>{allRequires.length ? modNames(allRequires) : l('Не потрібні', 'Не требуются', 'None')}</dd>
                                     </div>
                                     <div>
                                         <dt>{l('Сумісні моди', 'Совместимые моды', 'Compatible mods')}</dt>
-                                        <dd>{mod.compatible?.length ? mod.compatible.join(', ') : '—'}</dd>
+                                        <dd>{mod.compatible?.length ? modNames(mod.compatible) : '—'}</dd>
                                     </div>
                                     <div>
                                         <dt>{l('Конфлікти', 'Конфликты', 'Conflicts')}</dt>
-                                        <dd>{allConflicts.length ? allConflicts.join(', ') : l('Не виявлено', 'Не обнаружено', 'None detected')}</dd>
+                                        <dd>{allConflicts.length ? modNames(allConflicts) : l('Не виявлено', 'Не обнаружено', 'None detected')}</dd>
                                     </div>
                                 </dl>
                             </div>
@@ -1369,7 +1424,7 @@ export function ModDetailPage({ slug, user, lang, t }) {
 
                         {tab === 'changelog' && (
                             <>
-                                <h3>{l('Історія змін', 'История изменений', 'Changelog')}</h3>
+                                <h3>{l('Зміни', 'Изменения', 'Updates')}</h3>
                                 <p className="detail-prose">
                                     {portal.changelog ||
                                         `v${mod.version} — ${l('Актуальна опублікована версія в каталозі Failoria.', 'Актуальная опубликованная версия в каталоге Failoria.', 'Current published release in the Failoria catalog.')}`}
@@ -1438,7 +1493,7 @@ export function ModDetailPage({ slug, user, lang, t }) {
                             <div>
                                 <span>{l('Конфлікти', 'Конфликты', 'Conflicts')}</span>
                                 <strong className={allConflicts.length ? 'danger-txt' : 'cyan-txt'}>
-                                    {allConflicts.length ? allConflicts.join(', ') : l('Не виявлено', 'Не обнаружено', 'None')}
+                                    {allConflicts.length ? modNames(allConflicts) : l('Не виявлено', 'Не обнаружено', 'None')}
                                 </strong>
                             </div>
                         </div>

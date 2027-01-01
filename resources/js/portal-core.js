@@ -23,7 +23,7 @@ const strings = {
     check: ['Перевірка доступу…', 'Проверка доступа…', 'Checking access…'],
     community: ['Симулятор призову', 'Симулятор призыва', 'Summon Simulator'],
     wiki: ['Вікі', 'Вики', 'Wiki'],
-    docs: ['Документація', 'Документация', 'Documentation'],
+    docs: ['Путівник', 'Руководство', 'Player guide'],
     developers: ['Розробникам', 'Разработчикам', 'Developers'],
     rules: ['Правила спільноти', 'Правила сообщества', 'Community rules'],
     privacy: ['Політика конфіденційності', 'Политика конфиденциальности', 'Privacy Policy'],

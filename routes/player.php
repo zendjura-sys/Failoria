@@ -16,14 +16,15 @@ Route::prefix('api/failoria')->middleware('throttle:150,1')->group(function () {
     Route::post('auth/firebase', [Account::class, 'firebase'])->middleware('throttle:15,1,firebase');
     Route::get('me', function (Request $r) {
         $player = Account::player($r);
-        $isCreator = \App\Services\AdminAccess::isCreatorAccount($player, (string) $player->id);
+        $access = app(\App\Services\AdminAccess::class)->resolve((string) $player->id);
 
         return [
             'name' => $player->name,
             'id' => $player->id,
             'email' => $player->email,
             'marketing_opt_in' => (bool) ($player->marketing_opt_in ?? true),
-            'role' => $isCreator ? 'creator' : ((string) ($player->role ?? 'player')),
+            'role' => $access['role'],
+            'can_admin' => $access['allowed'],
             'discord' => (bool) $player->discord_id,
             'firebase' => (bool) ($player->firebase_uid ?? false),
         ];
