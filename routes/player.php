@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AccountController as Account;
 use App\Http\Controllers\CloudSaveController as Saves;
+use App\Http\Controllers\GameContentController as Content;
 use App\Http\Controllers\ModController as Mods;
 use App\Http\Controllers\NewsController as News;
 use App\Http\Controllers\SiteController as Site;
@@ -97,4 +98,12 @@ Route::prefix('api/failoria')->middleware('throttle:150,1')->group(function () {
     Route::put('account/password', [Site::class, 'changePassword'])->middleware('throttle:6,1,change-password');
     Route::get('account/export', [Site::class, 'exportData'])->middleware('throttle:6,1,export');
     Route::delete('account', [Site::class, 'destroyAccount'])->middleware('throttle:6,1,delete-account');
+});
+
+// Оновлення гри. Шлях прописано в застосунку (updates.json), змінювати його не можна.
+Route::prefix('game-content')->group(function () {
+    Route::get('manifest.bin', [Content::class, 'manifest']);
+    Route::get('objects/{sha}', [Content::class, 'object'])->where('sha', '[a-f0-9]{64}');
+    Route::post('publish', [Content::class, 'offer'])->middleware('throttle:30,1,content');
+    Route::put('publish/objects/{sha}', [Content::class, 'put'])->where('sha', '[a-f0-9]{64}')->middleware('throttle:3000,1,content-files');
 });

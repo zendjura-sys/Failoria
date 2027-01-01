@@ -34,6 +34,7 @@ const verbs = {
     'dlc.granted': ['видає доповнення', 'выдаёт дополнение', 'granted DLC'], 'dlc.revoked': ['забирає доповнення', 'забирает дополнение', 'revoked DLC'],
     'settings.updated': ['змінює налаштування', 'меняет настройки', 'changed settings'], 'export.csv': ['вивантажує таблицю', 'выгружает таблицу', 'exported a table'],
     'mod.hidden': ['ховає мод', 'скрывает мод', 'hid a mod'], 'mod.shown': ['повертає мод', 'возвращает мод', 'restored a mod'],
+    'content.published': ['викладає оновлення гри', 'выкладывает обновление игры', 'published a game update'], 'content.stopped': ['прибирає оновлення гри', 'убирает обновление игры', 'withdrew the game update'], 'content.key': ['змінює ключ оновлень', 'меняет ключ обновлений', 'changed the update key'],
     'release.published': ['викладає збірку', 'выкладывает сборку', 'published a build'], 'release.removed': ['прибирає збірку', 'убирает сборку', 'removed a build'], 'release.settings': ['змінює версії та магазини', 'меняет версии и магазины', 'changed versions and stores'],
     'mod.featured': ['ставить мод у вибір редакції', 'ставит мод в выбор редакции', 'featured a mod'], 'mod.unfeatured': ['прибирає мод із вибору', 'убирает мод из выбора', 'unfeatured a mod'],
     'review.hidden': ['ховає відгук', 'скрывает отзыв', 'hid a review'], 'review.shown': ['повертає відгук', 'возвращает отзыв', 'restored a review'],

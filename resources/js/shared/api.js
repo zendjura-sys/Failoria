@@ -47,13 +47,14 @@ export async function request(url, method = 'GET', data) {
     if (csrf && method !== 'GET') headers['X-CSRF-TOKEN'] = csrf;
     const zip = data instanceof File;
     const form = data instanceof FormData;
+    const raw = data instanceof Blob && !zip;
     if (zip && data.size > maxModMb * 1048576) throw Object.assign(Error('413'), { status: 413 });
-    if (data && !form) headers['Content-Type'] = zip ? 'application/zip' : 'application/json';
+    if (data && !form) headers['Content-Type'] = zip ? 'application/zip' : raw ? 'application/octet-stream' : 'application/json';
     const result = await fetch(url, {
         method,
         headers,
         cache: 'no-store',
-        body: zip || form ? data : data ? JSON.stringify(data) : undefined,
+        body: zip || form || raw ? data : data ? JSON.stringify(data) : undefined,
     });
     if (result.status === 401 && headers.Authorization && method === 'GET' && !url.endsWith('/me')) {
         // Вхід скінчився: відкриті сторінки читаємо як гість.

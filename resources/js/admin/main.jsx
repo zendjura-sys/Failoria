@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Activity, ArrowUpRight, Flag, Gauge, Image, LifeBuoy, LogOut, Mail, Menu, Moon, Newspaper, Package, Plug, Puzzle, Rocket, ScrollText, Search, Settings, Sun, Text, Users, Gift } from 'lucide-react';
+import { Activity, ArrowUpRight, Download, Flag, Gauge, Image, LifeBuoy, LogOut, Mail, Menu, Moon, Newspaper, Package, Plug, Puzzle, Rocket, ScrollText, Search, Settings, Sun, Text, Users, Gift } from 'lucide-react';
 import { useAccount } from '../shared/account';
 import { languages, request, store, stored } from '../shared/api';
 import { Face } from '../site/core';
@@ -30,6 +30,7 @@ const menu = [
     ]],
     [['Гра', 'Игра', 'Game'], [
         ['releases', 'releases', ['Збірки', 'Сборки', 'Builds'], Package, view(releases)],
+        ['content-update', 'releases', ['Оновлення гри', 'Обновление игры', 'Game update'], Download, view(() => import('./panels/content-update'))],
         ['dlc', 'releases', ['Доповнення', 'Дополнения', 'DLC'], Gift, view(releases, 'Dlc')],
     ]],
     [['Керування', 'Управление', 'System'], [

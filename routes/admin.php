@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminSiteController as Site;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\DlcAdminController;
+use App\Http\Controllers\GameContentController as Content;
 use App\Http\Controllers\MailBroadcastController;
 use App\Http\Controllers\ModController;
 use App\Http\Controllers\NewsController;
@@ -100,6 +101,7 @@ Route::middleware(['throttle:240,1', PortalAdmin::class])->group(function () {
     Route::get('/mail', [MailBroadcastController::class, 'index'])->middleware(PortalAdmin::class.':mail');
     Route::get('/dlc', [DlcAdminController::class, 'index'])->middleware(PortalAdmin::class.':releases');
     Route::get('/news', [NewsController::class, 'adminIndex']);
+    Route::get('/content-update', [Content::class, 'show'])->middleware(PortalAdmin::class.':releases');
     Route::get('/update', [SiteUpdateController::class, 'show'])->middleware(PortalAdmin::class.':deploy');
 });
 
@@ -137,6 +139,10 @@ Route::middleware(['throttle:400,1', PortalAdmin::class])->group(function () {
         ->whereIn('platform', array_keys(ReleaseCatalog::FILES))->where('sha', '[a-f0-9]{64}')
         ->middleware(PortalAdmin::class.':releases');
 
+    Route::put('/content-update/key', [Content::class, 'key'])->middleware(PortalAdmin::class.':releases');
+    Route::post('/content-update', [Content::class, 'offer'])->middleware(PortalAdmin::class.':releases');
+    Route::delete('/content-update', [Content::class, 'stop'])->middleware(PortalAdmin::class.':releases');
+
     Route::post('/mods/{slug}/toggle', [ModController::class, 'toggleListing'])
         ->where('slug', '[a-z0-9][a-z0-9_-]{0,39}')
         ->middleware(PortalAdmin::class.':mods');
@@ -162,3 +168,7 @@ Route::middleware(['throttle:400,1', PortalAdmin::class])->group(function () {
         Route::delete('/{id}', [Site::class, 'deleteContent'])->whereNumber('id');
     });
 });
+
+// Сотні дрібних файлів одного оновлення: окрема, вища межа.
+Route::put('/content-update/objects/{sha}', [Content::class, 'put'])->where('sha', '[a-f0-9]{64}')
+    ->middleware(['throttle:3000,1,content-files', PortalAdmin::class.':releases']);
