@@ -81,7 +81,6 @@ function App() {
     const [activeHero, setActiveHero] = useState(0);
     const [activeEmotion, setActiveEmotion] = useState(0);
     const [scrolled, setScrolled] = useState(false);
-    const [scrollProgress, setScrollProgress] = useState(0);
     const [sheetOpen, setSheetOpen] = useState(false);
     const [worldModal, setWorldModal] = useState(false);
     const [newsItems, setNewsItems] = useState([]);
@@ -94,7 +93,6 @@ function App() {
     const account = useAccount(t, lang);
 
     const gameVersion = releaseInfo.version || '0.22';
-    const engineVersion = releaseInfo.engine_version || '1.0.0';
 
     useEffect(() => {
         document.documentElement.lang = languages[lang];
@@ -126,11 +124,7 @@ function App() {
     }, []);
 
     useEffect(() => {
-        const onScroll = () => {
-            setScrolled(window.scrollY > 28);
-            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            setScrollProgress(docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0);
-        };
+        const onScroll = () => setScrolled(window.scrollY > 28);
         const onKey = (e) => {
             if (e.key === 'Escape') {
                 setSheetOpen(false);
@@ -236,7 +230,6 @@ function App() {
             </a>
             {/* Clean Player-Only Top Navigation Bar */}
             <header className={'site-header ' + (scrolled || page !== 'home' ? 'solid' : '')}>
-                <div className="header-progress" style={{ width: `${scrollProgress}%` }} aria-hidden="true" />
                 <div className="header-inner">
                     <a className="brand-lockup" href="/">
                         <img className="brand-gcdev" src="/art/gcdev.webp" alt="GCDEV Studio" />
@@ -306,7 +299,7 @@ function App() {
                 </div>
             ) : (
                 <main id="main-content" className="home-main">
-                    {/* 1. Edge-to-Edge Cinematic Hero (NO launcher connect button!) */}
+                    {/* 1. Edge-to-Edge Cinematic Hero */}
                     <section
                         id="home"
                         className="hero-stage"
@@ -323,12 +316,10 @@ function App() {
                             />
                         ))}
                         <div className="hero-vignette" aria-hidden="true" />
-                        <div className="hero-grid-accent" aria-hidden="true" />
                         <div className="hero-inner" ref={introRef}>
                             <div className="hero-eyebrow" data-hero-stagger="">
-                                <span className="eyebrow-pulse" aria-hidden="true" />
-                                <span>Valkyrie Engine v{engineVersion}</span>
-                                <i className="diamond">◆</i>
+                                <span>GCDEV Studio</span>
+                                <span className="hero-sep" aria-hidden="true">/</span>
                                 <span>{t.genre}</span>
                             </div>
                             <h1 className="hero-logo" data-hero-stagger="">
@@ -338,7 +329,7 @@ function App() {
                             <p className="hero-hook" data-hero-stagger="">{t.hook}</p>
                             <div className="hero-cta-row" data-hero-stagger="">
                                 <a
-                                    className="btn gold lg btn-shimmer"
+                                    className="btn gold lg"
                                     href="/app"
                                     onClick={() => trackEvent('download_click', { location: 'hero' })}
                                 >
@@ -390,21 +381,20 @@ function App() {
                         </div>
                     </section>
 
-                    {/* 2. Asymmetric Modern 3-Card Bento Strip */}
+                    {/* 2. Asymmetric 3-Card Bento Strip */}
                     <section className="home-band bento-strip">
                         <a className="bento-card wide reveal-item" data-reveal="" style={{ '--reveal-delay': '0ms' }} href="/app">
                             <img className="bento-bg" src="/art/luntatta.webp" alt="" loading="lazy" />
                             <div className="bento-content">
-                                <span className="eyebrow-sm">Failoria v{gameVersion} ◆ UA / RU / EN</span>
+                                <span className="eyebrow-sm">Failoria · v{gameVersion}</span>
                                 <h3>{t.act}</h3>
                                 <p>{t.chapters}</p>
                             </div>
                         </a>
 
-                        <a className="bento-card reveal-item" data-reveal="" style={{ '--reveal-delay': '90ms' }} href="/wiki">
+                        <a className="bento-card reveal-item" data-reveal="" style={{ '--reveal-delay': '80ms' }} href="/wiki">
                             <div className="bento-head">
-                                <Sparkles size={20} className="cyan-ico" />
-                                <span className="pill gold">EX / SSS</span>
+                                <Sparkles size={19} className="cyan-ico" />
                             </div>
                             <h3>{t.simTitle}</h3>
                             <p>{t.simShort}</p>
@@ -413,10 +403,9 @@ function App() {
                             </span>
                         </a>
 
-                        <a className="bento-card reveal-item" data-reveal="" style={{ '--reveal-delay': '180ms' }} href="/mods">
+                        <a className="bento-card reveal-item" data-reveal="" style={{ '--reveal-delay': '160ms' }} href="/mods">
                             <div className="bento-head">
-                                <BookOpen size={20} className="gold-ico" />
-                                <span className="pill cyan">Auto-Sync</span>
+                                <BookOpen size={19} className="gold-ico" />
                             </div>
                             <h3>{t.mods}</h3>
                             <p>{t.install}</p>
@@ -426,7 +415,7 @@ function App() {
                         </a>
                     </section>
 
-                    {/* 3. Borderless Open-Stage Character Showcase */}
+                    {/* 3. Open-Stage Character Showcase */}
                     <section id="characters" className="char-stage reveal-item" data-reveal="">
                         <div className="char-stage-inner">
                             <div className="char-watermark" key={'wm-' + heroes[activeHero]} aria-hidden="true">
@@ -434,7 +423,7 @@ function App() {
                             </div>
 
                             <div className="char-info">
-                                <span className="eyebrow-sm">◆ {t.nav[1]}</span>
+                                <span className="eyebrow-sm">{t.nav[1]}</span>
                                 <h2 className="char-name" key={'nm-' + heroes[activeHero]}>{t.names[activeHero]}</h2>
                                 <div className="char-role">{heroRoles[activeHero][lang]}</div>
                                 <p className="char-bio">{t.bios[activeHero]}</p>
@@ -476,18 +465,17 @@ function App() {
                             </div>
 
                             <div className="char-portrait" key={heroes[activeHero]}>
-                                <div className="char-constellation" aria-hidden="true" />
                                 <img src={'/art/' + heroes[activeHero] + '.webp'} alt={t.names[activeHero]} />
                             </div>
                         </div>
                     </section>
 
-                    {/* 4. Lower Editorial Band: Player Mod Library Preview + News (NO mod upload form!) */}
+                    {/* 4. Lower Editorial Band: Mod Library Preview + News */}
                     <section className="home-band lower-editorial" id="news">
                         <div className="surface-card lower-mods reveal-item" data-reveal="" style={{ '--reveal-delay': '0ms' }}>
                             <div className="card-head">
                                 <div>
-                                    <span className="eyebrow-sm">◆ {t.mods}</span>
+                                    <span className="eyebrow-sm">{t.mods}</span>
                                     <h2>{t.mods}</h2>
                                 </div>
                                 <a className="inline-link" href="/mods">
@@ -500,23 +488,23 @@ function App() {
                                     <img src="/art/lantern.jpg" alt={t.mod} loading="lazy" />
                                     <div>
                                         <strong>{t.mod}</strong>
-                                        <span>ModKit · v1</span>
+                                        <span>{lang === 2 ? 'Story expansion' : lang === 1 ? 'Сюжетное дополнение' : 'Сюжетне доповнення'}</span>
                                     </div>
                                 </a>
                                 <a className="mini-poster" href="/mods">
                                     <img src="/art/guild.webp" alt="" loading="lazy" />
                                     <div>
                                         <strong>{t.nav[2]}</strong>
-                                        <span>UI · Story · Sprites</span>
+                                        <span>{lang === 2 ? 'Stories & themes' : lang === 1 ? 'Сюжеты и оформление' : 'Сюжети та оформлення'}</span>
                                     </div>
                                 </a>
                             </div>
                         </div>
 
-                        <div className="surface-card lower-news reveal-item" data-reveal="" style={{ '--reveal-delay': '120ms' }}>
+                        <div className="surface-card lower-news reveal-item" data-reveal="" style={{ '--reveal-delay': '100ms' }}>
                             <div className="card-head">
                                 <div>
-                                    <span className="eyebrow-sm">◆ {t.nav[4]}</span>
+                                    <span className="eyebrow-sm">{t.nav[4]}</span>
                                     <h2>{t.nav[4]}</h2>
                                 </div>
                                 <span className="pill gold">v{gameVersion}</span>
@@ -538,7 +526,7 @@ function App() {
                                         <article className="news-item">
                                             <img src="/art/guild.webp" alt="" loading="lazy" />
                                             <div>
-                                                <span className="news-tag">Valkyrie v{engineVersion}</span>
+                                                <span className="news-tag">{lang === 2 ? 'Update' : lang === 1 ? 'Обновление' : 'Оновлення'}</span>
                                                 <h3>{t.newsTitle}</h3>
                                                 <p>{t.update}</p>
                                             </div>
@@ -559,18 +547,18 @@ function App() {
                 </main>
             )}
 
-            {/* Clean Minimalist Footer (Developers lives HERE!) */}
+            {/* Clean Minimalist Footer */}
             <footer className="site-footer">
                 <div className="footer-inner">
                     <div className="footer-brand">
                         <img src="/art/gcdev.webp" alt="GCDEV Studio" loading="lazy" />
-                        <span>© GCDEV Studio · Failoria · Valkyrie Engine v{engineVersion}</span>
+                        <span>© GCDEV Studio · Failoria</span>
                     </div>
 
                     <div className="footer-devs">
                         <a href="/developers" className="footer-dev-lead">
                             <Code2 size={15} />
-                            {t.developers}: ModKit · API
+                            {lang === 2 ? 'For mod creators' : lang === 1 ? 'Для авторов модов' : 'Для авторів модів'}
                         </a>
                         <span>·</span>
                         <a href="/mods/create">{t.create}</a>
@@ -668,7 +656,7 @@ function App() {
                             </a>
                             <a href="/developers" onClick={() => setSheetOpen(false)}>
                                 <Code2 size={17} />
-                                <span>{t.developers} · ModKit & API</span>
+                                <span>{lang === 2 ? 'For mod creators' : lang === 1 ? 'Для авторов модов' : 'Для авторів модів'}</span>
                             </a>
                             <a href="/mods/create" onClick={() => setSheetOpen(false)}>
                                 <Sparkles size={17} />

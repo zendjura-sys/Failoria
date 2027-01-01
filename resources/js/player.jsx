@@ -33,6 +33,29 @@ const deviceKey = 'failoria.device';
 const nsfwKey = 'failoria.show18';
 const endpoint = '/api/failoria/';
 const pick = (lang) => (uk, ru, en) => [uk, ru, en][lang];
+
+function GoogleLogo() {
+    return (
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path
+                fill="#4285F4"
+                d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+            />
+            <path
+                fill="#34A853"
+                d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
+            />
+            <path
+                fill="#FBBC05"
+                d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
+            />
+            <path
+                fill="#EA4335"
+                d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
+            />
+        </svg>
+    );
+}
 const portalFlags = (() => {
     try {
         return JSON.parse(document.getElementById('app')?.dataset.portal || 'null') || {};
@@ -209,7 +232,7 @@ export function useAccount(t, lang) {
             }
             await identify();
             if (res.linked) {
-                note(l('Google (Firebase) прив’язано', 'Google (Firebase) привязан', 'Google (Firebase) linked'));
+                note(l('Google підключено', 'Google подключён', 'Google connected'));
             }
         });
 
@@ -257,7 +280,7 @@ export function useAccount(t, lang) {
                     </label>
                     {signup && !admin && (
                         <label>
-                            {l('E-mail (необов’язково — для новин і відновлення)', 'E-mail (необязательно — для новостей и связи)', 'E-mail (optional — for updates)')}
+                            {l('E-mail (необов’язково)', 'E-mail (необязательно)', 'E-mail (optional)')}
                             <input
                                 name="email"
                                 type="email"
@@ -293,17 +316,21 @@ export function useAccount(t, lang) {
                 </section>
             )}
             {!admin && firebaseEnabled && !user?.firebase && (
-                <button type="button" className="btn cyan-outline full" disabled={busy} onClick={firebaseLogin}>
-                    <Shield size={17} />
-                    {user
-                        ? l('Прив’язати Google · Firebase', 'Привязать Google · Firebase', 'Link Google · Firebase')
-                        : t.login + ' · Google (Firebase)'}
+                <button
+                    type="button"
+                    className="btn-google full"
+                    disabled={busy}
+                    onClick={firebaseLogin}
+                    aria-label="Google"
+                >
+                    <GoogleLogo />
+                    <span>Google</span>
                 </button>
             )}
             {!admin && allowDiscord && !user?.discord && (
                 <button type="button" className="btn outline full" disabled={busy} onClick={discord}>
                     <Link2 size={17} />
-                    {user ? l('Прив’язати Discord', 'Привязать Discord', 'Link Discord') : t.login + ' · Discord'}
+                    <span>Discord</span>
                 </button>
             )}
             {message && (
@@ -449,15 +476,20 @@ export function AccountPage({ account, lang, t }) {
                         </div>
                         <div>
                             <h2 className="acc-name">{user.name}</h2>
-                            <div className="acc-uid">UID #{user.id} ◆ Failoria Portal</div>
+                            <div className="acc-uid">ID #{user.id}</div>
                             <div className="acc-badges">
-                                <span className={'pill ' + (user.discord ? 'cyan' : 'muted')}>
-                                    {user.discord
-                                        ? l('Discord під’єднано ✓', 'Discord привязан ✓', 'Discord linked ✓')
-                                        : l('Discord не прив’язано', 'Discord не привязан', 'Discord not linked')}
-                                </span>
+                                {user.firebase && (
+                                    <span className="pill cyan">
+                                        {l('Google підключено', 'Google подключён', 'Google connected')}
+                                    </span>
+                                )}
+                                {user.discord && (
+                                    <span className="pill cyan">
+                                        {l('Discord підключено', 'Discord подключён', 'Discord connected')}
+                                    </span>
+                                )}
                                 <span className="pill gold">
-                                    {library.length} / 32 {l('модів у бібліотеці', 'модов в библиотеке', 'mods in library')}
+                                    {library.length} / 32 {l('модів', 'модов', 'mods')}
                                 </span>
                             </div>
                         </div>
@@ -509,7 +541,7 @@ export function AccountPage({ account, lang, t }) {
                     {/* Connected Game Devices */}
                     <section className="surface-card">
                         <div className="card-head">
-                            <h3>{l('Під’єднані ігрові пристрої · Valkyrie Sync', 'Подключённые игровые устройства · Valkyrie Sync', 'Connected game devices · Valkyrie Sync')}</h3>
+                            <h3>{l('Під’єднані пристрої', 'Подключённые устройства', 'Connected devices')}</h3>
                             {devices.length > 0 && (
                                 <button
                                     type="button"
@@ -520,16 +552,16 @@ export function AccountPage({ account, lang, t }) {
                                         setDevices([]);
                                     }}
                                 >
-                                    {l('Відкликати всі', 'Отозвать все', 'Revoke all')}
+                                    {l('Відключити всі', 'Отключить все', 'Disconnect all')}
                                 </button>
                             )}
                         </div>
                         <p className="muted-copy">
-                            {l('Автоматична синхронізація бібліотеки модів та DLC після авторизації у грі.', 'Автоматическая синхронизация библиотеки модов и DLC после авторизации в игре.', 'Your mod library and DLC sync automatically once signed in inside Failoria.')}
+                            {l('Моди та збереження синхронізуються автоматично після входу у грі.', 'Моды и сохранения синхронизируются автоматически после входа в игре.', 'Your mods and saves sync automatically once signed in inside Failoria.')}
                         </p>
                         {!devices.length ? (
                             <div className="empty-inline">
-                                {l('Немає активних підключених пристроїв. Увійдіть в акаунт у меню гри.', 'Нет активных подключённых устройств. Войдите в аккаунт в меню игры.', 'No active game devices yet. Sign in from the game menu to link a device.')}
+                                {l('Поки немає підключених пристроїв. Увійдіть в акаунт у меню гри.', 'Пока нет подключённых устройств. Войдите в аккаунт в меню игры.', 'No connected devices yet. Sign in from the game menu to link a device.')}
                             </div>
                         ) : (
                             <div className="device-list">
@@ -539,7 +571,7 @@ export function AccountPage({ account, lang, t }) {
                                             <Laptop size={18} />
                                             <div>
                                                 <strong>
-                                                    Valkyrie Client · <code>{d.code}</code>
+                                                    Failoria · <code>{d.code}</code>
                                                 </strong>
                                                 <span>
                                                     {l('Чинний до', 'Действует до', 'Active until')} {d.expires_at.slice(0, 10)}
@@ -553,7 +585,7 @@ export function AccountPage({ account, lang, t }) {
                                                 className="btn danger-outline xs"
                                                 onClick={() => revokeOne(d.code)}
                                             >
-                                                {l('Відкликати', 'Отозвать', 'Revoke')}
+                                                {l('Відключити', 'Отключить', 'Disconnect')}
                                             </button>
                                         </div>
                                     </div>
@@ -569,12 +601,12 @@ export function AccountPage({ account, lang, t }) {
                                 {l('Моя бібліотека модів', 'Моя библиотека модов', 'My mod library')} · {library.length} / 32
                             </h3>
                             <a className="inline-link" href="/mods">
-                                {l('Відкрити каталог', 'Открыть каталог', 'Browse library')} <ArrowUpRight size={15} />
+                                {l('Відкрити каталог', 'Открыть каталог', 'Browse mods')} <ArrowUpRight size={15} />
                             </a>
                         </div>
                         {!library.length ? (
                             <div className="empty-inline">
-                                {l('У бібліотеці ще немає модів. Оберіть сюжетні або UI-моди у Бібліотеці.', 'В библиотеке пока нет модов. Выберите моды в Библиотеке.', 'Your library is empty. Add mods from the Mod Library.')}
+                                {l('У бібліотеці ще немає модів. Оберіть цікаві історії в каталозі.', 'В библиотеке пока нет модов. Выберите интересные истории в каталоге.', 'Your library is empty. Add mods from the catalog.')}
                             </div>
                         ) : (
                             <div className="mini-mod-list">
@@ -585,7 +617,7 @@ export function AccountPage({ account, lang, t }) {
                                             <span>v{m.version}</span>
                                         </a>
                                         <div className="mini-mod-right">
-                                            <span className="pill cyan">{l('Синхронізовано', 'Синхронизировано', 'Synced')}</span>
+                                            <span className="pill cyan">{l('У грі', 'В игре', 'Synced')}</span>
                                             <button
                                                 type="button"
                                                 className="icon-btn danger"
@@ -601,16 +633,16 @@ export function AccountPage({ account, lang, t }) {
                         )}
                     </section>
 
-                    {/* Cloud Saves (G50.8) */}
+                    {/* Cloud Saves */}
                     <section className="surface-card">
                         <div className="card-head">
                             <h3>
-                                {l('Хмарні збереження · Valkyrie Cloud', 'Облачные сохранения · Valkyrie Cloud', 'Cloud saves · Valkyrie Cloud')} · {saves.slots.length}
+                                {l('Хмарні збереження', 'Облачные сохранения', 'Cloud saves')} · {saves.slots.length}
                             </h3>
                         </div>
                         {!saves.slots.length ? (
                             <div className="empty-inline">
-                                {l('Хмарних збережень ще немає. Увійдіть в акаунт у грі, щоб синхронізувати прогрес між ПК та Android.', 'Облачных сохранений пока нет. Войдите в аккаунт в игре, чтобы синхронизировать прогресс между ПК и Android.', 'No cloud saves synced yet. Sign in inside Failoria to sync progress across PC & Android.')}
+                                {l('Збережень у хмарі ще немає. Увійдіть в акаунт у грі, щоб переносити прогрес між ПК і телефоном.', 'Сохранений в облаке пока нет. Войдите в аккаунт в игре, чтобы переносить прогресс между ПК и телефоном.', 'No cloud saves yet. Sign in inside Failoria to carry your progress between PC and mobile.')}
                             </div>
                         ) : (
                             <div className="mini-mod-list">
@@ -621,10 +653,9 @@ export function AccountPage({ account, lang, t }) {
                                                 {l('Профіль', 'Профиль', 'Profile')} {s.profile} · {s.slot} — {s.chapter}
                                             </strong>
                                             <div className="adm-sub-txt">
-                                                {s.progress_pct}% · rev #{s.revision} · {(s.client_saved_at || s.updated_at || '').slice(0, 16).replace('T', ' ')}
+                                                {s.progress_pct}% · {(s.client_saved_at || s.updated_at || '').slice(0, 16).replace('T', ' ')}
                                             </div>
                                         </div>
-                                        <span className="pill cyan">v{s.format_version}</span>
                                     </div>
                                 ))}
                             </div>
@@ -632,17 +663,17 @@ export function AccountPage({ account, lang, t }) {
                         {saves.backups.length > 0 && (
                             <div className="spaced-top">
                                 <span className="field-label">
-                                    {l('Резервні копії після конфліктів', 'Резервные копии после конфликтов', 'Conflict backups')}
+                                    {l('Резервні копії', 'Резервные копии', 'Backups')}
                                 </span>
                                 <div className="mini-mod-list">
                                     {saves.backups.slice(0, 5).map((b) => (
                                         <div className="mini-mod-row" key={b.id}>
                                             <div>
                                                 <strong>
-                                                    P{b.profile}/{b.slot} · {b.chapter} ({b.progress_pct}%)
+                                                    {l('Профіль', 'Профиль', 'Profile')} {b.profile} · {b.chapter} ({b.progress_pct}%)
                                                 </strong>
                                                 <div className="adm-sub-txt">
-                                                    rev #{b.revision} · {b.reason}
+                                                    {l('Резервна копія', 'Резервная копия', 'Backup')} #{b.revision}
                                                 </div>
                                             </div>
                                             <button
@@ -662,53 +693,59 @@ export function AccountPage({ account, lang, t }) {
                 </div>
 
                 <div className="acc-col">
-                    {/* Discord & Firebase Auth Links */}
+                    {/* Sign-In Methods */}
                     <section className="surface-card">
                         <div className="card-head">
-                            <h3>{l('Прив’язка Discord та Firebase', 'Привязка Discord и Firebase', 'Discord & Firebase Auth')}</h3>
+                            <h3>{l('Способи входу', 'Способы входа', 'Sign-in methods')}</h3>
                         </div>
                         <div className="discord-box">
                             <div>
-                                <strong>Discord OAuth2</strong>
+                                <strong>Google</strong>
                                 <p>
-                                    {user.discord
-                                        ? l('Ваш профіль Discord успішно прив’язано до цього акаунту.', 'Ваш профиль Discord успешно привязан к этому аккаунту.', 'Your Discord profile is linked to this Failoria account.')
-                                        : allowDiscord
-                                          ? l('Прив’яжіть Discord для швидкого входу на порталі.', 'Привяжите Discord для быстрого входа на портале.', 'Link Discord for quick one-click portal login.')
-                                          : l('Інтеграцію Discord вимкнено в налаштуваннях порталу.', 'Интеграция Discord отключена в настройках портала.', 'Discord integration is disabled in portal settings.')}
+                                    {user.firebase
+                                        ? l('Ваш акаунт Google підключено для швидкого входу.', 'Ваш аккаунт Google подключён для быстрого входа.', 'Your Google account is connected for quick sign-in.')
+                                        : account.firebaseEnabled
+                                          ? l('Підключіть Google для швидкого входу в один клік.', 'Подключите Google для быстрого входа в один клик.', 'Connect Google for one-click sign-in.')
+                                          : l('Вхід через Google тимчасово недоступний.', 'Вход через Google временно недоступен.', 'Google sign-in is temporarily unavailable.')}
                                 </p>
                             </div>
-                            {user.discord ? (
-                                <span className="pill cyan">{l('Прив’язано ✓', 'Привязано ✓', 'Linked ✓')}</span>
-                            ) : allowDiscord ? (
-                                <button type="button" className="btn outline sm" disabled={busy} onClick={discord}>
-                                    <Link2 size={15} />
-                                    {l('Прив’язати', 'Привязать', 'Link')}
+                            {user.firebase ? (
+                                <span className="pill cyan">{l('Підключено', 'Подключено', 'Connected')}</span>
+                            ) : account.firebaseEnabled ? (
+                                <button
+                                    type="button"
+                                    className="btn-google sm"
+                                    disabled={busy}
+                                    onClick={account.firebaseLogin}
+                                    aria-label="Google"
+                                >
+                                    <GoogleLogo />
+                                    <span>Google</span>
                                 </button>
                             ) : (
-                                <span className="pill muted">OFF</span>
+                                <span className="pill muted">—</span>
                             )}
                         </div>
                         <div className="discord-box spaced-top">
                             <div>
-                                <strong>Google · Firebase Auth</strong>
+                                <strong>Discord</strong>
                                 <p>
-                                    {user.firebase
-                                        ? l('Firebase Auth прив’язано — готово для сайту й майбутньої синхронізації.', 'Firebase Auth привязан — готово для сайта и будущей синхронизации.', 'Firebase Auth linked — ready for web & upcoming app sign-in.')
-                                        : account.firebaseEnabled
-                                          ? l('Прив’яжіть Google через Firebase Auth для єдиного входу.', 'Привяжите Google через Firebase Auth для единого входа.', 'Link Google via Firebase Auth for unified sign-in.')
-                                          : l('Налаштуйте Firebase в адмін-панелі (Інтеграції) для активації входу через Google.', 'Настройте Firebase в админ-панели (Интеграции) для активации входа через Google.', 'Configure Firebase in Admin → Integrations to enable Google sign-in.')}
+                                    {user.discord
+                                        ? l('Ваш профіль Discord підключено до цього акаунту.', 'Ваш профиль Discord подключён к этому аккаунту.', 'Your Discord profile is connected to this account.')
+                                        : allowDiscord
+                                          ? l('Підключіть Discord для швидкого входу на сайті.', 'Подключите Discord для быстрого входа на сайте.', 'Connect Discord for quick sign-in.')
+                                          : l('Вхід через Discord тимчасово недоступний.', 'Вход через Discord временно недоступен.', 'Discord sign-in is temporarily unavailable.')}
                                 </p>
                             </div>
-                            {user.firebase ? (
-                                <span className="pill cyan">{l('Прив’язано ✓', 'Привязано ✓', 'Linked ✓')}</span>
-                            ) : account.firebaseEnabled ? (
-                                <button type="button" className="btn cyan-outline sm" disabled={busy} onClick={account.firebaseLogin}>
-                                    <Shield size={15} />
-                                    {l('Прив’язати', 'Привязать', 'Link')}
+                            {user.discord ? (
+                                <span className="pill cyan">{l('Підключено', 'Подключено', 'Connected')}</span>
+                            ) : allowDiscord ? (
+                                <button type="button" className="btn outline sm" disabled={busy} onClick={discord}>
+                                    <Link2 size={15} />
+                                    <span>Discord</span>
                                 </button>
                             ) : (
-                                <span className="pill muted">OFF</span>
+                                <span className="pill muted">—</span>
                             )}
                         </div>
                     </section>
@@ -969,7 +1006,7 @@ export function Catalog({ user, lang, t }) {
                 <article className="mod-spotlight">
                     <div className="mod-spotlight-copy">
                         <span className="eyebrow-sm">
-                            {l('РЕКОМЕНДОВАНО ◆ КАТАЛОГ FAILORIA', 'РЕКОМЕНДУЕМ ◆ КАТАЛОГ FAILORIA', 'FEATURED ◆ FAILORIA CATALOG')}
+                            {l('Вибір редакції', 'Выбор редакции', 'Featured')}
                         </span>
                         <h2>
                             <a href={'/mods/' + spotlight.id}>{spotlight.name}</a>
@@ -1288,18 +1325,18 @@ export function ModDetailPage({ slug, user, lang, t }) {
                     <section className="surface-card detail-body">
                         {tab === 'about' && (
                             <>
-                                <h3>◆ {l('Про модифікацію', 'О модификации', 'About this mod')}</h3>
+                                <h3>{l('Про модифікацію', 'О модификации', 'About this mod')}</h3>
                                 <p className="detail-prose">{portal.description || mod.about || mod.plot}</p>
                                 {mod.plot && (
                                     <>
-                                        <h4>◆ {l('Сюжет і сценарії', 'Сюжет и сценарии', 'Plot & scenarios')}</h4>
+                                        <h4>{l('Сюжет і сценарії', 'Сюжет и сценарии', 'Plot & scenarios')}</h4>
                                         <p className="detail-prose">{mod.plot}</p>
                                         {mod.scenarios && <p className="muted-copy">{mod.scenarios}</p>}
                                     </>
                                 )}
                                 {mod.addons && (
                                     <>
-                                        <h4>◆ {l('Доповнення та фінали', 'Дополнения и финалы', 'Additions & endings')}</h4>
+                                        <h4>{l('Доповнення та фінали', 'Дополнения и финалы', 'Additions & endings')}</h4>
                                         <p className="muted-copy">{mod.addons}</p>
                                     </>
                                 )}
@@ -1308,15 +1345,11 @@ export function ModDetailPage({ slug, user, lang, t }) {
 
                         {tab === 'compat' && (
                             <div className="compat-details">
-                                <h3>◆ {l('Сумісність і вимоги', 'Совместимость и требования', 'Compatibility & requirements')}</h3>
+                                <h3>{l('Сумісність і вимоги', 'Совместимость и требования', 'Compatibility & requirements')}</h3>
                                 <dl className="compat-dl">
                                     <div>
                                         <dt>{l('Версія гри', 'Версия игры', 'Game version')}</dt>
                                         <dd>Failoria {portal.game_version || 'v0.22+'}</dd>
-                                    </div>
-                                    <div>
-                                        <dt>{l('Версія рушія', 'Версия движка', 'Engine version')}</dt>
-                                        <dd>Valkyrie Engine v{portal.engine_version || '1.0'}</dd>
                                     </div>
                                     <div>
                                         <dt>{l('Потрібні моди', 'Требуемые моды', 'Required mods')}</dt>
@@ -1336,10 +1369,10 @@ export function ModDetailPage({ slug, user, lang, t }) {
 
                         {tab === 'changelog' && (
                             <>
-                                <h3>◆ {l('Історія змін', 'История изменений', 'Changelog')}</h3>
+                                <h3>{l('Історія змін', 'История изменений', 'Changelog')}</h3>
                                 <p className="detail-prose">
                                     {portal.changelog ||
-                                        `v${mod.version} — ${l('Актуальна опублікована версія у Бібліотеці Failoria.', 'Актуальная опубликованная версия в Библиотеке Failoria.', 'Current published release in the Failoria Mod Library.')}`}
+                                        `v${mod.version} — ${l('Актуальна опублікована версія в каталозі Failoria.', 'Актуальная опубликованная версия в каталоге Failoria.', 'Current published release in the Failoria catalog.')}`}
                                 </p>
                             </>
                         )}
@@ -1361,7 +1394,7 @@ export function ModDetailPage({ slug, user, lang, t }) {
                                 : l('Додати в бібліотеку', 'Добавить в библиотеку', 'Add to library')}
                         </button>
                         <small className="side-hint">
-                            {l('Автоматична синхронізація з грою після авторизації', 'Автоматическая синхронизация с игрой после входа', 'Syncs automatically when signed in inside the game')}
+                            {l('Синхронізується з грою після входу в акаунт', 'Синхронизируется с игрой после входа в аккаунт', 'Syncs with the game once you sign in')}
                         </small>
                         <div className="side-btn-row">
                             <button
@@ -1390,20 +1423,16 @@ export function ModDetailPage({ slug, user, lang, t }) {
 
                     {/* Compatibility Summary */}
                     <div className="surface-card">
-                        <h4 className="side-title">◆ {l('Сумісність та вимоги', 'Совместимость и требования', 'Compatibility')}</h4>
+                        <h4 className="side-title">{l('Сумісність', 'Совместимость', 'Compatibility')}</h4>
                         <div className="kv-list">
                             <div>
                                 <span>{l('Версія гри', 'Версия игры', 'Game version')}</span>
                                 <strong className="cyan-txt">Failoria {portal.game_version || 'v0.22+'}</strong>
                             </div>
                             <div>
-                                <span>{l('Рушій', 'Движок', 'Engine')}</span>
-                                <strong>Valkyrie v{portal.engine_version || '1.0'}</strong>
-                            </div>
-                            <div>
                                 <span>{l('Віковий рейтинг', 'Возрастной рейтинг', 'Rating')}</span>
                                 <strong className={portal.nsfw ? 'danger-txt' : ''}>
-                                    {portal.nsfw ? '18+ (NSFW)' : l('Загальний', 'Общий', 'General')}
+                                    {portal.nsfw ? '18+' : l('Загальний', 'Общий', 'General')}
                                 </strong>
                             </div>
                             <div>
@@ -1417,10 +1446,10 @@ export function ModDetailPage({ slug, user, lang, t }) {
 
                     {/* Required Helper Mods */}
                     <div className="surface-card">
-                        <h4 className="side-title">◆ {l('Потрібні допоміжні моди', 'Нужные вспомогательные моды', 'Required helper mods')}</h4>
+                        <h4 className="side-title">{l('Потрібні моди', 'Нужные моды', 'Required mods')}</h4>
                         {!allRequires.length ? (
                             <p className="muted-copy small">
-                                {l('Працює автономно, додаткові моди не потрібні.', 'Работает автономно, дополнительные моды не требуются.', 'Standalone mod — no extra dependencies needed.')}
+                                {l('Додаткові моди не потрібні.', 'Дополнительные моды не требуются.', 'No extra mods required.')}
                             </p>
                         ) : (
                             <div className="dep-list">
@@ -1433,7 +1462,7 @@ export function ModDetailPage({ slug, user, lang, t }) {
                                                 <a href={found ? '/mods/' + dep : undefined}>
                                                     <strong>{found ? found.name : dep}</strong>
                                                 </a>
-                                                <span>{found ? 'v' + found.version : l('Залежність за ID', 'Зависимость по ID', 'Dependency ID')}</span>
+                                                <span>{found ? 'v' + found.version : dep}</span>
                                             </div>
                                             {hasIt ? (
                                                 <span className="pill cyan">✓ {l('Є', 'Есть', 'Added')}</span>
@@ -1456,9 +1485,9 @@ export function ModDetailPage({ slug, user, lang, t }) {
                         )}
                     </div>
 
-                    {/* System Capabilities */}
+                    {/* Capabilities */}
                     <div className="surface-card">
-                        <h4 className="side-title">◆ {l('Системні дозволи', 'Системные разрешения', 'System capabilities')}</h4>
+                        <h4 className="side-title">{l('Що змінює мод', 'Что меняет мод', 'What this mod changes')}</h4>
                         <div className="tag-row">
                             {(portal.capabilities || ['scenes_audio']).map((cap) => (
                                 <span key={cap} className="tag-pill">

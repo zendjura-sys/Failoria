@@ -71,78 +71,78 @@ const cookieCopy = [
     {
         badge: 'Файли cookie',
         title: 'Налаштування конфіденційності',
-        desc: 'Ми використовуємо необхідні cookie для сеансу, безпеки та збереження мови. Аналітика вмикається лише за вашою згодою.',
+        desc: 'Ми використовуємо необхідні cookie для входу, безпеки та збереження мови. Статистика вмикається лише за вашою згодою.',
         acceptAll: 'Прийняти все',
         essentialOnly: 'Лише необхідні',
         customize: 'Налаштувати',
-        save: 'Зберегти вибір',
+        save: 'Зберегти',
         privacy: 'Політика конфіденційності',
         close: 'Закрити',
         alwaysOn: 'Завжди увімк.',
         cats: {
             necessary: {
                 title: 'Необхідні',
-                desc: 'Автентифікація, захист CSRF та стабільна робота сайту.',
+                desc: 'Вхід в акаунт, захист даних і стабільна робота сайту.',
             },
             preferences: {
-                title: 'Налаштування інтерфейсу',
-                desc: 'Запам’ятовування вибраної мови та параметрів перегляду.',
+                title: 'Налаштування',
+                desc: 'Збереження вибраної мови та параметрів відображення.',
             },
             analytics: {
-                title: 'Аналітика (Firebase)',
-                desc: 'Анонімна статистика відвідувань для покращення порталу Failoria.',
+                title: 'Статистика відвідувань',
+                desc: 'Знеособлені дані про перегляди, які допомагають покращувати сайт.',
             },
         },
     },
     {
         badge: 'Файлы cookie',
         title: 'Настройки конфиденциальности',
-        desc: 'Мы используем необходимые cookie для сессии, безопасности и языка интерфейса. Аналитика включается только с вашего согласия.',
+        desc: 'Мы используем необходимые cookie для входа, безопасности и языка интерфейса. Статистика включается только с вашего согласия.',
         acceptAll: 'Принять все',
         essentialOnly: 'Только необходимые',
         customize: 'Настроить',
-        save: 'Сохранить выбор',
+        save: 'Сохранить',
         privacy: 'Политика конфиденциальности',
         close: 'Закрыть',
         alwaysOn: 'Всегда вкл.',
         cats: {
             necessary: {
                 title: 'Необходимые',
-                desc: 'Авторизация, защита CSRF и базовая работа портала.',
+                desc: 'Вход в аккаунт, безопасность и базовая работа сайта.',
             },
             preferences: {
-                title: 'Настройки интерфейса',
-                desc: 'Сохранение выбранного языка и предпочтений отображения.',
+                title: 'Настройки',
+                desc: 'Сохранение выбранного языка и параметров отображения.',
             },
             analytics: {
-                title: 'Аналитика (Firebase)',
-                desc: 'Анонимная статистика посещений для улучшения портала Failoria.',
+                title: 'Статистика посещений',
+                desc: 'Обезличенные данные о просмотрах, помогающие улучшать сайт.',
             },
         },
     },
     {
         badge: 'Cookies',
         title: 'Privacy preferences',
-        desc: 'We use essential cookies for sessions, security, and language preference. Analytics loads only after your consent.',
+        desc: 'We use essential cookies for sign-in, security, and language preference. Visit statistics are enabled only with your consent.',
         acceptAll: 'Accept all',
         essentialOnly: 'Essential only',
         customize: 'Customize',
-        save: 'Save preferences',
+        save: 'Save',
         privacy: 'Privacy policy',
         close: 'Close',
         alwaysOn: 'Always on',
         cats: {
             necessary: {
                 title: 'Essential',
-                desc: 'Sign-in session, CSRF protection, and core site security.',
+                desc: 'Account sign-in, security, and core site functionality.',
             },
             preferences: {
-                title: 'Interface preferences',
-                desc: 'Remembers your selected language and viewing options.',
+                title: 'Preferences',
+                desc: 'Remembers your chosen language and display settings.',
             },
             analytics: {
-                title: 'Analytics (Firebase)',
-                desc: 'Anonymous usage insights to help improve the Failoria portal.',
+                title: 'Visit statistics',
+                desc: 'Anonymous usage insights that help us improve the site.',
             },
         },
     },
@@ -207,7 +207,7 @@ export function CookieBanner({ lang = 0, enabled = true }) {
                         <Cookie size={18} />
                     </span>
                     <div>
-                        <span className="cookie-eyebrow">◆ {c.badge}</span>
+                        <span className="cookie-eyebrow">{c.badge}</span>
                         <h3>{c.title}</h3>
                     </div>
                 </div>

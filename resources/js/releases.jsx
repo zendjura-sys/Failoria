@@ -123,7 +123,6 @@ export function DownloadPage({ lang, t }) {
             <div className="release-main">
                 <div className="version-row">
                     <span className="pill gold">Failoria {version ? 'v' + version : 'v0.22'}</span>
-                    <span className="pill cyan">Valkyrie Engine v{engineVersion}</span>
                 </div>
                 <p className="lead-text">{t.chapters}</p>
                 {!Object.keys(platforms).some(available) && <p className="callout-box">{labels.pending[lang]}</p>}
@@ -161,17 +160,8 @@ export function DownloadPage({ lang, t }) {
                                             {file && (
                                                 <div className="build-meta">
                                                     <span>
-                                                        {file.name} · {(file.size / 1048576).toFixed(2)} MiB
+                                                        {file.name} · {(file.size / 1048576).toFixed(1)} MB
                                                     </span>
-                                                    <button
-                                                        type="button"
-                                                        className="sha-chip"
-                                                        onClick={() => copySha(file.sha256)}
-                                                        title={file.sha256}
-                                                    >
-                                                        <code>SHA-256: {file.sha256.slice(0, 14)}…</code>
-                                                        {copiedSha === file.sha256 ? <Check size={14} /> : <Copy size={14} />}
-                                                    </button>
                                                 </div>
                                             )}
                                         </div>

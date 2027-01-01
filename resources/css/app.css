@@ -3824,16 +3824,11 @@ textarea:focus-visible {
 }
 
 /* ============================================================================
-   MODERN PUBLIC PORTAL ANIMATIONS & MICRO-INTERACTIONS (Solid, zero blur)
+   PUBLIC PORTAL MOTION & OFFICIAL GOOGLE SIGN-IN BUTTON (Studio craft, zero blur)
    ============================================================================ */
-.header-progress {
-    position: absolute;
-    left: 0;
-    bottom: -1px;
-    height: 2px;
-    background: linear-gradient(90deg, var(--accent-gold) 0%, var(--accent-cyan) 100%);
-    pointer-events: none;
-    transition: width 120ms linear;
+.hero-sep {
+    color: var(--border-gold-strong);
+    font-weight: 400;
 }
 
 .desktop-nav a::before {
@@ -3842,11 +3837,11 @@ textarea:focus-visible {
     left: 0;
     right: 0;
     bottom: 0;
-    height: 2px;
+    height: 1.5px;
     background: var(--accent-gold);
     transform: scaleX(0);
-    transform-origin: center;
-    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform-origin: left;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .desktop-nav a:hover::before {
     transform: scaleX(1);
@@ -3856,111 +3851,80 @@ textarea:focus-visible {
 }
 
 .hero-bg.shown {
-    animation: heroKenBurns 13s ease-out forwards;
+    animation: heroKenBurns 16s ease-out forwards;
 }
 @keyframes heroKenBurns {
     0% {
-        transform: scale(1.06);
+        transform: scale(1.03);
     }
     100% {
         transform: scale(1);
     }
 }
 
-.hero-grid-accent {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0.16;
-    background-image:
-        linear-gradient(to right, rgba(217, 184, 108, 0.14) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(217, 184, 108, 0.08) 1px, transparent 1px);
-    background-size: 72px 72px;
-    mask-image: linear-gradient(120deg, #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 78%);
-}
-
-.eyebrow-pulse {
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--accent-cyan);
-    box-shadow: 0 0 0 0 rgba(86, 204, 242, 0.55);
-    animation: cyanPulse 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-@keyframes cyanPulse {
-    0%,
-    100% {
-        box-shadow: 0 0 0 0 rgba(86, 204, 242, 0.5);
-    }
-    55% {
-        box-shadow: 0 0 0 7px rgba(86, 204, 242, 0);
-    }
-}
-
 .btn {
-    position: relative;
-    overflow: hidden;
     transition:
-        background-color 200ms ease,
-        border-color 200ms ease,
-        color 200ms ease,
-        transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease,
+        transform 180ms ease;
 }
 .btn:active:not(:disabled) {
-    transform: translateY(0) scale(0.985);
+    transform: translateY(0);
 }
 
-.btn-shimmer::after {
-    content: '';
-    position: absolute;
-    top: -20%;
-    left: -130%;
-    width: 52%;
-    height: 140%;
-    transform: skewX(-24deg);
-    background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(255, 252, 232, 0.42) 50%,
-        transparent 100%
-    );
-    pointer-events: none;
-    animation: ctaShimmer 4.8s ease-in-out infinite;
+/* Official Google Sign-In button */
+.btn-google {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    border: 1px solid #dadce0;
+    color: #1f1f1f;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    transition: background-color 160ms ease, border-color 160ms ease;
 }
-.btn-shimmer:hover::after {
-    animation-duration: 1.4s;
+.btn-google:hover:not(:disabled) {
+    background: #f4f6f9;
+    border-color: #c2c8d0;
+    color: #111111;
 }
-@keyframes ctaShimmer {
-    0%,
-    62% {
-        left: -130%;
-    }
-    100% {
-        left: 165%;
-    }
+.btn-google.sm {
+    min-height: 38px;
+    padding: 0 14px;
+    font-size: 13px;
+}
+.btn-google.full {
+    width: 100%;
+}
+.btn-google svg {
+    flex-shrink: 0;
 }
 
 .btn-hero-about svg {
-    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .btn-hero-about:hover svg {
-    transform: translateX(4px);
+    transform: translateX(3px);
 }
 
 .thumb-btn {
     position: relative;
-    transition: opacity 220ms ease, border-color 220ms ease, transform 220ms ease;
-}
-.thumb-btn:hover {
-    transform: translateY(-2px);
+    transition: opacity 200ms ease, border-color 200ms ease;
 }
 .thumb-progress {
     position: absolute;
     left: 0;
     bottom: 0;
-    height: 3px;
+    height: 2px;
     width: 0;
     background: var(--accent-gold);
     animation: slideProgress 7.2s linear forwards;
@@ -3974,13 +3938,13 @@ textarea:focus-visible {
     }
 }
 
-/* Scroll-reveal entrance for public sections & cards */
+/* Restrained editorial scroll-reveal */
 .reveal-item {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(14px);
     transition:
-        opacity 640ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-        transform 640ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+        opacity 520ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 520ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
 }
 .reveal-item.is-visible {
     opacity: 1;
@@ -3989,105 +3953,51 @@ textarea:focus-visible {
 
 .bento-card {
     transition:
-        border-color 240ms ease,
-        background-color 240ms ease,
-        transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.bento-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--accent-gold), var(--accent-cyan));
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
-    z-index: 2;
-}
-.bento-card:hover::before {
-    transform: scaleX(1);
+        border-color 220ms ease,
+        background-color 220ms ease;
 }
 .bento-card:hover {
-    transform: translateY(-4px);
+    transform: none;
 }
 .bento-bg {
-    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
 }
 .bento-card:hover .bento-bg {
-    transform: scale(1.06);
-    opacity: 0.44;
+    transform: scale(1.035);
+    opacity: 0.4;
 }
 .bento-link svg {
-    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .bento-card:hover .bento-link svg {
-    transform: translateX(5px);
+    transform: translateX(3px);
 }
 
-/* Character Showcase motion */
-.char-constellation {
-    animation: orbitSpin 42s linear infinite;
-}
-.char-constellation::before {
-    content: '';
-    position: absolute;
-    inset: 26px;
-    border-radius: 50%;
-    border: 1px dashed rgba(217, 184, 108, 0.2);
-    animation: orbitSpinReverse 28s linear infinite;
-}
-@keyframes orbitSpin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
-}
-@keyframes orbitSpinReverse {
-    from {
-        transform: rotate(360deg);
-    }
-    to {
-        transform: rotate(0deg);
-    }
-}
-
+/* Clean grounded character transition */
 .char-portrait img {
-    animation: charEnter 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards, charFloat 6s ease-in-out 500ms infinite;
+    animation: charEnter 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 @keyframes charEnter {
     from {
         opacity: 0;
-        transform: translateY(18px) scale(0.965);
+        transform: translateY(8px);
     }
     to {
         opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-@keyframes charFloat {
-    0%,
-    100% {
         transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-7px);
     }
 }
 
 .char-name {
-    animation: textSlideIn 340ms cubic-bezier(0.22, 1, 0.36, 1);
+    animation: textSlideIn 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .char-watermark {
-    animation: watermarkFade 480ms ease-out;
+    animation: watermarkFade 380ms ease-out;
 }
 @keyframes textSlideIn {
     from {
         opacity: 0;
-        transform: translateX(-10px);
+        transform: translateX(-6px);
     }
     to {
         opacity: 1;
@@ -4097,47 +4007,41 @@ textarea:focus-visible {
 @keyframes watermarkFade {
     from {
         opacity: 0;
-        transform: scale(0.94);
     }
     to {
         opacity: 1;
-        transform: scale(1);
     }
 }
 
-/* Editorial cards & news micro-interactions */
+/* Editorial cards & news transitions */
 .mini-poster {
-    transition: border-color 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.mini-poster:hover {
-    transform: translateY(-3px);
+    transition: border-color 200ms ease;
 }
 .mini-poster img,
 .news-item img {
-    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .mini-poster:hover img,
 .news-item:hover img {
-    transform: scale(1.05);
+    transform: scale(1.03);
 }
 .news-item {
     overflow: hidden;
-    transition: border-color 220ms ease, background-color 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: border-color 200ms ease, background-color 200ms ease;
 }
 .news-item:hover {
     border-color: var(--border-gold-strong);
-    background: #252951;
-    transform: translateY(-2px);
+    background: #23274d;
 }
 
-/* Subpages & Modals smooth entrance */
+/* Subpages & Modals subtle entrance */
 .page-transition {
-    animation: pageEnter 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    animation: pageEnter 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 @keyframes pageEnter {
     from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(6px);
     }
     to {
         opacity: 1;
@@ -4146,25 +4050,25 @@ textarea:focus-visible {
 }
 .world-modal,
 .adm-confirm-modal {
-    animation: modalPop 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    animation: modalPop 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 @keyframes modalPop {
     from {
         opacity: 0;
-        transform: translateY(14px) scale(0.97);
+        transform: translateY(8px);
     }
     to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
     }
 }
 .bottom-sheet {
-    animation: sheetRise 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    animation: sheetRise 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 @keyframes sheetRise {
     from {
-        transform: translateY(32px);
-        opacity: 0.4;
+        transform: translateY(20px);
+        opacity: 0.6;
     }
     to {
         transform: translateY(0);

@@ -173,7 +173,7 @@ function WikiAndSimulator({ t, lang }) {
             {mode === 'lore' ? (
                 <div className="lore-grid">
                     <article className="surface-card">
-                        <h3>◆ {l('Система довіри (0–100)', 'Система доверия (0–100)', 'Companion bond (0–100)')}</h3>
+                        <h3>{l('Система довіри (0–100)', 'Система доверия (0–100)', 'Companion bond (0–100)')}</h3>
                         <ul className="clean-list">
                             <li><strong>21+</strong> — {l('Товариші: відкриваються нові репліки в дорозі.', 'Товарищи: открываются новые реплики в пути.', 'Companions: unlocks new road dialogues.')}</li>
                             <li><strong>46+</strong> — {l('Особлива довіра: особиста сцена й парний прийом у бою.', 'Особое доверие: личная сцена и парный приём в бою.', 'Deep trust: personal scene & combo battle skill.')}</li>
@@ -182,7 +182,7 @@ function WikiAndSimulator({ t, lang }) {
                         </ul>
                     </article>
                     <article className="surface-card">
-                        <h3>◆ {l('Приручення та бої', 'Приручение и бои', 'Taming & battles')}</h3>
+                        <h3>{l('Приручення та бої', 'Приручение и бои', 'Taming & battles')}</h3>
                         <p className="detail-prose">
                             {l(
                                 'У першій дії сім ключових боїв, включно з боєм проти Червоного дракона, Кракена та Королеви мурах. Поразка в бою не карає — Елія перемотує час, щоб ви могли спробувати іншу тактику.',
@@ -201,7 +201,7 @@ function WikiAndSimulator({ t, lang }) {
                                 <h3>
                                     {mode === 'sim'
                                         ? l('Випало 12 навичок від Елії · Оберіть 6', 'Выпало 12 навыков от Элии · Выберите 6', 'Elia dealt 12 skills · Pick 6')
-                                        : l('Усі 19 навичок Системи (EX та SSS)', 'Все 19 навыков Системы (EX и SSS)', 'All 19 System skills (EX & SSS)')}
+                                        : l('Усі 19 навичок Системи', 'Все 19 навыков Системы', 'All 19 System skills')}
                                 </h3>
                             </div>
                             <div className="sim-controls">
@@ -287,7 +287,7 @@ function WikiAndSimulator({ t, lang }) {
                             </blockquote>
                         </div>
                         <div className="elia-draft">
-                            <h4>{l('Твоя стартова шістка · Пробний білд', 'Твоя стартовая шестёрка · Пробный билд', 'Your starting six · Draft build')}</h4>
+                            <h4>{l('Твоя стартова шістка', 'Твоя стартовая шестёрка', 'Your starting six')}</h4>
                             <div className="six-slots">
                                 {Array.from({ length: 6 }).map((_, idx) => {
                                     const skill = pickedObjects[idx];
@@ -314,11 +314,10 @@ function WikiAndSimulator({ t, lang }) {
                                 })}
                             </div>
                             <p className="sim-disclaimer">
-                                ◆{' '}
                                 {l(
-                                    'Інтерактивна проба механіки · Не змінює збереження у грі',
-                                    'Интерактивная проба механики · Не меняет сохранения в игре',
-                                    'Interactive mechanic preview · Does not modify game saves',
+                                    'Пробний симулятор — не змінює збереження у грі',
+                                    'Пробный симулятор — не меняет сохранения в игре',
+                                    'Preview simulator — does not affect your game saves',
                                 )}
                             </p>
                             <div className="side-btn-row">
