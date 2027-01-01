@@ -21,7 +21,14 @@ jobs:
         working-directory: native
         shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout (SHA-256)
+        # actions/checkout@v4 cannot fetch a commit from a repository with SHA-256 objects.
+        shell: bash
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

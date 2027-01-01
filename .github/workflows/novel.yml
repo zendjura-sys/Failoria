@@ -28,7 +28,14 @@ jobs:
         lang: ['None', '"russian"', '"english"']
         part: [start, chapters]
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout (SHA-256)
+        # actions/checkout@v4 cannot fetch a commit from a repository with SHA-256 objects.
+        shell: bash
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
       - name: Ren'Py
         run: |
           curl -fsSLO "https://www.renpy.org/dl/$RENPY/renpy-$RENPY-sdk.tar.bz2"
@@ -60,7 +67,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout (SHA-256)
+        # actions/checkout@v4 cannot fetch a commit from a repository with SHA-256 objects.
+        shell: bash
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
