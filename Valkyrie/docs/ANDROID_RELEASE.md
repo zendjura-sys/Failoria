@@ -1,0 +1,67 @@
+# Перша публікація Failoria для Android
+
+Ідентифікатор гри для публікації — `studio.gcdev.failoria`. Debug має суфікс
+`.debug` та окремі дані. Старі прототипи з іншими ID не оновляться поверх.
+Зміна назви рушія на ID гри не впливає.
+
+## До створення першого запису в Play Console
+
+1. Погодьте схему оновлень із власником. Для взаємозамінних інсталяцій з одним
+   ID підписи APK мають збігатися. Власник створює на захищеній машині окремі
+   ключі підпису гри та завантаження. У Play App Signing при першій реєстрації
+   імпортуйте ключ підпису гри за інструкцією Play Console з PEPK. Цей самий
+   ключ підписує прямий APK. Для AAB зареєструйте окремий сертифікат завантаження.
+   Якщо Google створить ключ гри самостійно, приватний ключ не можна буде
+   експортувати для самостійного підпису APK. Для незалежної інсталяції з сайту
+   спершу потрібен окремий applicationId.
+2. Зробіть зашифровану резервну копію ключів і перевірте відновлення. Не передавайте
+   приватні ключі, паролі чи файли сховищ у Git, чат або артефакти CI. Ключі
+   GameCon і ключ оновлень ресурсів Valkyrie мають інше призначення.
+3. Звірте SHA-256 публічних сертифікатів із Play Console. Для оновлення використовуйте
+   більший versionCode узгоджено для обох каналів.
+
+## Підготовка
+
+Працюйте з перевіреного коміту Valkyrie з усіма погодженими змінами G50.
+Старий workflow native.yml збирає інший проєкт. Потрібні JDK 17+, Android SDK,
+NDK з підтримкою 16 КіБ, CMake 3.24+, libcurl з HTTPS і OpenSSL для arm64-v8a.
+Звірте targetSdk з вимогами Play Console на дату публікації. У шаблоні SDL зараз API 35.
+З теки Valkyrie після отримання SDL через CMake:
+
+```sh
+python3 failoria/compile.py
+python3 android/stage.py failoria --pack
+cd build-android-failoria-packed
+```
+
+У захищеному середовищі задайте змінні з префіксом FAILORIA_UPLOAD_ для Play
+або FAILORIA_APP_ для прямого APK. Суфікси — KEYSTORE (абсолютний шлях поза
+репозиторієм), STORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD. Відкривайте доступ
+лише до потрібного ключа. Не зберігайте значення у Gradle properties.
+Задайте VERSION_CODE і VERSION_NAME перед викликом. Виконуйте канали в окремих
+чистих робочих теках. Скрипт release.gradle підключається генератором stage.py.
+
+```sh
+bash gradlew --no-daemon --no-configuration-cache -PBUILD_WITH_CMAKE -PfailoriaChannel=play \\
+  -PfailoriaVersionCode="$VERSION_CODE" -PfailoriaVersionName="$VERSION_NAME" :app:bundleRelease
+jarsigner -verify -verbose -certs app/build/outputs/bundle/release/app-release.aab
+
+bash gradlew --no-daemon --no-configuration-cache -PBUILD_WITH_CMAKE -PfailoriaChannel=direct \\
+  -PfailoriaVersionCode="$VERSION_CODE" -PfailoriaVersionName="$VERSION_NAME" :app:assembleRelease
+apksigner verify --verbose --print-certs app/build/outputs/apk/release/app-release.apk
+zipalign -c -P 16 -v 4 app/build/outputs/apk/release/app-release.apk
+```
+
+## Перевірка перед поширенням
+
+- Перевірте AAB через bundletool validate, сертифікати, ELF LOAD усіх .so на
+  сумісність зі сторінками 16 КіБ і запуск на відповідному пристрої.
+- Внутрішнє тестування Play, прямий APK, оновлення в обидва боки з вищим
+  versionCode, збереження, відновлення після згортання, авторизація, DLC, офлайн.
+- Перевірте видалення акаунта у грі та через сайт, політику конфіденційності,
+  декларацію Data safety, віковий рейтинг, доступ для перевірки, знімки та /app.
+  Публікуйте на сайті тільки перевірений APK з SHA-256.
+
+[Play App Signing](https://developer.android.com/studio/publish/app-signing) ·
+[Сторінки 16 КіБ](https://developer.android.com/guide/practices/page-sizes) ·
+[Вимоги до цільового API](https://support.google.com/googleplay/android-developer/answer/11926878)

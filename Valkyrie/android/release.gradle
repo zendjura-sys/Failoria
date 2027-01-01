@@ -1,0 +1,44 @@
+// Applied only to the generated Failoria app. Never put signing data in the project.
+def channel = providers.gradleProperty('failoriaChannel').orNull
+android.buildTypes.debug.applicationIdSuffix = '.debug'
+androidComponents.beforeVariants(androidComponents.selector().withBuildType('release')) { variant ->
+    variant.enable = channel != null
+}
+if (channel != null) {
+    if (!(channel in ['play', 'direct']) || !project.hasProperty('BUILD_WITH_CMAKE')) {
+        throw new GradleException('Use -PBUILD_WITH_CMAKE and -PfailoriaChannel=play or direct')
+    }
+    def prefix = channel == 'play' ? 'FAILORIA_UPLOAD_' : 'FAILORIA_APP_'
+    def required = { suffix ->
+        def name = prefix + suffix
+        def value = System.getenv(name)
+        if (!value) throw new GradleException("Missing environment variable: $name")
+        return value
+    }
+    def path = new File(required('KEYSTORE'))
+    if (!path.isAbsolute() || !path.isFile() ||
+        path.canonicalFile.toPath().startsWith(rootDir.parentFile.parentFile.canonicalFile.toPath())) {
+        throw new GradleException('Select an existing keystore outside the repository using an absolute path')
+    }
+    def code = providers.gradleProperty('failoriaVersionCode').orNull
+    def version = providers.gradleProperty('failoriaVersionName').orNull
+    if (!(code ==~ /[1-9][0-9]{0,9}/) || code.toLong() > 2100000000L ||
+        !(version ==~ /[0-9]+(\.[0-9]+){1,3}([-+][a-zA-Z0-9.-]+)?/)) {
+        throw new GradleException('Provide failoriaVersionCode and failoriaVersionName')
+    }
+    def signing = android.signingConfigs.create('failoriaRelease')
+    signing.storeFile = path
+    signing.storePassword = required('STORE_PASSWORD')
+    signing.keyAlias = required('KEY_ALIAS')
+    signing.keyPassword = required('KEY_PASSWORD')
+    android.defaultConfig.versionCode = code.toInteger()
+    android.defaultConfig.versionName = version
+    android.buildTypes.release.signingConfig = signing
+    android.lint.abortOnError = true
+    gradle.taskGraph.whenReady { graph ->
+        def forbidden = channel == 'play' ? 'assembleRelease' : 'bundleRelease'
+        if (graph.hasTask(":app:$forbidden")) {
+            throw new GradleException("Wrong release task for $channel")
+        }
+    }
+}

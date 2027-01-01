@@ -1,1 +1,9 @@
 /novel/game/portal-url.txt
+
+# Android signing material stays outside the repository.
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+key.properties
