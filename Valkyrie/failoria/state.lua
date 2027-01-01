@@ -29,6 +29,18 @@ end
 local settingsProtected=settings~=nil and not validSettings(settings)
 local function storeSettings(o) return not settingsProtected and A.store(9,o) end
 local options=not settingsProtected and settings or {lang=1,sound=true,motion=true,speed=1}
+-- Settings that came later: what is missing or damaged takes its usual value.
+local usual={textSpeed=60,autoSpeed=50,glass=70,textSize=2}
+local function percent(v,d) return type(v)=='number' and v>=0 and v<=100 and math.floor(v) or d end
+local function complete()
+ for k,d in pairs(usual) do options[k]=percent(options[k],d) end
+ if options.textSize<1 or options.textSize>3 then options.textSize=2 end
+ if type(options.volume)~='table' then options.volume={} end
+ for k,d in pairs({master=90,music=80,ambience=80,effects=85}) do options.volume[k]=percent(options.volume[k],d) end
+ if type(options.evening)~='boolean' then options.evening=true end
+ if type(options.motes)~='boolean' then options.motes=true end
+end
+complete()
 if not options.disabledMods then options.disabledMods={} end
 if not options.disabledDlc then options.disabledDlc={} end
 -- Existing saves remain with the original local player.
@@ -49,7 +61,7 @@ local function playerName(p)
  return p.name~='' and p.name or ({'ГРАВЕЦЬ','ИГРОК','PLAYER'})[options.lang]
 end
 local auto,skip,seen=false,false,{}
-local message,expiry='',0
+local message,messageIcon,expiry='',nil,0
 local function tr(uk,ru,en) return ({uk,ru,en})[options.lang] end
 local function lang(t)
  if not t then return '' end
@@ -75,7 +87,7 @@ local function text(t)
  local s=lang(t):gsub('%[__%(FRIENDS%[beloved%(%)%[0%]%]%)%]',belovedName())
  return (s:gsub('%[(.-)%]',vars):gsub('{.-}',''))
 end
-local function alert(t) message=t;expiry=ticks+120 end
+local function alert(t,pic) message=t;messageIcon=pic;expiry=ticks+120 end
 local function sound(key) if options.sound then A.sound(key) end end
 local function clone(x)
  if type(x)~='table' then return x end

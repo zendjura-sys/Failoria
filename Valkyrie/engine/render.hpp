@@ -198,7 +198,7 @@ struct SDL3Renderer final : IRenderer {
         SDL_SetRenderLogicalPresentation(r, 0, 0, SDL_LOGICAL_PRESENTATION_DISABLED);
         const float k = std::max(width / 1280.f, height / 720.f);
         const SDL_FRect at{(width - 1280 * k) / 2, (height - 720 * k) / 2, 1280 * k, 720 * k};
-        SDL_SetTextureColorMod(t, 105, 105, 105);
+        SDL_SetTextureColorMod(t, 145, 145, 145);
         SDL_SetTextureAlphaMod(t, 255);
         SDL_RenderTexture(r, t, nullptr, &at);
         SDL_FlushRenderer(r);

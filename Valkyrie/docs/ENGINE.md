@@ -17,6 +17,7 @@
 | Переходи між сценами | Ren’Py (dissolve, ImageDissolve, pixellate) | Є: 10 видів, `Valkyrie.transition` |
 | Рух і ланцюжки рухів | Ren’Py ATL, Unity Timeline, Unreal Sequencer | Є: `ease.timeline`; редактора доріжок немає |
 | Текст із позначками, побуквений | Ren’Py | Є: шар `rich` і `typewriter` |
+| Матове скло, круглі вікна, тіні, значки SVG | Unity UI, UMG | Є: шари `glass`, `round`, `mist`, `measure` |
 | Переклади з формами чисел | Ren’Py, Unity Localization | Є: `i18n` |
 | Голос, притишення музики під голос | Ren’Py (emphasize_audio) | Є: `Valkyrie.voice` |
 | Сцени з об’єктів, шаблони, вкладення | Unity Prefab, Unreal Blueprint class | Є: `scene` |

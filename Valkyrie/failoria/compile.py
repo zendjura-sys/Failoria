@@ -196,6 +196,12 @@ def localized(t):
 for entry in data['updates']:
     entry[1]=localized(entry[1])
     entry[2]=list(map(localized,entry[2]))
+# What came with this engine only; the older game does not have it.
+data['updates'].insert(0,['0.23',"Гра в новому вигляді¦Игра в новом виде¦A new look for the game",[
+  "Усі екрани стали світлими й скляними: меню, розмови, бій, сумка, збереження. Літери й кнопки більші.¦Все экраны стали светлыми и стеклянными: меню, разговоры, бой, сумка, сохранения. Буквы и кнопки крупнее.¦Every screen is bright glass now: menu, talks, battle, bag and saves. Letters and buttons are larger.",
+  "Окрема гучність для музики, природи й ефектів, швидкість і розмір тексту.¦Отдельная громкость для музыки, природы и эффектов, скорость и размер текста.¦Separate volume for music, ambience and effects, and text speed and size.",
+  "Збереження показують місце, розділ і час. З’явилися нагороди.¦Сохранения показывают место, главу и время. Появились награды.¦Saves show the place, chapter and time. Awards are here.",
+  "Вхід просто в грі: страж біля воріт перевірить перепустку.¦Вход прямо в игре: страж у ворот проверит пропуск.¦Sign in inside the game: the guard at the gate checks your pass."]])
 for op,*args in script:
     if op in ('call','jump') and args[0] not in labels:
         raise ValueError(args)
@@ -218,6 +224,7 @@ images={p.relative_to(game/'images').as_posix():True for p in sorted((game/'imag
 for folder in ('images','audio','gui','fonts'):
     shutil.copytree(game/folder,out/folder,dirs_exist_ok=True)
 shutil.copytree(here/'fonts',out/'fonts',dirs_exist_ok=True)
+shutil.copytree(here/'icons',out/'gui/icon',dirs_exist_ok=True) # Drawn for the glass interface, SVG.
 for icon in (here/'title').glob('*.png'):
     shutil.copyfile(icon,out/'gui/title'/icon.name)
 # Compile the bundled, versioned mod only. Never execute code supplied by archives.
@@ -323,7 +330,7 @@ def validate_story():
 
 validate_story()
 (out/'valkyrie.png').unlink(missing_ok=True) # The splash uses the small mark of the opening.
-config={'format':'Valkyrie Engine Game','name':'Failoria','splash':'gui/title/valkyrie.png','version':1,'canvas':'failoria','menuFont':'fonts/ElMessiri-Bold.ttf','font':'fonts/ShoreText.ttf','titleFont':'fonts/ShoreTitle.ttf',
+config={'format':'Valkyrie Engine Game','name':'Failoria','splash':'gui/title/valkyrie.png','version':1,'canvas':'failoria','menuFont':'fonts/ElMessiri-Bold.ttf','font':'fonts/ShoreText.ttf','titleFont':'fonts/ShoreTitle.ttf','boldFont':'fonts/ShoreTextMedium.ttf',
         'scene':'scene.json','script':'game.lua','sounds':{s:'audio/'+s+'.ogg' for s in sorted(sounds)}}
 (out/'portal.json').write_text(json.dumps({'origin':'https://failoria.sbs'}))
 (out/'game.veg').write_text(json.dumps(config,indent=2),encoding='utf8')

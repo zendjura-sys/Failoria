@@ -10,7 +10,7 @@ import zlib
 
 from manifest import read_game
 
-MEDIA = {'.png', '.jpg', '.webp', '.ogg'}
+MEDIA = {'.png', '.jpg', '.webp', '.svg', '.ogg'}
 ROOTS = {'images', 'audio', 'gui', 'art'}
 
 

@@ -5,11 +5,14 @@ local function proceed()
   if #history>64 then table.remove(history,1) end
  end
  step()
+ if S.current then earn() end
 end
 local function save(n)
  local p=snapshot()
+ p.saved=A.date()
  local ok=writeSave(n,p)
  if ok and (n==0 or writeSave(0,p)) then resume=true end
+ refreshSlots()
  if not ok and readSave(n)==false then alert(protectedLabel());return end
  alert(ok and tr('Збережено','Сохранено','Saved') or tr('Помилка запису','Ошибка записи','Write error'))
 end
@@ -35,14 +38,55 @@ local function enterNode(index)
  elseif effects[node.effect] then sound(node.effect) end
 end
 local gateCalled
+-- A window opened from another window returns to it.
+local cameFrom={}
+local shelf={save=true,load=true,cloud=true}
+local function open(id)
+ if overlay and overlay~=id and not (shelf[overlay] and shelf[id]) then cameFrom[id]=overlay
+ elseif overlay and shelf[overlay] then cameFrom[id]=cameFrom[overlay]
+ elseif not overlay then cameFrom={} end
+ overlay=id;auto=false;skip=false;page=1
+end
+local heard
+local function loudness()
+ if not A.volume then return end
+ local v=options.volume
+ local now=v.master*1000000+v.music*10000+v.ambience*100+v.effects
+ if heard==now then return end
+ heard=now
+ A.volume('music',v.master*v.music/10000);A.volume('ambience',v.master*v.ambience/10000);A.volume('sound',v.master*v.effects/10000)
+end
+local function slide(id,value)
+ local key=id:sub(7)
+ value=math.floor(math.max(0,math.min(100,value))+.5)
+ if key=='text' then options.textSpeed=value elseif key=='auto' then options.autoSpeed=value elseif key=='glass' then options.glass=math.max(40,value)
+ else options.volume[key]=value end
+ loudness()
+end
+local function typing()
+ local o=S.screen=='say' and P[S.last]
+ return o and typed(utf8.len(text(o[4])))~=nil
+end
 local function action(id)
  local k=S.screen
  local n=tonumber(id:match('%d+$'))
- if id=='accounts' then overlay='accounts'
+ if id=='accounts' then open('accounts')
+ elseif id:find('^tab:') then settingsTab=id:sub(5)
+ elseif id:find('^slide:') then
+  local key=id:sub(7)
+  local now=options.volume[key] or ({text=options.textSpeed,auto=options.autoSpeed,glass=options.glass})[key]
+  slide(id,now>=100 and 0 or now+10);storeSettings(options)
+ elseif id=='langnext' then options.lang=options.lang%3+1;storeSettings(options)
+ elseif id:find('^size%d') then options.textSize=n;storeSettings(options)
+ elseif id=='defaults' then
+  if settingsTab=='sound' then
+   options.volume=nil;options.sound=true;for key in pairs(usual) do options[key]=nil end
+  else options.motion=true;options.evening=nil;options.motes=nil end
+  complete();loudness();storeSettings(options)
  elseif id=='gate' then overlay=nil;gateCalled=true
  elseif id=='disconnect' then A.portal('logout')
  elseif id=='catalog' then A.portal('catalog')
- elseif id=='cloudConflict' then overlay='cloud_conflict'
+ elseif id=='cloudConflict' then open('cloud_conflict')
  elseif id=='cloudKeepClient' then A.portal('cloud_keep_client');overlay=nil
  elseif id=='cloudKeepServer' then A.portal('cloud_keep_server');overlay=nil
  elseif id=='cloudSync' then
@@ -106,58 +150,51 @@ local function action(id)
   if added then options.profiles[n]=profile() end
   options.active=n
   if storeSettings(options) then
-   start();S.screen='title';focus=nil;seen={}
-   resume=readSave(0) and true or false
-   if added then S.edit='';overlay='rename' end
+   start();S.screen='title';seen={}
+   refreshSlots()
+   if added then S.edit='';overlay='rename';cameFrom={rename='accounts'} end
   else
    options.active=prev
    if added then options.profiles[n]=nil end
    overlay=nil;alert(tr('Помилка запису','Ошибка записи','Write error'))
   end
- elseif id=='rename' then S.edit=options.profiles[options.active].name;overlay='rename'
+ elseif id=='rename' then S.edit=options.profiles[options.active].name;open('rename')
  elseif id=='apply' then
   local p=options.profiles[options.active]
   local old=p.name
   p.name=S.edit:match('^%s*(.-)%s*$')
-  if storeSettings(options) then overlay='accounts'
+  if storeSettings(options) then overlay=cameFrom.rename or 'accounts'
   else p.name=old;overlay=nil;alert(tr('Помилка запису','Ошибка записи','Write error')) end
  elseif id=='continue' then restore(0)
  elseif id=='lantern' then start();S.pc=labels.lantern_start;step()
  elseif id=='new' then start();step()
  elseif id=='quit' then S.screen='quit'
- elseif id=='home' then if S.current then save(0) end;start();S.screen='title'
+ elseif id=='home' then if S.current then save(0) end;start();S.screen='title';expiry=0;refreshSlots()
  elseif id=='close' then
   if overlay=='episode' then overlay='mods';episode=nil;node=nil
-  elseif overlay=='about' or overlay=='updates' or overlay=='help' then overlay='settings'
-  elseif overlay=='rename' then overlay='accounts' else overlay=nil end
+  else
+   if overlay=='settings' then storeSettings(options) end
+   overlay=cameFrom[overlay]
+  end
  elseif id=='prev' then page=page-1
  elseif id=='more' then page=page+1
- elseif id=='settings' or id=='history' or id=='load' or id=='save' or id=='updates' or id=='help' or id=='about' or id=='mods' or id=='bag' then
-  overlay=id;auto=false;skip=false;page=1
+ elseif id=='settings' or id=='history' or shelf[id] or id=='updates' or id=='help' or id=='mods' or id=='bag' or id=='pause' or id=='awards' then
+  open(id)
   if id=='mods' then modNotice='';if #library==0 and #dlcItems==0 and phase=='' then modsTab='mods' end end
-  if id=='load' or id=='save' then
-   for i=1,6 do
-    local p=readSave(i)
-    slotLabels[i]=p==false and protectedLabel()
-     or p and ((p.hero~='' and p.hero or tr('Герой','Герой','Hero'))..'  ·  '..tr('Рів. ','Ур. ','LV ')..(p.xp//60+1))
-     or '—'
-   end
-  end
- elseif id=='speed' or id=='motion' or id=='sound' or id:find('^lang') then
-  if id=='speed' then options.speed=options.speed==2 and .5 or options.speed*2
-  elseif n then options.lang=n
-  else options[id]=not options[id] end
+  if shelf[id] then refreshSlots() end
+ elseif id=='motion' or id=='sound' or id=='evening' or id=='motes' or id:find('^lang%d') then
+  if n then options.lang=n else options[id]=not options[id] end
   storeSettings(options)
  elseif id:find('^slot') then
   if overlay=='save' then save(n);overlay=nil else restore(n) end
- elseif id=='qs' then save(1)
+ elseif id=='qs' then overlay=nil;save(1)
  elseif id=='ql' then restore(1)
  elseif id=='back' then
   if #history>0 then S=table.remove(history);S.start=ticks;auto=false;skip=false;if #logbook>0 then table.remove(logbook) end end
  elseif id=='auto' then auto=not auto;skip=false;timeout=ticks+100
  elseif id=='skip' then skip=not skip;auto=false
  elseif id=='leave' then
-  if overlay then overlay=nil
+  if overlay then overlay=cameFrom[overlay]
   elseif k=='sys_menu' and not S.worn.sword then alert(tr('Торкнися меча двічі, щоб узяти його в руки','Коснись меча дважды, чтобы взять его в руки','Tap the sword twice to equip it'))
   else proceed() end
  elseif id:find('^item:') then
@@ -199,7 +236,7 @@ local function action(id)
    else S.tries=(S.tries or 0)+1;S.start=ticks;sound('wood') end
   end
  elseif k=='grab' then S._return=math.abs(S.marker-.5)<=S.width;proceed()
- elseif id=='next' then proceed() end
+ elseif id=='next' then if typing() then S.start=-100000 else proceed() end end
 end
 -- Opening. The splash and the launcher have shown the marks and checked for updates; then go
 -- load → poster → auth (account, sign-in window, greeting) → mods → out → menu.
@@ -312,6 +349,7 @@ local function opening(touch,press,x,y,entry,key)
  return true
 end
 -- A new place, a new pose or the start of a battle replaces the old picture softly.
+local led
 local seenPlace,seenCast,seenScreen
 local function blend()
  local place=S.screen=='title' and 'title' or S.bg
@@ -335,8 +373,8 @@ function update(dt)
  local k=S.screen
  local id
  local previous=overlay
- local interactive=overlay or k=='menu' or k=='battle' or k=='skill_select' or k=='sys_menu' or k=='chase_goblin'
- if interactive then
+ loudness()
+ if interactive() then
   if x~=mx or y~=my then
    mx,my=x,y
    selected=underPointer(x,y)
@@ -346,21 +384,9 @@ function update(dt)
   if key=='up' or key=='down' then selected=navigate(key)
   elseif press and not touch and selected then id=selected end
  end
- if k=='title' and not overlay then
-  if x~=mx or y~=my then
-   mx,my=x,y
-   focus=x>=55 and x<498 and math.floor((y-272)/68.5)+1 or nil
-   if x>=822 and x<1262 and y>=615 and y<703 then focus=7 end
-   if focus and (focus<1 or focus>7 or (focus==1 and not resume)) then focus=nil end
-  end
-  if key=='up' or key=='down' then
-   local first=resume and 1 or 2
-   focus=first+((focus or first)-first+(key=='up' and -1 or 1))%(8-first)
-  elseif press and not touch then id=({'continue','new','load','mods','settings','quit','accounts'})[focus or (resume and 1 or 2)] end
- end
  if key=='back' then
   id=nil;touch=false
-  if overlay then action('close') else action('settings') end
+  if overlay then action(overlay=='bag' and 'leave' or 'close') else action(k=='title' and 'settings' or 'pause') end
  elseif (k=='name' and not overlay) or overlay=='rename' then
   if overlay=='rename' and press and not touch and not id then id='apply' end
   if key=='delete' then S.edit=S.edit:sub(1,(utf8.offset(S.edit,-1) or 1)-1) end
@@ -370,12 +396,20 @@ function update(dt)
   end
  end
  if touch then id=underPointer(x,y) end
+ -- A finger on a slider leads it until it is lifted.
+ if overlay=='settings' then
+  if touch and id and id:find('^slide:') then led=id;local at=sliders[id];slide(id,(x-at[1])*100/at[2]);id=nil
+  elseif led then
+   local finger=A.touches and A.touches()[1]
+   if finger then local at=sliders[led];slide(led,(finger.x-at[1])*100/at[2]) else led=nil;storeSettings(options) end
+  end
+ end
  if not overlay and not id and key~='back' then
   if choice>0 and k=='menu' and S.options[choice] then id='choice'..choice
   elseif press then
    if k=='say' or k=='chapter' or k=='pause' or k=='chapter_card' or k=='inspect' or k=='conflict' or k=='quest_close' or k=='alien_note' or k=='awaken' or (k=='name' and not touch) then id='next'
-   elseif not touch then id=(k=='chase_goblin' and S.track==4) and 'catch' or ({title='new',battle='strike',skill_select='confirm',sys_menu='leave',grab='catch'})[k] end
-  elseif k=='say' and (auto and ticks>=timeout or skip and seen[S.last] and ticks%4==0) then id='next'
+   elseif not touch then id=(k=='chase_goblin' and S.track==4) and 'catch' or ({title=resume and 'continue' or 'new',battle='strike',skill_select='confirm',sys_menu='leave',grab='catch'})[k] end
+  elseif k=='say' and (auto and ticks>=timeout and not typing() or skip and seen[S.last] and ticks%4==0) then id='next'
   elseif k=='chapter' and ticks-S.start>=(P[S.current][6] and 276 or 228) or k=='pause' and ticks-S.start>60*P[S.current][2] then id='next' end
  end
  if id then action(id) end

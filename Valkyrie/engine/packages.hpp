@@ -42,7 +42,7 @@ inline void indexMedia(const Files &files, MediaIndex &index, const string &path
         const bool audio = name.ends_with(".ogg");
         check(packagePath(name) && (name.starts_with("images/") || name.starts_with("gui/") ||
                   name.starts_with("audio/") || name.starts_with("art/")) &&
-                  (audio || name.ends_with(".png") || name.ends_with(".jpg") || name.ends_with(".webp")),
+                  (audio || name.ends_with(".png") || name.ends_with(".jpg") || name.ends_with(".webp") || name.ends_with(".svg")),
               path + ": unsupported media path");
         auto bytes = e[1].get<Uint64>();
         check(bytes && bytes <= (audio ? 32u : 16u) * 1048576 && offset + bytes <= total &&

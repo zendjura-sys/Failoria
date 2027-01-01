@@ -45,6 +45,8 @@ with tempfile.TemporaryDirectory() as folder:
     fails("function update() Valkyrie.tilemap('a', {image = 'x', columns = 2, rows = 2, tileW = 8, cells = {1}}) end", 'number of cells')
     fails("function update() Valkyrie.draw {'mesh', '', 0, 0, points = {{0, 0}}, triangles = {1, 2, 3}} end", 'triangle')
     fails("function update() Valkyrie.voice('absent.ogg') end", 'absent.ogg')
+    fails("function update() Valkyrie.measure('a', 4) end", 'font size')
+    fails("function update() Valkyrie.draw {'glass', '', 0, 0, 9, 9, 0xffffffff, 20, fade = 7} end", 'plate')
     fails("function update() Valkyrie.use('tasks').new():run(function() error('in a task') end) end\n"
           "local t = Valkyrie.use('tasks').new() t:run(function() error('in a task') end) function update() t:step() end", 'in a task')
 print('stage ok')

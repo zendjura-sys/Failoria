@@ -13,6 +13,7 @@
 двійкових збірок додати відповідні тексти ліцензій.
 - Box2D 3.1.1, MIT, https://github.com/erincatto/box2d
 - stb_vorbis, public domain, https://github.com/nothings/stb
+- NanoSVG (коміт 5cefd984), zlib, Mikko Mononen, https://github.com/memononen/nanosvg
 - Ефект chime.ogg та спрайт Елії з novel/game, відомості в docs/licenses.md.
 
 - libwebp 1.5.0, BSD-3-Clause, https://github.com/webmproject/libwebp/tree/v1.5.0

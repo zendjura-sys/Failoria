@@ -17,6 +17,10 @@
       "type": "string",
       "minLength": 1
     },
+    "boldFont": {
+      "type": "string",
+      "minLength": 1
+    },
     "titleFont": {
       "type": "string",
       "minLength": 1

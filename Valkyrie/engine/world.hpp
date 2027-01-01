@@ -58,12 +58,16 @@ struct Layer {
     float phase = 0;                 // Time of moving letters, particles and light.
     std::shared_ptr<const Mesh> mesh{};
     string ref{};                      // The emitter or the map; data is its picture.
+    SDL_Color to{}, edge{};            // Plates: the colour at the bottom and the line around.
+    float shadow = 0, fade = 1, radius = 0; // The soft shadow, the visibility of the whole plate, round corners of a picture.
     bool operator==(const Layer &o) const {
         return type == o.type && data == o.data && ref == o.ref && SDL_RectsEqualFloat(&box, &o.box) &&
                SDL_memcmp(&color, &o.color, sizeof color) == 0 && size == o.size &&
                flipX == o.flipX && angle == o.angle &&
                SDL_RectsEqualFloat(&source, &o.source) && blend == o.blend && order == o.order &&
-               reveal == o.reveal && phase == o.phase && mesh == o.mesh;
+               reveal == o.reveal && phase == o.phase && mesh == o.mesh &&
+               SDL_memcmp(&to, &o.to, sizeof to) == 0 && SDL_memcmp(&edge, &o.edge, sizeof edge) == 0 &&
+               shadow == o.shadow && fade == o.fade && radius == o.radius;
     }
 };
 struct World {

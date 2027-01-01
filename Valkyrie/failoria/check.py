@@ -1,5 +1,7 @@
 """Run against a temporary copy. The shipping project never contains the test driver."""
+from concurrent.futures import ThreadPoolExecutor
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -36,26 +38,33 @@ with tempfile.TemporaryDirectory(dir=src.parent / 'build') as temp:
 
     # Create a second local player, verify that it cannot resume the first
     # player's game, then switch back and resume the original line.
-    original = [(201,376),(0,0),(627,569)]
-    secondary = original + [(1120,651),(631,322),(622,448),(1021,122),(201,306)]
+    # Places of the controls on the 1280×720 canvas.
+    resume, fresh, load, mods, settings = [(201,y) for y in (291,357,423,489,555)]
+    back, home, accounts, about = (0,0), (627,600), (870,650), (564,83)
+    original = [fresh,back,home]
+    secondary = original + [accounts,(631,334),(622,268),(959,116),resume]
     replay(secondary, 'title:0')
-    replay(secondary+[(1120,651),(631,235),(201,306)], 'say:2')
-    replay([(1120,651),(631,522)], 'rename:0')
-    rename = [(1120,651),(631,522)]
-    replay(rename + [(0,0)], "accounts:0")
-    replay(rename + [dict(text="Марко"), dict(key="delete"), dict(text="ія"), (630,450)], "accounts:0")
-    replay([dict(key="back", press=True, x=201, y=376)], "settings:0")
-    replay([(201,580),(650,501),(0,0),(0,0)], "title:0")
+    replay(secondary+[accounts,(631,196),resume], 'say:2')
+    replay([accounts,(631,426)], 'rename:0')
+    rename = [accounts,(631,426)]
+    replay(rename + [back], "accounts:0")
+    replay(rename + [dict(text="Марко"), dict(key="delete"), dict(text="ія"), (630,268)], "accounts:0")
+    replay([dict(key="back", press=True, x=201, y=357)], "settings:0")
+    replay([settings,about,(640,321),back], "settings:0")
+    replay([settings,about,(640,321),back,back], "title:0")
+    replay([settings,(447,179),back], "title:0") # The finger on a slider never closes the window.
     down, up, enter = dict(key="down"), dict(key="up"), dict(press=True)
-    replay([(201,512), down, enter], "chapter:2364")
-    replay([(201,580), up, enter], "help:0")
-    replay([(1120,651), down, down, enter], "rename:0")
-    replay([(201,443), down, up, enter], "title:0")
-    replay([(201,443)], "load:0")
-    replay([(201,512),(641,561)], "chapter:2364")
-    replay([(201,306)], "title:0")
-    replay([(201,376),(0,0),(627,569),(201,306)], "say:2")
-    replay([(201,580),(650,501)], "updates:0")
+    replay([mods, up, enter], "chapter:2364")
+    replay([settings, about, up, up, enter], "help:0")
+    replay([accounts, down, down, down, down, enter], "rename:0")
+    replay([load, down, down, down, enter], "title:0")
+    replay([load], "load:0")
+    replay([mods,(641,605)], "chapter:2364")
+    replay([resume], "title:0")
+    replay([fresh,back,home,resume], "say:2")
+    replay([settings,about,(640,321)], "updates:0")
+    replay([(950,650)], "awards:0")
+    replay([(1160,650),back], "title:0")
     game = (src/"game.lua").read_text(encoding="utf8")
     for collect in ('true','false'):
         mod_test = """
@@ -104,7 +113,7 @@ local function saw(text) if not shown[text] then shown[text]=frame;order[#order+
 options.lang=2
 A.draw=function(layer)
  local t=layer[2]
- if t=='Загрузка' or t=='Проверка аккаунта' or t=='Проверка модов и DLC' or t=='Стой, путник! Покажи пропуск.' or t=='С возвращением, Марко!' or t=='ПРОДОЛЖИТЬ' then saw(t) end
+ if t=='Загрузка' or t=='Проверка аккаунта' or t=='Проверка модов и DLC' or t=='Стой, путник! Покажи пропуск.' or t=='С возвращением, Марко!' or t=='РОДОЛЖИТЬ' then saw(t) end
  drawLayer(layer)
 end
 A.portal=function() return now,name,false,'','' end
@@ -118,9 +127,9 @@ function update(dt)
  elseif frame==250 then selected='guest';A.event=function() return false,true,0,0,0,'','' end
  elseif frame==251 then A.event=event end
  tick(dt)
- local expected=({guest={'Загрузка','Стой, путник! Покажи пропуск.','ПРОДОЛЖИТЬ'},
-  known={'Загрузка','Проверка аккаунта','С возвращением, Марко!','Проверка модов и DLC','ПРОДОЛЖИТЬ'},
-  ['local']={'Загрузка','ПРОДОЛЖИТЬ'}})[CASE]
+ local expected=({guest={'Загрузка','Стой, путник! Покажи пропуск.','РОДОЛЖИТЬ'},
+  known={'Загрузка','Проверка аккаунта','С возвращением, Марко!','Проверка модов и DLC','РОДОЛЖИТЬ'},
+  ['local']={'Загрузка','РОДОЛЖИТЬ'}})[CASE]
  if frame==600 then
   assert(#order==#expected,table.concat(order,' > '))
   for i,v in ipairs(expected) do assert(order[i]==v,table.concat(order,' > ')) end
@@ -184,7 +193,7 @@ local play=coroutine.wrap(function()
  tap('login');assert(sent[2]=='login')
  now='browser';note='';go(2);assert(words['Открыть ещё раз'])
  now='welcome';go(3);assert(words['С возвращением, Марко! Проходи!'])
- now='ready';go(400);assert(not intro and not typing and words['ПРОДОЛЖИТЬ'])
+ now='ready';go(400);assert(not intro and not typing and words['РОДОЛЖИТЬ'])
  now='guest';action('gate');go(60);assert(intro and words['Войти в ворота'])
  queue[1]={key='back'};go(120);assert(not intro and #sent==2)
  while true do mode('gate-ok',false);coroutine.yield() end
@@ -333,10 +342,16 @@ end
     (project/'game.lua').write_text(game+'\n'+workshop,encoding='utf8')
     assert run(1)=='library-ok'
     driver = (here/"test.lua").read_text(encoding="utf8")
-    for route in range(1,7):
-        lang = route%3+1
-        config = f"\nlocal seed,route,language={20+route},{route},{lang}\n"
-        (project/"game.lua").write_text(game+config+driver,encoding="utf8")
-        status = run(2600)
-        print(route,lang,status,flush=True)
-        assert status=="complete"
+    def walk(route):
+        # Every route in a copy of its own: they can go at the same time.
+        copy = Path(temp)/f"route{route}"
+        shutil.copytree(project, copy, copy_function=os.link)
+        (copy/"game.lua").unlink()
+        config = f"\nlocal seed,route,language={20+route},{route},{route%3+1}\n"
+        (copy/"game.lua").write_text(game+config+driver,encoding="utf8")
+        output = subprocess.run([binary, "--headless", copy, "--frames", "2600"], capture_output=True, text=True, encoding="utf8")
+        return route, json.loads(output.stdout)["status"] if output.returncode==0 else output.stderr[-500:]
+    with ThreadPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
+        for route, status in pool.map(walk, range(1,7)):
+            print(route,status,flush=True)
+            assert status=="complete", status

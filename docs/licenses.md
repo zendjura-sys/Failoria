@@ -84,3 +84,8 @@ GIF до пакета гри не входить.
 
 Valkyrie/docs/screens/failoria-comparison.jpg та failoria-scenes.jpg
 отримано з ігрових матеріалів проєкту програмним рендером Valkyrie.
+
+### Значки інтерфейсу Failoria G50.17
+
+Valkyrie/failoria/icons/*.svg намальовано кодом для цього проєкту, без чужих наборів.
+Картинки SVG відкриває NanoSVG (zlib), текст ліцензії — у Valkyrie/LICENSES.md.

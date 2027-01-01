@@ -59,18 +59,12 @@ def main():
         ms_per_frame = dt_ms / frames
 
         # 3. Verify reduced-motion toggle & settings accessible purely via keyboard (Esc -> Down -> Enter)
-        a11y_events = [
-            {"frame": 1, "key": "back"},      # Opens settings overlay on title
-            {"frame": 2, "key": "down"},
-            {"frame": 3, "key": "down"},
-            {"frame": 4, "key": "down"},
-            {"frame": 5, "key": "down"},
-            {"frame": 6, "key": "down"},      # Focuses motion toggle
-            {"frame": 7, "press": True},      # Toggles motion off without mouse
-            {"frame": 8, "key": "back"},      # Closes settings
-        ]
+        keys = [{"key": "back"}] + [{"key": "down"}] * 2 + [{"press": True}]  # Settings, the "Screen" tab.
+        keys += [{"key": "down"}] * 6 + [{"press": True}]  # Four tabs, the cross, then the motion toggle.
+        keys += [{"key": "back"}]
+        a11y_events = [{"frame": i, **key} for i, key in enumerate(keys, 1)]
         (packed / "a11y.json").write_text(json.dumps(a11y_events), encoding="utf8")
-        _, a11y_out = run_timed(["--headless", str(packed), "--frames", "12", "--replay", "a11y.json"])
+        _, a11y_out = run_timed(["--headless", str(packed), "--frames", "14", "--replay", "a11y.json"])
         assert "title:" in a11y_out, f"Expected return to title after keyboard settings flow: {a11y_out}"
 
         # Peak child RSS in MiB (Linux ru_maxrss is in KiB)

@@ -1,7 +1,7 @@
 -- The gate: a guard checks the pass. Signing in and making a new account happen here, inside the game.
 local gate={fresh=false,login='',password='',email=''}
 do
-local navy,grey,blue,white=0x131a45ff,0x4b567fff,0x1557bdff,0xffffffff
+local navy,grey,blue,white=0x1b2140ff,0x434b74ff,0x3f62d8ff,0xffffffff
 local limits={login=160,password=72,email=160}
 local function round(x,y,w,h,c,radius) draw('round','',x,y,w,h,c,radius) end
 local function ways() return A.ways and A.ways() or {} end
@@ -66,8 +66,7 @@ local function field(name,x,y,w,h,size)
 end
 local function press(id,text,x,y,w,h,main)
  ring(id,x,y,w,h,16)
- round(x,y+3,w,h,0x131a4533,16)
- round(x,y,w,h,main and blue or white,16)
+ plate(x,y,w,h,16,main and blue or white,main and 0xffffff70 or white,8)
  txt(text,x+10,y,w-20,h,main and 25 or 21,main and white or navy)
  hot(id,x,y-4,w,h+8)
 end
@@ -79,8 +78,8 @@ local function outside()
 end
 -- The keyboard takes the lower half of a phone: one field at a time moves to the top.
 local function narrow()
- box(0,0,1280,720,0x0d133899)
- round(40,16,1200,196,0xf6f8feff,24)
+ draw('mist','',0,0,1280,720,0xb9bee6ff)
+ glass(40,16,1200,196,24,'strong')
  if gate.note then
   local _,words=answer(gate.note)
   txt(words,76,26,1128,42,24,0xb3261eff,'textLeft')
@@ -92,9 +91,10 @@ function gate.picture()
  img('images/bg gate.jpg',0,0,1280,720)
  local mood,words=speech()
  actor('guard',mood,350,790,760)
- round(110,548,500,138,0xf6f8fef2,22)
- txt(tr('Страж','Страж','Guard'),138,558,440,32,22,blue,'textLeft')
- txt(words,138,588,450,92,26,navy,'dialogueLeft')
+ glass(96,548,520,138,22,'strong')
+ glass(124,520,wide(tr('Страж','Страж','Guard'),24,'bold')+52,48,16,'strong')
+ txt(tr('Страж','Страж','Guard'),124,519,wide(tr('Страж','Страж','Guard'),24,'bold')+52,48,24,navy,'bold')
+ txt(words,128,582,464,92,25,navy,'dialogueLeft')
 end
 function gate.card()
  if gate.hello then return end
@@ -102,10 +102,9 @@ function gate.card()
  local busy=phase=='signing'
  local wait=phase=='browser'
  local height=wait and 330 or gate.fresh and 536 or 470
- for i=1,3 do round(648-i*3,124-i*2,522+i*6,height+i*6,0x131a4518,26+i*3) end
- round(648,124,522,height,0xeff3fcf5,26)
+ glass(648,124,522,height,26,'strong')
  img('images/item/pass.png',x,y,50,50)
- txt(tr('Перепустка','Пропуск','Your pass'),x+64,y,400,50,33,navy,'titleLeft')
+ txt(tr('Перепустка','Пропуск','Your pass'),x+64,y,400,50,32,navy,'boldLeft')
  if wait then
   txt(tr('Увійди на сторінці, що відкрилась. Повертатися можна одразу: гра продовжить сама.','Войди на странице, которая открылась. Возвращаться можно сразу: игра продолжит сама.','Sign in on the page that has opened. You can come back at any time: the game goes on by itself.'),x,202,w,96,21,grey,'textLeft')
   press('login',tr('Відкрити ще раз','Открыть ещё раз','Open it again'),x,310,w,58,true)
@@ -114,7 +113,7 @@ function gate.card()
  end
  y=202
  if ways().registration~=false then
-  round(x,y,w,50,0xcdd5eaff,15)
+  plate(x,y,w,50,15,0x5a62962e,0xffffffb0)
   for i,t in ipairs{{'old',tr('Вхід','Вход','Sign in')},{'fresh',tr('Я тут уперше','Я здесь впервые','I’m new here')}} do
    local left=x+(i-1)*w/2
    local on=gate.fresh==(i==2)

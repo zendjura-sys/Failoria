@@ -114,11 +114,22 @@ int main(int argc, char **argv) {
             app.step();
         }
         if (args.mode == "--capture" || args.mode == "--capture-splash") {
-            std::unique_ptr<SDL_Surface, decltype(&SDL_DestroySurface)> surface(
-                SDL_CreateSurface(1280, 720, SDL_PIXELFORMAT_RGBA32), SDL_DestroySurface);
-            check(bool(surface), "Cannot create capture");
-            std::unique_ptr<SDL_Renderer, decltype(&SDL_DestroyRenderer)> renderer(
-                SDL_CreateSoftwareRenderer(surface.get()), SDL_DestroyRenderer);
+            std::unique_ptr<SDL_Surface, decltype(&SDL_DestroySurface)> surface(nullptr, SDL_DestroySurface);
+            std::unique_ptr<SDL_Window, decltype(&SDL_DestroyWindow)> window(nullptr, SDL_DestroyWindow);
+            std::unique_ptr<SDL_Renderer, decltype(&SDL_DestroyRenderer)> renderer(nullptr, SDL_DestroyRenderer);
+            // VALKYRIE_CAPTURE=2400x1080 draws in a real window of this size, as a phone does.
+            int width = 0, height = 0;
+            const char *real = SDL_getenv("VALKYRIE_CAPTURE");
+            if (real && SDL_sscanf(real, "%dx%d", &width, &height) == 2) {
+                check(SDL_Init(SDL_INIT_VIDEO), SDL_GetError());
+                window.reset(SDL_CreateWindow("Valkyrie", width, height, 0));
+                check(bool(window), SDL_GetError());
+                renderer.reset(SDL_CreateRenderer(window.get(), nullptr));
+            } else {
+                surface.reset(SDL_CreateSurface(1280, 720, SDL_PIXELFORMAT_RGBA32));
+                check(bool(surface), "Cannot create capture");
+                renderer.reset(SDL_CreateSoftwareRenderer(surface.get()));
+            }
             check(bool(renderer), SDL_GetError());
             if (args.mode == "--capture-splash") {
                 check(bool(app.splash), "Project has no splash logo");
@@ -126,8 +137,17 @@ int main(int argc, char **argv) {
             } else {
                 SDL3Renderer display(renderer.get(), app.files, app.config, app.world);
                 display.draw(app.world, "");
+                for (int again = 0; !surface && again < 2; ++again) {
+                    SDL_Delay(300); // The sides are decoded in the background, so they come a moment later.
+                    display.canvas.settle();
+                    display.draw(app.world, "");
+                }
             }
-            check(SDL_SaveBMP(surface.get(), "valkyrie.bmp"), "Cannot save capture");
+            if (!surface) { // With the strips on both sides of a wide screen.
+                SDL_SetRenderLogicalPresentation(renderer.get(), 0, 0, SDL_LOGICAL_PRESENTATION_DISABLED);
+                surface.reset(SDL_RenderReadPixels(renderer.get(), nullptr));
+            }
+            check(surface && SDL_SaveBMP(surface.get(), "valkyrie.bmp"), "Cannot save capture");
         }
         std::cout << Json{{"project", app.name},
                           {"frames", args.frames},

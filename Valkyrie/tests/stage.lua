@@ -196,7 +196,17 @@ local function effects()
   V.draw { 'rich', '{b}a{/b}{wave}b{/wave}', 0, 0, 100, 30, 0xffffffff, 20, reveal = 1 }
   V.draw { 'image', 'pictures/coin.png', 0, 0, 48, 48, 0xffffffff, 24, src = { 48, 0, 48, 48 }, blend = 'add', order = 3 }
 end
-local parts = { camera, maps, easing, coroutines, characters, words, memory, screens }
+local function glass()
+  local wide, high, lines = V.measure('Long words go to the next line', 30, 120)
+  assert(wide <= 120 and lines > 1, 'the words fit') near(high, lines * 30 * 1.14, lines)
+  local one, _, n = V.measure('Long words', 30) same(n, 1) assert(one > 60 and V.measure('Long words', 60) > one * 1.8)
+  same(type(V.date()), 'string')
+  V.draw { 'glass', '', 40, 40, 300, 120, 0xffffffa8, 20, to = 0xf0f2ff80, edge = 0xffffff9e, shadow = 27, fade = .5 }
+  V.draw { 'round', '', 40, 40, 300, 120, 0xffffffa8, 20, to = 0x40408060, blend = 'multiply' }
+  V.draw { 'mist', '', 0, 0, 1280, 720, 0xffffffff, 24 }
+  V.draw { 'image', 'pictures/coin.png', 0, 0, 48, 48, 0xffffffff, 24, radius = 24 }
+end
+local parts = { glass, camera, maps, easing, coroutines, characters, words, memory, screens }
 function update()
   age = age + 1
   if parts[age] then parts[age]() end

@@ -43,7 +43,7 @@ class LuaVM {
     }
 
   public:
-    LuaVM(World &world, Input &keys, const Files &files, string file)
+    LuaVM(World &world, Input &keys, const Files &files, string file, const Json &config)
         : w(world), input(keys), path(file) {
         lua.open_libraries(sol::lib::math);
         auto api = lua.create_named_table("Valkyrie");
@@ -110,6 +110,7 @@ class LuaVM {
             w.stage = {}; // A reloaded script builds its stage again.
             w.bodies.clear();
             addCanvas(lua, api, w, input, w.app);
+            addMeasure(api, files, config);
             addStage(lua, api, w, input, files);
             api.set_function("use", [this](string name) { return use(name); });
         }

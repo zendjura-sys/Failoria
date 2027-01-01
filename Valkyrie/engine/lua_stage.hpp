@@ -54,10 +54,22 @@ inline Layer readLayer(const sol::table &t, World &w) {
     else {
         l.box = {t.get<float>(3), t.get<float>(4), t.get<float>(5), t.get<float>(6)};
         l.size = t.get<int>(8);
-        check(l.size >= 8 && l.size <= 96, "Bad font size");
+        check(l.size >= (l.type == "round" ? 1 : 8) && l.size <= 96, "Bad font size");
     }
     check(std::isfinite(l.angle), "Invalid layer angle");
     l.reveal = t.get_or("reveal", -1);
+    auto tone = [&](const char *key, SDL_Color usual) {
+        sol::object o = t[key];
+        if (!o.is<unsigned>()) return usual;
+        const unsigned v = o.as<unsigned>();
+        return SDL_Color{Uint8(v >> 24), Uint8(v >> 16), Uint8(v >> 8), Uint8(v)};
+    };
+    l.to = tone("to", l.color);
+    l.edge = tone("edge", {});
+    l.shadow = t.get_or("shadow", 0.f);
+    l.fade = t.get_or("fade", 1.f);
+    l.radius = t.get_or("radius", 0.f);
+    check(l.shadow >= 0 && l.shadow <= 200 && l.fade >= 0 && l.fade <= 1 && l.radius >= 0 && l.radius <= 1000, "Invalid plate");
     if (sol::object src = t["src"]; src.is<sol::table>()) {
         auto s = src.as<sol::table>();
         l.source = {s.get<float>(1), s.get<float>(2), s.get<float>(3), s.get<float>(4)};

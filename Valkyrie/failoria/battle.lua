@@ -133,7 +133,7 @@ local function step()
     if S.actors[who] and op[3]~='' then S.actors[who].mood=op[3] end
     S.last=S.current; S.screen=k
     table.insert(logbook,{text(names[v]),text(op[4])});if #logbook>160 then table.remove(logbook,1) end
-    timeout=ticks+math.floor((100+utf8.len(text(op[4]))*3)/options.speed)
+    timeout=ticks+math.floor((100+utf8.len(text(op[4]))*3.4)*2^((50-options.autoSpeed)/25))
   elseif k=='quest_open' then S.quest=v;alert(lang(D.QUESTS[v+1][1]));sound('chime')
   elseif k=='quest_close' then finish(v);S.screen=k
   elseif k=='awaken' then

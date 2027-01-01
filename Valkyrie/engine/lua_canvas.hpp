@@ -1,5 +1,6 @@
 #pragma once
 #include <cmath>
+#include "font.hpp"
 namespace valkyrie {
 // Preserve numeric array indices separately from named fields, including sparse tables.
 inline Json encodeState(sol::object o, int depth = 0) {
@@ -64,6 +65,63 @@ inline sol::object libraryObject(sol::state &vm,const Json &value) {
 } // namespace valkyrie
 #include "lua_stage.hpp"
 namespace valkyrie {
+// Counts the size of a text without drawing it, in the same way as Font::print.
+struct Ruler {
+    string bytes;
+    stbtt_fontinfo info{};
+    std::unordered_map<int, int> advances;
+    explicit Ruler(string file) : bytes(std::move(file)) {
+        check(stbtt_InitFont(&info, reinterpret_cast<const unsigned char *>(bytes.data()), 0), "Invalid font");
+    }
+    int width(const string &text, int size) {
+        const float scale = stbtt_ScaleForPixelHeight(&info, float(size));
+        int total = 0;
+        for (const char *p = text.c_str(); *p;) {
+            const int code = int(SDL_StepUTF8(&p, nullptr));
+            auto it = advances.find(code);
+            if (it == advances.end()) {
+                int advance = 0;
+                stbtt_GetCodepointHMetrics(&info, code, &advance, nullptr);
+                it = advances.emplace(code, advance).first;
+            }
+            total += SDL_max(1, int(it->second * scale + .5f));
+        }
+        return total;
+    }
+    // The widest line and the number of lines.
+    std::pair<int, int> lines(const string &text, int size, float limit) {
+        const int space = width(" ", size);
+        int x = 0, count = 1, widest = 0;
+        for (size_t i = 0; i < text.size();) {
+            const auto end = text.find_first_of(" \n", i);
+            const int w = width(text.substr(i, end == string::npos ? end : end - i), size);
+            if (x && x + space + w > limit) {
+                ++count;
+                x = 0;
+            }
+            x += (x ? space : 0) + w;
+            widest = std::max(widest, x);
+            if (end == string::npos) break;
+            if (text[end] == '\n') ++count, x = 0;
+            i = end + 1;
+        }
+        return {widest, count};
+    }
+};
+inline void addMeasure(sol::table api, const Files &files, const Json &config) {
+    auto rulers = std::make_shared<std::map<string, Ruler>>();
+    for (const auto &[name, key] : {std::pair{"text", "font"}, {"title", "titleFont"}, {"bold", "boldFont"}, {"menuText", "menuFont"}})
+        if (config.contains(key)) rulers->emplace(name, files.read(config.at(key), 8 << 20));
+    // measure(text, size, width, face) → the widest line, the height, the number of lines.
+    api.set_function("measure", [rulers](const string &text, int size, sol::optional<float> limit, sol::optional<string> face) {
+        check(size >= 8 && size <= 96, "Bad font size");
+        auto it = rulers->find(face.value_or("text"));
+        if (it == rulers->end()) it = rulers->find("text");
+        check(it != rulers->end(), "No font");
+        const auto [w, n] = it->second.lines(text, size, limit.value_or(1e6f));
+        return std::make_tuple(w, n * size * 1.14f, n);
+    });
+}
 inline void addCanvas(sol::state &lua, sol::table api, World &w, Input &in, const string &app) {
     lua.open_libraries(sol::lib::base, sol::lib::string, sol::lib::table, sol::lib::utf8,
                        sol::lib::coroutine);
@@ -100,6 +158,15 @@ inline void addCanvas(sol::state &lua, sol::table api, World &w, Input &in, cons
                    {"password", form.get_or<string>("password", "")}, {"email", form.get_or<string>("email", "")}};
         w.online["phase"] = "signing";
         w.online.erase("note");
+    });
+    // The day and the hour for a list of saves, as people write them: 01.01.2027 14:30.
+    api.set_function("date", [&w]() -> string {
+        SDL_Time now;
+        SDL_DateTime d;
+        if (w.testing || !SDL_GetCurrentTime(&now) || !SDL_TimeToDateTime(now, &d, true)) return "";
+        char line[32];
+        SDL_snprintf(line, sizeof line, "%02d.%02d.%04d  %02d:%02d", d.day, d.month, d.year, d.hour, d.minute);
+        return line;
     });
     // Which other ways in the site has now. Empty until the site has answered.
     api.set_function("ways", [&w, &lua]() -> sol::object {

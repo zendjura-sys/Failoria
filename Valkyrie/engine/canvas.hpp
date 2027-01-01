@@ -1,5 +1,9 @@
 #pragma once
 #include <webp/decode.h>
+#define NANOSVG_IMPLEMENTATION
+#define NANOSVGRAST_IMPLEMENTATION
+#include "nanosvg.h"
+#include "nanosvgrast.h"
 #include <condition_variable>
 #include <deque>
 #include <future>
@@ -111,6 +115,21 @@ inline std::shared_ptr<Picture> decodePicture(const string &path, const string &
         check(done, "WebP decode failed: " + path);
         return picture;
     }
+    if (path.ends_with(".svg")) {
+        // Drawn for the real screen: width and height of the file are its size on the 1280×720 canvas.
+        string copy = data; // The reader changes the text.
+        std::unique_ptr<NSVGimage, decltype(&nsvgDelete)> drawing(nsvgParse(copy.data(), "px", 96), nsvgDelete);
+        check(drawing && drawing->width >= 1 && drawing->height >= 1 && drawing->width <= 1280 && drawing->height <= 1280,
+              path + ": invalid SVG");
+        std::unique_ptr<NSVGrasterizer, decltype(&nsvgDeleteRasterizer)> pen(nsvgCreateRasterizer(), nsvgDeleteRasterizer);
+        check(bool(pen), "SVG");
+        picture->w = int(std::ceil(drawing->width));
+        picture->h = int(std::ceil(drawing->height));
+        const float k = scale * 1.5f;
+        auto out = canvas(std::max(1, int(std::ceil(drawing->width * k))), std::max(1, int(std::ceil(drawing->height * k))));
+        nsvgRasterize(pen.get(), drawing.get(), 0, 0, k, static_cast<unsigned char *>(out->pixels), out->w, out->h, out->pitch);
+        return picture;
+    }
     int w = 0, h = 0;
     std::unique_ptr<unsigned char, decltype(&stbi_image_free)> pixels(
         stbi_load_from_memory(bytes, int(data.size()), &w, &h, nullptr, 4), stbi_image_free);
@@ -184,7 +203,7 @@ class Canvas {
     SDL_Renderer *r;
     Files files;
     std::shared_ptr<const Files> shared;
-    std::unique_ptr<Font> title, menu;
+    std::unique_ptr<Font> title, menu, bold;
     std::list<Cached> cache;
     std::unordered_map<string, std::list<Cached>::iterator> known;
     std::unordered_map<string, std::future<std::shared_ptr<Picture>>> loading;
@@ -333,27 +352,117 @@ class Canvas {
             }
         flush(item.texture.get());
     }
-    // A filled box with round corners and a soft edge, one pixel wide.
-    void rounded(const SDL_FRect &b, float radius, SDL_Color color) {
+    // A box with round corners. Every ring follows its outline `grow` units away and has its own strength:
+    // one ring fills the inside, the next ones make a soft edge, a line or a shadow.
+    struct Ring {
+        float grow, alpha;
+    };
+    template <class Tint, class Spot>
+    void outline(const SDL_FRect &b, float radius, std::initializer_list<Ring> rings, bool fill, Tint tint, Spot spot) {
         radius = std::min({radius, b.w / 2, b.h / 2});
-        const SDL_FColor c{color.r / 255.f, color.g / 255.f, color.b / 255.f, color.a / 255.f}, none{c.r, c.g, c.b, 0};
-        constexpr int steps = 8, count = 4 * (steps + 1);
-        points.push_back({{b.x + b.w / 2, b.y + b.h / 2}, c, {}});
+        constexpr int steps = 10, count = 4 * (steps + 1);
+        auto add = [&](float x, float y, float alpha) {
+            SDL_FColor c = tint(y);
+            c.a *= alpha;
+            points.push_back({{x, y}, c, spot(x, y)});
+        };
+        const int first = int(points.size());
+        if (fill) add(b.x + b.w / 2, b.y + b.h / 2, rings.begin()->alpha);
+        const int base = int(points.size()), n = int(rings.size());
         for (int i = 0; i < count; ++i) {
             const int corner = i / (steps + 1);
-            const float a = (corner + float(i % (steps + 1)) / steps) * SDL_PI_F / 2;
+            const float a = (corner + float(i % (steps + 1)) / steps) * SDL_PI_F / 2, cs = std::cos(a), sn = std::sin(a);
             const float x = corner == 0 || corner == 3 ? b.x + b.w - radius : b.x + radius;
             const float y = corner < 2 ? b.y + b.h - radius : b.y + radius;
-            for (bool outer : {false, true}) {
-                const float k = radius + (outer ? .4f : -.4f);
-                points.push_back({{x + std::cos(a) * k, y + std::sin(a) * k}, outer ? none : c, {}});
+            for (const auto &ring : rings) {
+                const float k = std::max(0.f, radius + ring.grow);
+                add(x + cs * k, y + sn * k, ring.alpha);
             }
         }
         for (int i = 0; i < count; ++i) {
-            const int p = 1 + i * 2, n = 1 + (i + 1) % count * 2;
-            for (int v : {0, p, n, p, p + 1, n + 1, p, n + 1, n}) order.push_back(v);
+            const int p = base + i * n, q = base + (i + 1) % count * n;
+            if (fill) for (int v : {first, p, q}) order.push_back(v);
+            for (int k = 0; k + 1 < n; ++k)
+                for (int v : {p + k, p + k + 1, q + k + 1, p + k, q + k + 1, q + k}) order.push_back(v);
+        }
+    }
+    static SDL_FColor real(SDL_Color c, float fade = 1) { return {c.r / 255.f, c.g / 255.f, c.b / 255.f, c.a / 255.f * fade}; }
+    // A plate: shadow, frosted picture behind it, tint from top to bottom and a thin line of light.
+    void plate(const Layer &l, SDL_Texture *behind) {
+        const auto &b = l.box;
+        const float radius = float(l.size);
+        auto nowhere = [](float, float) { return SDL_FPoint{}; };
+        if (l.shadow > 0) {
+            const float s = l.shadow;
+            const SDL_FRect low{b.x, b.y + s * .3f, b.w, b.h};
+            const SDL_FColor dark{.05f, .06f, .2f, .3f * l.fade * (behind ? 1.f : l.color.a / 255.f)};
+            outline(low, std::max(radius, s * .5f), {{-s * .45f, 1}, {0, .55f}, {s * .3f, .22f}, {s * .6f, .06f}, {s, 0}}, !behind,
+                    [&](float) { return dark; }, nowhere);
+            flush(nullptr);
+        }
+        if (behind) {
+            SDL_SetTextureAlphaMod(behind, 255);
+            outline(b, radius, {{-.4f, 1}, {.4f, 0}}, true, [&](float) { return SDL_FColor{1, 1, 1, l.fade}; },
+                    [](float x, float y) { return SDL_FPoint{std::clamp(x / stageW, 0.f, 1.f), std::clamp(y / stageH, 0.f, 1.f)}; });
+            flush(behind);
+        }
+        const auto from = real(l.color, l.fade), to = real(l.to, l.fade);
+        outline(b, radius, {{-.4f, 1}, {.4f, 0}}, true, [&](float y) {
+            const float k = std::clamp((y - b.y) / std::max(1.f, b.h), 0.f, 1.f);
+            return SDL_FColor{from.r + (to.r - from.r) * k, from.g + (to.g - from.g) * k, from.b + (to.b - from.b) * k,
+                              from.a + (to.a - from.a) * k};
+        }, nowhere);
+        if (l.blend) { // A tint over the scene: evening light, a flash.
+            SDL_SetRenderDrawBlendMode(r, mode(l.blend));
+            flush(nullptr);
+            SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
+        }
+        if (l.edge.a) {
+            const auto line = real(l.edge, l.fade);
+            outline(b, radius, {{-1.9f, 0}, {-1.2f, 1}, {-.1f, 1}, {.6f, 0}}, false, [&](float) { return line; }, nowhere);
         }
         flush(nullptr);
+    }
+    // What lies under the glass, small and soft. It is made of the same layers, so heroes are seen in it too.
+    Texture mist[4] = {{nullptr, SDL_DestroyTexture}, {nullptr, SDL_DestroyTexture}, {nullptr, SDL_DestroyTexture}, {nullptr, SDL_DestroyTexture}};
+    std::vector<Layer> misted;
+    int late = 0;
+    void frost(Font &font, const std::vector<Layer> &layers, size_t count, const Stage &stage) {
+        if (mist[0] && misted.size() == count && std::equal(misted.begin(), misted.end(), layers.begin())) return;
+        // Nobody sees in a blur that it is a frame or two late, and a weak phone draws the scene once less.
+        if (mist[0] && misted.size() == count && ++late < (scale < .7f ? 4 : 2)) return;
+        late = 0;
+        misted.assign(layers.begin(), layers.begin() + count);
+        for (int i = 0; i < 4; ++i) {
+            if (mist[i]) continue;
+            mist[i].reset(SDL_CreateTexture(r, SDL_PIXELFORMAT_RGBX32, SDL_TEXTUREACCESS_TARGET, 640 >> i, 360 >> i));
+            check(bool(mist[i]), SDL_GetError());
+            SDL_SetTextureBlendMode(mist[i].get(), SDL_BLENDMODE_BLEND);
+        }
+        auto home = SDL_GetRenderTarget(r);
+        const int top = scale < .7f ? 1 : 0;
+        SDL_SetRenderTarget(r, mist[top].get());
+        SDL_SetRenderLogicalPresentation(r, 1280, 720, SDL_LOGICAL_PRESENTATION_STRETCH);
+        SDL_SetRenderDrawColor(r, 20, 22, 50, 255);
+        SDL_RenderClear(r);
+        lay(font, layers, count, stage);
+        // The way of scaling belongs to the texture; the last pour goes into this one in its own pixels.
+        SDL_SetRenderLogicalPresentation(r, 0, 0, SDL_LOGICAL_PRESENTATION_DISABLED);
+        auto pour = [&](int from, int into) {
+            SDL_SetRenderTarget(r, mist[into].get());
+            auto t = mist[from].get();
+            const float w = float(mist[into]->w), h = float(mist[into]->h), d = .5f;
+            int n = 0;
+            for (const auto &[dx, dy] : {std::pair{-d, -d}, {d, -d}, {-d, d}, {d, d}}) {
+                const SDL_FRect at{dx - 1, dy - 1, w + 2, h + 2}; // A little wider: no dark line along the edge.
+                SDL_SetTextureAlphaModFloat(t, 1.f / ++n); // Every next copy takes an equal part.
+                SDL_RenderTexture(r, t, nullptr, &at);
+            }
+            SDL_SetTextureAlphaModFloat(t, 1);
+        };
+        for (int i = top; i < 3; ++i) pour(i, i + 1);
+        for (int i = 3; i > 1; --i) pour(i, i - 1);
+        SDL_SetRenderTarget(r, home);
     }
     static SDL_BlendMode mode(Layer::Blend b) {
         return b == Layer::add ? SDL_BLENDMODE_ADD : b == Layer::multiply ? SDL_BLENDMODE_MUL : SDL_BLENDMODE_BLEND;
@@ -370,13 +479,15 @@ class Canvas {
           budget(device.textures ? device.textures : size_t(96) << 20), workers(device.workers) {
         if (config.contains("menuFont"))
             menu = std::make_unique<Font>(r, files.read(config.at("menuFont"), 8 << 20), true);
+        if (config.contains("boldFont"))
+            bold = std::make_unique<Font>(r, files.read(config.at("boldFont"), 8 << 20));
         if (config.contains("titleFont"))
             title = std::make_unique<Font>(r, files.read(config.at("titleFont"), 8 << 20));
     }
     // Art is drawn for 1080 lines. A screen with fewer lines gets smaller pictures at once.
     void setLines(int lines) {
         const float next = std::clamp(lines / 1080.f, .5f, 1.f);
-        for (auto font : {menu.get(), title.get()})
+        for (auto font : {menu.get(), title.get(), bold.get()})
             if (font) font->setDensity(lines / 720.f);
         if (next == scale) return;
         scale = next;
@@ -384,6 +495,7 @@ class Canvas {
         known.clear();
         cache.clear();
         used = 0;
+        for (auto &t : mist) t.reset();
     }
     void setDlc(const std::shared_ptr<const MediaIndex> &next) {
         if (files.dlc == next) return;
@@ -467,7 +579,16 @@ class Canvas {
             prepareLight(stage);
         ++frame;
         ready(layers); // Decode everything that is missing at the same time.
-        for (auto &l : layers) {
+        for (size_t i = 0; i < layers.size(); ++i)
+            if (layers[i].type == "glass" || layers[i].type == "mist") {
+                frost(font, layers, i, stage);
+                break;
+            }
+        lay(font, layers, layers.size(), stage);
+    }
+    void lay(Font &font, const std::vector<Layer> &layers, size_t count, const Stage &stage) {
+        for (size_t place = 0; place < count; ++place) {
+            const auto &l = layers[place];
             auto dest = l.box;
             if (l.type == "frame" || l.type == "plate") {
                 auto item = get(l.data);
@@ -508,7 +629,17 @@ class Canvas {
                     dest.x -= dest.w / 2;
                     dest.y -= dest.h;
                 }
-                if (l.flipX || l.angle != 0)
+                if (l.radius > 0) {
+                    const SDL_FRect uv = cut ? SDL_FRect{part.x / t->w, part.y / t->h, part.w / t->w, part.h / t->h} : SDL_FRect{0, 0, 1, 1};
+                    const auto c = real(l.color);
+                    SDL_SetTextureColorMod(t, 255, 255, 255);
+                    SDL_SetTextureAlphaMod(t, 255);
+                    outline(dest, l.radius, {{-.4f, 1}, {.4f, 0}}, true, [&](float) { return c; }, [&](float x, float y) {
+                        const float u = std::clamp((x - dest.x) / dest.w, 0.f, 1.f), v = std::clamp((y - dest.y) / dest.h, 0.f, 1.f);
+                        return SDL_FPoint{uv.x + (l.flipX ? 1 - u : u) * uv.w, uv.y + v * uv.h};
+                    });
+                    flush(t);
+                } else if (l.flipX || l.angle != 0)
                     SDL_RenderTextureRotated(r, t, cut ? &part : nullptr, &dest, l.angle, nullptr,
                                              l.flipX ? SDL_FLIP_HORIZONTAL : SDL_FLIP_NONE);
                 else
@@ -522,7 +653,15 @@ class Canvas {
                     SDL_RenderRect(r, &dest);
                 SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
             } else if (l.type == "round") {
-                rounded(dest, float(l.size), l.color);
+                plate(l, nullptr);
+            } else if (l.type == "glass") {
+                plate(l, mist[1].get());
+            } else if (l.type == "mist") {
+                SDL_SetTextureColorMod(mist[1].get(), l.color.r, l.color.g, l.color.b);
+                SDL_SetTextureAlphaMod(mist[1].get(), l.color.a);
+                const SDL_FRect part{dest.x / 1280 * mist[1]->w, dest.y / 720 * mist[1]->h, dest.w / 1280 * mist[1]->w, dest.h / 720 * mist[1]->h};
+                SDL_RenderTexture(r, mist[1].get(), &part, &dest);
+                SDL_SetTextureColorMod(mist[1].get(), 255, 255, 255);
             } else if (l.type == "particles") {
                 auto it = stage.emitters.find(l.ref);
                 if (it == stage.emitters.end()) continue;
@@ -567,7 +706,7 @@ class Canvas {
                     menu->print(l.data, dest, l.size, l.color);
                     continue;
                 }
-                auto &face = title && l.type.starts_with("title") ? *title : font;
+                auto &face = title && l.type.starts_with("title") ? *title : bold && l.type.starts_with("bold") ? *bold : font;
                 face.print(l.data, dest, l.size, l.color, !l.type.ends_with("Left"), l.type == "dialogueLeft");
             }
         }

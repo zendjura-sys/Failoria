@@ -39,7 +39,7 @@ struct Application {
         }
         fields(config,
                {"packages", "dlc", "version", "name", "scene", "font", "script", "story", "modules", "sounds",
-                "splash", "canvas", "menuFont", "titleFont", "saveId", "revision"},
+                "splash", "canvas", "menuFont", "titleFont", "boldFont", "saveId", "revision"},
                manifest);
         check(config.contains("version") && config["version"] == 1, manifest + ": version must be 1");
         mountContent(files, config, strict);
@@ -112,7 +112,7 @@ struct Application {
             return;
         }
         auto candidate =
-            std::make_unique<LuaVM>(world, input, files, config.at("script").get<string>());
+            std::make_unique<LuaVM>(world, input, files, config.at("script").get<string>(), config);
         if (!config.contains("story"))
             check(candidate->has("update"), "Missing update(dt)");
         if (story) {
