@@ -132,6 +132,24 @@ end
     for case in ('guest', 'known', 'local'):
         (project/'game.lua').write_text(game+"\nlocal CASE='"+case+"'\n"+opening,encoding='utf8')
         assert run(600)=='opening-'+case
+    # Foes with their own strong move show its icon and words.
+    (project/'game.lua').write_text(game+"""
+function update(dt)
+ local function sign(key,turn,attacker)
+  S.party={};beginFight{'battle',key,{},'again_'..key};S.screen='battle'
+  local b=S.fight;b.turn=turn;b.attacker=attacker or b.attacker
+  local seen={};local keep=A.draw;A.draw=function(l) seen[l[2]]=true;keep(l) end
+  render();A.draw=keep
+  for _,n in ipairs{'spores','acid','bomb','leap'} do if seen['images/item/'..n..'.png'] then return n,fightText(b) end end
+ end
+ local a,at=sign('golems',0,2);local g=sign('golems',0,1)
+ local q=sign('queen',0);local k=sign('kraken',0);local m,mt=sign('kraken',2)
+ assert(a=='spores' and g=='leap' and q=='acid' and k=='leap' and m=='bomb',table.concat({a,g,q,k,m},' '))
+ assert(at~='' and mt~='' and at~=mt)
+ A.mode('signs-ok',false)
+end
+""",encoding='utf8')
+    assert run(1)=='signs-ok'
     # Feed a private library through the same menu entry points used by SDL.
     workshop = """
 local onlineVersion='1'

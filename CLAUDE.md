@@ -27,7 +27,8 @@ DLC до story.media. Для ZIP до 256 МіБ потрібні нові compi
 - Вставка репліки зсуває номери команд. Онови ADDED у Valkyrie/tests/saves.py та номер chapter у failoria/check.py,
   але спершу переконайся, що зразки v1 відкриваються на тій самій репліці.
 - GitHub Actions падали на actions/checkout: репозиторій використовує SHA-256. Тому код завантажує звичайний git.
-- Немає трьох значків намірів ворога, запити в novel/art/chapters-1-5.md.
+- Усі картинки глав 1–5 є. Власний сильний удар ворога описано полем tricks у FOES (novel/story/02-skills.txt):
+  спори гриба, кислота Королеви, бомба в бою з желе. Це лише значок і слова, шкода та сама.
 
 **Почни з гілки game-g50 у zendjura-sys/Failoria.** База game — ae34f56.
 Перевір git status та git log, прочитай AGENTS.md, docs/plan.md, docs/backlog.md,

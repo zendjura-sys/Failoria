@@ -239,6 +239,8 @@ define BOSS = {
     "broken": _("Удар збито! Бос розгублено кліпає.¦Удар сбит! Босс растерянно моргает.¦The attack is broken! The boss blinks in confusion."),
     "strike": _("Удар! Бос помітив, що ти тут є.¦Удар! Босс заметил, что ты тут есть.¦A hit! The boss has noticed you exist."),
 }
+# tricks: хто замінює сильний удар своїм — (значок із images/item, слова або "" для звичайних, раз на скільки ходів).
+# Це лише вигляд: шкода й відповіді ті самі.
 define FOES = {
     "rats": {"pack": [("rat", 40), ("rat", 45), ("rat", 40)], "tall": 380, "voice": "growl",
         "words": {
@@ -253,6 +255,7 @@ define FOES = {
         "growls": [_("«Хто знову переставив мій череп?»¦«Кто опять переставил мой череп?»¦“Who moved my skull again?”"), _("«Чотириста років на посту, і жодної перерви!»¦«Четыреста лет на посту, и ни одного перерыва!»¦“Four hundred years on duty and not one break!”"), _("«Роги щойно відполірував, обережніше!»¦«Рога только что отполировал, осторожнее!»¦“I just polished these horns, careful!”")],
         "grumbles": [_("Дух: «Скелети мені винні гроші. Бий сильніше».¦Дух: «Скелеты мне должны денег. Бей сильнее».¦Spirit: “Those skeletons owe me money. Hit harder.”"), _("Дух: «Рогатий плаче під сумні пісні. Я знаю».¦Дух: «Рогатый плачет под грустные песни. Я знаю».¦Spirit: “Horny head there cries at sad songs. I know him.”"), _("Дух: «Обережно, кістки слизькі».¦Дух: «Осторожно, кости скользкие».¦Spirit: “Careful, bones are slippery.”")]},
     "kraken": {"pack": [("kraken", 240)], "tall": 600, "voice": "roar",
+        "tricks": {"kraken": ("bomb", _("Підривник кидає желе бомбу, і те замахується. Збий кидок навичкою або ухилися!¦Подрывник кидает желе бомбу, и то замахивается. Сбей бросок навыком или уклонись!¦The bomber tosses the jelly a bomb, and it winds up. Break the throw with a skill or dodge!"), 4)},
         "words": {
             "start": _("Чотириметрове желе здіймає всі щупальця. Збий удар навичкою або відволічи ухилом!¦Четырёхметровое желе поднимает все щупальца. Сбей удар навыком или отвлеки уклоном!¦Four metres of jelly raise every tentacle. Break the blow with a skill or distract it with a dodge!"),
             "leap": _("Щупальця злітають під стелю: зараз ляснуть усі разом!¦Щупальца взлетают под потолок: сейчас хлопнут все разом!¦The tentacles fly up to the ceiling: they'll slap down all at once!"),
@@ -262,12 +265,14 @@ define FOES = {
         "growls": [_("«Буль. Ці люди такі смикані».¦«Буль. Эти люди такие дёрганые».¦“Blub. These humans are so twitchy.”"), _("«Мені обіцяли відпустку біля моря!»¦«Мне обещали отпуск у моря!»¦“I was promised a seaside holiday!”"), _("«Ліхтар мій. Я його перший з’їв».¦«Фонарь мой. Я его первый съел».¦“The lantern's mine. I ate it first.”")],
         "grumbles": [_("Дух: «Не їж його. Хоч і схоже на десерт».¦Дух: «Не ешь его. Хоть и похоже на десерт».¦Spirit: “Don't eat it. Even if it looks like dessert.”"), _("Дух: «Очей двоє, думок — жодної».¦Дух: «Глаз два, мыслей — ни одной».¦Spirit: “Two eyes, zero thoughts.”"), _("Дух: «Покоївка кидає голки краще, ніж ти мечем махаєш».¦Дух: «Горничная кидает иглы лучше, чем ты мечом машешь».¦Spirit: “The maid throws needles better than you swing that sword.”")]},
     "golems": {"pack": [("golem", 80), ("mushroom", 40), ("golem", 80)], "tall": 520, "voice": "roar",
+        "tricks": {"mushroom": ("spores", _("Гриб надимається: зараз чхне спорами. Ухиляйся!¦Гриб надувается: сейчас чихнёт спорами. Уклоняйся!¦The mushroom puffs up: it's about to sneeze spores. Dodge!"), 1)},
         "words": {
             "start": _("Камінь скрегоче. Два големи й один гриб, який просто заблукав.¦Камень скрежещет. Два голема и один гриб, который просто заблудился.¦Stone grinds. Two golems, and one mushroom that simply got lost."),
             "leap": _("Величезний кулак відходить назад. Ухиляйся!¦Огромный кулак отходит назад. Уклоняйся!¦A huge fist draws back. Dodge!")},
         "growls": [_("«Режим: прибирання. Ви — сміття».¦«Режим: уборка. Вы — мусор».¦“Mode: cleaning. You are litter.”"), _("«Де моя друга рука? А, ось».¦«Где моя вторая рука? А, вот».¦“Where's my other arm? Ah, there.”"), _("«Я гриб. Я просто йшов на кухню».¦«Я гриб. Я просто шёл на кухню».¦“I'm a mushroom. I was just heading to the kitchen.”")],
         "grumbles": [_("Дух: «Бий у колону, вона ліва. Тобто права. Тобто нога».¦Дух: «Бей в колонну, она левая. То есть правая. То есть нога».¦Spirit: “Hit the left column. The right. I mean the leg.”"), _("Дух: «Гриба не чіпай, він нормальний».¦Дух: «Гриб не трогай, он нормальный».¦Spirit: “Leave the mushroom, he's all right.”"), _("Дух: «Графська донька б’є краще за тебе. Записую».¦Дух: «Графская дочь бьёт лучше тебя. Записываю».¦Spirit: “The count's daughter hits better than you. I'm taking notes.”")]},
     "queen": {"pack": [("ant_queen", 330)], "tall": 620, "voice": "roar",
+        "tricks": {"ant_queen": ("acid", "", 1)},
         "words": {
             "start": _("Королева Мурах набирає повну пащу кислоти. Збий плювок навичкою або відволічи ухилом!¦Королева Муравьёв набирает полную пасть кислоты. Сбей плевок навыком или отвлеки уклоном!¦The Ant Queen fills her mouth with acid. Break the spit with a skill or distract her with a dodge!"),
             "leap": _("Горло Королеви світиться зеленим: зараз плюне!¦Горло Королевы светится зелёным: сейчас плюнет!¦The Queen's throat glows green: she's about to spit!"),

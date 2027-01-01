@@ -7,6 +7,7 @@ python3 tools/cutout.py marianna.png game/images/marianna.webp eyes — доро
 python3 tools/cutout.py dog.jpg game/images/dog.webp whole 800 — увесь малюнок, ширина 800
 python3 tools/cutout.py dragon.gif game/images/dragon whole 640 — кадри руху в теку: 00.webp, 01.webp…
 python3 tools/cutout.py dash.jpg game/images/skill/dash.png icon — круглий значок 256×256 без порожніх країв
+python3 tools/cutout.py acid.png game/images/item/acid.png sign — такий самий значок, але малюнок усередині сам зелений
 """
 import pathlib
 import sys
@@ -90,15 +91,23 @@ def cutout(source, frame=ADULT, size=None, herbs=False, eyes=False):
 if __name__ == "__main__":
     source, target = Image.open(sys.argv[1]), pathlib.Path(sys.argv[2])
     kind = sys.argv[3] if len(sys.argv) > 3 else "adult"
-    if kind == "icon":
+    if kind in ("icon", "sign"):
         frame, size = WHOLE, source.size
     elif kind == "whole":
         width = int(sys.argv[4])
         frame, size = WHOLE, (width, round(width * source.height / source.width))
     else:
         frame, size = {"adult": ADULT, "teen": TEEN, "herbs": ADULT, "eyes": ADULT}[kind], None
-    if kind == "icon":
+    if kind in ("icon", "sign"):
         icon = cutout(source, frame, size)
+        if kind == "sign":
+            # Усередині кільця тла немає: беремо малюнок як є.
+            from PIL import ImageDraw
+
+            inside = Image.new("L", source.size)
+            w, h = source.size
+            ImageDraw.Draw(inside).ellipse((w * 0.1, h * 0.1, w * 0.9, h * 0.9), fill=255)
+            icon.paste(source.convert("RGBA"), (0, 0), inside)
         # Відблиски за межами медальйона майже прозорі, тож край шукаємо за щільною частиною.
         icon = icon.crop(icon.getchannel("A").point(lambda a: 255 * (a > 200)).getbbox())
         icon.resize((256, 256), Image.LANCZOS).save(target, optimize=True)

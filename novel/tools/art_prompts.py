@@ -1,5 +1,6 @@
 """Робить запити для ШІ-художника: один файл — один герой, тло або набір значків. python3 tools/art_prompts.py art"""
 import pathlib
+import re
 import shutil
 import sys
 
@@ -495,6 +496,10 @@ body, plan = "", ""
 images = pathlib.Path(__file__).parent.parent / "game/images"
 for title, keys in GROUPS:
     keys = [k for k in keys if not (images / f"bg {k}.jpg").exists() and len(list((images / "pose" / k).glob("*.webp"))) < 3]
+    # Значки зникають, коли є всі картинки набору.
+    keys = [k for k in keys if where[k][0] != "8-icons" or not all((images / "item" / n).exists() for n in re.findall(r"`(\w+\.png)`", (out / where[k][0] / f"{k}.md").read_text("utf-8")))]
+    if not keys:
+        continue
     plan += f"\n**{title}**\n" + "".join(f"- [ ] {where[k][1]} — `{k}`\n" for k in keys)
     body += f"\n\n# {title}\n" + "".join("\n---\n\n" + (out / where[k][0] / f"{k}.md").read_text("utf-8").replace("# ", "## Файл: ", 1).replace("\n## ", "\n### ") for k in keys)
 (out / "chapters-1-5.md").write_text(f"""# Чего не хватает для глав 1–5
@@ -507,7 +512,7 @@ for title, keys in GROUPS:
 - Идите сверху вниз: пока картинки нет, в игре стоит похожая или тёмный силуэт, так что играть можно сразу.
 
 ## Список
-{plan}
+{plan or "Усе намальовано. Нові запити з’являться разом із наступними главами."}
 {body}
 """, "utf-8")
 

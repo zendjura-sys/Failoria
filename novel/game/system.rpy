@@ -344,6 +344,10 @@ init python:
                 return True
             return False
 
+        def sign(self):
+            """Значок наміру над ворогом."""
+            return self.icons[self.intent]
+
         def prepare(self):
             """Хто й що готує далі."""
             self.aside = ""
@@ -444,7 +448,19 @@ init python:
         def size_of(self, i):
             return foe_size(self.pack[i].kind)
 
+        def trick(self):
+            """Власний сильний удар ворога з FOES: (значок, слова, раз на скільки ходів)."""
+            own = self.spec.get("tricks", {}).get(self.pack[self.attacker].kind)
+            return own if own and self.intent == "leap" and self.turn % own[2] == own[2] // 2 else None
+
+        def sign(self):
+            own = self.trick()
+            return "images/item/%s.png" % own[0] if own else super(Foes, self).sign()
+
         def say(self, key):
+            own = key == "leap" and self.trick()
+            if own and own[1]:
+                return own[1]
             return self.spec["words"].get(key) or (self.boss and BOSS.get(key)) or BRAWL.get(key) or BATTLE.get(key, "")
 
         def growls(self):
@@ -465,6 +481,7 @@ init python:
 
     class Boss(Foes, Duel):
         boss = True
+        icons = {"leap": "images/item/leap.png", "bite": "images/item/bite.png"}
 
         def places(self):
             w, h = self.size_of(0)
@@ -1141,7 +1158,7 @@ screen battle():
                 anchor (0.5, 1.0)
                 spacing 8
                 if i == f.attacker and not f.busy and not hound.open:
-                    add Transform(f.icons[f.intent], xysize=(wide // 3, wide // 3)) xalign 0.5
+                    add Transform(f.sign(), xysize=(wide // 3, wide // 3)) xalign 0.5
                 elif hound.open:
                     add Transform("images/item/stun.png", xysize=(wide // 3, wide // 3)) xalign 0.5
                 fixed:

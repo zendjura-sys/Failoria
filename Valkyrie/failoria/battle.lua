@@ -16,9 +16,18 @@ local function findMate(team)
  end
  return best
 end
+-- A foe's own strong move from FOES.tricks: {icon, words, once in how many turns}. Looks only, the rules stay.
+local function trick(b)
+ local spec=D.FOES[b.key]
+ local foe=b.pack[b.attacker]
+ local t=spec and spec.tricks and foe and spec.tricks[foe[1]]
+ if t and b.intent=='leap' and b.turn%t[3]==t[3]//2 then return t end
+end
 local function fightText(b)
  local words=D.FOES[b.key] and D.FOES[b.key].words or b.key=='Duel' and D.DUEL or D.BATTLE
  local k=b.open[b.attacker] and 'open' or b.intent
+ local own=k=='leap' and trick(b)
+ if own and own[2]~='' then return lang(own[2]) end
  return lang(words[k] or D.BRAWL[k] or D.BATTLE[k])
 end
 local function move(action)

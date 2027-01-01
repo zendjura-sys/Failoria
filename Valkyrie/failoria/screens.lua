@@ -405,7 +405,7 @@ local function battleView()
     box(x-width/2,bar,width,13,0x251531ef)
     box(x-width/2,bar,width*f[2]/b.max[i][2],13,i==b.target and gold or 0xfd6275ff)
     if i==b.attacker or b.open[i] then
-     local icon=b.open[i] and 'item/stun' or boss and b.intent=='leap' and 'skill/dragon' or 'item/'..b.intent
+     local icon=b.open[i] and 'item/stun' or trick(b) and 'item/'..trick(b)[1] or b.key=='Duel' and b.intent=='leap' and 'skill/dragon' or 'item/'..b.intent
      local size=math.floor(width/3)
      img('images/'..icon..'.png',x-size/2,bar-size-6,size,size)
     end

@@ -937,203 +937,211 @@ translate english strings:
     old "Удар! Бос помітив, що ти тут є."
     new "A hit! The boss has noticed you exist."
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Щури завбільшки з теля. Один уже міряє твій черевик."
     new "Rats the size of calves. One is already trying on your shoe."
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Щур присів і завиляв задом: зараз стрибне!"
     new "A rat crouches and wiggles its rear: it's about to jump!"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "«Сир? Це не сир!»"
     new "“Cheese? That's not cheese!”"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "«Лампу не чіпай, я за неї кредит плачу!»"
     new "“Hands off the lamp, I'm still paying for it!”"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "«У тієї білої хвіст більший за мій!»"
     new "“The white one's tail is bigger than mine!”"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Дух: «Щури. Почесно. Літописці вже точать пера»."
     new "Spirit: “Rats. How noble. The bards are sharpening their quills.”"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Дух: «Лівий краде твою вечерю. Просто кажу»."
     new "Spirit: “The left one's stealing your dinner. Just saying.”"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Дух: «Мене вкусили. Я дух! Як?!»"
     new "Spirit: “It bit me. I'm a spirit! How?!”"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Двадцять дев’ятий поверх. Звідси інші загони тікають із криком."
     new "Floor twenty-nine. This is where other parties run away screaming."
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Здіймається важка зброя: ухиляйся!"
     new "A heavy weapon goes up: dodge!"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "«Хто знову переставив мій череп?»"
     new "“Who moved my skull again?”"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "«Чотириста років на посту, і жодної перерви!»"
     new "“Four hundred years on duty and not one break!”"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "«Роги щойно відполірував, обережніше!»"
     new "“I just polished these horns, careful!”"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Дух: «Скелети мені винні гроші. Бий сильніше»."
     new "Spirit: “Those skeletons owe me money. Hit harder.”"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Дух: «Рогатий плаче під сумні пісні. Я знаю»."
     new "Spirit: “Horny head there cries at sad songs. I know him.”"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Дух: «Обережно, кістки слизькі»."
     new "Spirit: “Careful, bones are slippery.”"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
+    old "Підривник кидає желе бомбу, і те замахується. Збий кидок навичкою або ухилися!"
+    new "The bomber tosses the jelly a bomb, and it winds up. Break the throw with a skill or dodge!"
+
+    # game/story_02_skills.rpy:246
     old "Чотириметрове желе здіймає всі щупальця. Збий удар навичкою або відволічи ухилом!"
     new "Four metres of jelly raise every tentacle. Break the blow with a skill or distract it with a dodge!"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Щупальця злітають під стелю: зараз ляснуть усі разом!"
     new "The tentacles fly up to the ceiling: they'll slap down all at once!"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Одне щупальце повзе до твого черевика. Бий!"
     new "One tentacle creeps towards your shoe. Strike!"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Удар! Желе тремтить від маківки до калюжі."
     new "A hit! The jelly wobbles from top to puddle."
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Спільний удар! Тору згори, ти знизу, желе на всі боки."
     new "A joint strike! Toru above, you below, jelly everywhere."
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "«Буль. Ці люди такі смикані»."
     new "“Blub. These humans are so twitchy.”"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "«Мені обіцяли відпустку біля моря!»"
     new "“I was promised a seaside holiday!”"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "«Ліхтар мій. Я його перший з’їв»."
     new "“The lantern's mine. I ate it first.”"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Дух: «Не їж його. Хоч і схоже на десерт»."
     new "Spirit: “Don't eat it. Even if it looks like dessert.”"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Дух: «Очей двоє, думок — жодної»."
     new "Spirit: “Two eyes, zero thoughts.”"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Дух: «Покоївка кидає голки краще, ніж ти мечем махаєш»."
     new "Spirit: “The maid throws needles better than you swing that sword.”"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
+    old "Гриб надимається: зараз чхне спорами. Ухиляйся!"
+    new "The mushroom puffs up: it's about to sneeze spores. Dodge!"
+
+    # game/story_02_skills.rpy:246
     old "Камінь скрегоче. Два големи й один гриб, який просто заблукав."
     new "Stone grinds. Two golems, and one mushroom that simply got lost."
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Величезний кулак відходить назад. Ухиляйся!"
     new "A huge fist draws back. Dodge!"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "«Режим: прибирання. Ви — сміття»."
     new "“Mode: cleaning. You are litter.”"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "«Де моя друга рука? А, ось»."
     new "“Where's my other arm? Ah, there.”"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "«Я гриб. Я просто йшов на кухню»."
     new "“I'm a mushroom. I was just heading to the kitchen.”"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Дух: «Бий у колону, вона ліва. Тобто права. Тобто нога»."
     new "Spirit: “Hit the left column. The right. I mean the leg.”"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Дух: «Гриба не чіпай, він нормальний»."
     new "Spirit: “Leave the mushroom, he's all right.”"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Дух: «Графська донька б’є краще за тебе. Записую»."
     new "Spirit: “The count's daughter hits better than you. I'm taking notes.”"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Королева Мурах набирає повну пащу кислоти. Збий плювок навичкою або відволічи ухилом!"
     new "The Ant Queen fills her mouth with acid. Break the spit with a skill or distract her with a dodge!"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Горло Королеви світиться зеленим: зараз плюне!"
     new "The Queen's throat glows green: she's about to spit!"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Королева клацає жвалами. Бий першим!"
     new "The Queen snaps her jaws. Strike first!"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Плювок летить повз і плавить її власний трон. Ой."
     new "The spit flies past and melts her own throne. Oops."
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Плювок збито! Королева ковтає власну кислоту й кривиться."
     new "Spit broken! The Queen swallows her own acid and grimaces."
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Удар! Панцир гуде, як дзвін на ратуші."
     new "A hit! The shell rings like a town hall bell."
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "«На коліна! Їх у мене шість, і я не втомлююся!»"
     new "“Kneel! I have six knees and I never tire!”"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "«Де моя варта? Знову на перерві?!»"
     new "“Where are my guards? On break again?!”"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "«Корону не чіпай, це моє обличчя!»"
     new "“Don't touch the crown, that's my face!”"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Дух: «Королева. Кланятися не буду, в мене колін немає»."
     new "Spirit: “A queen. I'm not bowing, I have no knees.”"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Дух: «Зелене — не лимонад!»"
     new "Spirit: “The green stuff is not lemonade!”"
 
-    # game/story_02_skills.rpy:244
+    # game/story_02_skills.rpy:246
     old "Дух: «Новенький на твоїй руці хропе. Під час бою. Поважаю»."
     new "Spirit: “The newbie on your hand is snoring. Mid-battle. Respect.”"
 
-    # game/story_02_skills.rpy:285
+    # game/story_02_skills.rpy:290
     old "Стежка роздвоюється. Ліворуч зламана гілка й пучок трав. Праворуч тихо."
     new "The path forks. A broken branch and a bunch of herbs to the left. Silence to the right."
 
-    # game/story_02_skills.rpy:285
+    # game/story_02_skills.rpy:290
     old "Струмок. Ліворуч сухе каміння. Праворуч мокрі сліди маленьких ніг."
     new "A stream. Dry stones to the left. Small wet footprints to the right."
 
-    # game/story_02_skills.rpy:285
+    # game/story_02_skills.rpy:290
     old "Галявина. Праворуч дзвякнуло відро, а ліворуч лежить надто охайна купка листя."
     new "A clearing. A bucket clanks on the right, and there's a suspiciously tidy pile of leaves on the left."
 
