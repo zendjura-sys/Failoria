@@ -96,11 +96,163 @@ local resume=readSave(0) and true or false
 local slotLabels={}
 local focus,mx,my=nil,0,0
 local phase,accountName,firstLogin,pairCode,revision
-local library,episode,node,episodeBg={},nil,nil,nil
+local library,dlcItems,episode,node,episodeBg={},{},nil,nil,nil
+local modsTab,modNotice='mods',''
+local dlActive,dlDone,dlTotal,dlItemsDone,dlItemsTotal,dlItem=false,0,0,0,0,''
+local GAME_VERSION,ENGINE_VERSION='0.22','1.0.0'
+local syncedDlcCsv=nil
+local function disabledDlcCsv()
+ local ids={}
+ for id,off in pairs(options.disabledDlc or {}) do
+  if off then ids[#ids+1]=id end
+ end
+ table.sort(ids)
+ return table.concat(ids,',')
+end
+local function syncDisabledDlc(force)
+ local csv=disabledDlcCsv()
+ if force or csv~=syncedDlcCsv then
+  syncedDlcCsv=csv
+  if csv~='' or force then A.portal('dlc_off:'..csv) end
+ end
+end
+local function formatBytes(n)
+ n=tonumber(n) or 0
+ if n>=1048576 then return string.format('%.1f MiB',n/1048576) end
+ if n>=1024 then return string.format('%.0f KiB',n/1024) end
+ return tostring(math.floor(n))..' B'
+end
+local function progressText()
+ local pct=dlTotal>0 and math.min(100,math.floor(dlDone*100/dlTotal)) or 0
+ local label=tr('Завантаження','Загрузка','Downloading')
+ if dlItem and dlItem~='' then label=label..': '..dlItem end
+ local count=dlItemsTotal>0 and (' · '..math.min(dlItemsDone+1,dlItemsTotal)..'/'..dlItemsTotal) or ''
+ if dlTotal>0 then
+  return label..' · '..pct..'% ('..formatBytes(dlDone)..' / '..formatBytes(dlTotal)..count..')'
+ end
+ return label..count
+end
+local function drawProgressBar(x,y,w,h)
+ local ratio=dlTotal>0 and math.min(1,math.max(0,dlDone/dlTotal)) or 0
+ box(x,y,w,h,0x0b091fdd)
+ if ratio>0 then box(x+2,y+2,math.floor((w-4)*ratio),h-4,0x49b6e0ee) end
+ txt(progressText(),x+8,y,w-16,h,18,cream)
+end
+local function parseVersion(v)
+ local out={}
+ for part in tostring(v or '0'):gmatch('%d+') do out[#out+1]=tonumber(part) or 0 end
+ if #out==0 then out[1]=0 end
+ return out
+end
+local function cmpVersion(a,b)
+ local va,vb=parseVersion(a),parseVersion(b)
+ local n=math.max(#va,#vb)
+ for i=1,n do
+  local x,y=va[i] or 0,vb[i] or 0
+  if x<y then return -1 elseif x>y then return 1 end
+ end
+ return 0
+end
+local function findMod(id)
+ for _,item in ipairs(library) do if item.id==id then return item end end
+end
+local function evaluateMod(m)
+ if not m then return {ok=false,disabled=false,blocked=true,reason=''} end
+ if options.disabledMods[m.id] then
+  return {ok=false,disabled=true,blocked=false,
+   reason=tr('Мод вимкнено. Натисніть «Увімкнути», щоб повернути без повторного завантаження.',
+             'Мод выключен. Нажмите «Включить», чтобы вернуть без повторной загрузки.',
+             'Mod is disabled. Click Enable to restore it without redownloading.')}
+ end
+ local minG=m.min_game or m.game_version
+ if type(minG)=='string' and minG~='' and cmpVersion(GAME_VERSION,minG)<0 then
+  return {ok=false,disabled=false,blocked=true,
+   reason=tr('Потрібна версія гри '..minG..' або новіша (поточна '..GAME_VERSION..').',
+             'Требуется версия игры '..minG..' или новее (текущая '..GAME_VERSION..').',
+             'Requires game version '..minG..' or newer (current '..GAME_VERSION..').')}
+ end
+ if type(m.max_game)=='string' and m.max_game~='' and cmpVersion(GAME_VERSION,m.max_game)>0 then
+  return {ok=false,disabled=false,blocked=true,
+   reason=tr('Несумісно з версією гри '..GAME_VERSION..' (макс. '..m.max_game..').',
+             'Несовместимо с версией игры '..GAME_VERSION..' (макс. '..m.max_game..').',
+             'Incompatible with game version '..GAME_VERSION..' (max '..m.max_game..').')}
+ end
+ local minE=m.min_engine or m.engine_version
+ if type(minE)=='string' and minE~='' and cmpVersion(ENGINE_VERSION,minE)<0 then
+  return {ok=false,disabled=false,blocked=true,
+   reason=tr('Потрібна версія рушія '..minE..' або новіша (поточна '..ENGINE_VERSION..').',
+             'Требуется версия движка '..minE..' или новее (текущая '..ENGINE_VERSION..').',
+             'Requires engine version '..minE..' or newer (current '..ENGINE_VERSION..').')}
+ end
+ if type(m.requires)=='table' then
+  for _,req in ipairs(m.requires) do
+   local depId=type(req)=='table' and req.id or req
+   local minV=type(req)=='table' and req.min_version or nil
+   if type(depId)=='string' and depId~='' then
+    local dep=findMod(depId)
+    if not dep then
+     return {ok=false,disabled=false,blocked=true,
+      reason=tr('Відсутня залежність: '..depId..'. Встановіть її у каталозі.',
+                'Отсутствует зависимость: '..depId..'. Установите её в каталоге.',
+                'Missing dependency: '..depId..'. Install it from the catalog.')}
+    end
+    if options.disabledMods[depId] then
+     return {ok=false,disabled=false,blocked=true,
+      reason=tr('Залежність «'..depId..'» вимкнена. Увімкніть її у списку модів.',
+                'Зависимость «'..depId..'» выключена. Включите её в списке модов.',
+                'Dependency "'..depId..'" is disabled. Enable it in the mods list.')}
+    end
+    if type(minV)=='string' and minV~='' and cmpVersion(dep.version or '0',minV)<0 then
+     return {ok=false,disabled=false,blocked=true,
+      reason=tr('Застаріла залежність «'..depId..'»: потрібна v'..minV..', є v'..tostring(dep.version or '0')..'.',
+                'Устаревшая зависимость «'..depId..'»: нужна v'..minV..', есть v'..tostring(dep.version or '0')..'.',
+                'Outdated dependency "'..depId..'": requires v'..minV..', installed v'..tostring(dep.version or '0')..'.')}
+    end
+   end
+  end
+ end
+ if type(m.conflicts)=='table' then
+  for _,cid in ipairs(m.conflicts) do
+   if type(cid)=='string' and findMod(cid) and not options.disabledMods[cid] then
+    return {ok=false,disabled=false,blocked=true,
+     reason=tr('Конфлікт із модом «'..cid..'». Вимкніть його, щоб запустити цей мод.',
+               'Конфликт с модом «'..cid..'». Выключите его, чтобы запустить этот мод.',
+               'Conflicts with active mod "'..cid..'". Disable it to launch this mod.')}
+   end
+  end
+ end
+ for _,other in ipairs(library) do
+  if other.id~=m.id and not options.disabledMods[other.id] and type(other.conflicts)=='table' then
+   for _,cid in ipairs(other.conflicts) do
+    if cid==m.id then
+     return {ok=false,disabled=false,blocked=true,
+      reason=tr('Конфлікт із модом «'..other.id..'». Вимкніть його, щоб запустити цей мод.',
+                'Конфликт с модом «'..other.id..'». Выключите его, чтобы запустить этот мод.',
+                'Conflicts with active mod "'..other.id..'". Disable it to launch this mod.')}
+    end
+   end
+  end
+ end
+ if m.blocked then
+  local detail=type(m.reason)=='string' and m.reason~='' and lang(m.reason)
+   or tr('Заблоковано через конфлікт або відсутню залежність у бібліотеці.',
+         'Заблокировано из-за конфликта или отсутствующей зависимости в библиотеке.',
+         'Blocked due to a library conflict or missing dependency.')
+  return {ok=false,disabled=false,blocked=true,reason=detail}
+ end
+ return {ok=true,disabled=false,blocked=false,reason=''}
+end
 local function readPortal()
  local old,prev=revision,phase
  phase,accountName,firstLogin,pairCode,revision=A.portal('')
- if old~=revision or prev~=phase then library=A.library() end
+ if A.portalProgress then
+  dlActive,dlDone,dlTotal,dlItemsDone,dlItemsTotal,dlItem=A.portalProgress()
+ end
+ if old~=revision or prev~=phase then
+  library=A.library()
+  dlcItems=A.dlcList and A.dlcList() or {}
+  syncDisabledDlc(false)
+ end
 end
 local function lobby()
  img('images/cover.jpg',0,0,1280,720)
@@ -349,25 +501,77 @@ local function popup()
    button('slot'..i,i..'   '..slotLabels[i],212+(i-1)%2*433,192+((i-1)//2)*112,419,94)
   end
  elseif overlay=='mods' then
-  txt(tr('Моди','Моды','Mods'),230,114,820,68,44,gold,'title')
-  if #library==0 then
+  local showTabs=#library>0 or #dlcItems>0 or phase~='' or dlActive
+  if showTabs then
+   txt(tr('Моди та DLC','Моды и DLC','Mods & DLC'),208,92,340,52,36,gold,'title')
+   button('modsTab:mods',tr('Моди','Моды','Mods')..' ('..#library..')',556,92,204,52,modsTab=='mods',nil,20)
+   button('modsTab:dlc','DLC ('..#dlcItems..')',768,92,196,52,modsTab=='dlc',nil,20)
+  else
+   txt(tr('Моди','Моды','Mods'),230,114,820,68,44,gold,'title')
+  end
+  if dlActive then drawProgressBar(215,152,850,28) end
+  if not showTabs then
    img('images/bg pier.jpg',410,187,460,259)
    button('lantern',lang(D.lantern),300,525,680,81)
-  else
-   page=math.max(1,math.min(page,math.ceil(#library/3)))
-   for i=1,3 do
-    local index=(page-1)*3+i
-    local m=library[index]
-    if m then
-     local title=lang(m.name)..' · v'..m.version
-     if m.blocked then title=title..tr(' · Конфлікт',' · Конфликт',' · Conflict') end
-     button('story'..index,title,260,188+(i-1)*80,760,70)
+  elseif modsTab=='dlc' then
+   if #dlcItems==0 then
+    txt(tr('Немає підключених DLC. Доступні доповнення з’являться після синхронізації.',
+           'Нет подключённых DLC. Доступные дополнения появятся после синхронизации.',
+           'No DLC installed yet. Granted add-ons appear here after sync.'),240,248,800,110,23,muted)
+   else
+    page=math.max(1,math.min(page,math.ceil(#dlcItems/3)))
+    for i=1,3 do
+     local idx=(page-1)*3+i
+     local d=dlcItems[idx]
+     if d then
+      local y=188+(i-1)*74
+      local off=options.disabledDlc[d.id]==true
+      box(215,y,660,66,off and 0x16142ecc or 0x1c1b3ecc)
+      local label=(d.name and d.name~='' and lang(d.name) or d.id)..' · '..formatBytes(d.size or 0)
+       ..(off and tr(' · Вимкнено',' · Выкл.',' · Disabled') or tr(' · Активне',' · Активно',' · Active'))
+      txt(label,230,y+4,630,58,21,off and muted or gold,'textLeft')
+      button('toggleDlc:'..d.id,off and tr('Увімкнути','Включить','Enable') or tr('Вимкнути','Выключить','Disable'),885,y,180,66,not off,nil,20)
+     end
     end
+    pageButtons(math.ceil(#dlcItems/3))
    end
-   button('lantern',lang(D.lantern),310,547,660,66)
-   pageButtons(math.ceil(#library/3))
+   if modNotice~='' then
+    box(215,418,850,40,0x19183bdd)
+    txt(modNotice,225,420,830,36,18,cream)
+   else
+    txt(tr('Вимкнення DLC зберігає кеш і не впливає на збереження основної гри.',
+           'Выключение DLC сохраняет кэш и не влияет на сохранения основной игры.',
+           'Disabling DLC keeps cached files and preserves base-game saves.'),215,420,850,38,18,muted)
+   end
+   if phase~='' then button('catalog',tr('Каталог','Каталог','Catalog')..' · failoria.sbs',348,468,584,58) end
+   button('lantern',lang(D.lantern),310,540,660,62)
+  else
+   if #library==0 then
+    img('images/bg pier.jpg',440,188,400,224)
+   else
+    page=math.max(1,math.min(page,math.ceil(#library/3)))
+    for i=1,3 do
+     local idx=(page-1)*3+i
+     local m=library[idx]
+     if m then
+      local y=188+(i-1)*74
+      local ev=evaluateMod(m)
+      local title=lang(m.name)..' · v'..tostring(m.version)
+      if ev.disabled then title=title..tr(' · Вимкнено',' · Выкл.',' · Disabled')
+      elseif ev.blocked then title=title..tr(' · Несумісний',' · Несовместим',' · Blocked') end
+      button('story'..idx,title,215,y,660,66,ev.ok,nil,21)
+      button('toggleMod:'..m.id,ev.disabled and tr('Увімкнути','Включить','Enable') or tr('Вимкнути','Выключить','Disable'),885,y,180,66,not ev.disabled,nil,20)
+     end
+    end
+    pageButtons(math.ceil(#library/3))
+   end
+   if modNotice~='' then
+    box(215,418,850,40,0x3a1426dd)
+    txt(modNotice,225,420,830,36,18,0xffcfd6ff)
+   end
+   if phase~='' then button('catalog',tr('Каталог','Каталог','Catalog')..' · failoria.sbs',348,468,584,58) end
+   button('lantern',lang(D.lantern),310,540,660,62)
   end
-  if phase~='' then button('catalog',tr('Каталог','Каталог','Catalog')..' · failoria.sbs',348,453,584,65) end
  elseif overlay=='updates' then
   local entry=D.updates[page]
   txt(entry[1]..'  ·  '..lang(entry[2]),226,150,826,78,38,gold,'title')
