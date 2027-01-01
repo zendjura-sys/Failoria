@@ -80,6 +80,12 @@ inline void addCanvas(sol::state &lua, sol::table api, World &w, Input &in, cons
                             {Uint8(c >> 24), Uint8(c >> 16), Uint8(c >> 8), Uint8(c)},
                             size, t.get_or("flipX", false), angle});
     });
+    // Optional: pictures of the next lines, decoded in advance.
+    api.set_function("preload", [&w](sol::table list) {
+        for (size_t i = 1; i <= std::min<size_t>(list.size(), 12) && !w.testing; ++i)
+            w.preload.push_back(list.get<string>(i));
+    });
+    api.set_function("quality", [&w]() { return w.quality; });
     api.set_function("event", [&in]() {
         return std::make_tuple(in.touch, in.pressed, in.choice, in.x, in.y, in.text, in.key);
     });

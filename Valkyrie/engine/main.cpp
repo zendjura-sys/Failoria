@@ -15,8 +15,25 @@ int main(int argc, char **argv) {
             if (std::find(paths.begin(), paths.end(), file) == paths.end())
                 fs::remove(fs::path(location) / file);
         }
-        string buffer(65536, ' ');
+        // The stamp names the exact contents of the package: copy them once, not at every start.
+        auto text = [](const char *name) {
+            size_t size = 0;
+            std::unique_ptr<char, decltype(&SDL_free)> data((char *)SDL_LoadFile(name, &size), SDL_free);
+            return data ? string(data.get(), size) : string{};
+        };
+        const auto stamp = text("stamp.txt"), kept = (fs::path(location) / "stamp.txt").string();
+        bool fresh = !stamp.empty() && text(kept.c_str()) == stamp;
+        for (const auto &item : paths) {
+            std::error_code ec;
+            fresh = fresh && fs::file_size(fs::path(location) / item.get<string>(), ec) > 0 && !ec;
+        }
+        if (!fresh) {
+            std::error_code ec;
+            fs::remove(kept, ec);
+        }
+        string buffer(1 << 20, ' ');
         for (auto &item : paths) {
+            if (fresh) break;
             string key = item;
             check(packagePath(key), "Invalid Android asset path");
             auto dest = fs::path(location) / key;
@@ -39,6 +56,7 @@ int main(int argc, char **argv) {
             check(bool(out), "Cannot finish " + key);
             fs::rename(temp, dest);
         }
+        if (!fresh && !stamp.empty()) SDL_SaveFile(kept.c_str(), stamp.data(), stamp.size());
         Application app(location);
         return app.play();
 #else

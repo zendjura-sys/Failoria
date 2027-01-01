@@ -7,6 +7,9 @@
 #define STB_IMAGE_IMPLEMENTATION
 #define STBI_ONLY_PNG
 #define STBI_ONLY_JPEG
+#if defined(__ARM_NEON)
+#define STBI_NEON // Off by default on ARM; pictures open about twice as fast with it.
+#endif
 #include "stb_image.h"
 namespace valkyrie {
 struct Transform {
@@ -47,9 +50,16 @@ struct Layer {
     int size;
     bool flipX = false;
     float angle = 0;
+    bool operator==(const Layer &o) const {
+        return type == o.type && data == o.data && SDL_RectsEqualFloat(&box, &o.box) &&
+               SDL_memcmp(&color, &o.color, sizeof color) == 0 && size == o.size &&
+               flipX == o.flipX && angle == o.angle;
+    }
 };
 struct World {
     std::vector<Layer> layers;
+    std::vector<string> preload; // Pictures the script will need soon.
+    int quality = 2;             // 0 weak, 1 medium, 2 strong.
     string music, ambience;
     string app, status;
     Json online = Json::object();

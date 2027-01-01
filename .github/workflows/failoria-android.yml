@@ -131,13 +131,16 @@ jobs:
           python3 Valkyrie/tests/saves.py Valkyrie/build/valkyrie Valkyrie/build-failoria
           python3 Valkyrie/failoria/perf_check.py Valkyrie/build/valkyrie Valkyrie/build-failoria
 
-      - name: Cache Android arm64-v8a OpenSSL and libcurl
+      - name: Cache Android OpenSSL and libcurl
         uses: actions/cache@v4
         with:
-          path: Valkyrie/build-android-deps/arm64-v8a
-          key: android-deps-arm64-${{ env.NDK_VERSION }}-${{ hashFiles('Valkyrie/android/build_deps.py') }}
+          path: |
+            Valkyrie/build-android-deps/arm64-v8a
+            Valkyrie/build-android-deps/armeabi-v7a
+            Valkyrie/build-android-deps/x86_64
+          key: android-deps-all-${{ env.NDK_VERSION }}-${{ hashFiles('Valkyrie/android/build_deps.py') }}
 
-      - name: Cross-compile static OpenSSL + libcurl for arm64-v8a
+      - name: Cross-compile static OpenSSL + libcurl for all processors
         run: python3 Valkyrie/android/build_deps.py
 
       - name: Cache Gradle packages
@@ -191,13 +194,13 @@ jobs:
           BASE="Valkyrie/build-android-failoria-packed/app/build/outputs"
           if [ "$CHANNEL" = "debug" ]; then
             SRC="$BASE/apk/debug/app-debug.apk"
-            OUT="$RUNNER_TEMP/dist/failoria-${VERSION_NAME}-arm64-debug.apk"
+            OUT="$RUNNER_TEMP/dist/failoria-${VERSION_NAME}-debug.apk"
           elif [ "$CHANNEL" = "play" ]; then
             SRC="$BASE/bundle/release/app-release.aab"
-            OUT="$RUNNER_TEMP/dist/failoria-${VERSION_NAME}-arm64-play.aab"
+            OUT="$RUNNER_TEMP/dist/failoria-${VERSION_NAME}-play.aab"
           else
             SRC="$BASE/apk/release/app-release.apk"
-            OUT="$RUNNER_TEMP/dist/failoria-${VERSION_NAME}-arm64-direct.apk"
+            OUT="$RUNNER_TEMP/dist/failoria-${VERSION_NAME}-direct.apk"
           fi
           cp "$SRC" "$OUT"
           python3 Valkyrie/android/verify_release.py "$OUT" | tee "$RUNNER_TEMP/verify.txt"

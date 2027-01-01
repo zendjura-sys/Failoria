@@ -68,13 +68,49 @@ local function backdrop(bg,zoom)
  local dy=360*((zoom or 1)-1)
  draw('image','images/'..key,shake-pad,-dy,1280+pad*2,720+dy*2,color)
 end
-local function actor(name,mood,x,y,h,limit,flip)
+local function portrait(name,mood)
  if (name=='kaede' and S.travel) or (name=='marianna' and S.trousers) then name=name..'_travel' end
  local path='pose/'..name..'/'..(mood or '')..'.webp'
  local alt=({angry='smug',confused='scared',calm='indifferent'})[mood]
  if not images[path] and alt then path='pose/'..name..'/'..alt..'.webp' end
  if not images[path] then path=name..'.webp' end
- if images[path] then A.draw{'actor','images/'..path,x,y,limit or 0,h,0xffffffff,22,flipX=flip or false} end
+ return images[path] and 'images/'..path
+end
+local function actor(name,mood,x,y,h,limit,flip)
+ local path=portrait(name,mood)
+ if path then A.draw{'actor',path,x,y,limit or 0,h,0xffffffff,22,flipX=flip or false} end
+end
+-- Pictures of the next lines: the engine decodes them while the player is reading this one.
+local foreseen
+local function foresee()
+ if not A.preload or S.pc==foreseen then return end
+ foreseen=S.pc
+ local list,known={},{}
+ local function want(path) if path and not known[path] and #list<8 then known[path]=true;list[#list+1]=path end end
+ local function scan(pc,depth)
+  for _=1,24 do
+   local op=pc and P[pc]
+   if not op or #list>=8 then return end
+   local k=op[1]
+   pc=pc+1
+   if k=='scene' or k=='chapter' then
+    local place=k=='scene' and op[2] or op[4]:gsub('^bg ','')
+    local key='bg '..place..'.jpg'
+    if not images[key] and D.PLACES[place] then key='bg '..D.PLACES[place][1]..'.jpg' end
+    want(images[key] and 'images/'..key)
+   elseif k=='show' then want(portrait(op[2],op[3]))
+   elseif k=='say' and op[2]~='' and op[3]~='' and tags[op[2]] then want(portrait(tags[op[2]],op[3]))
+   elseif k=='goto' then pc=op[2]
+   elseif k=='jump' then pc=labels[op[2]]
+   elseif k=='return' then return
+   elseif k=='menu' then
+    if depth<1 then for _,o in ipairs(op[2]) do scan(o[2],depth+1) end end
+    return
+   end
+  end
+ end
+ if S.screen~='title' and S.screen~='quit' then scan(S.pc,0) end
+ A.preload(list)
 end
 local function stage()
  local prompt=(S.screen=='say' or S.screen=='menu') and P[S.last]

@@ -115,16 +115,26 @@ struct Application {
         script = std::move(candidate);
     }
     int play() {
+        // SDL takes the orientation from here, not from the Android manifest.
+        SDL_SetHint(SDL_HINT_ORIENTATIONS, "LandscapeLeft LandscapeRight");
+        SDL_SetHint(SDL_HINT_RENDER_VSYNC, "1");
         check(SDL_Init(SDL_INIT_VIDEO), SDL_GetError());
         struct Quit {
             ~Quit() { SDL_Quit(); }
         } quit;
+#ifdef __ANDROID__
+        constexpr SDL_WindowFlags shape = SDL_WINDOW_FULLSCREEN;
+#else
+        constexpr SDL_WindowFlags shape = SDL_WINDOW_RESIZABLE;
+#endif
         std::unique_ptr<SDL_Window, decltype(&SDL_DestroyWindow)> window(
-            SDL_CreateWindow(name.c_str(), 1280, 720, SDL_WINDOW_RESIZABLE), SDL_DestroyWindow);
+            SDL_CreateWindow(name.c_str(), 1280, 720, shape), SDL_DestroyWindow);
         check(bool(window), SDL_GetError());
-        auto r = SDL_CreateRenderer(window.get(), "gpu");
-        if (!r)
-            r = SDL_CreateRenderer(window.get(), nullptr);
+        const char *wish = SDL_GetHint("VALKYRIE_QUALITY"); // low or high, for tests.
+        const auto device = Device::detect(wish ? wish : "");
+        DriverGuard guard(world.app.empty() ? "valkyrie" : world.app);
+        string driver;
+        auto r = openRenderer(window.get(), guard, driver);
         check(r != nullptr, SDL_GetError());
         std::unique_ptr<SDL_Renderer, decltype(&SDL_DestroyRenderer)> renderer(r,
                                                                                SDL_DestroyRenderer);
@@ -134,6 +144,7 @@ struct Application {
             if (!intro.play())
                 return 0;
         }
+        guard.survived(driver);
         world.intro = true;
         if (!world.app.empty())
             world.clear = "000000"; // The same bars beside the picture as in the splash.
@@ -143,20 +154,18 @@ struct Application {
         PlayerPortal portal;
         if (world.app == "failoria") portal.start(files, world.online);
 #endif
-        SDL3Renderer display(r, files, config, world);
-        SDL_AudioSpec spec{SDL_AUDIO_S16, 2, 48000};
+        SDL3Renderer display(r, files, config, world, device);
+        world.quality = device.tier;
+        // One output for effects, music and ambience.
+        struct Speaker {
+            SDL_AudioDeviceID id;
+            ~Speaker() { SDL_CloseAudioDevice(id); }
+        } speaker{openSpeaker()};
+        const SDL_AudioSpec spec{SDL_AUDIO_S16, 2, 48000};
         std::unique_ptr<SDL_AudioStream, decltype(&SDL_DestroyAudioStream)> stream(
-            nullptr, SDL_DestroyAudioStream);
-        if (!world.audio.samples.empty()) {
-            if (SDL_InitSubSystem(SDL_INIT_AUDIO))
-                stream.reset(SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &spec,
-                                                       nullptr, nullptr));
-            if (stream)
-                SDL_ResumeAudioStreamDevice(stream.get());
-            else
-                SDL_Log("Audio unavailable: %s", SDL_GetError());
-        }
-        LoopStream music, ambience;
+            speaker.id ? SDL_CreateAudioStream(&spec, nullptr) : nullptr, SDL_DestroyAudioStream);
+        if (stream && !SDL_BindAudioStream(speaker.id, stream.get())) stream.reset();
+        Jukebox jukebox(speaker.id, files);
         Uint64 noticeUntil = 0;
         auto checkpoint = [&](bool save) {
             try {
@@ -175,11 +184,30 @@ struct Application {
         check(resume.install(), SDL_GetError());
         auto last = SDL_GetTicksNS();
         double pending = 0;
+        constexpr double tick = 1. / 60;
+        // VALKYRIE_TRACE=1 reports the pace every second; the owner's phone shows it in logcat.
+        struct Pace {
+            bool on = SDL_GetHintBoolean("VALKYRIE_TRACE", false);
+            int frames = 0, steps = 0;
+            double slowest = 0;
+            Uint64 since = SDL_GetTicksNS();
+            void report(Uint64 now) {
+                if (!on || now - since < SDL_NS_PER_SECOND) return;
+                SDL_Log("Pace: %d frames, %d steps, slowest %.1f ms", frames, steps, slowest);
+                frames = steps = 0;
+                slowest = 0;
+                since = now;
+            }
+        } pace;
+        bool dirty = false, redraw = true; // dirty: a step has not been shown yet.
         while (true) {
             SDL_Event ev;
             while (SDL_PollEvent(&ev)) {
                 if (ev.type == SDL_EVENT_QUIT)
                     return 0;
+                if ((ev.type >= SDL_EVENT_WINDOW_FIRST && ev.type <= SDL_EVENT_WINDOW_LAST) ||
+                    ev.type == SDL_EVENT_DID_ENTER_FOREGROUND || ev.type == SDL_EVENT_RENDER_TARGETS_RESET)
+                    redraw = true;
                 if (ev.type == SDL_EVENT_TEXT_INPUT && world.typing)
                     input.text += ev.text.text;
                 if (ev.type == SDL_EVENT_KEY_DOWN && !ev.key.repeat) {
@@ -247,10 +275,21 @@ struct Application {
             display.canvas.setDlc(portal.dlc);
 #endif
             auto now = SDL_GetTicksNS();
-            pending += std::min(0.1, double(now - last) / 1e9);
+            double passed = double(now - last) / 1e9;
             last = now;
-            while (pending >= 1. / 60) {
-                pending -= 1. / 60;
+            pace.slowest = std::max(pace.slowest, passed * 1000);
+            pace.report(now);
+            // A 60 Hz screen is never exactly 60: without this a step is skipped now and then.
+            if (std::abs(passed - tick) < tick * .15) passed = tick;
+            pending = std::min(.1, pending + passed);
+            // The pictures of this moment are still being decoded: hold the previous one.
+            // Nothing is shown late, and no time passes in the scene.
+            const bool held = dirty && !display.canvas.ready(world.layers);
+            if (held) pending = 0;
+            while (pending >= tick * .999) {
+                pending = std::max(0., pending - tick);
+                dirty = true;
+                ++pace.steps;
                 if (!paused)
                     try {
                         step();
@@ -268,19 +307,28 @@ struct Application {
                 else
                     SDL_StopTextInput(window.get());
             }
-            if (stream) {
-                music.sync(files, world.music, 0.45f);
-                ambience.sync(files, world.ambience, 0.24f);
-            }
+            jukebox.play(world.music, world.ambience);
             world.audio.flush(stream.get());
             if (!paused && noticeUntil && SDL_GetTicks() > noticeUntil) {
                 error.clear();
                 noticeUntil = 0;
             }
+            if (!world.preload.empty()) display.canvas.preload(std::exchange(world.preload, {}));
+            display.canvas.settle();
             // Before the first step there is nothing to show yet: keep the picture of the opening.
-            if (world.app.empty() || !world.layers.empty() || !error.empty())
-                display.draw(world, error);
-            SDL_Delay(8);
+            const bool visible = world.app.empty() || !world.layers.empty() || !error.empty();
+            bool drawn = false;
+            if ((dirty || redraw) && visible && display.canvas.ready(world.layers)) {
+                drawn = display.draw(world, error, redraw);
+                dirty = redraw = false;
+                pace.frames += drawn;
+            }
+            // A 90 or 120 Hz screen asks for more frames than the story has, and a still scene
+            // needs none: the processor rests until the next step.
+            if (!drawn) {
+                const double rest = dirty ? .002 : tick - pending - double(SDL_GetTicksNS() - last) / 1e9;
+                SDL_DelayNS(Uint64(std::clamp(rest, .0005, .016) * 1e9));
+            }
         }
     }
 };

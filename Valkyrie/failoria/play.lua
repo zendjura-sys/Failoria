@@ -381,7 +381,7 @@ function update(dt)
  if id then action(id) end
  if previous~=overlay or k~=S.screen or touch or id=='prev' or id=='more' then selected=nil end
  if S.screen=='chapter' and k~='chapter' and writeSave(0,snapshot()) then resume=true end
- if S.screen~='quit' then render() end
+ if S.screen~='quit' then render();foresee() end
  if menuSince then
   curtain((ticks-menuSince)/42)
   if ticks-menuSince>=42 then menuSince=nil end

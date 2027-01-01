@@ -66,6 +66,7 @@ class Splash {
     bool play() {
         const auto start = SDL_GetTicksNS();
         const Uint64 total = SDL_MS_TO_NS(branding.empty() ? 2400 : 3000);
+        // Loading the pictures must not eat the first seconds of the animation.
         constexpr Uint64 interval = SDL_NS_PER_SECOND / 60;
         for (;;) {
             SDL_Event e;

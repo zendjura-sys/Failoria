@@ -1,6 +1,8 @@
 #pragma once
 #define STB_TRUETYPE_IMPLEMENTATION
 #include "stb_truetype.h"
+#include <cmath>
+#include <unordered_map>
 namespace valkyrie {
 using Texture = std::unique_ptr<SDL_Texture, decltype(&SDL_DestroyTexture)>;
 inline Texture makeTexture(SDL_Renderer *renderer, int w, int h, void *pixels) {
@@ -15,31 +17,72 @@ inline Texture makeTexture(SDL_Renderer *renderer, int w, int h, void *pixels) {
     return t;
 }
 struct Glyph {
-    Texture ink{nullptr, SDL_DestroyTexture};
-    int advance = 0, x = 0, y = 0;
+    SDL_Texture *ink = nullptr; // The page it is drawn on.
+    SDL_FRect source{};
+    float x = 0, y = 0, w = 0, h = 0;
+    int advance = 0;
 };
 struct Font {
     SDL_Renderer *r;
     string bytes;
     stbtt_fontinfo info{};
-    std::map<std::pair<int, int>, Glyph> glyphs;
+    std::unordered_map<Uint64, Glyph> glyphs;
     bool gradient;
+    // Letters share pages, so a line of text is one draw call instead of one per letter.
+    static constexpr int side = 1024;
+    std::vector<Texture> pages;
+    int penX = 0, penY = 0, row = side;
+    float density = 1; // Screen pixels per unit of the 1280×720 canvas.
     Font(SDL_Renderer *renderer, string file, bool gold = false)
         : r(renderer), bytes(std::move(file)), gradient(gold) {
         check(stbtt_InitFont(&info, reinterpret_cast<const unsigned char *>(bytes.data()), 0),
               "Invalid font");
     }
-    Glyph &glyph(int code, int size) {
-        auto key = std::make_pair(code, size);
+    // Letters are made for the real screen: sharp on a large one, small on a weak phone.
+    void setDensity(float value) {
+        value = std::clamp(std::round(value * 4) / 4, 1.f, 3.f);
+        if (value == density) return;
+        density = value;
+        glyphs.clear();
+        pages.clear();
+        row = side;
+        penX = penY = 0;
+    }
+    SDL_Texture *place(int w, int h, const void *pixels, SDL_FRect &at) {
+        if (penX + w + 1 > side) {
+            penX = 0;
+            penY += row;
+            row = 0;
+        }
+        if (pages.empty() || penY + h + 1 > side) {
+            Texture page(SDL_CreateTexture(r, SDL_PIXELFORMAT_RGBA32, SDL_TEXTUREACCESS_STATIC, side, side),
+                         SDL_DestroyTexture);
+            check(bool(page), SDL_GetError());
+            const std::vector<Uint8> empty(size_t(side) * side * 4);
+            SDL_UpdateTexture(page.get(), nullptr, empty.data(), side * 4);
+            SDL_SetTextureBlendMode(page.get(), SDL_BLENDMODE_BLEND);
+            pages.push_back(std::move(page));
+            penX = penY = row = 0;
+        }
+        const SDL_Rect box{penX, penY, w, h};
+        check(SDL_UpdateTexture(pages.back().get(), &box, pixels, w * 4), SDL_GetError());
+        at = {float(penX), float(penY), float(w), float(h)};
+        penX += w + 1;
+        row = std::max(row, h + 1);
+        return pages.back().get();
+    }
+    const Glyph &glyph(int code, int size) {
+        const auto key = Uint64(Uint32(code)) << 32 | Uint32(size);
         auto found = glyphs.find(key);
         if (found != glyphs.end())
             return found->second;
         Glyph g;
         float scale = stbtt_ScaleForPixelHeight(&info, float(size));
-        int advance, w, h;
+        int advance, w, h, left, top;
         stbtt_GetCodepointHMetrics(&info, code, &advance, nullptr);
         g.advance = SDL_max(1, int(advance * scale + 0.5f));
-        auto bmp = stbtt_GetCodepointBitmap(&info, scale, scale, code, &w, &h, &g.x, &g.y);
+        scale *= density;
+        auto bmp = stbtt_GetCodepointBitmap(&info, scale, scale, code, &w, &h, &left, &top);
         if (bmp) {
             std::vector<uint8_t> pixels(w * h * 4, 255);
             for (int i = 0; i < w * h; ++i) {
@@ -52,9 +95,19 @@ struct Font {
                 }
             }
             stbtt_FreeBitmap(bmp, nullptr);
-            g.ink = makeTexture(r, w, h, pixels.data());
+            if (w < side && h < side)
+                g.ink = place(w, h, pixels.data(), g.source);
+            g.x = left / density;
+            g.y = top / density;
+            g.w = w / density;
+            g.h = h / density;
         }
-        return glyphs.emplace(key, std::move(g)).first->second;
+        return glyphs.emplace(key, g).first->second;
+    }
+    void stamp(const Glyph &g, const SDL_FRect &dest, SDL_Color color) {
+        SDL_SetTextureColorMod(g.ink, color.r, color.g, color.b);
+        SDL_SetTextureAlphaMod(g.ink, color.a);
+        SDL_RenderTexture(r, g.ink, &g.source, &dest);
     }
     int width(const string &str, int size) {
         int total = 0;
@@ -69,13 +122,9 @@ struct Font {
         float x = box.x;
         auto p = text.c_str();
         while (*p) {
-            auto &g = glyph(SDL_StepUTF8(&p, nullptr), size);
+            const auto &g = glyph(SDL_StepUTF8(&p, nullptr), size);
             if (g.ink) {
-                SDL_SetTextureColorMod(g.ink.get(), color.r, color.g, color.b);
-                SDL_SetTextureAlphaMod(g.ink.get(), color.a);
-                SDL_FRect dest{x + scale * g.x, box.y + box.h + g.y,
-                               scale * g.ink->w, float(g.ink->h)};
-                SDL_RenderTexture(r, g.ink.get(), nullptr, &dest);
+                stamp(g, {x + scale * g.x, box.y + box.h + g.y, scale * g.w, g.h}, color);
             }
             x += g.advance * scale;
         }
@@ -112,12 +161,9 @@ struct Font {
             float left = box.x + (center ? (box.w - width(line, size)) * .5f : 0.f);
             auto p = line.c_str();
             while (*p) {
-                auto &g = glyph(SDL_StepUTF8(&p, nullptr), size);
+                const auto &g = glyph(SDL_StepUTF8(&p, nullptr), size);
                 if (g.ink) {
-                    SDL_SetTextureColorMod(g.ink.get(), color.r, color.g, color.b);
-                    SDL_SetTextureAlphaMod(g.ink.get(), color.a);
-                    SDL_FRect dst{left + g.x, y + g.y, float(g.ink->w), float(g.ink->h)};
-                    SDL_RenderTexture(r, g.ink.get(), nullptr, &dst);
+                    stamp(g, {left + g.x, y + g.y, g.w, g.h}, color);
                 }
                 left += g.advance;
             }

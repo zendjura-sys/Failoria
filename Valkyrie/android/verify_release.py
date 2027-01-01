@@ -54,10 +54,12 @@ def verify_elf_16k(archive: Path, readelf: Path) -> list[str]:
             if not so_entries:
                 raise SystemExit(f"No native .so libraries found in {archive}")
             for name in sorted(so_entries):
+                if "/armeabi-v7a/" in name:
+                    continue  # 16 KiB pages exist only on 64-bit devices.
                 info = zf.getinfo(name)
                 if archive.suffix == ".apk" and info.compress_type != zipfile.ZIP_STORED:
                     raise SystemExit(f"{name} is compressed in APK; must be stored uncompressed for 16 KiB")
-                out = Path(tmp) / Path(name).name
+                out = Path(tmp) / name.replace("/", "_")
                 out.write_bytes(zf.read(name))
                 proc = subprocess.run([str(readelf), "-l", str(out)], capture_output=True, text=True, check=True)
                 loads = [line.strip() for line in proc.stdout.splitlines() if "LOAD" in line]

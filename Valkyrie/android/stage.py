@@ -1,5 +1,6 @@
 """Generate an Android Gradle project from the SDL source fetched by desktop CMake."""
 import argparse
+from hashlib import file_digest, sha256
 import json
 import os
 from pathlib import Path
@@ -41,6 +42,8 @@ parser.add_argument("--sdl", type=Path, default=root / "build/_deps/sdl3-src")
 parser.add_argument("--pack", action="store_true", help="Stage media in base.vep")
 parser.add_argument("--launcher", type=Path, help="Thin client directory prepared by tools/launcher.py")
 parser.add_argument("--cmake-version", default=None, help="Android SDK CMake version (auto-detected if >=3.24)")
+parser.add_argument("--abi", action="append", choices=["arm64-v8a", "armeabi-v7a", "x86_64"],
+                    help="Processor type to build, all of them by default")
 args = parser.parse_args()
 if args.launcher and (args.pack or args.demo != "failoria"):
     parser.error("--launcher is only for unpacked Failoria")
@@ -51,6 +54,9 @@ shutil.copytree(args.sdl / "android-project", out, dirs_exist_ok=True)
 gradle = app / "build.gradle"
 # Stable store identity, independent of engine branding.
 package = "studio.gcdev.failoria" if args.demo == "failoria" else "studio.gcdev.valkyrie." + args.demo
+# 64-bit ARM (Snapdragon, Helio, Dimensity, Exynos, Unisoc, Kirin, Tensor), 32-bit ARM of older and
+# cheap phones, and x86_64 of Chromebooks. The store sends each device only its own part.
+ABIS = args.abi or ["arm64-v8a", "armeabi-v7a", "x86_64"]
 cmake_ver = args.cmake_version or detect_sdk_cmake()
 gradle_text = (
     gradle.read_text(encoding="utf8")
@@ -61,6 +67,7 @@ gradle_text = (
         '"-DANDROID_STL=c++_static"',
         '"-DANDROID_STL=c++_static", "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"',
     )
+    .replace("\n                abiFilters 'arm64-v8a'", "\n                abiFilters " + ", ".join(f"'{abi}'" for abi in ABIS))
     .replace(
         "buildTypes {",
         "packaging {\n        jniLibs {\n            useLegacyPackaging = false\n        }\n    }\n    buildTypes {",
@@ -146,6 +153,9 @@ deps_prefix = (root / "build-android-deps").resolve().as_posix()
 (app / "jni/CMakeLists.txt").write_text(
     f"""cmake_minimum_required(VERSION 3.24)
 project(ValkyrieAndroid LANGUAGES C CXX)
+# A debug package is played too: without optimisation the decoders are several times slower.
+set(CMAKE_C_FLAGS_DEBUG "-O2 -g")
+set(CMAKE_CXX_FLAGS_DEBUG "-O2 -g")
 set(VALKYRIE_UPDATES {"ON" if updates else "OFF"} CACHE BOOL "" FORCE)
 if(EXISTS "{deps_prefix}/${{ANDROID_ABI}}")
   set(VALKYRIE_ANDROID_DEPS "{deps_prefix}/${{ANDROID_ABI}}" CACHE PATH "" FORCE)
@@ -179,4 +189,10 @@ else:
         if p.is_file() and p.relative_to(project).as_posix() not in obsolete
     )
 (assets / "index.json").write_text(json.dumps(index))
+# The game compares this with its own copy and unpacks the package only when it has changed.
+contents = sha256()
+for name in index:
+    with (assets / "game" / name).open("rb") as stream:
+        contents.update(name.encode() + b"\0" + file_digest(stream, "sha256").digest())
+(assets / "stamp.txt").write_text(contents.hexdigest())
 print(out)

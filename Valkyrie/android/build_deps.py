@@ -1,4 +1,4 @@
-"""Cross-compile static OpenSSL and libcurl for Android arm64-v8a with 16 KiB page support."""
+"""Cross-compile static OpenSSL and libcurl for every Android processor type with 16 KiB page support."""
 import argparse
 import hashlib
 import os
@@ -15,6 +15,9 @@ OPENSSL_SHA256 = "002a2d6b30b58bf4bea46c43bdd96365aaf8daa6c428782aa4feee06da197d
 CURL_VER = "8.12.1"
 CURL_URL = f"https://curl.se/download/curl-{CURL_VER}.tar.gz"
 CURL_SHA256 = "7b40ea64947e0b440716a4d7f0b7aa56230a5341c8377d7b609649d4aea8dbcf"
+
+
+ABIS = {"arm64-v8a": "android-arm64", "armeabi-v7a": "android-arm", "x86_64": "android-x86_64"}
 
 
 def find_ndk() -> Path:
@@ -47,11 +50,15 @@ def download(url: str, dest: Path, expected_sha256: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--abi", default="arm64-v8a", choices=["arm64-v8a"])
+    parser.add_argument("--abi", action="append", choices=list(ABIS), help="All of them by default")
     parser.add_argument("--api", type=int, default=26)
     parser.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
     args = parser.parse_args()
+    for abi in args.abi or ABIS:
+        build(abi, args)
 
+
+def build(abi: str, args: argparse.Namespace) -> None:
     root = Path(__file__).resolve().parents[1]
     ndk = find_ndk()
     toolchain = ndk / "toolchains/llvm/prebuilt/linux-x86_64"
@@ -59,7 +66,7 @@ def main() -> None:
         raise SystemExit(f"NDK LLVM toolchain not found at {toolchain}")
 
     work = root / "build-android-deps/_work"
-    prefix = (root / "build-android-deps" / args.abi).resolve()
+    prefix = (root / "build-android-deps" / abi).resolve()
     work.mkdir(parents=True, exist_ok=True)
     prefix.mkdir(parents=True, exist_ok=True)
 
@@ -79,7 +86,7 @@ def main() -> None:
             [
                 "perl",
                 "./Configure",
-                "android-arm64",
+                ABIS[abi],
                 f"-D__ANDROID_API__={args.api}",
                 "no-shared",
                 "no-tests",
@@ -101,11 +108,11 @@ def main() -> None:
         tar_path = work / f"curl-{CURL_VER}.tar.gz"
         download(CURL_URL, tar_path, CURL_SHA256)
         src = work / f"curl-{CURL_VER}"
-        build = work / f"curl-{CURL_VER}-build"
+        out = work / f"curl-{CURL_VER}-build"
         if src.exists():
             shutil.rmtree(src)
-        if build.exists():
-            shutil.rmtree(build)
+        if out.exists():
+            shutil.rmtree(out)
         with tarfile.open(tar_path) as tf:
             tf.extractall(work, filter="data")
         cmake_bin = shutil.which("cmake") or "cmake"
@@ -113,9 +120,9 @@ def main() -> None:
             [
                 cmake_bin,
                 "-S", str(src),
-                "-B", str(build),
+                "-B", str(out),
                 f"-DCMAKE_TOOLCHAIN_FILE={ndk}/build/cmake/android.toolchain.cmake",
-                f"-DANDROID_ABI={args.abi}",
+                f"-DANDROID_ABI={abi}",
                 f"-DANDROID_PLATFORM=android-{args.api}",
                 "-DANDROID_STL=c++_static",
                 "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON",
@@ -140,8 +147,8 @@ def main() -> None:
             ],
             check=True,
         )
-        subprocess.run([cmake_bin, "--build", str(build), f"-j{args.jobs}"], check=True)
-        subprocess.run([cmake_bin, "--install", str(build)], check=True)
+        subprocess.run([cmake_bin, "--build", str(out), f"-j{args.jobs}"], check=True)
+        subprocess.run([cmake_bin, "--install", str(out)], check=True)
         print(f"OK: libcurl {CURL_VER} installed to {prefix}", flush=True)
 
 
