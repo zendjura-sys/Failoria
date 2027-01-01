@@ -5,29 +5,33 @@ import { trackEvent } from './firebase';
 export default function Characters({ t, lang }) {
     const [activeHero, setActiveHero] = useState(0);
     const [activeEmotion, setActiveEmotion] = useState(0);
+    const heroId = heroes[activeHero];
     const currentEmotions = heroEmotions[activeHero];
-    const portrait = '/art/poses/' + heroes[activeHero] + '/' + currentEmotions[activeEmotion][0] + '.webp';
+    const safeEmotionIdx = activeEmotion < currentEmotions.length ? activeEmotion : 0;
+    const activePose = currentEmotions[safeEmotionIdx];
+    const portrait = '/art/poses/' + heroId + '/' + activePose[0] + '.webp';
+    const fallbackPortrait = '/art/' + heroId + '.webp';
 
     return (
         <section id="characters" className="char-stage" aria-label={t.nav[1]}>
             <div className="char-stage-inner">
-                <div className="char-watermark" key={'wm-' + heroes[activeHero]} aria-hidden="true">
+                <div className="char-watermark" key={'wm-' + heroId} aria-hidden="true">
                     {heroMarks[activeHero]}
                 </div>
 
                 <div className="char-info">
                     <span className="eyebrow-sm">{t.nav[1]}</span>
-                    <h2 className="char-name" key={'nm-' + heroes[activeHero]}>{t.names[activeHero]}</h2>
+                    <h2 className="char-name" key={'nm-' + heroId}>{t.names[activeHero]}</h2>
                     <div className="char-role">{heroRoles[activeHero][lang]}</div>
                     <p className="char-bio">{t.bios[activeHero]}</p>
 
-                    <div className="emotion-pills">
+                    <div className="emotion-pills" role="group" aria-label={t.names[activeHero]}>
                         {currentEmotions.map(([pose, ...names], idx) => (
                             <button
                                 type="button"
-                                key={pose}
-                                aria-pressed={activeEmotion === idx}
-                                className={'emo-pill ' + (activeEmotion === idx ? 'active' : '')}
+                                key={heroId + '-' + pose}
+                                aria-pressed={safeEmotionIdx === idx}
+                                className={'emo-pill ' + (safeEmotionIdx === idx ? 'active' : '')}
                                 onClick={() => setActiveEmotion(idx)}
                             >
                                 {names[lang]}
@@ -57,8 +61,20 @@ export default function Characters({ t, lang }) {
                     </div>
                 </div>
 
-                <div className="char-portrait" key={heroes[activeHero]}>
-                    <img src={portrait} width="975" height="1066" alt={t.names[activeHero] + ' · ' + currentEmotions[activeEmotion][lang + 1]} />
+                <div className="char-portrait">
+                    <img
+                        key={heroId + '-' + activePose[0]}
+                        className="char-pose-img"
+                        src={portrait}
+                        width="975"
+                        height="1066"
+                        alt={t.names[activeHero] + ' · ' + activePose[lang + 1]}
+                        onError={(e) => {
+                            if (!e.currentTarget.src.endsWith(fallbackPortrait)) {
+                                e.currentTarget.src = fallbackPortrait;
+                            }
+                        }}
+                    />
                 </div>
             </div>
         </section>
