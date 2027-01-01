@@ -63,6 +63,22 @@ zipalign -c -P 16 -v 4 app/build/outputs/apk/release/app-release.apk
   декларацію Data safety, віковий рейтинг, доступ для перевірки, знімки та /app.
   Публікуйте на сайті тільки перевірений APK з SHA-256.
 
+## Збірка через GitHub Actions
+
+Workflow [`.github/workflows/failoria-android.yml`](../../.github/workflows/failoria-android.yml) збирає і перевіряє 16 КіБ + підписи автоматично:
+
+- **Debug APK (без секретів):** запускається автоматично на `push` у `game-g50` / `game-g50-antigravity` або вручну з `channel: debug`. Артефакт `failoria-<ver>-arm64-debug.apk` доступний у вкладці **Actions → Artifacts**.
+- **Прямий релізний APK (`channel: direct`):** додайте у *Settings → Secrets and variables → Actions*:
+  - `FAILORIA_APP_KEYSTORE_B64` (`base64 -w0 app-release.jks`)
+  - `FAILORIA_APP_STORE_PASSWORD`
+  - `FAILORIA_APP_KEY_ALIAS`
+  - `FAILORIA_APP_KEY_PASSWORD`
+- **Google Play AAB (`channel: play`):** додайте у *Settings → Secrets and variables → Actions*:
+  - `FAILORIA_UPLOAD_KEYSTORE_B64` (`base64 -w0 upload.jks`)
+  - `FAILORIA_UPLOAD_STORE_PASSWORD`
+  - `FAILORIA_UPLOAD_KEY_ALIAS`
+  - `FAILORIA_UPLOAD_KEY_PASSWORD`
+
 [Play App Signing](https://developer.android.com/studio/publish/app-signing) ·
 [Сторінки 16 КіБ](https://developer.android.com/guide/practices/page-sizes) ·
 [Вимоги до цільового API](https://support.google.com/googleplay/android-developer/answer/11926878)

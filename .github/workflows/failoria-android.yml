@@ -1,0 +1,227 @@
+name: Failoria Android Build
+
+on:
+  push:
+    branches: [game-g50, game-g50-antigravity]
+    paths:
+      - 'Valkyrie/**'
+      - 'novel/story/**'
+      - 'novel/game/**'
+      - '.github/workflows/failoria-android.yml'
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: 'Build channel (debug = no secrets needed; direct = signed APK; play = signed AAB)'
+        type: choice
+        default: debug
+        options:
+          - debug
+          - direct
+          - play
+      version_code:
+        description: 'Android versionCode (integer > 0, used for direct/play)'
+        type: string
+        default: '22'
+      version_name:
+        description: 'Android versionName (e.g. 0.22.0, used for direct/play)'
+        type: string
+        default: '0.22.0'
+      publish_draft_release:
+        description: 'Also attach artifact to a private Draft GitHub Release'
+        type: boolean
+        default: false
+
+concurrency:
+  group: failoria-android-${{ github.ref }}-${{ inputs.channel || 'debug' }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    name: Android (${{ inputs.channel || 'debug' }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CHANNEL: ${{ inputs.channel || 'debug' }}
+      VERSION_CODE: ${{ inputs.version_code || '22' }}
+      VERSION_NAME: ${{ inputs.version_name || '0.22.0' }}
+      NDK_VERSION: '28.2.13676358'
+      SDK_CMAKE_VERSION: '3.31.6'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            cmake ninja-build perl zip unzip \
+            libcurl4-openssl-dev libssl-dev \
+            libx11-dev libxext-dev libxrandr-dev libxcursor-dev \
+            libxi-dev libxfixes-dev libxkbcommon-dev libgl-dev
+
+      - name: Install Android NDK r28 and SDK CMake 3.31.6
+        run: |
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-35" \
+            "build-tools;35.0.0" \
+            "ndk;${NDK_VERSION}" \
+            "cmake;${SDK_CMAKE_VERSION}"
+
+      - name: Compile Failoria story and run desktop CTest gate
+        run: |
+          python3 Valkyrie/failoria/compile.py
+          cmake -S Valkyrie -B Valkyrie/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DVALKYRIE_UPDATES=ON
+          cmake --build Valkyrie/build -j
+          ctest --test-dir Valkyrie/build --output-on-failure
+          python3 Valkyrie/failoria/balance_check.py Valkyrie/build/valkyrie
+          python3 Valkyrie/tests/saves.py Valkyrie/build/valkyrie Valkyrie/build-failoria
+          python3 Valkyrie/failoria/perf_check.py Valkyrie/build/valkyrie Valkyrie/build-failoria
+
+      - name: Cache Android arm64-v8a OpenSSL and libcurl
+        uses: actions/cache@v4
+        with:
+          path: Valkyrie/build-android-deps/arm64-v8a
+          key: android-deps-arm64-${{ env.NDK_VERSION }}-${{ hashFiles('Valkyrie/android/build_deps.py') }}
+
+      - name: Cross-compile static OpenSSL + libcurl for arm64-v8a
+        run: python3 Valkyrie/android/build_deps.py
+
+      - name: Cache Gradle packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-android-${{ hashFiles('Valkyrie/android/stage.py', 'Valkyrie/android/release.gradle') }}
+          restore-keys: gradle-android-
+
+      - name: Stage packed Failoria Android project
+        run: python3 Valkyrie/android/stage.py failoria --pack --cmake-version "${SDK_CMAKE_VERSION}"
+
+      - name: Prepare signing keystore outside repository (release channels)
+        if: env.CHANNEL == 'direct' || env.CHANNEL == 'play'
+        env:
+          UPLOAD_KEYSTORE_B64: ${{ secrets.FAILORIA_UPLOAD_KEYSTORE_B64 }}
+          UPLOAD_STORE_PASSWORD: ${{ secrets.FAILORIA_UPLOAD_STORE_PASSWORD }}
+          UPLOAD_KEY_ALIAS: ${{ secrets.FAILORIA_UPLOAD_KEY_ALIAS }}
+          UPLOAD_KEY_PASSWORD: ${{ secrets.FAILORIA_UPLOAD_KEY_PASSWORD }}
+          APP_KEYSTORE_B64: ${{ secrets.FAILORIA_APP_KEYSTORE_B64 }}
+          APP_STORE_PASSWORD: ${{ secrets.FAILORIA_APP_STORE_PASSWORD }}
+          APP_KEY_ALIAS: ${{ secrets.FAILORIA_APP_KEY_ALIAS }}
+          APP_KEY_PASSWORD: ${{ secrets.FAILORIA_APP_KEY_PASSWORD }}
+        run: |
+          KEY_FILE="$RUNNER_TEMP/failoria-${CHANNEL}.jks"
+          if [ "$CHANNEL" = "play" ]; then
+            if [ -z "$UPLOAD_KEYSTORE_B64" ] || [ -z "$UPLOAD_STORE_PASSWORD" ] || [ -z "$UPLOAD_KEY_ALIAS" ] || [ -z "$UPLOAD_KEY_PASSWORD" ]; then
+              echo "::error::Missing Play signing secrets (FAILORIA_UPLOAD_KEYSTORE_B64, FAILORIA_UPLOAD_STORE_PASSWORD, FAILORIA_UPLOAD_KEY_ALIAS, FAILORIA_UPLOAD_KEY_PASSWORD)."
+              exit 1
+            fi
+            printf '%s' "$UPLOAD_KEYSTORE_B64" | base64 -d > "$KEY_FILE"
+          else
+            if [ -z "$APP_KEYSTORE_B64" ] || [ -z "$APP_STORE_PASSWORD" ] || [ -z "$APP_KEY_ALIAS" ] || [ -z "$APP_KEY_PASSWORD" ]; then
+              echo "::error::Missing Direct APK signing secrets (FAILORIA_APP_KEYSTORE_B64, FAILORIA_APP_STORE_PASSWORD, FAILORIA_APP_KEY_ALIAS, FAILORIA_APP_KEY_PASSWORD)."
+              exit 1
+            fi
+            printf '%s' "$APP_KEYSTORE_B64" | base64 -d > "$KEY_FILE"
+          fi
+          chmod 600 "$KEY_FILE"
+          echo "KEYSTORE_PATH=$KEY_FILE" >> "$GITHUB_ENV"
+
+      - name: Build Android artifact (${{ inputs.channel || 'debug' }})
+        env:
+          FAILORIA_UPLOAD_KEYSTORE: ${{ env.KEYSTORE_PATH }}
+          FAILORIA_UPLOAD_STORE_PASSWORD: ${{ secrets.FAILORIA_UPLOAD_STORE_PASSWORD }}
+          FAILORIA_UPLOAD_KEY_ALIAS: ${{ secrets.FAILORIA_UPLOAD_KEY_ALIAS }}
+          FAILORIA_UPLOAD_KEY_PASSWORD: ${{ secrets.FAILORIA_UPLOAD_KEY_PASSWORD }}
+          FAILORIA_APP_KEYSTORE: ${{ env.KEYSTORE_PATH }}
+          FAILORIA_APP_STORE_PASSWORD: ${{ secrets.FAILORIA_APP_STORE_PASSWORD }}
+          FAILORIA_APP_KEY_ALIAS: ${{ secrets.FAILORIA_APP_KEY_ALIAS }}
+          FAILORIA_APP_KEY_PASSWORD: ${{ secrets.FAILORIA_APP_KEY_PASSWORD }}
+        run: |
+          cd Valkyrie/build-android-failoria-packed
+          chmod +x gradlew
+          if [ "$CHANNEL" = "debug" ]; then
+            ./gradlew --no-daemon --no-configuration-cache -PBUILD_WITH_CMAKE :app:assembleDebug
+          elif [ "$CHANNEL" = "play" ]; then
+            ./gradlew --no-daemon --no-configuration-cache -PBUILD_WITH_CMAKE \
+              -PfailoriaChannel=play \
+              -PfailoriaVersionCode="$VERSION_CODE" \
+              -PfailoriaVersionName="$VERSION_NAME" \
+              :app:bundleRelease
+          else
+            ./gradlew --no-daemon --no-configuration-cache -PBUILD_WITH_CMAKE \
+              -PfailoriaChannel=direct \
+              -PfailoriaVersionCode="$VERSION_CODE" \
+              -PfailoriaVersionName="$VERSION_NAME" \
+              :app:assembleRelease
+          fi
+
+      - name: Verify 16 KiB alignment, signature, and package outputs
+        run: |
+          mkdir -p "$RUNNER_TEMP/dist"
+          BASE="Valkyrie/build-android-failoria-packed/app/build/outputs"
+          if [ "$CHANNEL" = "debug" ]; then
+            SRC="$BASE/apk/debug/app-debug.apk"
+            OUT="$RUNNER_TEMP/dist/failoria-${VERSION_NAME}-arm64-debug.apk"
+          elif [ "$CHANNEL" = "play" ]; then
+            SRC="$BASE/bundle/release/app-release.aab"
+            OUT="$RUNNER_TEMP/dist/failoria-${VERSION_NAME}-arm64-play.aab"
+          else
+            SRC="$BASE/apk/release/app-release.apk"
+            OUT="$RUNNER_TEMP/dist/failoria-${VERSION_NAME}-arm64-direct.apk"
+          fi
+          cp "$SRC" "$OUT"
+          python3 Valkyrie/android/verify_release.py "$OUT" | tee "$RUNNER_TEMP/verify.txt"
+          (cd "$RUNNER_TEMP/dist" && sha256sum "$(basename "$OUT")" > "$(basename "$OUT").sha256")
+          echo "ARTIFACT_FILE=$OUT" >> "$GITHUB_ENV"
+          echo "ARTIFACT_NAME=$(basename "$OUT")" >> "$GITHUB_ENV"
+          {
+            echo "### Failoria Android (${CHANNEL})"
+            echo "- File: \`$(basename "$OUT")\`"
+            echo "- SHA-256: \`$(cut -d' ' -f1 "${OUT}.sha256")\`"
+            echo '```'
+            cat "$RUNNER_TEMP/verify.txt"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove temporary signing keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP"/failoria-*.jks
+
+      - name: Upload Android build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: failoria-android-${{ inputs.channel || 'debug' }}-${{ inputs.version_name || '0.22.0' }}
+          retention-days: 30
+          if-no-files-found: error
+          path: ${{ runner.temp }}/dist/*
+
+      - name: Create private Draft GitHub Release (optional)
+        if: ${{ inputs.publish_draft_release == true }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="android-${CHANNEL}-v${VERSION_NAME}-${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" \
+            "$ARTIFACT_FILE" "${ARTIFACT_FILE}.sha256" \
+            --draft \
+            --title "Failoria Android ${VERSION_NAME} (${CHANNEL})" \
+            --notes "Built from commit \`${GITHUB_SHA}\` (channel: \`${CHANNEL}\`, versionCode: \`${VERSION_CODE}\`). Verified with 16 KiB ELF alignment."
