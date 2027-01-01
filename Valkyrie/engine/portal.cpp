@@ -6,6 +6,7 @@
 #include <curl/curl.h>
 #include <openssl/rand.h>
 #include <openssl/evp.h>
+#include <ctime>
 
 namespace valkyrie {
 namespace {
@@ -271,6 +272,166 @@ void store(const fs::path &path,const string &bytes) {
 #endif
     check(SDL_RenamePath(tmp.string().c_str(),path.string().c_str()),"Cache rename");
 }
+string utcNowIso() {
+    std::time_t now = std::time(nullptr);
+    std::tm utc{};
+#ifdef _WIN32
+    gmtime_s(&utc, &now);
+#else
+    gmtime_r(&now, &utc);
+#endif
+    char buf[32];
+    SDL_snprintf(buf, sizeof(buf), "%04d-%02d-%02dT%02d:%02d:%02dZ",
+                 utc.tm_year + 1900, utc.tm_mon + 1, utc.tm_mday,
+                 utc.tm_hour, utc.tm_min, utc.tm_sec);
+    return buf;
+}
+const char *devicePlatform() {
+#ifdef __ANDROID__
+    return "Android";
+#elif defined(_WIN32)
+    return "Windows";
+#elif defined(__APPLE__)
+    return "macOS";
+#else
+    return "Linux";
+#endif
+}
+bool validSlotKey(const string &slotKey) {
+    return !slotKey.empty() && slotKey.size() <= 24 &&
+           slotKey.find_first_not_of("abcdefghijklmnopqrstuvwxyz0123456789_") == string::npos;
+}
+std::pair<long, Json> httpJson(const string &method, const string &url, const string &token,
+                               const string &payload, const string &ca) {
+    check(url.starts_with("https://") && url.find('\0') == string::npos, "HTTPS required");
+    std::unique_ptr<CURL, decltype(&curl_easy_cleanup)> req(curl_easy_init(), curl_easy_cleanup);
+    check(bool(req), "HTTPS");
+    auto set = [&](CURLoption key, auto value) {
+        check(curl_easy_setopt(req.get(), key, value) == CURLE_OK, "HTTPS option");
+    };
+    curl_slist *raw = nullptr;
+    for (const auto &line : {string("Content-Type: application/json"),
+                             string("Accept: application/json"),
+                             "Authorization: Bearer " + token}) {
+        auto list = curl_slist_append(raw, line.c_str());
+        if (!list) {
+            curl_slist_free_all(raw);
+            throw std::bad_alloc();
+        }
+        raw = list;
+    }
+    std::unique_ptr<curl_slist, decltype(&curl_slist_free_all)> headers(raw, curl_slist_free_all);
+    string data;
+    set(CURLOPT_URL, url.c_str());
+    set(CURLOPT_HTTPHEADER, headers.get());
+    if (method != "GET") {
+        set(CURLOPT_CUSTOMREQUEST, method.c_str());
+        set(CURLOPT_POSTFIELDS, payload.c_str());
+        set(CURLOPT_POSTFIELDSIZE, static_cast<long>(payload.size()));
+    }
+    set(CURLOPT_NOSIGNAL, 1L);
+    set(CURLOPT_TIMEOUT_MS, 10000L);
+    set(CURLOPT_CONNECTTIMEOUT_MS, 3000L);
+    set(CURLOPT_WRITEFUNCTION, receiveBody);
+    set(CURLOPT_WRITEDATA, static_cast<void *>(&data));
+    curl_blob cert{const_cast<char *>(ca.data()), ca.size(), CURL_BLOB_NOCOPY};
+    if (!ca.empty()) set(CURLOPT_CAINFO_BLOB, &cert);
+    long status = 0;
+    check(curl_easy_perform(req.get()) == CURLE_OK &&
+              curl_easy_getinfo(req.get(), CURLINFO_RESPONSE_CODE, &status) == CURLE_OK,
+          "Network");
+    if (status == 401) return {401, {{"expired", true}}};
+    Json body = data.empty() ? Json::object() : parseReply(data);
+    return {status, std::move(body)};
+}
+Json readCloudRevisions(const fs::path &home) {
+    auto revPath = home / "cloud-revisions.json";
+    if (!fs::is_regular_file(revPath)) return Json::object();
+    try {
+        auto parsed = parseReply(Files(home).read("cloud-revisions.json", 262144));
+        return parsed.is_object() ? parsed : Json::object();
+    } catch (...) {
+        return Json::object();
+    }
+}
+}
+
+Json cloudSyncRequest(const string &origin, const string &token, const string &ca,
+                      const fs::path &home, int profile, const string &slotKey, int physSlot,
+                      const string &chapter, int progressPct, const string &resolution) {
+    check(profile >= 1 && profile <= 3 && physSlot >= 0 && physSlot <= 29 &&
+              validSlotKey(slotKey) && progressPct >= 0 && progressPct <= 100,
+          "Invalid cloud save slot");
+    check(resolution.empty() || resolution == "keep_client" || resolution == "keep_server",
+          "Invalid conflict resolution");
+    const string fileName = "save-" + std::to_string(physSlot) + ".json";
+    const auto savePath = home / fileName;
+    check(fs::is_regular_file(savePath) && !fs::is_symlink(savePath), "No local save");
+    const string payload = Files(home).read(fileName, 524288);
+    // Validate JSON before uploading.
+    auto parsedLocal = Json::parse(payload, [](int depth, Json::parse_event_t, Json &) {
+        check(depth < 36, "Save nesting");
+        return true;
+    });
+    check(parsedLocal.is_object(), "Invalid local save");
+    auto revisions = readCloudRevisions(home);
+    const string key = std::to_string(profile) + ":" + slotKey;
+    int64_t baseRev = 0;
+    if (revisions.contains(key) && revisions.at(key).is_object())
+        baseRev = revisions.at(key).value("revision", int64_t(0));
+
+    Json req = {
+        {"format_version", 2},
+        {"base_revision", baseRev},
+        {"chapter", chapter.empty() ? string("Failoria") : chapter.substr(0, 120)},
+        {"progress_pct", progressPct},
+        {"client_saved_at", utcNowIso()},
+        {"device_name", devicePlatform()},
+        {"payload", payload},
+    };
+    if (!resolution.empty()) req["resolution"] = resolution;
+
+    const string url = origin + "/api/failoria/device/saves/" + std::to_string(profile) + "/" + slotKey;
+    auto [status, reply] = httpJson("PUT", url, token, req.dump(), ca);
+    if (status == 401) return {{"status", "expired"}};
+    if (status == 409) {
+        return {
+            {"status", "conflict"},
+            {"profile", profile},
+            {"slot", slotKey},
+            {"physSlot", physSlot},
+            {"chapter", chapter},
+            {"progressPct", progressPct},
+            {"server", reply.value("server", Json::object())},
+            {"client", reply.value("client", Json::object())},
+        };
+    }
+    check(status == 200 && reply.is_object() && reply.contains("save"), "Cloud sync failed");
+    const string resultStatus = reply.value("status", string("updated"));
+    const auto &saved = reply.at("save");
+    if (resultStatus == "resolved_server" && saved.contains("payload") && saved.at("payload").is_string()) {
+        const string serverPayload = saved.at("payload").get<string>();
+        check(!serverPayload.empty() && serverPayload.size() <= 524288, "Invalid cloud payload size");
+        auto parsedServer = Json::parse(serverPayload, [](int depth, Json::parse_event_t, Json &) {
+            check(depth < 36, "Cloud save nesting");
+            return true;
+        });
+        check(parsedServer.is_object(), "Invalid cloud save");
+        // Preserve a local backup copy before applying the server copy atomically.
+        store(home / ("save-" + std::to_string(physSlot) + ".backup.json"), payload);
+        store(savePath, serverPayload);
+    }
+    const int64_t nextRev = saved.value("revision", baseRev);
+    revisions[key] = {{"revision", nextRev}, {"sha256", saved.value("sha256", deviceKey(payload))}};
+    store(home / "cloud-revisions.json", revisions.dump());
+    return {
+        {"status", resultStatus},
+        {"profile", profile},
+        {"slot", slotKey},
+        {"physSlot", physSlot},
+        {"revision", nextRev},
+        {"backup_id", reply.value("backup_id", int64_t(0))},
+    };
 }
 
 void PlayerPortal::rebuildDlc(Json &view) {
@@ -320,6 +481,62 @@ void PlayerPortal::tick(Json &view,string &command,bool inMenu) {
             {"item",progress->currentItem()},
         };
     }
+    // Poll and dispatch cloud-save sync/conflict commands regardless of menu state
+    // so in-game Save/Load overlays can also resolve conflicts seamlessly.
+    if (cloudWorker.valid() && cloudWorker.wait_for(std::chrono::milliseconds(0))==std::future_status::ready) {
+        try {
+            auto res=cloudWorker.get();
+            if (res.value("status","")=="conflict") cloudPending=res;
+            else cloudPending=Json();
+            view["cloud"]=std::move(res);
+        } catch (const std::exception &e) {
+            SDL_Log("Cloud save: %s",e.what());
+            view["cloud"]={{"status","offline"},{"error",string(e.what())}};
+        }
+    }
+    if (!cloudWorker.valid() && !token.empty()) {
+        if (command.starts_with("cloud_sync:")) {
+            string raw=std::exchange(command,{});
+            // Format: cloud_sync:<profile>:<physSlot>:<slotKey>:<progressPct>:<chapter>
+            std::vector<string> parts;
+            size_t pos=11;
+            for (int i=0;i<4;++i) {
+                auto sep=raw.find(':',pos);
+                if (sep==string::npos) break;
+                parts.push_back(raw.substr(pos,sep-pos));
+                pos=sep+1;
+            }
+            if (parts.size()==4 && pos<=raw.size()) {
+                try {
+                    int profile=std::stoi(parts[0]);
+                    int physSlot=std::stoi(parts[1]);
+                    string slotKey=parts[2];
+                    int pct=std::clamp(std::stoi(parts[3]),0,100);
+                    string chapter=raw.substr(pos);
+                    view["cloud"]={{"status","syncing"},{"profile",profile},{"slot",slotKey},{"physSlot",physSlot}};
+                    cloudWorker=std::async(std::launch::async,cloudSyncRequest,origin,token,ca,home,
+                                           profile,slotKey,physSlot,chapter,pct,string{});
+                } catch (const std::exception &e) {
+                    view["cloud"]={{"status","error"},{"error",string(e.what())}};
+                }
+            }
+        } else if ((command=="cloud_keep_client" || command=="cloud_keep_server") && cloudPending.is_object()) {
+            string action=std::exchange(command,{});
+            string resMode=(action=="cloud_keep_client") ? "keep_client" : "keep_server";
+            int profile=cloudPending.value("profile",1);
+            int physSlot=cloudPending.value("physSlot",0);
+            string slotKey=cloudPending.value("slot",string("auto"));
+            int pct=cloudPending.value("progressPct",0);
+            string chapter=cloudPending.value("chapter",string("Failoria"));
+            view["cloud"]={{"status","syncing"},{"profile",profile},{"slot",slotKey},{"physSlot",physSlot}};
+            cloudWorker=std::async(std::launch::async,cloudSyncRequest,origin,token,ca,home,
+                                   profile,slotKey,physSlot,chapter,pct,resMode);
+        } else if (command=="cloud_dismiss") {
+            command.clear();
+            cloudPending=Json();
+            view.erase("cloud");
+        }
+    }
     if (inMenu && !menu && view.value("phase","")=="ready") next=0;
     menu=inMenu;
     if (!menu) return;
@@ -332,6 +549,7 @@ void PlayerPortal::tick(Json &view,string &command,bool inMenu) {
         dlc.reset();
         token.clear();
         pending.clear();
+        cloudPending=Json();
         view={{"phase","guest"}};
         fs::remove(home/"device.token");
         fs::remove(home/"library.json");

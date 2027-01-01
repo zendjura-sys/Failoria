@@ -51,6 +51,7 @@ inline void paintUpdate(SDL_Renderer *r, Canvas &canvas, Font &font, const Progr
     const char *loading[] = {"Завантаження ресурсів", "Загрузка ресурсов", "Downloading assets"};
     const char *ready[] = {"Перевірка ресурсів", "Проверка ресурсов", "Verifying assets"};
     const char *skip[] = {"Пропустити", "Пропустить", "Skip"};
+    const char *abortBtn[] = {"Скасувати", "Отменить", "Cancel"};
     const char *install[] = {"Завантажити гру", "Скачать игру", "Download game"};
     const char *update[] = {"Оновити гру", "Обновить игру", "Update game"};
     const char *retry[] = {"Повторити", "Повторить", "Retry"};
@@ -83,7 +84,8 @@ inline void paintUpdate(SDL_Renderer *r, Canvas &canvas, Font &font, const Progr
     const bool choice = failed || asking;
     const float back = choice ? 345.f : 170.f;
     const float width = choice ? 174.f : 250.f;
-    const char *cancel = thin && !progress.installed ? exit[lang] : skip[lang];
+    const char *cancel = (!choice && total > 0) ? abortBtn[lang]
+                         : (thin && !progress.installed) ? exit[lang] : skip[lang];
     std::vector<Layer> layers = {
         {"image", "images/cover.jpg", {0, 0, 1280, 720}, white, 20},
         {"image", "gui/shade.png", {0, 0, 1280, 720}, white, 20},

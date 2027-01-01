@@ -8,8 +8,11 @@ local function underPointer(x,y)
 end
 local function navigate(key)
  local ids={}
+ local interactive=overlay or S.screen=='menu' or S.screen=='battle' or S.screen=='skill_select' or S.screen=='sys_menu' or S.screen=='chase_goblin'
  for _,b in ipairs(controls) do
-  if overlay or b[1]:match('^choice') then table.insert(ids,b[1]) end
+  if overlay or (S.screen=='menu' and b[1]:match('^choice')) or (interactive and S.screen~='menu' and b[1]~='wait') then
+   table.insert(ids,b[1])
+  end
  end
  if #ids==0 then return end
  local current=index(ids,selected)
@@ -88,7 +91,7 @@ local function stage()
  for i,k in ipairs(S.order) do
   local a=S.actors[k]
   local bob=options.motion and 2*math.sin(ticks*.021+i) or 0
-  actor(a.key,a.mood,a.x*1280,a.y*720+bob,a.h*710)
+  actor(a.key,a.mood,a.x*1280,a.y*720+bob,a.h*710,nil,a.flip)
  end
  if S.sparks then particles() end
 end
@@ -99,6 +102,7 @@ local phase,accountName,firstLogin,pairCode,revision
 local library,dlcItems,episode,node,episodeBg={},{},nil,nil,nil
 local modsTab,modNotice='mods',''
 local dlActive,dlDone,dlTotal,dlItemsDone,dlItemsTotal,dlItem=false,0,0,0,0,''
+local cloud,lastCloudStatus={},''
 local GAME_VERSION,ENGINE_VERSION='0.22','1.0.0'
 local syncedDlcCsv=nil
 local function disabledDlcCsv()
@@ -247,6 +251,31 @@ local function readPortal()
  phase,accountName,firstLogin,pairCode,revision=A.portal('')
  if A.portalProgress then
   dlActive,dlDone,dlTotal,dlItemsDone,dlItemsTotal,dlItem=A.portalProgress()
+ end
+ if A.cloud then
+  cloud=A.cloud() or {}
+  local st=cloud.status or ''
+  if st~=lastCloudStatus then
+   lastCloudStatus=st
+   if st=='conflict' then
+    overlay='cloud_conflict'
+   elseif st=='resolved_server' then
+    resume=readSave(0) and true or false
+    for i=1,6 do
+     local p=readSave(i)
+     slotLabels[i]=p==false and protectedLabel()
+      or p and ((p.hero~='' and p.hero or tr('Герой','Герой','Hero'))..'  ·  '..tr('Рів. ','Ур. ','LV ')..(p.xp//60+1))
+      or '—'
+    end
+    alert(tr('Завантажено з хмари (резервну копію збережено)','Загружено из облака (резервная копия сохранена)','Loaded from cloud (backup saved)'))
+   elseif st=='resolved_client' then
+    alert(tr('Залишено локальну версію (резервну копію збережено)','Оставлена локальная версия (резервная копия сохранена)','Kept local copy (backup saved)'))
+   elseif st=='created' or st=='updated' or st=='unchanged' then
+    alert(tr('Синхронізовано з хмарою · v'..tostring(cloud.revision or 1),'Синхронизировано с облаком · v'..tostring(cloud.revision or 1),'Synced with cloud · v'..tostring(cloud.revision or 1)))
+   elseif st=='offline' then
+    alert(tr('Немає зв’язку. Локальне збереження в безпеці.','Нет связи. Локальное сохранение в безопасности.','Offline. Local save is safe.'))
+   end
+  end
  end
  if old~=revision or prev~=phase then
   library=A.library()
@@ -477,10 +506,46 @@ local function popup()
   elseif phase=='guest' then
    button('login',tr('Увійти','Войти','Sign in')..' · Failoria / Discord',290,560,700,64)
   elseif phase~='' then
-   button('disconnect',accountName..' · '..tr('Відключити','Отключить','Disconnect'),290,560,700,64)
+   local syncLabel=cloud.status=='conflict'
+    and tr('Конфлікт збережень!','Конфликт сохранений!','Save conflict!')
+    or cloud.status=='syncing'
+    and tr('Синхронізація…','Синхронизация…','Syncing…')
+    or tr('Хмарна синхронізація','Облачная синхронизация','Cloud sync')
+   button(cloud.status=='conflict' and 'cloudConflict' or 'cloudSync',syncLabel,215,560,395,64,cloud.status=='conflict',nil,20)
+   button('disconnect',accountName..' · '..tr('Відключити','Отключить','Disconnect'),625,560,440,64,false,nil,20)
   else
    txt(tr('Локальний режим','Локальный режим','Local mode'),225,560,830,46,21,muted)
   end
+ elseif overlay=='cloud_conflict' then
+  txt(tr('Конфлікт хмарного збереження','Конфликт облачного сохранения','Cloud save conflict'),210,96,760,64,38,gold,'title')
+  txt(tr('Прогрес змінено на двох пристроях. Оберіть версію — інша збережеться як резервна копія.',
+         'Прогресс изменён на двух устройствах. Выберите версию — другая сохранится как резервная копия.',
+         'Progress diverged on two devices. Pick a copy — the other is kept as a backup.'),210,164,860,54,21,cream)
+  local localMeta=type(cloud.client)=='table' and cloud.client or {}
+  local serverMeta=type(cloud.server)=='table' and cloud.server or {}
+  local function formatTime(ts)
+   if type(ts)~='string' or ts=='' then return '—' end
+   return ts:gsub('T',' '):gsub('Z',' UTC'):sub(1,23)
+  end
+  local cards={
+   {tr('На цьому пристрої','На этом устройстве','This device'),localMeta,215,
+    tostring(localMeta.base_revision or 0)},
+   {tr('У хмарі (інший пристрій)','В облаке (другое устройство)','In cloud (other device)'),serverMeta,655,
+    tostring(serverMeta.revision or 0)}
+  }
+  for _,c in ipairs(cards) do
+   local x=c[3];local m=c[2]
+   box(x,232,410,248,0x171933ee)
+   txt(c[1],x+16,244,378,38,24,gold)
+   txt(tostring(m.chapter or 'Failoria'),x+16,292,378,56,22,cream)
+   txt(tr('Прогрес: ','Прогресс: ','Progress: ')..tostring(m.progress_pct or 0)..'%  ·  v'..c[4],x+16,356,378,38,21,0x56ccf2ff)
+   txt(formatTime(m.client_saved_at),x+16,400,378,34,18,muted)
+   if m.device_name and m.device_name~='' then
+    txt(tostring(m.device_name),x+16,434,378,32,17,muted)
+   end
+  end
+  button('cloudKeepClient',tr('Залишити локальну','Оставить локальную','Keep local copy'),215,512,410,72,false,nil,22)
+  button('cloudKeepServer',tr('Завантажити з хмари','Загрузить из облака','Use cloud copy'),655,512,410,72,true,nil,22)
  elseif overlay=='rename' then
   txt(tr('Ім’я гравця','Имя игрока','Player name'),225,193,827,70,42,gold,'title')
   box(323,295,634,78,0x08071baa)
@@ -497,9 +562,17 @@ local function popup()
   end
   pageButtons(math.ceil(#logbook/4))
  elseif overlay=='save' or overlay=='load' then
-  txt(overlay=='save' and tr('Зберегти','Сохранить','Save') or tr('Завантажити','Загрузить','Load'),296,102,680,68,42,gold,'title')
+  txt(overlay=='save' and tr('Зберегти','Сохранить','Save') or tr('Завантажити','Загрузить','Load'),296,96,680,64,42,gold,'title')
   for i=1,6 do
-   button('slot'..i,i..'   '..slotLabels[i],212+(i-1)%2*433,192+((i-1)//2)*112,419,94)
+   button('slot'..i,i..'   '..slotLabels[i],212+(i-1)%2*433,180+((i-1)//2)*106,419,88)
+  end
+  if phase=='ready' or phase=='offline' then
+   local syncLabel=cloud.status=='conflict'
+    and tr('Конфлікт збережень · Вирішити','Конфликт сохранений · Решить','Save conflict · Resolve')
+    or cloud.status=='syncing'
+    and tr('Синхронізація з хмарою…','Синхронизация с облаком…','Syncing with cloud…')
+    or tr('Синхронізувати з хмарою','Синхронизировать с облаком','Sync with cloud')
+   button(cloud.status=='conflict' and 'cloudConflict' or 'cloudSync',syncLabel,315,528,650,64,cloud.status=='conflict',nil,21)
   end
  elseif overlay=='mods' then
   local showTabs=#library>0 or #dlcItems>0 or phase~='' or dlActive

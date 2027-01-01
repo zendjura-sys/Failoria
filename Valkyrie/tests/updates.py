@@ -41,12 +41,35 @@ def check(tmp):
             "-keyout", tls, "-out", ca, "-subj", "/CN=localhost",
             "-addext", "subjectAltName=IP:127.0.0.1")
     requests = []
+    throttle_event = threading.Event()
+    throttle_started = threading.Event()
+
     class Handler(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *args):
             pass
 
         def do_GET(self):
             requests.append(self.path)
+            if throttle_event.is_set() and self.path.startswith("/objects/"):
+                target = site / self.path.lstrip("/")
+                data = target.read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                half = max(1, min(64, len(data) // 2))
+                self.wfile.write(data[:half])
+                self.wfile.flush()
+                throttle_started.set()
+                for _ in range(40):
+                    if not throttle_event.is_set():
+                        break
+                    time.sleep(0.05)
+                try:
+                    self.wfile.write(data[half:])
+                    self.wfile.flush()
+                except OSError:
+                    pass
+                return
             super().do_GET()
 
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Handler, directory=site))
@@ -55,11 +78,14 @@ def check(tmp):
     server.socket = context.wrap_socket(server.socket, server_side=True)
     threading.Thread(target=server.serve_forever, daemon=True).start()
 
-    def release(version, *options):
+    def release(version, *options, extra_settings=None):
         data = subprocess.check_output([sys.executable, root/"tools/assets.py", game, changes,
                                         site, key, "--revision", str(version), *options])
         url = f"https://127.0.0.1:{server.server_port}"
-        (game/"updates.json").write_text(json.dumps(dict(url=url, publicKey=json.loads(data)["publicKey"])))
+        cfg = dict(url=url, publicKey=json.loads(data)["publicKey"])
+        if extra_settings:
+            cfg.update(extra_settings)
+        (game/"updates.json").write_text(json.dumps(cfg))
 
     def launch(revision, message=""):
         requests.clear()
@@ -154,7 +180,30 @@ def check(tmp):
         release(4, "--bundle")
         launch(3, "invalid image")
         shutil.copyfile(project/"images/bg meadow.jpg", image)
+        # Insufficient disk space must reject update and keep installed revision 3.
+        release(4, "--bundle", extra_settings={"reserveBytes": 1 << 60})
+        launch(3, "Insufficient space")
+        assert not (directory/(obj.name+".partial")).exists()
+        # Manual cancel mid-download must abort transfer, delete .partial, and keep revision 3 intact.
         release(4, "--bundle")
+        throttle_started.clear()
+        throttle_event.set()
+        cancel_log = tmp/"cancel.log"
+        with cancel_log.open("wb") as stream:
+            proc = subprocess.Popen([binary, "--project", game], env=env, stdout=stream, stderr=stream)
+            try:
+                assert throttle_started.wait(timeout=8), cancel_log.read_text(errors="replace")
+                time.sleep(0.1)
+                proc.terminate()
+                proc.wait(timeout=10)
+            finally:
+                throttle_event.clear()
+                if proc.poll() is None:
+                    proc.kill()
+                    proc.wait(timeout=5)
+        assert not (directory/(obj.name+".partial")).exists(), "partial left after manual cancel"
+        assert not (directory/obj.name).exists(), "incomplete object committed after manual cancel"
+        print("OK 3 manual cancel mid-download", flush=True)
         launch(4)
         assert requests == ["/manifest.bin", "/objects/"+obj.name], requests
         launch(4)

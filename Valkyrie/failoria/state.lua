@@ -162,7 +162,7 @@ local function set(line)
  elseif line=='renpy.block_rollback()' then history={}
  else error(line) end
 end
-local function show(op)
+ local function show(op)
  local k=op[4]
  if k=='sparks' then S.sparks=true;return end
  local actor=S.actors[k] or {x=.5,y=1,h=1}
@@ -170,11 +170,11 @@ local function show(op)
  if not S.actors[k] then table.insert(S.order,index(S.order,op[5]) or #S.order+1,k) end
  actor.key=op[2]
  if op[3]~='' then actor.mood=op[3] end
- if place=='left' or place=='right' or place=='center' then actor.x=({left=.24,right=.76,center=.5})[place]
- elseif place=='beast' then actor.x=op[7][1];actor.y=.715;actor.h=op[7][2]
- elseif place=='floating' then actor.x=op[7][1];actor.h=.45;actor.y=op[7][2]+.22
- elseif place=='short' then actor.h=.68
- elseif place=='overhead' then actor.h=.35;actor.y=.38 end
+ if place=='left' or place=='right' or place=='center' then actor.x=({left=.24,right=.76,center=.5})[place];actor.y=1;actor.h=1;actor.flip=nil
+ elseif place=='beast' then actor.x=op[7][1] or .3;actor.y=.715;actor.h=op[7][2] or .6;actor.flip=(op[7][3] or 1)<0 or nil
+ elseif place=='floating' then actor.x=op[7][1] or .5;actor.h=.45;actor.y=(op[7][2] or .34)+.22;actor.flip=nil
+ elseif place=='short' then actor.x=.5;actor.y=.72;actor.h=.68;actor.flip=nil
+ elseif place=='overhead' then actor.h=.35;actor.y=.38;actor.flip=nil end
  S.actors[k]=actor
 end
 local function finish(i)

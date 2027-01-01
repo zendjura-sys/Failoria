@@ -101,6 +101,29 @@ int main(int argc, char **argv) {
     check(view.at("progress").at("active")==true && view.at("progress").at("done")==512 &&
           view.at("progress").at("total")==1024 && view.at("progress").at("item")=="bonus","progress view");
     p.progress->active.store(false,std::memory_order_relaxed);
+    // G50.8: cloud conflict delivered even during gameplay (inMenu=false) preserves both copies until resolved.
+    {
+        std::promise<Json> cp;
+        p.cloudWorker=cp.get_future();
+        cp.set_value({
+            {"status","conflict"},
+            {"profile",1},{"slot","auto"},{"physSlot",0},
+            {"chapter","Chapter 1"},{"progressPct",35},
+            {"server",{{"revision",2},{"chapter","Chapter 2"},{"progress_pct",60}}},
+            {"client",{{"base_revision",1},{"chapter","Chapter 1"},{"progress_pct",35}}},
+        });
+        p.tick(view,action,false);
+        check(view.contains("cloud") && view.at("cloud").at("status")=="conflict" &&
+              p.cloudPending.is_object() && p.cloudPending.at("server").at("revision")==2,"cloud conflict in gameplay");
+        action="cloud_dismiss";
+        p.tick(view,action,false);
+        check(action.empty() && !view.contains("cloud") && p.cloudPending.is_null(),"cloud dismiss");
+        bool badRejected=false;
+        try {
+            cloudSyncRequest("https://invalid.local",p.token,"",p.home,9,"auto",0,"Ch1",10);
+        } catch (const std::exception &) { badRejected=true; }
+        check(badRejected,"cloudSyncRequest invalid profile rejected");
+    }
     reply("sync",{{"revision",string(64,'c')},{"mods",Json::array()}},false);
     check(view.at("mods").size()==1,"gameplay changed");
     p.tick(view,action,true);

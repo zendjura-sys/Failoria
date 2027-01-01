@@ -70,7 +70,7 @@ def instruction(s):
         tag=words[0]
         mood=words[1] if len(words)>1 and words[1] not in ('as','at','behind') else ''
         def arg(k):
-            return words[words.index(k)+1] if k in words else ''
+            return words[words.index(k)+1].rstrip(',') if k in words else ''
         at=core.partition(' at ')[2].partition(' behind ')[0]
         coords=[float(x) for x in re.findall(r'-?\d+(?:\.\d+)?',at)]
         emit('show',tag,mood,arg('as') or tag,arg('behind'),at.split('(')[0],coords)

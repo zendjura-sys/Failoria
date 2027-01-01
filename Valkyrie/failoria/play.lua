@@ -41,6 +41,25 @@ local function action(id)
  elseif id=='login' then A.portal('login')
  elseif id=='disconnect' then A.portal('logout')
  elseif id=='catalog' then A.portal('catalog')
+ elseif id=='cloudConflict' then overlay='cloud_conflict'
+ elseif id=='cloudKeepClient' then A.portal('cloud_keep_client');overlay=nil
+ elseif id=='cloudKeepServer' then A.portal('cloud_keep_server');overlay=nil
+ elseif id=='cloudSync' then
+  local targetSlot,saved=nil,nil
+  for _,candidate in ipairs({0,1,2,3,4,5,6}) do
+   local p=readSave(candidate)
+   if type(p)=='table' then targetSlot=candidate;saved=p;break end
+  end
+  if not saved then
+   alert(tr('Немає збереження для синхронізації','Нет сохранения для синхронизации','No local save to sync'))
+  else
+   local q=saved.quest and D.QUESTS[saved.quest+1]
+   local chap=q and lang(q[1]) or ((saved.hero~='' and saved.hero or 'Failoria')..' · LV '..(1+saved.xp//60))
+   chap=chap:gsub('[\r\n]',' ')
+   local pct=saved.quest and math.min(100,math.floor((saved.quest+1)*100/math.max(1,#D.QUESTS))) or math.min(100,math.floor((saved.xp or 0)/10))
+   local slotKey=targetSlot==0 and 'auto' or ('slot_'..targetSlot)
+   A.portal('cloud_sync:'..options.active..':'..slot(targetSlot)..':'..slotKey..':'..pct..':'..chap)
+  end
  elseif id:match('^story%d+$') then
   local m=library[n]
   if m then
@@ -118,7 +137,9 @@ local function action(id)
   if id=='load' or id=='save' then
    for i=1,6 do
     local p=readSave(i)
-    slotLabels[i]=p==false and protectedLabel() or p and (p.hero..'  ·  '..(p.xp//60+1)..' LV') or '—'
+    slotLabels[i]=p==false and protectedLabel()
+     or p and ((p.hero~='' and p.hero or tr('Герой','Герой','Hero'))..'  ·  '..tr('Рів. ','Ур. ','LV ')..(p.xp//60+1))
+     or '—'
    end
   end
  elseif id=='speed' or id=='motion' or id=='sound' or id:find('^lang') then
@@ -203,11 +224,13 @@ function update(dt)
  local k=S.screen
  local id
  local previous=overlay
- if overlay or k=='menu' then
+ local interactive=overlay or k=='menu' or k=='battle' or k=='skill_select' or k=='sys_menu' or k=='chase_goblin'
+ if interactive then
   if x~=mx or y~=my then
    mx,my=x,y
    selected=underPointer(x,y)
-   if not overlay and selected and not selected:match('^choice') then selected=nil end
+   if not overlay and k=='menu' and selected and not selected:match('^choice') then selected=nil end
+   if not overlay and selected=='wait' then selected=nil end
   end
   if key=='up' or key=='down' then selected=navigate(key)
   elseif press and not touch and selected then id=selected end

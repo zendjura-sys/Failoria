@@ -261,7 +261,9 @@ Files updateAssets(const Files &base, const fs::path &cache, const Json &setting
             }
             if (remote) {
                 progress.total = total;
-                check(fs::space(dir).available >= total + MiB, "Insufficient space");
+                const uint64_t reserve = settings.value("reserveBytes", uint64_t(MiB));
+                const auto freeBytes = fs::space(dir).available;
+                check(freeBytes >= reserve && freeBytes - reserve >= total, "Insufficient space");
                 if (thin && total) {
                     progress.prompt = revision ? Prompt::update : Prompt::install;
                     SDL_Log("Awaiting %s approval", revision ? "update" : "install");

@@ -121,6 +121,10 @@ inline void addCanvas(sol::state &lua, sol::table api, World &w, Input &in, cons
         if (!w.online.contains("mods")) return lua.create_table();
         return libraryObject(lua,w.online.at("mods"));
     });
+    api.set_function("cloud", [&w,&lua]() -> sol::object {
+        if (!w.online.contains("cloud") || !w.online.at("cloud").is_object()) return lua.create_table();
+        return libraryObject(lua,w.online.at("cloud"));
+    });
     api.set_function("mode", [&w](string state, bool typing) {
         w.status = state;
         w.typing = typing;

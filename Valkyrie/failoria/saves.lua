@@ -29,7 +29,8 @@ local function validState(p)
  for _,id in ipairs(p.order) do
   local a=p.actors[id]
   if type(a)~='table' or type(a.key)~='string' or type(a.x)~='number'
-    or type(a.y)~='number' or type(a.h)~='number' or (a.mood~=nil and type(a.mood)~='string') then return false end
+    or type(a.y)~='number' or type(a.h)~='number' or (a.mood~=nil and type(a.mood)~='string')
+    or (a.flip~=nil and type(a.flip)~='boolean') then return false end
  end
  for _,key in ipairs({'skills','awakened','offer'}) do
   if key~='offer' or p.offer~=nil then

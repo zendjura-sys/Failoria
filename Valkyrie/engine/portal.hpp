@@ -30,8 +30,14 @@ struct PlayerPortal {
     Uint64 next = 0, expiry = 0;
     bool menu = false;
     std::future<Json> worker;
+    std::future<Json> cloudWorker;
+    Json cloudPending;
     void start(const Files &files, Json &view);
     void tick(Json &view, string &command, bool inMenu);
     void rebuildDlc(Json &view);
 };
+
+Json cloudSyncRequest(const string &origin, const string &token, const string &ca,
+                      const fs::path &home, int profile, const string &slotKey, int physSlot,
+                      const string &chapter, int progressPct, const string &resolution = "");
 }
