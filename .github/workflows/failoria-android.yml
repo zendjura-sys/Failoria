@@ -165,6 +165,10 @@ jobs:
         run: |
           cd Valkyrie/build-android-failoria-packed
           chmod +x gradlew
+          # A secret pasted or piped with a trailing line break is still the same password.
+          for name in FAILORIA_{APP,UPLOAD}_{STORE_PASSWORD,KEY_ALIAS,KEY_PASSWORD}; do
+            export "$name=$(printf '%s' "${!name}" | tr -d '\r\n')"
+          done
           if [ "$CHANNEL" = "debug" ]; then
             ./gradlew --no-daemon --no-configuration-cache -PBUILD_WITH_CMAKE :app:assembleDebug
           elif [ "$CHANNEL" = "play" ]; then

@@ -9,15 +9,22 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 fail=0
 bad() { echo "::error::$1"; fail=1; }
-value() { local name="$1"; printf '%s' "${!name-}"; }
+value() { local name="$1"; printf '%s' "${!name-}" | tr -d '\r\n'; }
 opens() { # файл, пароль
   P="$2" keytool -list -keystore "$1" -storepass:env P >/dev/null 2>&1
 }
 
 for part in KEYSTORE_B64 STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
   [ -n "$(value "${side}_$part")" ] || bad "FAILORIA_${side}_$part is empty."
-  if [ "$part" != KEYSTORE_B64 ] && [[ "$(value "${side}_$part")" =~ [[:space:]] ]]; then
-    bad "FAILORIA_${side}_$part contains a space or a line break."
+  # Читаємо змінну напряму: $(…) мовчки відкидає переведення рядка в кінці.
+  name="${side}_$part"
+  raw="${!name-}"
+  clean="${raw//[$'\r\n']/}"
+  if [ "$part" != KEYSTORE_B64 ] && [ "$raw" != "$clean" ]; then
+    echo "::notice::FAILORIA_${side}_$part ends with a line break. The build removes it."
+  fi
+  if [ "$part" != KEYSTORE_B64 ] && [[ "$clean" =~ [[:space:]] ]]; then
+    bad "FAILORIA_${side}_$part contains a space."
   fi
 done
 [ "$fail" = 0 ] || exit 1
