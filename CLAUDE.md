@@ -162,3 +162,14 @@ Android stage.py failoria --pack вмикає пакування за вибор
 G50.9 підтримує підписані пакети оновлень VEP через tools/assets.py
 з --bundle. Типовий канал окремих файлів v1 працює далі. Дивись
 [Valkyrie/docs/UPDATES.md](Valkyrie/docs/UPDATES.md). Протокол DLC описано у Valkyrie/docs/PLAYER.md.
+
+## G50.9 — лаунчер Failoria
+
+Дивись [Valkyrie/docs/UPDATES.md](Valkyrie/docs/UPDATES.md). Сценарій та код
+залишаються у клієнті. Нові пакети медіа отримують окрему версію. Для перевірок
+використано одноразовий ключ і локальний HTTPS. Постійний ключ та публікація
+на хості залишаються окремими кроками. Не поширюйте тестовий updates.json.
+Компілятор перевіряє переходи, три мови реплік і варіантів, аудіо та іконки.
+17 локацій використовують наявні фони через PLACES. Подивіться перелік
+Shared backgrounds після compile.py. Насамперед варто розглянути власні
+ілюстрації для ant_nest, throne, ruins_bridge, demon_hall та einark_pit.

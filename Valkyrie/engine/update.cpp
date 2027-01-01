@@ -3,6 +3,7 @@
 #include <curl/curl.h>
 #include <openssl/evp.h>
 #include <set>
+#include <thread>
 #include <cstdio>
 #ifdef _WIN32
 #include <share.h>
@@ -85,7 +86,7 @@ Json verify(const string &packet, const string &key, const string &base) {
             check(depth < 8, "Manifest nesting");
             return true;
         });
-    fields(doc, {"format", "game", "base", "revision", "files"}, "manifest");
+    fields(doc, {"format", "game", "base", "revision", "files", "version"}, "manifest");
     const bool bundle = doc.at("format") == 2;
     check((bundle ? doc.at("files").size() == 1 : doc.at("format") == 1) &&
               doc.at("game") == "failoria" && doc.at("base") == base &&
@@ -156,7 +157,9 @@ string fetch(const string &url, size_t limit, Progress &progress, const string &
         option(CURLOPT_CAINFO_BLOB, &cert);
     option(CURLOPT_NOSIGNAL, 1L);
     option(CURLOPT_CONNECTTIMEOUT_MS, 3000L);
-    option(CURLOPT_TIMEOUT_MS, output ? 120000L : 5000L);
+    option(CURLOPT_TIMEOUT_MS, output ? 3600000L : 5000L);
+    option(CURLOPT_LOW_SPEED_LIMIT, 1024L);
+    option(CURLOPT_LOW_SPEED_TIME, 45L);
     option(CURLOPT_WRITEFUNCTION, receive);
     option(CURLOPT_WRITEDATA, &transfer);
     option(CURLOPT_XFERINFOFUNCTION, interrupted);
@@ -205,6 +208,14 @@ Files updateAssets(const Files &base, const fs::path &cache, const Json &setting
         static const auto lease = acquire(dir / "update.lock");
         Files storage(dir);
         std::set<string> retain;
+        const bool thin = settings.contains("required");
+        std::set<string> required;
+        if (thin) {
+            const auto &list = settings.at("required");
+            check(list.is_array() && !list.empty() && list.size() <= 4096, "Invalid media list");
+            for (const auto &name : list)
+                check(required.insert(name.get<string>()).second, "Duplicate media requirement");
+        }
         int64_t revision = 0;
         int active = -1;
         auto apply = [&](const string &packet, int index, bool remote) {
@@ -217,6 +228,17 @@ Files updateAssets(const Files &base, const fs::path &cache, const Json &setting
             if (version <= revision)
                 return;
             const bool bundle = doc.at("format") == 2;
+            check(!thin || bundle, "Expected a full VEP snapshot");
+            if (thin) {
+                const auto major = version / 1000000000000LL;
+                const auto minor = version / 1000000 % 1000000;
+                const auto patch = version % 1000000;
+                const auto display = std::to_string(major) + "." + std::to_string(minor) + "." +
+                                     std::to_string(patch);
+                check(doc.at("version") == display, "Invalid release version");
+                if (remote)
+                    progress.version = display;
+            }
             Files next = base;
             std::map<string, size_t> missing;
             size_t total = 0;
@@ -240,6 +262,13 @@ Files updateAssets(const Files &base, const fs::path &cache, const Json &setting
             if (remote) {
                 progress.total = total;
                 check(fs::space(dir).available >= total + MiB, "Insufficient space");
+                if (thin && total) {
+                    progress.prompt = revision ? Prompt::update : Prompt::install;
+                    SDL_Log("Awaiting %s approval", revision ? "update" : "install");
+                    while (!progress.cancel && progress.prompt != Prompt::accept)
+                        std::this_thread::sleep_for(std::chrono::milliseconds(16));
+                    check(!progress.cancel, "Cancelled");
+                }
                 for (auto &[hash, size] : missing) {
                     publish(dir / hash, [&](std::ofstream &out, const fs::path &tmp) {
                         fetch(url + "/objects/" + hash, size, progress, ca, &out);
@@ -252,14 +281,21 @@ Files updateAssets(const Files &base, const fs::path &cache, const Json &setting
             if (bundle) {
                 auto patch = std::make_shared<MediaIndex>();
                 indexMedia(storage, *patch, doc.at("files").at(0).at("sha256"), "");
+                check(!thin || patch->size() == required.size(), "Incomplete game package");
                 for (const auto &[name, entry] : *patch) {
                     check(replaceable(name) && name.find("..") == string::npos, "Invalid patch asset");
-                    if (!base.packed(name))
+                    if (thin)
+                        check(required.contains(name), "Unexpected media: " + name);
+                    else if (!base.packed(name))
                         base.localPath(name);
                 }
                 next.patch = patch;
             }
-            validate(next);
+            // A cached thin snapshot already passed decoding before its signed manifest
+            // was committed. Its full SHA-256 and exact index were rechecked above.
+            if (!thin || remote)
+                validate(next);
+            progress.installed = true;
             if (remote) {
                 check(!progress.cancel, "Cancelled");
                 publish(dir / std::to_string(index), [&](std::ofstream &out, const fs::path &) {

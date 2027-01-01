@@ -214,7 +214,7 @@ def lua(value):
     return json.dumps(value)
 
 
-images={p.relative_to(game/'images').as_posix():True for p in (game/'images').rglob('*') if p.is_file()}
+images={p.relative_to(game/'images').as_posix():True for p in sorted((game/'images').rglob('*')) if p.is_file()}
 for folder in ('images','audio','gui','fonts'):
     shutil.copytree(game/folder,out/folder,dirs_exist_ok=True)
 shutil.copytree(here/'fonts',out/'fonts',dirs_exist_ok=True)
@@ -280,6 +280,48 @@ for label, commands in story.labels.items():
 for link in links:
     link[1]=labels['lantern_'+link[1]]
 
+# Validate all branches, including commands the six automated playthroughs do not reach.
+def validate_story():
+    backgrounds = set()
+    for pc, row in enumerate(script, 1):
+        op = row[0]
+
+        def require(condition, detail):
+            if not condition:
+                raise ValueError(f"Story command {pc} ({op}): {detail}")
+
+        def translated(value):
+            parts = value.split('¦')
+            require(len(parts) == 3 and all(part.strip() for part in parts), 'expected UK/RU/EN')
+
+        if op == 'say':
+            translated(row[3])
+        elif op == 'menu':
+            require(row[1], 'empty menu')
+            for option in row[1]:
+                translated(option[0])
+                require(1 <= option[1] <= len(script), f'invalid option target {option[1]}')
+        elif op in ('when', 'goto'):
+            require(1 <= row[-1] <= len(script), f'invalid target {row[-1]}')
+        elif op in ('battle', 'branch', 'jump', 'call'):
+            require(row[-1] in labels, f'unknown label {row[-1]}')
+        elif op == 'show' and row[1] != 'sparks':
+            require(row[1]+'.webp' in images, f'missing character {row[1]}')
+        elif op == 'scene' and row[1] not in ('black', 'white'):
+            name = row[1]
+            if f'bg {name}.jpg' not in images:
+                backgrounds.add(name)
+                name = data['PLACES'].get(name, [name])[0]
+            require(f'bg {name}.jpg' in images, f'missing background {name}')
+        elif op in ('music', 'ambience', 'sound') and row[1]:
+            require((game/'audio'/(row[1]+'.ogg')).is_file(), f'missing audio {row[1]}')
+    for item in data['ITEMS']:
+        if f'item/{item}.png' not in images and data['STAND_IN'].get(item, '')+'.png' not in images:
+            raise ValueError(f'Missing item image: {item}')
+    print('Shared backgrounds:', ', '.join(sorted(backgrounds)))
+
+
+validate_story()
 shutil.copyfile(here.parent/'branding/valkyrie.png',out/'valkyrie.png')
 config={'format':'Valkyrie Engine Game','name':'Failoria','splash':'valkyrie.png','version':1,'canvas':'failoria','menuFont':'fonts/ElMessiri-Bold.ttf','font':'fonts/ShoreText.ttf','titleFont':'fonts/ShoreTitle.ttf',
         'scene':'scene.json','script':'game.lua','sounds':{s:'audio/'+s+'.ogg' for s in sorted(sounds)}}

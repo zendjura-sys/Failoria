@@ -45,8 +45,20 @@ struct Application {
         mountContent(files, config, strict);
         return config;
     }
+    static bool deferAudio(const Files &files, const Json &config, bool testing) {
+#ifdef VALKYRIE_UPDATES
+        if (!testing && config.value("canvas", "") == "failoria" &&
+            fs::exists(files.root / "updates.json"))
+            return files.json("updates.json").contains("required");
+#else
+        (void)files;
+        (void)config;
+        (void)testing;
+#endif
+        return false;
+    }
     explicit Application(fs::path root, bool testing = false, string entry = {})
-        : files(root), config(readProject(files, entry, testing)), world(files, config), slot(config) {
+        : files(root), config(readProject(files, entry, testing)), world(files, config, deferAudio(files, config, testing)), slot(config) {
         world.testing = slot.testing = testing;
         world.canSave = !slot.id.empty();
         check(!world.canSave || B2_IS_NULL(world.physics.id), "Story saves cannot include physics");

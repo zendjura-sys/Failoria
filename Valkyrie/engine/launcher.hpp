@@ -3,8 +3,10 @@
 #include "render.hpp"
 #include <future>
 namespace valkyrie {
-inline void validateMedia(const Files &candidate, const Json &config) {
+inline void validateMedia(const Files &candidate, const Json &config, Progress &progress) {
+    progress.verifying = candidate.overrides.size() + (candidate.patch ? candidate.patch->size() : 0);
     auto validate = [&](const string &name) {
+        check(!progress.cancel, "Cancelled");
         if (name.ends_with(".webp")) {
             auto data = candidate.read(name, 16 << 20);
             auto p = reinterpret_cast<const unsigned char *>(data.data());
@@ -30,6 +32,7 @@ inline void validateMedia(const Files &candidate, const Json &config) {
         } else {
             Image image(candidate, name);
         }
+        ++progress.verified;
     };
     for (const auto &entry : candidate.overrides)
         validate(entry.first);
@@ -41,13 +44,22 @@ inline void validateMedia(const Files &candidate, const Json &config) {
 }
 
 inline void paintUpdate(SDL_Renderer *r, Canvas &canvas, Font &font, const Progress &progress,
-                        int lang) {
+                        int lang, bool thin, bool failed = false) {
     const SDL_Color white{255, 255, 255, 255}, gold{255, 222, 157, 255};
     size_t total = progress.total, done = progress.received;
     const char *checking[] = {"Перевірка оновлень", "Проверка обновлений", "Checking for updates"};
     const char *loading[] = {"Завантаження ресурсів", "Загрузка ресурсов", "Downloading assets"};
     const char *ready[] = {"Перевірка ресурсів", "Проверка ресурсов", "Verifying assets"};
     const char *skip[] = {"Пропустити", "Пропустить", "Skip"};
+    const char *install[] = {"Завантажити гру", "Скачать игру", "Download game"};
+    const char *update[] = {"Оновити гру", "Обновить игру", "Update game"};
+    const char *retry[] = {"Повторити", "Повторить", "Retry"};
+    const char *exit[] = {"Вийти", "Выйти", "Exit"};
+    const char *problem[] = {"Гра недоступна", "Игра недоступна", "Game unavailable"};
+    const char *hint[] = {"Перевірте мережу та місце на диску", "Проверьте сеть и место на диске", "Check connection and free space"};
+    auto prompt = progress.prompt.load();
+    bool asking = prompt == Prompt::install || prompt == Prompt::update;
+    const char *action = failed ? retry[lang] : prompt == Prompt::update ? update[lang] : install[lang];
     string label = !total ? checking[lang] : done >= total ? ready[lang] : loading[lang];
     float fraction = total ? std::min(1.f, float(done) / total) : 0;
     auto mb = [](size_t bytes) {
@@ -58,6 +70,20 @@ inline void paintUpdate(SDL_Renderer *r, Canvas &canvas, Font &font, const Progr
     string detail =
         total ? mb(done) + " / " + mb(total) + " MB    " + std::to_string(int(fraction * 100)) + "%"
               : "";
+    if (auto count = progress.verifying.load()) {
+        auto verified = progress.verified.load();
+        fraction = float(verified) / count;
+        label = ready[lang];
+        detail = std::to_string(verified) + " / " + std::to_string(count);
+    }
+    if (failed || asking) {
+        label = failed ? problem[lang] : "Failoria  " + progress.version;
+        detail = failed ? hint[lang] : mb(total) + " MiB";
+    }
+    const bool choice = failed || asking;
+    const float back = choice ? 345.f : 170.f;
+    const float width = choice ? 174.f : 250.f;
+    const char *cancel = thin && !progress.installed ? exit[lang] : skip[lang];
     std::vector<Layer> layers = {
         {"image", "images/cover.jpg", {0, 0, 1280, 720}, white, 20},
         {"image", "gui/shade.png", {0, 0, 1280, 720}, white, 20},
@@ -67,8 +93,12 @@ inline void paintUpdate(SDL_Renderer *r, Canvas &canvas, Font &font, const Progr
         {"box", "", {96, 404, 405, 7}, {77, 66, 93, 255}, 20},
         {"box", "", {96, 404, 405 * fraction, 7}, gold, 20},
         {"text", detail, {90, 423, 415, 39}, white, 23},
-        {"plate", "gui/sys/plate_idle.png", {170, 478, 250, 60}, white, 20},
-        {"text", skip[lang], {170, 478, 250, 60}, white, 25}};
+        {"plate", "gui/sys/plate_idle.png", {back, 478, width, 60}, white, 20},
+        {"text", cancel, {back, 478, width, 60}, white, 23}};
+    if (choice) {
+        layers.push_back({"plate", "gui/sys/plate_idle.png", {78, 478, 258, 60}, white, 20});
+        layers.push_back({"text", action, {78, 478, 258, 60}, gold, 24});
+    }
     SDL_SetRenderDrawColor(r, 0, 0, 0, 255);
     SDL_RenderClear(r);
     canvas.draw(font, layers);
@@ -78,8 +108,10 @@ inline void paintUpdate(SDL_Renderer *r, Canvas &canvas, Font &font, const Progr
 inline bool launchUpdates(SDL_Renderer *r, Files &files, const Json &config, Audio &audio) {
     if (config.value("canvas", "") != "failoria" || !fs::exists(files.root / "updates.json"))
         return true;
+    bool mandatory = false;
     try {
         auto settings = files.json("updates.json");
+        mandatory = settings.contains("required");
         std::unique_ptr<char, decltype(&SDL_free)> pref(SDL_GetPrefPath("GCDEV", "failoria"),
                                                         SDL_free);
         check(bool(pref), "Missing cache location");
@@ -98,32 +130,72 @@ inline bool launchUpdates(SDL_Renderer *r, Files &files, const Json &config, Aud
         SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
         Canvas canvas(r, files, config);
         Font font(r, files.read(config.at("font"), 8 << 20));
-        Progress progress;
-        auto worker = std::async(std::launch::async, [&] {
-            return updateAssets(files, home / "assets", settings, progress,
-                                [&](const Files &candidate) { validateMedia(candidate, config); });
-        });
-        bool quit = false;
-        do {
-            SDL_Event ev;
-            while (SDL_PollEvent(&ev)) {
-                if (ev.type == SDL_EVENT_QUIT)
-                    quit = true;
-                if (ev.type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
-                    SDL_ConvertEventToRenderCoordinates(r, &ev);
-                    if (ev.button.x >= 170 && ev.button.x <= 420 && ev.button.y >= 478 &&
-                        ev.button.y <= 538)
+        const bool thin = settings.contains("required");
+        Files next = files;
+        for (;;) {
+            Progress progress;
+            auto worker = std::async(std::launch::async, [&] {
+                return updateAssets(files, home / "assets", settings, progress,
+                                    [&](const Files &candidate) { validateMedia(candidate, config, progress); });
+            });
+            // An exception while drawing must not leave the worker waiting for input.
+            struct CancelOnExit {
+                Progress &progress;
+                ~CancelOnExit() { progress.cancel = true; }
+            } guard{progress};
+            bool failed = false, retry = false, quit = false;
+            for (;;) {
+                SDL_Event ev;
+                while (SDL_PollEvent(&ev)) {
+                    const auto prompt = progress.prompt.load();
+                    bool choice = failed || prompt == Prompt::install || prompt == Prompt::update;
+                    bool accept = false, cancel = false;
+                    if (ev.type == SDL_EVENT_QUIT)
+                        quit = true;
+                    if (ev.type == SDL_EVENT_MOUSE_BUTTON_DOWN && ev.button.button == SDL_BUTTON_LEFT) {
+                        SDL_ConvertEventToRenderCoordinates(r, &ev);
+                        if (ev.button.y >= 478 && ev.button.y <= 538) {
+                            accept = ev.button.x >= 78 && ev.button.x <= 336;
+                            cancel = choice ? ev.button.x >= 345 && ev.button.x <= 519
+                                            : ev.button.x >= 170 && ev.button.x <= 420;
+                        }
+                    }
+                    if (ev.type == SDL_EVENT_KEY_DOWN && !ev.key.repeat) {
+                        accept = ev.key.key == SDLK_RETURN || ev.key.key == SDLK_SPACE;
+                        cancel = ev.key.key == SDLK_ESCAPE || ev.key.key == SDLK_AC_BACK;
+                    }
+                    if (cancel && failed)
+                        return false;
+                    if (quit || cancel)
                         progress.cancel = true;
+                    else if (accept && choice) {
+                        if (failed)
+                            retry = true;
+                        else
+                            progress.prompt = Prompt::accept;
+                    }
                 }
-                if (quit || (ev.type == SDL_EVENT_KEY_DOWN &&
-                             (ev.key.key == SDLK_ESCAPE || ev.key.key == SDLK_AC_BACK)))
-                    progress.cancel = true;
+                if (quit)
+                    return false;
+                if (retry)
+                    break;
+                paintUpdate(r, canvas, font, progress, lang, thin, failed);
+                if (failed) {
+                    SDL_Delay(16);
+                    continue;
+                }
+                if (worker.wait_for(std::chrono::milliseconds(16)) != std::future_status::ready)
+                    continue;
+                next = worker.get();
+                if (!thin || next.patch)
+                    break;
+                if (progress.cancel)
+                    return false;
+                failed = true;
             }
-            paintUpdate(r, canvas, font, progress, lang);
-        } while (worker.wait_for(std::chrono::milliseconds(16)) != std::future_status::ready);
-        auto next = worker.get();
-        if (quit)
-            return false;
+            if (!retry)
+                break;
+        }
         if (next.patch || !next.overrides.empty()) {
             Audio fresh;
             fresh.load(next, config);
@@ -131,7 +203,8 @@ inline bool launchUpdates(SDL_Renderer *r, Files &files, const Json &config, Aud
             files = std::move(next);
         }
     } catch (const std::exception &e) {
-        SDL_Log("Launching bundled game: %s", e.what());
+        SDL_Log("Launcher: %s", e.what());
+        return !mandatory;
     }
     return true;
 }

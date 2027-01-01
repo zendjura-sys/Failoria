@@ -10,6 +10,7 @@
   "properties": {
     "format": {"const": 2},
     "game": {"const": "failoria"},
+    "version": {"type":"string", "pattern":"^[0-9]+[.][0-9]+[.][0-9]+$"},
     "revision": {"type": "integer", "minimum": 1, "maximum": 9223372036854775807},
     "base": {"$ref": "#/$defs/digest"},
     "files": {

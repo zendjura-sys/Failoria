@@ -16,8 +16,11 @@ parser = argparse.ArgumentParser()
 parser.add_argument("demo", choices=["demo_vn","demo_arcade","failoria"])
 parser.add_argument("--sdl", type=Path, default=root/"build/_deps/sdl3-src")
 parser.add_argument("--pack", action="store_true", help="Stage media in base.vep")
+parser.add_argument("--launcher", type=Path, help="Thin client directory prepared by tools/launcher.py")
 args = parser.parse_args()
-out = root / ("build-android-" + args.demo + ("-packed" if args.pack else ""))
+if args.launcher and (args.pack or args.demo != "failoria"):
+    parser.error("--launcher is only for unpacked Failoria")
+out = root / ("build-android-" + args.demo + ("-launcher" if args.launcher else "-packed" if args.pack else ""))
 app = out / "app"
 main = app / "src/main"
 shutil.copytree(args.sdl/"android-project", out, dirs_exist_ok=True)
@@ -37,7 +40,9 @@ manifest = tree.getroot()
 for perm in list(manifest):
     if perm.tag == "uses-permission" or perm.get(ns+"name")=="android.hardware.camera":
         manifest.remove(perm)
-project = root/"build-failoria" if args.demo == "failoria" else root/"examples"/args.demo
+project = args.launcher or (root/"build-failoria" if args.demo == "failoria" else root/"examples"/args.demo)
+if args.launcher and not json.loads((project/"updates.json").read_text()).get("required"):
+    parser.error("Expected a thin launcher")
 strings = main / "res/values/strings.xml"
 resources = ET.parse(strings)
 resources.find("string[@name='app_name']").text = read_game(project)["name"]

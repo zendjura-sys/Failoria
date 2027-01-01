@@ -11,7 +11,7 @@ from manifest import read_game
 from vep import read_index, write_archive
 
 
-def publish(project, changes, output, revision, key, bundle=False):
+def publish(project, changes, output, revision, key, bundle=False, version=None):
     for directory in (project, changes, output):
         if key.resolve().is_relative_to(directory.resolve()):
             raise ValueError("Keep the signing key outside all game and publication folders")
@@ -27,6 +27,8 @@ def publish(project, changes, output, revision, key, bundle=False):
     files = []
     manifest = dict(format=1, game=game["canvas"], revision=revision, files=files,
                     base=sha256((project / "game.lua").read_bytes()).hexdigest())
+    if version is not None:
+        manifest["version"] = version
     total = 0
     objects = output / "objects"
     objects.mkdir(parents=True, exist_ok=True)

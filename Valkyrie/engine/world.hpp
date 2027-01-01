@@ -106,7 +106,7 @@ struct World {
         check(backgrounds.count(key), "Missing background " + key);
         background = key;
     }
-    World(const Files &files, const Json &config) {
+    World(const Files &files, const Json &config, bool deferAudio = false) {
         auto path = config.at("scene").get<string>();
         auto doc = files.json(path);
         app = config.value("canvas", "");
@@ -115,7 +115,8 @@ struct World {
                       app.find_first_not_of("abcdefghijklmnopqrstuvwxyz0123456789_-") ==
                           string::npos,
                   "Invalid canvas id");
-        audio.load(files, config);
+        if (!deferAudio)
+            audio.load(files, config);
         auto modules = config.value("modules", Json::array());
         check(modules.is_array() && modules.size() <= 32, "Invalid modules");
         for (auto &filename : modules) {
