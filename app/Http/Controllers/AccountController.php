@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Laravel\Sanctum\PersonalAccessToken;
@@ -40,7 +41,9 @@ class AccountController
     public function password(Request $request, string $action): array
     {
         $request->validate([
-            'login' => ['required', 'regex:/^[A-Za-z0-9_-]{3,32}$/D'],
+            // Входити можна й поштою, а реєструвати — лише простий логін.
+            'login' => $action === 'login' && str_contains((string) $request->input('login'), '@')
+                ? ['required', 'email', 'max:160'] : ['required', 'regex:/^[A-Za-z0-9_-]{3,32}$/D'],
             'password' => ['required', 'string', 'min:10', 'max:72'],
             'name' => ['sometimes', 'nullable', 'string', 'min:2', 'max:32'],
             'email' => ['sometimes', 'nullable', 'email', 'max:160'],
@@ -76,7 +79,7 @@ class AccountController
                 abort(409);
             }
         } else {
-            $user = User::where('login', $login)->first();
+            $user = User::where(str_contains($login, '@') ? 'email' : 'login', $login)->first();
             abort_unless($user?->password && Hash::check($request->password, $user->password), 401);
             abort_if($user->banned_at !== null, 403, 'banned');
         }
@@ -238,10 +241,90 @@ class AccountController
         return $this->session($user);
     }
 
+    /** Які кнопки показати в грі. */
+    public function methods(): array
+    {
+        $portal = app(\App\Services\PortalSettings::class)->all();
+
+        return [
+            'google' => $portal['firebase_auth_enabled'] && $portal['firebase_api_key'] !== '' && $portal['firebase_project_id'] !== '',
+            'discord' => $portal['discord_enabled'] && config('services.discord.client_id') && config('services.discord.client_secret'),
+            'registration' => $portal['registration_enabled'],
+            'reset' => self::mailReady($portal),
+        ];
+    }
+
+    private static function mailReady(array $portal): bool
+    {
+        return $portal['mail_mailer'] === 'smtp' ? $portal['mail_host'] !== '' && $portal['mail_from_address'] !== ''
+            : in_array($portal['mail_mailer'], ['sendmail', 'array'], true);
+    }
+
+    private static function place(Request $r, string $key): string
+    {
+        return hash_hmac('sha256', $key.'|'.$r->ip(), (string) config('app.key'));
+    }
+
+    /** Гра відкриває браузер: запам’ятовуємо, звідки вона це зробила. */
+    public function begin(Request $r): array
+    {
+        $r->validate(['key' => ['required', 'regex:/^[a-f0-9]{64}$/D']]);
+        Cache::put('device:'.$r->key, self::place($r, $r->key), 900);
+
+        return ['ok' => true];
+    }
+
+    public function forgot(Request $r): array
+    {
+        $email = strtolower($r->validate(['email' => ['required', 'email', 'max:160']])['email']);
+        $portal = app(\App\Services\PortalSettings::class)->all();
+        abort_unless(self::mailReady($portal), 503);
+        // Відповідь однакова для всіх: чи є така пошта, стороннім знати не треба.
+        defer(function () use ($email, $portal) {
+            $user = User::where('email', $email)->whereNull('banned_at')->first();
+            if (! $user || ! Cache::add('reset-wait:'.$user->id, 1, 120)) {
+                return;
+            }
+            $token = Str::random(48);
+            Cache::put('reset:'.hash('sha256', $token), $user->id, 3600);
+            app(\App\Services\PortalSettings::class)->applyToConfig();
+            $site = rtrim((string) config('app.url'), '/');
+            Mail::send('emails.broadcast', [
+                'subject' => 'Новий пароль Failoria', 'recipientName' => $user->name, 'siteName' => 'Failoria', 'siteUrl' => $site, 'unsubscribeUrl' => null,
+                'bodyText' => 'Щоб створити новий пароль, відкрийте посилання. Воно діє годину й спрацює один раз.'
+                    .($user->login ? "\nВаш логін: {$user->login}" : '')
+                    ."\n\n{$site}/account#reset={$token}\n\nЯкщо ви цього не просили, нічого не робіть: пароль лишиться старим.",
+            ], fn ($m) => $m->to($user->email)->subject('Новий пароль Failoria')
+                ->from($portal['mail_from_address'] ?: 'noreply@failoria.sbs', $portal['mail_from_name'] ?: 'Failoria'));
+        });
+
+        return ['ok' => true];
+    }
+
+    public function reset(Request $r): array
+    {
+        $r->validate(['token' => 'required|alpha_num:ascii|size:48', 'password' => 'required|string|min:10|max:72']);
+        abort_if(strlen($r->password) > 72, 422);
+        $user = User::find(Cache::pull('reset:'.hash('sha256', $r->token)));
+        abort_unless($user && $user->banned_at === null, 401);
+        // Акаунт із Google або Discord отримує логін разом із паролем.
+        $user->login ??= 'player'.$user->id.'_'.Str::lower(Str::random(3));
+        $user->password = Hash::make($r->password);
+        $user->save();
+        $user->tokens()->delete();
+        DB::table('game_devices')->where('user_id', $user->id)->delete();
+
+        return $this->session($user) + ['login' => $user->login];
+    }
+
     public function approve(Request $r): array
     {
         $player = self::player($r);
-        $r->validate(['key' => ['required', 'regex:/^[a-f0-9]{64}$/D']]);
+        $r->validate(['key' => ['required', 'regex:/^[a-f0-9]{64}$/D'], 'auto' => ['sometimes', 'boolean']]);
+        // Без натискання підтверджуємо лише гру з тієї самої мережі: чуже посилання так не спрацює.
+        if ($r->boolean('auto') && ! hash_equals((string) Cache::get('device:'.$r->key), self::place($r, $r->key))) {
+            return ['ok' => false];
+        }
         DB::table('game_devices')->where('expires_at', '<=', now())->delete();
         abort_unless(DB::table('game_devices')->insertOrIgnore(['digest' => $r->key, 'user_id' => $player->id,
             'expires_at' => now()->addDays(30)]), 409);

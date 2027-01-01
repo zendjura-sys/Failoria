@@ -8,27 +8,68 @@ import { Tickets } from './support';
 const discordOn = portal.discord_enabled === true;
 const register = portal.registration_enabled !== false;
 
+/** Гра відкрила браузер і чекає. Кодів немає: вхід тут — це вхід і там. */
 function Device() {
     const l = useL();
     const { account } = useSite();
-    if (!account.device) return null;
+    const { device, linked, user } = account;
+    if (linked) return (
+        <section className="device" role="status" ref={(el) => el?.scrollIntoView({ block: 'center' })}>
+            <div>
+                <h2>{l('Ворота відчинено', 'Ворота открыты', 'The gates are open')}</h2>
+                <p>{l('Гра вже впізнала вас. Повертайтеся до неї.', 'Игра уже узнала вас. Возвращайтесь в неё.', 'The game knows you now. Go back to it.')}</p>
+            </div>
+            {/Android/.test(navigator.userAgent) && <a className="btn main" href="failoria://open">{l('Повернутися в гру', 'Вернуться в игру', 'Back to the game')}</a>}
+        </section>
+    );
+    if (!device) return null;
     return (
         <section className="device">
             <div>
-                <h2>{l('Гра просить увійти', 'Игра просит войти', 'The game wants to sign in')}</h2>
-                <p>{l('Звірте код на екрані гри. Підтверджуйте лише свій пристрій.', 'Сверьте код на экране игры. Подтверждайте только своё устройство.', 'Compare the code with the one in the game. Only approve your own device.')}</p>
+                <h2>{l('Гра чекає на вас', 'Игра ждёт вас', 'The game is waiting')}</h2>
+                <p>{user ? l('Натисніть, якщо ви щойно самі відкрили вхід у грі.', 'Нажмите, если вы только что сами открыли вход в игре.', 'Press the button only if you have just opened sign-in from the game yourself.')
+                    : l('Увійдіть тут, і вона продовжить сама.', 'Войдите здесь, и она продолжит сама.', 'Sign in here and it will carry on by itself.')}</p>
             </div>
-            <code>{account.device.slice(0, 4)} {account.device.slice(4, 8)}</code>
-            {account.user ? <div className="row"><button type="button" className="btn main" disabled={account.busy} onClick={account.approve}><Check size={19} />{l('Код збігається', 'Код совпадает', 'The code matches')}</button><button type="button" className="btn line" onClick={account.dismiss}>{l('Це не я', 'Это не я', 'That’s not me')}</button></div>
-                : <p>{l('Спершу увійдіть в акаунт.', 'Сначала войдите в аккаунт.', 'Sign in to your account first.')}</p>}
+            {user && <div className="row"><button type="button" className="btn main" disabled={account.busy} onClick={account.approve}><Check size={19} />{l('Увійти в гру як', 'Войти в игру как', 'Enter the game as')} {user.name}</button><button type="button" className="btn line" onClick={account.dismiss}>{l('Це не я', 'Это не я', 'That’s not me')}</button></div>}
         </section>
+    );
+}
+
+/** Забутий пароль: спершу пошта, далі посилання з листа приводить сюди з #reset=… */
+function Forgot({ secret, back }) {
+    const l = useL();
+    const { account } = useSite();
+    const [v, setV] = useState('');
+    const [sent, setSent] = useState(false);
+    const submit = async (e) => {
+        e.preventDefault();
+        if (secret) {
+            if (await account.reset(secret, v)) history.replaceState(null, '', '/account');
+        } else if (await account.forgot(v.trim())) setSent(true);
+    };
+    return (
+        <>
+            <h1>{secret ? l('Новий пароль', 'Новый пароль', 'A new password') : l('Загубили перепустку?', 'Потеряли пропуск?', 'Lost your pass?')}</h1>
+            {sent ? <p role="status">{l('Якщо акаунт із такою поштою є, лист уже в дорозі. Загляньте й у спам. Посилання діє годину.', 'Если аккаунт с такой почтой есть, письмо уже в пути. Загляните и в спам. Ссылка действует час.', 'If an account uses that email, a letter is on its way. Check spam too. The link works for an hour.')}</p> : (
+                <form onSubmit={submit}>
+                    {secret ? <Field key="p" label={l('Пароль', 'Пароль', 'Password')} hint={l('Від 10 знаків. На інших пристроях доведеться увійти знову.', 'От 10 знаков. На других устройствах придётся войти снова.', 'At least 10 characters. Other devices will need to sign in again.')}><input type="password" required minLength={10} maxLength={72} autoComplete="new-password" value={v} onChange={(e) => setV(e.target.value)} /></Field>
+                        : <Field key="e" label={l('Пошта вашого акаунта', 'Почта вашего аккаунта', 'Your account email')} hint={l('Акаунт без пошти? Напишіть у підтримку.', 'Аккаунт без почты? Напишите в поддержку.', 'No email on the account? Write to support.')}><input type="email" required maxLength={160} autoComplete="email" value={v} onChange={(e) => setV(e.target.value)} /></Field>}
+                    {account.note && <p className="note bad" role="alert">{secret && account.note === '401' ? l('Посилання вже не діє. Запросіть новий лист.', 'Ссылка уже не действует. Запросите новое письмо.', 'This link no longer works. Ask for a new letter.')
+                        : !secret && account.note === 'error' ? l('Лист не пішов. Напишіть у підтримку, ми допоможемо.', 'Письмо не ушло. Напишите в поддержку, мы поможем.', 'The letter was not sent. Write to support and we will help.') : l(explain(account.note))}</p>}
+                    <button className="btn main" disabled={account.busy}>{secret ? l('Зберегти й увійти', 'Сохранить и войти', 'Save and sign in') : l('Надіслати лист', 'Отправить письмо', 'Send the letter')}</button>
+                </form>
+            )}
+            <div className="row"><button type="button" className="btn text" onClick={back}>{l('Повернутися до входу', 'Вернуться ко входу', 'Back to sign-in')}</button><a className="btn text" href="/support">{l('Підтримка', 'Поддержка', 'Support')}</a></div>
+        </>
     );
 }
 
 function Enter() {
     const l = useL();
     const { account } = useSite();
-    const [signup, setSignup] = useState(false);
+    const hash = location.hash.slice(1);
+    const [signup, setSignup] = useState(hash === 'new' && register);
+    const [lost, setLost] = useState(hash === 'forgot' ? true : new URLSearchParams(hash).get('reset'));
     const [v, setV] = useState({ login: '', password: '', name: '', email: '', marketing_opt_in: false, accept: false });
     const set = (k) => (e) => setV({ ...v, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
     const submit = (e) => {
@@ -43,11 +84,12 @@ function Enter() {
             </div>
             <div className="enter-form">
                 <Device />
+                {lost ? <Forgot secret={lost === true ? '' : lost} back={() => { setLost(null); history.replaceState(null, '', '/account'); }} /> : <>
                 <h1>{signup ? l('Новий герой', 'Новый герой', 'A new hero') : l('Ваша перепустка?', 'Ваш пропуск?', 'Your pass, please')}</h1>
                 <p>{signup ? l('Один акаунт для сайту й гри: моди, збереження, улюблені герої.', 'Один аккаунт для сайта и игры: моды, сохранения, любимые герои.', 'One account for the site and the game: mods, saves, favourite heroes.') : l('Увійдіть, щоб моди й збереження були з вами.', 'Войдите, чтобы моды и сохранения были с вами.', 'Sign in to keep your mods and saves with you.')}</p>
                 <form onSubmit={submit}>
                     {signup && <Field label={l('Ім’я, яке бачать усі', 'Имя, которое видят все', 'The name everyone sees')}><input required minLength={2} maxLength={32} autoComplete="nickname" value={v.name} onChange={set('name')} /></Field>}
-                    <Field label={l('Логін', 'Логин', 'Username')} hint={signup ? l('Латинські літери, цифри, «_»', 'Латинские буквы, цифры, «_»', 'Latin letters, digits and “_”') : undefined}><input required autoComplete="username" autoCapitalize="none" spellCheck={false} value={v.login} onChange={set('login')} /></Field>
+                    <Field label={signup ? l('Логін', 'Логин', 'Username') : l('Логін або пошта', 'Логин или почта', 'Username or email')} hint={signup ? l('Латинські літери, цифри, «_»', 'Латинские буквы, цифры, «_»', 'Latin letters, digits and “_”') : undefined}><input required autoComplete="username" autoCapitalize="none" spellCheck={false} value={v.login} onChange={set('login')} /></Field>
                     <Field label={l('Пароль', 'Пароль', 'Password')} hint={signup ? l('Від 10 знаків', 'От 10 знаков', 'At least 10 characters') : undefined}><input type="password" required minLength={signup ? 10 : 1} maxLength={72} autoComplete={signup ? 'new-password' : 'current-password'} value={v.password} onChange={set('password')} /></Field>
                     {signup && <>
                         <Field label={l('Пошта, за бажанням', 'Почта, по желанию', 'Email, optional')}><input type="email" maxLength={160} autoComplete="email" value={v.email} onChange={set('email')} /></Field>
@@ -62,6 +104,8 @@ function Enter() {
                     {discordOn && <button type="button" className="btn line" disabled={account.busy} onClick={account.discord}>Discord</button>}
                 </div>}
                 {register && <button type="button" className="btn text" onClick={() => setSignup(!signup)}>{signup ? l('У мене вже є акаунт', 'У меня уже есть аккаунт', 'I already have an account') : l('Створити новий акаунт', 'Создать новый аккаунт', 'Create a new account')}</button>}
+                {!signup && <button type="button" className="btn text" onClick={() => setLost(true)}>{l('Забули пароль?', 'Забыли пароль?', 'Forgot your password?')}</button>}
+                </>}
             </div>
         </div>
     );

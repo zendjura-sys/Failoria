@@ -233,6 +233,7 @@ class SiteController extends Controller
         $player->save();
         // Інші входи закриваємо: старий пароль міг знати хтось чужий.
         $player->tokens()->where('id', '!=', $player->currentAccessToken()->id)->delete();
+        DB::table('game_devices')->where('user_id', $player->id)->delete();
 
         return ['ok' => true];
     }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api, deviceKey, token, tokenKey } from './api';
-import { isFirebaseReady, signInWithFirebaseGoogle, signOutFirebase } from './firebase';
+import { isFirebaseReady, signInWithFirebaseGoogle, signOutFirebase, trackEvent } from './firebase';
 
 /** Вхід, пристрій із гри та Discord/Google. Тексти помилок повертає кодом, слова — на боці сторінки. */
 export function useAccount() {
@@ -8,10 +8,32 @@ export function useAccount() {
     const [busy, setBusy] = useState(true);
     const [note, setNote] = useState('');
     const [device, setDevice] = useState('');
+    const [linked, setLinked] = useState(false);
 
     async function refresh() {
         const me = await api('me');
         setUser({ ...me, displayName: me.name, getIdToken: () => token() });
+    }
+
+    /** Гра чекає в іншому вікні. Якщо вона в тій самій мережі, підтверджувати вдруге нічого не треба. */
+    async function letIn(auto) {
+        const key = sessionStorage.getItem(deviceKey);
+        if (!key) return;
+        const done = await api('approve', 'POST', { key, auto }).catch((e) => {
+            if (e.status === 409) return { ok: true };
+            if (auto) return { ok: false };
+            throw e;
+        });
+        if (!done.ok) return;
+        dismiss();
+        setLinked(true);
+        trackEvent('game_linked');
+    }
+
+    async function enter(result) {
+        if (result?.token) sessionStorage.setItem(tokenKey, result.token);
+        await letIn(true);
+        await refresh();
     }
 
     async function run(fn) {
@@ -47,7 +69,7 @@ export function useAccount() {
             }
             if (token()) {
                 try {
-                    await refresh();
+                    await enter();
                 } catch (e) {
                     if (e.message !== '401' && e.message !== '403') throw e;
                     sessionStorage.removeItem(tokenKey);
@@ -71,6 +93,7 @@ export function useAccount() {
         busy,
         note,
         device,
+        linked,
         refresh,
         dismiss,
         forget,
@@ -78,9 +101,10 @@ export function useAccount() {
         sign: (values, signup) =>
             run(async () => {
                 const result = await api(signup ? 'auth/register' : 'auth/login', 'POST', values);
-                sessionStorage.setItem(tokenKey, result.token);
-                await refresh();
+                await enter(result);
             }),
+        forgot: (email) => run(() => api('auth/forgot', 'POST', { email })),
+        reset: (secret, password) => run(async () => enter(await api('auth/reset', 'POST', { token: secret, password }))),
         discord: () =>
             run(async () => {
                 const { state, url } = await api('auth/discord', 'POST', {});
@@ -91,14 +115,9 @@ export function useAccount() {
             run(async () => {
                 const { idToken } = await signInWithFirebaseGoogle();
                 const result = await api('auth/firebase', 'POST', { id_token: idToken });
-                if (result.token) sessionStorage.setItem(tokenKey, result.token);
-                await refresh();
+                await enter(result);
             }),
-        approve: () =>
-            run(async () => {
-                await api('approve', 'POST', { key: device });
-                dismiss();
-            }),
+        approve: () => run(() => letIn(false)),
         logout: () =>
             run(async () => {
                 try {
