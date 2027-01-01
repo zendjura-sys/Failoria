@@ -51,7 +51,7 @@ local function validState(p)
  elseif k=='name' then return type(p.edit)=='string'
  elseif k=='skill_select' then return p.offer and #p.offer==12
  elseif k=='search' then return array(p.found)
- elseif k=='chase_goblin' then return D.TRACKS[p.track]~=nil
+ elseif k=='chase_goblin' then return D.TRACKS[p.track]~=nil or p.track==4
  elseif k=='quest_close' then return array(p.reward) and type(p.reward[1])=='number' and type(p.reward[2])=='number'
  end
  return true

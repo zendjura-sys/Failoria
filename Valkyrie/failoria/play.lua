@@ -103,7 +103,10 @@ local function action(id)
   if #history>0 then S=table.remove(history);S.start=ticks;auto=false;skip=false;if #logbook>0 then table.remove(logbook) end end
  elseif id=='auto' then auto=not auto;skip=false;timeout=ticks+100
  elseif id=='skip' then skip=not skip;auto=false
- elseif id=='leave' then if overlay then overlay=nil else proceed() end
+ elseif id=='leave' then
+  if overlay then overlay=nil
+  elseif k=='sys_menu' and not S.worn.sword then alert(tr('Торкнися меча двічі, щоб узяти його в руки','Коснись меча дважды, чтобы взять его в руки','Tap the sword twice to equip it'))
+  else proceed() end
  elseif id:find('^item:') then
   local key=id:sub(6)
   if S.item==key then
@@ -123,7 +126,7 @@ local function action(id)
   if S.edit~='' then S[key]=S.edit end
   proceed()
  elseif k=='skill_select' then
-  if id=='confirm' and #S.skills==6 then proceed()
+  if id=='confirm' and #S.skills>=1 then proceed()
   elseif id:find('^pick') then
    local key=S.offer[n];S.highlight=key
    local i=index(S.skills,key)
@@ -132,8 +135,16 @@ local function action(id)
  elseif k=='search' and id:find('^find:') then
   local key=id:sub(6);table.insert(S.found,key);give(key,1);sound('chime');if #S.found==3 then proceed() end
  elseif k=='chase_goblin' then
-  if D.TRACKS[S.track][2]==(id=='left' and 0 or 1) then S.track=S.track+1;sound('chime') else sound('wood') end
-  if S.track>3 then proceed() end
+  if S.track<=3 then
+   if D.TRACKS[S.track][2]==(id=='left' and 0 or 1) then S.track=S.track+1;sound('chime') else S.misses=(S.misses or 0)+1;sound('wood') end
+   if S.track>3 then
+    if own('dash') then proceed() else S.tries=0;S.start=ticks end
+   end
+  elseif id=='catch' then
+   local ok=math.abs(S.marker-.5)<=S.width
+   if ok or (S.tries or 0)>=2 then S._return=ok;proceed()
+   else S.tries=(S.tries or 0)+1;S.start=ticks;sound('wood') end
+  end
  elseif k=='grab' then S._return=math.abs(S.marker-.5)<=S.width;proceed()
  elseif id=='next' then proceed() end
 end
@@ -196,7 +207,7 @@ function update(dt)
   if choice>0 and k=='menu' and S.options[choice] then id='choice'..choice
   elseif press then
    if k=='say' or k=='chapter' or k=='pause' or k=='chapter_card' or k=='inspect' or k=='conflict' or k=='quest_close' or k=='alien_note' or k=='awaken' or (k=='name' and not touch) then id='next'
-   elseif not touch then id=({title='new',battle='strike',skill_select='confirm',sys_menu='leave',grab='catch'})[k] end
+   elseif not touch then id=(k=='chase_goblin' and S.track==4) and 'catch' or ({title='new',battle='strike',skill_select='confirm',sys_menu='leave',grab='catch'})[k] end
   elseif k=='say' and (auto and ticks>=timeout or skip and seen[S.last] and ticks%4==0) then id='next'
   elseif k=='chapter' and ticks-S.start>=(P[S.current][6] and 276 or 228) or k=='pause' and ticks-S.start>60*P[S.current][2] then id='next' end
  end
