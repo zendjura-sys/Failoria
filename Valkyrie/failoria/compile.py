@@ -225,6 +225,15 @@ for folder in ('images','audio','gui','fonts'):
     shutil.copytree(game/folder,out/folder,dirs_exist_ok=True)
 shutil.copytree(here/'fonts',out/'fonts',dirs_exist_ok=True)
 shutil.copytree(here/'icons',out/'gui/icon',dirs_exist_ok=True) # Drawn for the glass interface, SVG.
+# Items, skills and moves have their own drawings here; the novel keeps the painted ones.
+for kind in ('item','skill'):
+    shutil.rmtree(out/'images'/kind,ignore_errors=True)
+    shutil.copytree(here/'art'/kind,out/'images'/kind)
+    old={name for name in images if name.startswith(kind+'/')}
+    new={f'{kind}/{p.name}' for p in (here/'art'/kind).glob('*.webp')}
+    if missing:={Path(n).stem for n in old}-{Path(n).stem for n in new}:
+        raise ValueError(f'No drawing in art/{kind}: {sorted(missing)}')
+    images={**{name:True for name in images if name not in old},**{name:True for name in sorted(new)}}
 for icon in (here/'title').glob('*.png'):
     shutil.copyfile(icon,out/'gui/title'/icon.name)
 # Compile the bundled, versioned mod only. Never execute code supplied by archives.
@@ -323,7 +332,7 @@ def validate_story():
         elif op in ('music', 'ambience', 'sound') and row[1]:
             require((game/'audio'/(row[1]+'.ogg')).is_file(), f'missing audio {row[1]}')
     for item in data['ITEMS']:
-        if f'item/{item}.png' not in images and data['STAND_IN'].get(item, '')+'.png' not in images:
+        if f'item/{item}.webp' not in images and data['STAND_IN'].get(item, '')+'.webp' not in images:
             raise ValueError(f'Missing item image: {item}')
     print('Shared backgrounds:', ', '.join(sorted(backgrounds)))
 

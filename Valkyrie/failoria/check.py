@@ -210,7 +210,7 @@ function update(dt)
   local b=S.fight;b.turn=turn;b.attacker=attacker or b.attacker
   local seen={};local keep=A.draw;A.draw=function(l) seen[l[2]]=true;keep(l) end
   render();A.draw=keep
-  for _,n in ipairs{'spores','acid','bomb','leap'} do if seen['images/item/'..n..'.png'] then return n,fightText(b) end end
+  for _,n in ipairs{'spores','acid','bomb','leap'} do if seen['images/item/'..n..'.webp'] then return n,fightText(b) end end
  end
  local a,at=sign('golems',0,2);local g=sign('golems',0,1)
  local q=sign('queen',0);local k=sign('kraken',0);local m,mt=sign('kraken',2)

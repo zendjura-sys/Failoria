@@ -103,7 +103,7 @@ function gate.card()
  local wait=phase=='browser'
  local height=wait and 330 or gate.fresh and 536 or 470
  glass(648,124,522,height,26,'strong')
- img('images/item/pass.png',x,y,50,50)
+ img('images/item/pass.webp',x,y,50,50)
  txt(tr('Перепустка','Пропуск','Your pass'),x+64,y,400,50,32,navy,'boldLeft')
  if wait then
   txt(tr('Увійди на сторінці, що відкрилась. Повертатися можна одразу: гра продовжить сама.','Войди на странице, которая открылась. Возвращаться можно сразу: игра продолжит сама.','Sign in on the page that has opened. You can come back at any time: the game goes on by itself.'),x,202,w,96,21,grey,'textLeft')

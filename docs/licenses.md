@@ -89,3 +89,5 @@ Valkyrie/docs/screens/failoria-comparison.jpg та failoria-scenes.jpg
 
 Valkyrie/failoria/icons/*.svg намальовано кодом для цього проєкту, без чужих наборів.
 Картинки SVG відкриває NanoSVG (zlib), текст ліцензії — у Valkyrie/LICENSES.md.
+Значки речей і навичок Valkyrie/failoria/art (аркуші sheets/items-1, items-2, skills) створено генератором
+зображень Figma AI за описами проєкту в обліковому записі власника.

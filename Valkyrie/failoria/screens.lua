@@ -453,7 +453,13 @@ function chapterAt(pc)
 end
 local function chapterTitle(op) return op and lang(op[2])..'  ·  '..lang(op[3]) or 'Failoria' end
 local stands={} -- Where everybody stands now: they step aside softly.
-local lit={} -- Who speaks is bright, the others step back a little.
+local lit={} -- Who speaks has the true colours, everybody else is darker.
+local function light(k,speaks)
+ local goal=speaks and 1 or 0
+ lit[k]=options.motion and lit[k] and lit[k]+(goal-lit[k])*.16 or goal
+ local c=math.floor(140+115*lit[k]+.5)
+ return c*0x1000000+c*0x10000+math.min(255,c+14)*0x100+255
+end
 local function stage()
  local prompt=(S.screen=='say' or S.screen=='menu') and P[S.last]
  local cue=prompt and prompt[5]
@@ -464,8 +470,8 @@ local function stage()
   if not images[file] then file=garden and 'bg mansion.jpg' or 'bg gate.jpg' end
   local night='bg '..location..'_night.jpg'
   draw('image','images/'..(images[night] and night or file),0,0,1280,720,images[night] and white or 0x7881caff)
-  if garden then actor('marianna','love',640,720,665)
-  else actor('kaede','joy',308,720,620);actor('toru','thoughtful',966,720,665) end
+  if garden then actor('marianna','love',640,720,665,nil,nil,light('marianna',tags[prompt[2]]=='marianna'))
+  else actor('kaede','joy',308,720,620,nil,nil,light('kaede',tags[prompt[2]]=='kaede'));actor('toru','thoughtful',966,720,665,nil,nil,light('toru',tags[prompt[2]]=='toru')) end
   motes(14,0)
   return
  end
@@ -498,10 +504,7 @@ local function stage()
    h=math.min(h,(y-78)/(1-(empty[a.key] or 0))) -- Large beasts keep their heads on the screen.
   end
   local bob=options.motion and 2*math.sin(ticks*.021+i) or 0
-  local goal=(not speaker or speaker==k) and 1 or 0
-  lit[k]=options.motion and lit[k] and lit[k]+(goal-lit[k])*.16 or goal
-  local c=math.floor(190+65*lit[k]+.5)
-  actor(a.key,a.mood,x,y+bob,h,nil,a.flip,c*0x1000000+c*0x10000+math.min(255,c+12)*0x100+255)
+  actor(a.key,a.mood,x,y+bob,h,nil,a.flip,light(k,not prompt or speaker==k))
  end
  if sky[S.bg] then motes(0,5) end
  if S.sparks then motes(26,0) end
@@ -691,7 +694,7 @@ local function summary(o)
  txt(S.hero..'   ·   '..tr('рівень ','уровень ','level ')..(1+S.xp//60)..'   ·   '..tr('монет: ','монет: ','coins: ')..format(S.coins),190,y+78,900,38,24,soft)
  divider(190,y+130,900,0x434b7470)
  local n=math.ceil(#all/rows)
- for i,k in ipairs(all) do img('images/skill/'..k..'.png',640-math.min(n,#all)*62/2+(i-1)%n*62,y+150+((i-1)//n)*64,56,56) end
+ for i,k in ipairs(all) do img('images/skill/'..k..'.webp',640-math.min(n,#all)*62/2+(i-1)%n*62,y+150+((i-1)//n)*64,56,56) end
  local top=y+158+rows*64
  for i,k in ipairs(trusted) do
   local p=S.trust[k]
@@ -781,7 +784,7 @@ local function battleView()
   local at,room=x-w/2+12,w-24
   if ready then
    local pic=b.open[i] and 'item/stun' or trick(b) and 'item/'..trick(b)[1] or b.key=='Duel' and b.intent=='leap' and 'skill/dragon' or 'item/'..b.intent
-   img('images/'..pic..'.png',at-4,y+3,42,42);at=at+44;room=room-44
+   img('images/'..pic..'.webp',at-4,y+3,42,42);at=at+44;room=room-44
   end
   if room>70 then
    txt(lang(foeNames[f[1]] or 'Ворог¦Враг¦Foe'),at,y+3,room-44,24,17,navy,'boldLeft')
@@ -821,8 +824,8 @@ local function battleView()
   local id=wait==0 and a[1] or 'wait'
   local cx=x+(i-.5)*w
   local off=wait>0 or a[1]=='potion' and S.health>=100
-  plate(cx-39,586,78,78,39,off and 0xc9cfe6ff or white,selected==id and id~='wait' and blue or white,8)
-  draw('image','images/'..a[3]..'.png',cx-34,591,68,68,off and 0xffffff60 or white)
+  if selected==id and id~='wait' then plate(cx-41,583,82,82,24,0xffffff90,blue) end
+  draw('image','images/'..a[3]..'.webp',cx-37,587,74,74,off and 0xffffff60 or white)
   if wait>0 then txt(tostring(wait),cx-39,586,78,78,40,navy,'bold') end
   if a[4] then plate(cx+16,640,30,26,13,blue,white);txt(tostring(a[4]),cx+16,640,30,26,17,white,'bold') end
   txt(a[2],cx-w/2+4,664,w-8,40,wide(a[2],18)>w-8 and 16 or 18,off and soft or navy)
@@ -843,7 +846,7 @@ local function skills()
   glass(x,y,286,130,20,on and 'strong' or 'light',on and 1 or 1.1)
   if on then plate(x,y,286,130,20,0x3f62d800,blue) end
   focusRing('pick'..i,x,y,286,130,20)
-  img('images/skill/'..key..'.png',x+14,y+28,74,74)
+  img('images/skill/'..key..'.webp',x+14,y+28,74,74)
   txt(tone[2],x+100,y+12,120,24,17,tone[1],'boldLeft')
   txt(lang(data[2]),x+100,y+36,176,82,21,navy,'textLeft')
   if on then plate(x+244,y+12,30,30,15,blue);icon('check',x+249,y+17,20,white) end
@@ -854,8 +857,8 @@ local function skills()
  button('confirm',tr('Підтвердити','Подтвердить','Confirm'),490,628,300,68,#S.skills>=1,nil,26)
 end
 local function itemPicture(k)
- local file='item/'..k..'.png'
- if not images[file] then file=(D.STAND_IN[k] or 'item/bag')..'.png' end
+ local file='item/'..k..'.webp'
+ if not images[file] then file=(D.STAND_IN[k] or 'item/bag')..'.webp' end
  return 'images/'..file
 end
 local function bag()
@@ -1243,7 +1246,7 @@ local function systemWindow(o,k)
  local w,size=820,25
  if k=='awaken' then
   local sk=D.SKILLS[o[2]]
-  head=lang(sk[2]);rows={lang(sk[3])};pic={'images/skill/'..o[2]..'.png'}
+  head=lang(sk[2]);rows={lang(sk[3])};pic={'images/skill/'..o[2]..'.webp'}
  elseif k=='quest_close' then
   local q=D.QUESTS[o[2]+1]
   head=lang(q[1]);pic={}
@@ -1311,8 +1314,7 @@ local function catching(words,pic,word)
  txt(words,200,146,880,112,28,navy)
  plate(290,322,700,24,12,0x3c426e70)
  plate(640-S.width*700,296,S.width*1400,76,18,0xffc24ac0,0xfff0c0ff)
- plate(250+700*S.marker-4,290,88,88,44,white,blue,10)
- img(pic,250+700*S.marker,294,80,80)
+ img(pic,250+700*S.marker-10,284,100,100)
  button('catch',word,440,430,400,86,true,nil,32)
 end
 function render()
@@ -1347,7 +1349,7 @@ function render()
    for _,p in ipairs({{'bag',373,533},{'sword',167,413},{'ring',753,593}}) do
     if not index(S.found,p[1]) then
      draw('image','gui/icon/glow.svg',p[2]-90-pulse/2,p[3]-90-pulse/2,180+pulse,180+pulse,0xfff0b8ff)
-     img('images/item/'..p[1]..'.png',p[2]-40,p[3]-40,80,80)
+     img('images/item/'..p[1]..'.webp',p[2]-40,p[3]-40,80,80)
      hot('find:'..p[1],p[2]-75,p[3]-75,150,150)
     end
    end
@@ -1360,7 +1362,7 @@ function render()
    local slow=tonumber(o[5]:match('[%d.]+'))+tries*.3+(o[5]:find('dash') and own('dash') and .3 or 0)
    S.marker=.5-.5*math.cos(elapsed*math.pi/(slow*60))
    S.width=tonumber(o[5]:match(', ([%d.]+)'))+.05*tries
-   catching(text(o[3]),o[2],text(o[4]))
+   catching(text(o[3]),(o[2]:gsub('%.png$','.webp')),text(o[4]))
   elseif k=='chase_goblin' then
    if S.track<=3 then
     melt()
@@ -1375,7 +1377,7 @@ function render()
     local slow=1.1+tries*.3+((S.misses or 0)==0 and .2 or 0)
     S.marker=.5-.5*math.cos(elapsed*math.pi/(slow*60))
     S.width=.09+.05*tries
-    catching(tr('Перехопи, коли мішок буде в золотому полі!','Перехвати, когда мешок будет в золотом поле!','Catch it when the sack is in the golden zone!'),'images/item/bag.png',tr('Хапай!','Хватай!','Grab!'))
+    catching(tr('Перехопи, коли мішок буде в золотому полі!','Перехвати, когда мешок будет в золотом поле!','Catch it when the sack is in the golden zone!'),'images/item/bag.webp',tr('Хапай!','Хватай!','Grab!'))
    end
   elseif k~='pause' then systemWindow(o,k) end
  end

@@ -23,7 +23,7 @@ local function validState(p)
  for _,k in ipairs({'actors','bag','trust','worn'}) do
   if type(p[k])~='table' then return false end
  end
- for k,n in pairs(p.bag) do if type(k)~='string' or not (D.ITEMS[k] or images['item/'..k..'.png'] or D.STAND_IN[k]) or type(n)~='number' or n<0 then return false end end
+ for k,n in pairs(p.bag) do if type(k)~='string' or not (D.ITEMS[k] or images['item/'..k..'.webp'] or D.STAND_IN[k]) or type(n)~='number' or n<0 then return false end end
  for _,value in pairs(p.trust) do if type(value)~='number' then return false end end
  if not array(p.order) then return false end
  for _,id in ipairs(p.order) do
