@@ -95,10 +95,10 @@ novel/game/images/bg ballroom.jpg створено генератором зоб
 - великі картини побачень, танців і освідчень novel/game/images/bg cg_*.jpg (21 штука);
 - бальні вбрання novel/game/images/{hero,toru,kaede}_ball.webp і pose/*_ball (19 штук);
 - крамниці й кафе novel/game/images/bg {bakery_cafe,einark_sweets,guild_cafe,livio_armory,luntatta_supplies}.jpg;
-- місця Акту 2: novel/game/images/bg {auction,forest_dungeon,pocket_room,sacred_temple,balsea_temple,circle_hall,old_corridor,northstar_inn,crystal_cave,grigit_palace,pattang_cafe,scotchell_house,white_tower_inside}.jpg, решта чекає в novel/art/act-2 (разом 17);
+- місця Акту 2: novel/game/images/bg {auction,forest_dungeon,pocket_room,sacred_temple,balsea_temple,circle_hall,old_corridor,northstar_inn,crystal_cave,grigit_palace,pattang_cafe,scotchell_house,white_tower_inside,mansion_living,greyfield_inn,prison}.jpg, решта чекає в novel/art/act-2 (разом 17);
 - замахи й удари novel/game/images/pose/{dog,dragon,slime,mimic}/{windup,attack}.webp (8 штук).
 
-Речі Акту 2 novel/game/images/item/{armor,mead,locket,bun,key_any,arrow,scroll,mochi,crystal,egg_blue,invitation,cookies}.png — зменшені копії Valkyrie/failoria/art/item.
+Речі Акту 2 novel/game/images/item/{armor,mead,locket,bun,key_any,arrow,scroll,mochi,crystal,egg_blue,invitation,cookies,keys,net}.png і skill/fist.png — зменшені копії Valkyrie/failoria/art/item.
 Коло Системи Valkyrie/failoria/icons/circle.png зроблено кодом із magic_circle.png. Звук page.ogg перекодовано з того самого запису, у кінці 0,1 с тиші.
 
 ## Звуки й музика з версії 0.25

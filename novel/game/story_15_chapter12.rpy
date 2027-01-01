@@ -211,9 +211,5 @@ label palace_carriage:
     "Папка зачиняється сама. На обкладинці з’являється круглий завиток: «ЩЕ НЕ ЧАС. СПЕРШУ ДРУГИЙ. — Д.»"
     window hide
     stop music fadeout 3.0
-    $ quick_menu = False
     call screen chapter_card(_("Кінець розділу 12"))
-    call chapter(_("Розділ 13"), _("Королева плаче першою"), "bg grigit_palace", "page", _("Далі буде"))
-    pause 1.5
-    $ quick_menu = True
-    return
+    jump chapter_thirteen

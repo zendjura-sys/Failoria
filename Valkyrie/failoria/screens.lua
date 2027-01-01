@@ -126,6 +126,7 @@ function portrait(name,mood)
  elseif (S.outfit or '')~='' and has(S.outfit) then name=name..'_'..S.outfit
  elseif name=='toru' and S.armored and has('armor') then name='toru_armor'
  elseif name=='nei' and at>=labels.chapter_nine and has('wounded') then name='nei_wounded'
+ elseif name=='soara' and at>=labels.soara_wakes and has('free') then name='soara_free'
  elseif (name=='kaede' and S.travel) or (name=='marianna' and S.trousers) then name=name..'_travel' end
  local path='pose/'..name..'/'..(mood or '')..'.webp'
  local alt=({angry='smug',confused='scared',calm='indifferent',windup='rage',attack='rage',cry='sad',tired='gloomy',shock='scared',determined='angry',sweet='joy'})[mood]
@@ -191,7 +192,7 @@ local library,dlcItems,episode,node,episodeBg={},{},nil,nil,nil
 local modsTab,modNotice='mods',''
 local dlActive,dlDone,dlTotal,dlItemsDone,dlItemsTotal,dlItem=false,0,0,0,0,''
 local cloud,lastCloudStatus={},''
-local GAME_VERSION,ENGINE_VERSION='0.28','1.0.0'
+local GAME_VERSION,ENGINE_VERSION='0.29','1.0.0'
 local syncedDlcCsv=nil
 local function disabledDlcCsv()
  local ids={}
@@ -786,7 +787,7 @@ end
 local battleView
 do
 -- ---- battle ---------------------------------------------------------------
-local foeNames={white_alligator='Білий алігатор¦Белый аллигатор¦White alligator',rat='Щур¦Крыса¦Rat',dog='Дикий пес¦Дикий пёс¦Wild dog',goblin='Гоблін¦Гоблин¦Goblin',ant='Мураха¦Муравей¦Ant',bio_golem='Голем-прибиральник¦Голем-уборщик¦Janitor golem',demon_general='Генерал демонів¦Генерал демонов¦Demon General',ant_queen='Королева мурах¦Королева муравьёв¦Ant Queen',
+local foeNames={rois='Роїс¦Роис¦Rois',zombie='Солдат Роїса¦Солдат Роиса¦Soldier of Rois',white_alligator='Білий алігатор¦Белый аллигатор¦White alligator',rat='Щур¦Крыса¦Rat',dog='Дикий пес¦Дикий пёс¦Wild dog',goblin='Гоблін¦Гоблин¦Goblin',ant='Мураха¦Муравей¦Ant',bio_golem='Голем-прибиральник¦Голем-уборщик¦Janitor golem',demon_general='Генерал демонів¦Генерал демонов¦Demon General',ant_queen='Королева мурах¦Королева муравьёв¦Ant Queen',
  skeleton='Скелет¦Скелет¦Skeleton',golem='Голем¦Голем¦Golem',slime='Слиз¦Слизень¦Slime',mushroom='Гриб¦Гриб¦Mushroom',minotaur='Мінотавр¦Минотавр¦Minotaur',mimic='Мімік¦Мимик¦Mimic',
  kraken='Кракен¦Кракен¦Kraken',demon='Демон¦Демон¦Demon',demon_soldier='Солдат демонів¦Солдат демонов¦Demon soldier',wolfrider='Вершник на вовку¦Всадник на волке¦Wolf rider',
  dragon='Дракон¦Дракон¦Dragon',ceratops='Цератопс¦Цератопс¦Ceratops',bandit='Розбійник¦Разбойник¦Bandit'}

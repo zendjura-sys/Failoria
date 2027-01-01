@@ -54,7 +54,7 @@ Valkyrie/AGENTS.md і Valkyrie/docs/AI_GUIDE.md. Сайт живе окремо 
 - Експорт Unity SpriteRenderer та Unreal Actor Bounds у прямокутники 2D —
   Valkyrie/integrations. Це не запуск .unitypackage, DLL, .uplugin або Blueprint.
   Потрібні редактори та реальні проєкти для перевірки експорту.
-- Цільова гра тепер у Valkyrie/failoria. compile.py збирає пролог і дванадцять глав
+- Цільова гра тепер у Valkyrie/failoria. compile.py збирає пролог і п’ятнадцять глав
   з novel/story та приклад lantern.zip. Старий tools/prologue.py залишено
   для регресійних тестів уривка. Не продовжуй гру з вузла 123.
 - Головне меню за новим макетом власника. Сторонні кнопки сюди не додавати.

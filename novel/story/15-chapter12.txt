@@ -209,9 +209,5 @@ label palace_carriage:
     "Папка зачиняється сама. На обкладинці з’являється круглий завиток: «ЩЕ НЕ ЧАС. СПЕРШУ ДРУГИЙ. — Д.»¦Папка закрывается сама. На обложке появляется круглый завиток: «ЕЩЁ НЕ ВРЕМЯ. СНАЧАЛА ВТОРОЙ. — Д.»¦The folder shuts by itself. A round curl appears on the cover: “NOT YET. THE SECOND ONE FIRST. — D.”"
     window hide
     stop music fadeout 3.0
-    $ quick_menu = False
     call screen chapter_card(_("Кінець розділу 12¦Конец главы 12¦End of Chapter 12"))
-    call chapter(_("Розділ 13¦Глава 13¦Chapter 13"), _("Королева плаче першою¦Королева плачет первой¦The Queen Cries First"), "bg grigit_palace", "page", _("Далі буде¦Продолжение следует¦To be continued"))
-    pause 1.5
-    $ quick_menu = True
-    return
+    jump chapter_thirteen

@@ -1,0 +1,303 @@
+# Розділ 15 за сценарієм власника, припасований до нашої історії. Кінець другої дії.
+# Соара — хлопець, жрець. Сейн лишив його в заставу за борги: викуповуємо контракт, а не людину.
+# Відповідь про вантажівку: її ніхто не посилав. Доля знала, що вона буде, і склала наказ упіймати героя; Елія підписала не читаючи.
+# Нитки до третьої дії: Ліза, око Сейна від Шостого Генерала, дівчина з каблучкою, три ключі.
+
+define wagoner = Character(_("Збирач боргів¦Сборщик долгов¦Debt collector"), image="wagoner", color="#c8b090")
+define demon_captain = Character(_("Командир демонів¦Командир демонов¦Demon commander"), image="demon_captain", color="#c79aff")
+define newcomer = Character(_("Дівчина з каблучкою¦Девушка с кольцом¦Girl with the ring"), image="stranger", color="#a8e0e8")
+define dolya = Character(_("Доля¦Судьба¦Fate"), image="fate", color="#e6b8ff")
+default jail = ""          # ніч у в'язниці: feast, mop
+
+
+label chapter_fifteen:
+    $ hud_on = False
+    window hide
+    play music road_theme fadein 1.5
+    call chapter(_("Розділ 15¦Глава 15¦Chapter 15"), _("Жрець, який кидається подушками¦Жрец, который кидается подушками¦The Priest Who Throws Pillows"), "bg greyfield_gate", "flame", _("двадцять мільйонів, одна подушка й найзатишніша камера в країні¦двадцать миллионов, одна подушка и самая уютная камера в стране¦twenty million, one pillow and the cosiest cell in the land"))
+    $ hud_on = True
+    $ quick_menu = True
+    $ health = MAX_HEALTH
+    play ambience street fadein 1.0
+    play sound carriage
+    scene bg greyfield_gate with turn("page")
+    call quest_open(43)
+    show wagoner smug at left
+    show toru angry at right
+    with dissolve
+    "Кордон Грейфілда. Назустріч суне чорний віз без вікон. На козлах пан із товстою книгою. З воза долинає молитва. Дуже тиха й дуже ввічлива.¦Граница Грейфилда. Навстречу ползёт чёрный воз без окон. На козлах господин с толстой книгой. Из воза доносится молитва. Очень тихая и очень вежливая.¦The Greyfield border. A black, windowless wagon crawls towards you. On the box sits a gentleman with a thick ledger. From inside comes a prayer. Very quiet and very polite."
+    toru shock "Це голос Соари. Він так молився, коли я мив його туфлі.¦Это голос Соары. Он так молился, когда я мыл его туфли.¦That's Soara's voice. He used to pray like that while I washed his shoes."
+    wagoner smug "Застава за борги пана Сейна. Двадцять мільйонів. Пан герой сказав: «Забирайте, він усе одно повільний».¦Залог за долги господина Сейна. Двадцать миллионов. Господин герой сказал: «Забирайте, он всё равно медленный».¦A pledge for the debts of one Mr Sein. Twenty million. The hero said, “Take him, he's slow anyway.”"
+    show toru rage
+    play sound snap
+    "Тору стискає дишло. Дишло стає тирсою. Коні відступають на крок і дивляться на пана з книгою: мовляв, ми не з ним.¦Тору сжимает дышло. Дышло становится опилками. Лошади отступают на шаг и смотрят на господина с книгой: мол, мы не с ним.¦Toru grips the shaft. The shaft becomes sawdust. The horses take a step back and look at the gentleman: we're not with him."
+    menu:
+        "Збирач боргів раптом згадує, що він дуже миролюбний.¦Сборщик долгов вдруг вспоминает, что он очень миролюбивый.¦The debt collector suddenly remembers that he is a very peaceful man."
+        "«Двадцять мільйонів. Ось. Борг закрито. А книгу лишіть нам»¦«Двадцать миллионов. Вот. Долг закрыт. А книгу оставьте нам»¦“Twenty million. Here. The debt is closed. And leave us the ledger”":
+            play sound coins
+            $ pay(20000000)
+            show wagoner shock
+            "У книзі ще одинадцять імен. Тору читає кожне вголос і викреслює. Королева потім надішле їм карети.¦В книге ещё одиннадцать имён. Тору читает каждое вслух и вычёркивает. Королева потом пришлёт им кареты.¦There are eleven more names in the ledger. Toru reads each one aloud and crosses it out. The Queen will send carriages for them later."
+            $ bond("toru", 15)
+        "Мовчки простягнути монети. І запрошення з печаткою Королеви¦Молча протянуть монеты. И приглашение с печатью Королевы¦Silently hold out the coins. And an invitation with the Queen's seal":
+            play sound coins
+            $ pay(20000000)
+            show wagoner scared
+            wagoner scared "Особистий друг Її Величності… Я, мабуть, змінюю професію. Просто зараз. Любите капусту? Вирощуватиму капусту.¦Личный друг Её Величества… Я, пожалуй, меняю профессию. Прямо сейчас. Любите капусту? Буду выращивать капусту.¦A personal friend of Her Majesty… I believe I'm changing careers. Right now. Do you like cabbage? I shall grow cabbages."
+            $ bond("frau", 10)
+    hide wagoner
+    play sound door
+    show soara sad at left with dissolve
+    soara sad "Сейн… прийшов по мене? Ні? …Звісно. Я повільний. Вибачте за клопіт.¦Сейн… пришёл за мной? Нет? …Конечно. Я медленный. Извините за беспокойство.¦Sein… came for me? No? …Of course. I'm slow. Sorry to be a bother."
+    jump soara_wakes
+
+
+label soara_wakes:
+    stop ambience fadeout 1.0
+    play music stone_theme fadein 1.0
+    scene bg greyfield_inn with turn("clock")
+    show soara gloomy at left
+    show toru sorrow at right
+    show kaede sorrow at center behind toru
+    with dissolve
+    "Готель. Соара сидить рівно, склавши руки. Навколо очей рожева павутина. Він дякує стільцю за те, що на ньому сидить.¦Гостиница. Соара сидит прямо, сложив руки. Вокруг глаз розовая паутина. Он благодарит стул за то, что на нём сидит.¦The inn. Soara sits up straight, hands folded. Pink cobwebs around his eyes. He thanks the chair for letting him sit on it."
+    toru thoughtful "Неї я нагадав про мед. А з Соарою… ми ніколи не розмовляли. Він тільки раз кинув у мене щіткою.¦Неи я напомнил о мёде. А с Соарой… мы никогда не разговаривали. Он только раз кинул в меня щёткой.¦I reminded Nei of the honey. But Soara and I… never talked. He only threw a brush at me once."
+    me smile "То віддай щітку.¦Так отдай щётку.¦Then give the brush back."
+    show toru confused
+    "Тору риється в сумці. Він, звісно, її зберіг. Шість років. Почищену.¦Тору роется в сумке. Он, конечно, её сохранил. Шесть лет. Почищенную.¦Toru rummages in his bag. He has kept it, of course. For six years. Cleaned."
+    toru calm "Ось. Ти тоді кричав: «Чому ти ніколи не злишся?!» Я не знав відповіді. Досі не знаю.¦Вот. Ты тогда кричал: «Почему ты никогда не злишься?!» Я не знал ответа. До сих пор не знаю.¦Here. You were shouting, “Why don't you ever get ANGRY?!” I didn't know the answer. I still don't."
+    play sound glass
+    with Fade(0.1, 0.3, 0.9, color="#ffd0e8")
+    show soara shock
+    "Павутина тріскає. Тиша. Соара повільно підводить голову. Дуже повільно. Каеде про всяк випадок відсуває вазу.¦Паутина трескается. Тишина. Соара медленно поднимает голову. Очень медленно. Каэдэ на всякий случай отодвигает вазу.¦The cobwebs crack. Silence. Soara slowly raises his head. Very slowly. Kaede moves the vase away, just in case."
+    play music prank_theme fadein 0.3
+    show soara rage
+    with vpunch
+    soara rage "Я ЙОМУ ТУФЛІ НАЧИСТИВ! Я ЗА НЬОГО МОЛИВСЯ! ВГОЛОС! А ВІН МЕНЕ — ЗА СУП ІЗ ЛОБСТЕРОМ?!¦Я ЕМУ ТУФЛИ НАЧИСТИЛ! Я ЗА НЕГО МОЛИЛСЯ! ВСЛУХ! А ОН МЕНЯ — ЗА СУП С ЛОБСТЕРОМ?!¦I POLISHED HIS SHOES! I PRAYED FOR HIM! ALOUD! AND HE TRADED ME — FOR LOBSTER SOUP?!"
+    play sound glass
+    with hpunch
+    "Чашка летить у вікно. За нею чайник. За чайником подушка. Тихий жрець виявляється ураганом у білій рясі.¦Чашка летит в окно. За ней чайник. За чайником подушка. Тихий жрец оказывается ураганом в белой рясе.¦A cup flies out of the window. The teapot follows. Then a pillow. The quiet priest turns out to be a hurricane in white robes."
+    me shock "Тору! Ти певен, що він жрець, а не берсерк?!¦Тору! Ты уверен, что он жрец, а не берсерк?!¦Toru! Are you sure he's a priest and not a berserker?!"
+    toru scared "Я сам уперше бачу!¦Я сам впервые вижу!¦It's the first time I've seen it myself!"
+    window hide
+    $ tries = 0
+    label .pillow:
+        call screen grab(1.4 + 0.3 * tries, 0.1 + 0.05 * tries, "images/panta.webp", _("Подушка летить! Лови в золотому полі!¦Подушка летит! Лови в золотом поле!¦Incoming pillow! Catch it in the golden zone!"), _("Ловлю!¦Ловлю!¦Got it!"))
+        if not _return and tries < 2 and not late:
+            $ tries += 1
+            play sound hit
+            with hpunch
+            "Повз. Пір’я сідає тобі на ніс. Соара бере наступну.¦Мимо. Перья садятся тебе на нос. Соара берёт следующую.¦Missed. Feathers settle on your nose. Soara picks up the next one."
+            jump .pillow
+    if _return:
+        play sound snap
+        "Ловиш. Останню. І, за всіма правилами, кидаєш назад. Соара завмирає з пір’ям у волоссі. І раптом сміється. Тихо, здивовано, наче вперше.¦Ловишь. Последнюю. И, по всем правилам, бросаешь обратно. Соара замирает с перьями в волосах. И вдруг смеётся. Тихо, удивлённо, будто впервые.¦You catch it. The last one. And, by the rules, throw it back. Soara freezes with feathers in his hair. And suddenly laughs. Quietly, surprised, as if for the first time."
+        $ bond("toru", 5)
+    else:
+        play sound hit
+        with vpunch
+        if near("toru", 71):
+            "Запізно. Тору стрибає вперед і ловить подушку обличчям. «Ого, — каже він крізь пір’я. — Оце ти злишся. Навчиш?» Соара опускає руки. І раптом сміється.¦Поздно. Тору прыгает вперёд и ловит подушку лицом. «Ого, — говорит он сквозь перья. — Вот это ты злишься. Научишь?» Соара опускает руки. И вдруг смеётся.¦Too late. Toru leaps in and catches the pillow with his face. “Wow,” he says through the feathers. “Now that's being angry. Will you teach me?” Soara lowers his arms. And suddenly laughs."
+        else:
+            "Запізно. Подушка вибиває вікно разом із рамою. Господар готелю виставляє рахунок і дивиться чомусь на тебе. Соара сідає на підлогу й нарешті видихає.¦Поздно. Подушка вышибает окно вместе с рамой. Хозяин гостиницы выставляет счёт и смотрит почему-то на тебя. Соара садится на пол и наконец выдыхает.¦Too late. The pillow takes out the window, frame and all. The innkeeper writes a bill and for some reason looks at you. Soara sits down on the floor and finally breathes out."
+            $ pay(5000)
+    jump soara_road
+
+
+label soara_road:
+    play music friends_theme fadein 2.0
+    scene bg greyfield_inn with Dissolve(1.0)
+    show soara sorrow at left
+    show toru calm at right
+    with dissolve
+    "Пір’я опускається, як сніг. Соара збирає його по одній пір’їнці в наволочку.¦Перья опускаются, как снег. Соара собирает их по одному в наволочку.¦The feathers come down like snow. Soara gathers them one by one into the pillowcase."
+    soara sorrow "Я злився на тебе, бо ти був добрим, а я ні. Простіше сміятися з доброго, ніж ним бути. Вибач. Це не молитва. Це я.¦Я злился на тебя, потому что ты был добрым, а я нет. Проще смеяться над добрым, чем им быть. Прости. Это не молитва. Это я.¦I was angry with you because you were kind and I wasn't. It's easier to laugh at the kind one than to be him. I'm sorry. That's not a prayer. That's me."
+    show toru sorrow
+    toru calm "Добре, що ти кричав. Тепер я знаю, який ти.¦Хорошо, что ты кричал. Теперь я знаю, какой ты.¦I'm glad you shouted. Now I know who you are."
+    if nei_word == "name":
+        toru smile "Неї лагодить дахи. З ним дев’ятеро дітей і шапка. Йому бракує того, хто кричатиме на криві балки.¦Неи чинит крыши. С ним девять детей и шапка. Ему не хватает того, кто будет кричать на кривые балки.¦Nei is mending roofs. He has nine children and a hat. He could use someone to shout at the crooked beams."
+    else:
+        toru smile "Неї лагодить дахи. Криво. Йому бракує того, хто кричатиме на криві балки.¦Неи чинит крыши. Криво. Ему не хватает того, кто будет кричать на кривые балки.¦Nei is mending roofs. Crookedly. He could use someone to shout at the beams."
+    show soara thoughtful
+    soara thoughtful "Спершу Бальсей. Я знаю, що Сейн підписував у короля. І де. Люди Джонатана мене проведуть. …А той ваш наказ, «живи щодня». Мені теж можна?¦Сначала Бальсей. Я знаю, что Сейн подписывал у короля. И где. Люди Джонатана меня проведут. …А тот ваш приказ, «живи каждый день». Мне тоже можно?¦Balsea first. I know what Sein signed for the King. And where. Jonathan's people will get me through. …And that order of yours, “live every day”. May I have one too?"
+    play sound name_glow
+    with Fade(0.1, 0.3, 0.8, color="#fff4d0")
+    "Тору кладе йому руку на плече. Обладунок світиться вдруге. «Живи. Щодня. І кричи, коли треба», — каже він. Соара киває. Дуже серйозно.¦Тору кладёт ему руку на плечо. Доспех светится во второй раз. «Живи. Каждый день. И кричи, когда надо», — говорит он. Соара кивает. Очень серьёзно.¦Toru lays a hand on his shoulder. The armour glows a second time. “Live. Every day. And shout when you need to,” he says. Soara nods. Very gravely."
+    soara angry "Сейн говорить із печаткою. Ночами. Рожевою. І вона йому відповідає. А Ліза останні тижні тримається за шию і плаче уві сні. Наздоженіть їх.¦Сейн разговаривает с печатью. По ночам. Розовой. И она ему отвечает. А Лиза последние недели держится за шею и плачет во сне. Догоните их.¦Sein talks to a seal. At night. A pink one. And it answers him. And these last weeks Lisa keeps touching her neck and crying in her sleep. Catch up with them."
+    toru angry "Наздоженемо.¦Догоним.¦We will."
+    if not owns("luck"):
+        call awaken("luck")
+    else:
+        call awaken("charm")
+    call quest_close(43)
+    jump truck_order
+
+
+label truck_order:
+    stop music fadeout 1.5
+    play music menu_theme fadein 2.0
+    scene bg greyfield_inn with turn("clock")
+    "Тієї ж ночі годинник у коридорі зупиняється. На порозі стоїть вона. Цього разу не листівкою.¦Той же ночью часы в коридоре останавливаются. На пороге стоит она. На этот раз не открыткой.¦That same night the clock in the corridor stops. She is standing in the doorway. Not as a postcard this time."
+    show fate thoughtful at left
+    show elia_mini scared at floating(0.66, 0.34)
+    with dissolve
+    destiny thoughtful "Другий згадав. Я обіцяла. Доля — це я. І «Д.» — теж я. Вибач, що мовчала.¦Второй вспомнил. Я обещала. Судьба — это я. «Д.» — это Доля, моё старое имя. Прости, что молчала.¦The second has remembered. I promised. I am Fate. “D.” stands for Dolya, my old name. Forgive me for keeping silent."
+    play sound page
+    "Вона кладе на стіл аркуш. Печатка, дата. Підпис квапливий. І пляма у формі печива.¦Она кладёт на стол лист. Печать, дата. Подпись торопливая. И пятно в форме печенья.¦She puts a sheet on the table. A seal, a date. A hurried signature. And a stain in the shape of a cookie."
+    show elia_mini cry
+    mini cry "Це мій. Це мій підпис. Я… я не читала! Я завжди підписую після обіду! [hero], це я тебе… це я послала вантажівку?!¦Это мой. Это моя подпись. Я… я не читала! Я всегда подписываю после обеда! [hero], это я тебя… это я послала грузовик?!¦It's mine. That's my signature. I… I didn't read it! I always sign things after lunch! [hero], was it me… did I send the truck?!"
+    dolya sorrow "Ні. Вантажівку не посилав ніхто. Водій заснув. Я бачила це за рік і не могла розбудити. Такі правила.¦Нет. Грузовик не посылал никто. Водитель уснул. Я видела это за год и не могла разбудить. Такие правила.¦No. Nobody sent the truck. The driver fell asleep. I saw it a year ahead and could not wake him. Those are the rules."
+    dolya thoughtful "Читай, про що наказ. Уголос.¦Читай, о чём приказ. Вслух.¦Read what the order is for. Aloud."
+    window hide
+    play sound name_glow
+    call screen alien_note(_("НАКАЗ № 1 «ПРО ВАНТАЖІВКУ»¦ПРИКАЗ № 1 «О ГРУЗОВИКЕ»¦ORDER No. 1, “CONCERNING THE TRUCK”"), [_("Не відпускати. Упіймати. Дати другий дім.¦Не отпускать. Поймать. Дать второй дом.¦Do not let go. Catch. Give a second home."), _("Відповідальна: богиня, яка спізнюється, але прибігає.¦Ответственная: богиня, которая опаздывает, но прибегает.¦Responsible: a goddess who is late but always comes running."), _("Підписано. Затверджено. Печиво враховано.¦Подписано. Утверждено. Печенье учтено.¦Signed. Approved. Cookie noted.")], "own")
+    me thoughtful "…То це наказ не збити. Це наказ упіймати.¦…Так это приказ не сбить. Это приказ поймать.¦…So it isn't an order to hit me. It's an order to catch me."
+    play music love_theme fadein 1.0
+    show elia_mini cry
+    "Міні-Елія ридає тобі в комір. Голосно, на весь свій зріст. Але це вже інші сльози.¦Мини-Элия рыдает тебе в воротник. Громко, во весь свой рост. Но это уже другие слёзы.¦Mini-Elia sobs into your collar. Loudly, with her whole height. But these are different tears."
+    menu:
+        "Вона боялася цього підпису з першого дня. Тепер дивиться на тебе мокрими очима.¦Она боялась этой подписи с первого дня. Теперь смотрит на тебя мокрыми глазами.¦She has been afraid of that signature since the first day. Now she looks up at you with wet eyes."
+        "«Отже, ти мене врятувала. Не читаючи. Це дуже на тебе схоже»¦«Значит, ты меня спасла. Не читая. Это очень на тебя похоже»¦“So you saved me. Without reading it. That's very you”":
+            show elia_mini shock
+            mini joy "Я… ВРЯТУВАЛА?! Я герой?! Я герой після обіду!¦Я… СПАСЛА?! Я герой?! Я герой после обеда!¦I… SAVED you?! I'm a hero?! I'm a hero after lunch!"
+            $ bond("elia", 15)
+        "Мовчки витягти з кишені обіцяне печиво. Два пакети¦Молча достать из кармана обещанное печенье. Два пакета¦Silently take the promised cookies out of your pocket. Two bags":
+            show elia_mini sweet
+            "Вона їсть і плаче одночасно. Потім відламує половинку й простягає Долі. Та дивиться на неї так, наче їй ніколи нічого не давали.¦Она ест и плачет одновременно. Потом отламывает половинку и протягивает Судьбе. Та смотрит на неё так, будто ей никогда ничего не давали.¦She eats and cries at once. Then she breaks off a half and holds it out to Fate, who looks at it as if nobody had ever given her anything."
+            $ bond("elia", 15)
+    me thoughtful "А чому я? І до чого тут ключі?¦А почему я? И при чём тут ключи?¦But why me? And what have the keys to do with it?"
+    dolya smile "Бо твоя хвиля мани збігається з його. До сотої частки. У світі, де він просив лише одного: щоб хтось лишився.¦Потому что твоя волна маны совпадает с его. До сотой доли. В мире, где он просил только об одном: чтобы кто-то остался.¦Because your mana wave matches his. To the hundredth. In a world where he asked for one thing only: that somebody would stay."
+    hide elia_mini
+    "Міні-Елія вже спить у твоєму комірі. Вона, Розуке й [panta_name!t] за стіною сопуть у такт. Три голоси. Як три зубці одного ключа.¦Мини-Элия уже спит у тебя в воротнике. Она, Розуке и [panta_name!t] за стеной сопят в такт. Три голоса. Как три зубца одного ключа.¦Mini-Elia is already asleep in your collar. She, Rozuke and [panta_name!t] behind the wall breathe in time. Three voices. Like three teeth of one key."
+    dolya thoughtful "Ключі відчиняють двері. За дверима той, хто дав Сейнові око. Про нього — після третьої. Вона тримає парасольку.¦Ключи открывают дверь. За дверью тот, кто дал Сейну глаз. О нём — после третьей. Она держит зонтик.¦The keys open a door. Behind the door is the one who gave Sein the Eye. I'll tell you about him after the third. She is holding the umbrella."
+    hide fate with dissolve
+    play sound chime
+    "Годинник іде далі. На столі лишається чашка чаю. Вперше недопита. І крихти: половинку печива вона взяла з собою.¦Часы идут дальше. На столе остаётся чашка чая. Впервые недопитая. И крошки: половинку печенья она взяла с собой.¦The clock goes on. A cup of tea is left on the table, unfinished for the first time. And some crumbs: she took half a cookie with her."
+    jump cosy_cell
+
+
+label cosy_cell:
+    play ambience street fadein 1.0
+    play music prank_theme fadein 1.5
+    scene bg lavan with turn("page")
+    call quest_open(44)
+    show toru gloomy at right
+    show kaede tired at center behind toru
+    with dissolve
+    "Три дні дороги без сну. Міська площа. Тору дивиться на голуба. Голуб дивиться на Тору. Ви обоє починаєте сміятися й не можете зупинитися.¦Три дня дороги без сна. Городская площадь. Тору смотрит на голубя. Голубь смотрит на Тору. Вы оба начинаете смеяться и не можете остановиться.¦Three days on the road without sleep. A town square. Toru looks at a pigeon. The pigeon looks at Toru. You both start laughing and cannot stop."
+    show panta joy at floating(0.5, 0.26) with dissolve
+    play sound hit
+    with hpunch
+    "Ляп. [panta_name!t] б’є тебе вухом по щоці. Ляп — Тору. Її погляд каже: СПАТИ. Негайно. Посеред вулиці це виглядає так, що подушка б’є двох реготунів.¦Шлёп. [panta_name!t] бьёт тебя ухом по щеке. Шлёп — Тору. Её взгляд говорит: СПАТЬ. Немедленно. Посреди улицы это выглядит так, что подушка бьёт двух хохотунов.¦Slap. [panta_name!t] whacks your cheek with an ear. Slap goes Toru's. Her look says: SLEEP. Now. In the middle of the street it looks like a pillow beating up two giggling men."
+    hide panta
+    show guard angry at left with moveinleft
+    guard angry "Так. Сміються. Б’ються з подушкою. Ночуєте в нас. За підозрілу бадьорість.¦Так. Смеются. Дерутся с подушкой. Ночуете у нас. За подозрительную бодрость.¦Right. Laughing. Fighting a pillow. You're spending the night with us. For suspicious cheerfulness."
+    toru smile "Там є ліжко? …Ми дуже підозрілі.¦Там есть кровать? …Мы очень подозрительные.¦Is there a bed? …We're very suspicious."
+    stop ambience fadeout 1.0
+    play sound door
+    scene bg prison with turn("clock")
+    show guard thoughtful at left
+    show toru joy at right
+    with dissolve
+    "Камера. Тору торкається ґрат, і вони чемно згинаються. Він вибачається й розгинає назад. Ніхто не бачив. Крім усіх.¦Камера. Тору трогает решётку, и она вежливо гнётся. Он извиняется и разгибает обратно. Никто не видел. Кроме всех.¦The cell. Toru touches the bars and they politely bend. He apologises and bends them back. Nobody saw. Except everybody."
+    me smile "Пане варто! А де тут замовити вечерю? На всіх. І на вас. І на сусідню зміну.¦Господин стражник! А где тут заказать ужин? На всех. И на вас. И на соседнюю смену.¦Officer! Where does one order supper here? For everyone. You too. And the next shift."
+    play sound coins
+    $ pay(300)
+    "Через пів години сторожка гуде. Двадцять стражників, сорок курок. Кухар кидає тобі одну через увесь коридор: «Лови, арештанте!»¦Через полчаса караулка гудит. Двадцать стражников, сорок кур. Повар бросает тебе одну через весь коридор: «Лови, арестант!»¦Half an hour later the guardroom is humming. Twenty guards, forty chickens. The cook throws you one down the whole corridor: “Catch, prisoner!”"
+    window hide
+    $ tries = 0
+    label .chicken:
+        call screen grab(1.4 + 0.3 * tries, 0.1 + 0.05 * tries, "images/item/meat.png", _("Курка летить крізь ґрати! Лови в золотому полі!¦Курица летит сквозь решётку! Лови в золотом поле!¦Chicken through the bars! Catch it in the golden zone!"), _("Моя!¦Моя!¦Mine!"))
+        if not _return and tries < 2 and not late:
+            $ tries += 1
+            play sound swing
+            "Курка рикошетить від ґрат. Двадцять стражників кричать «О-О-О!» і дають ще спробу.¦Курица рикошетит от решётки. Двадцать стражников кричат «О-О-О!» и дают ещё попытку.¦The chicken bounces off the bars. Twenty guards shout “O-o-oh!” and give you another go."
+            jump .chicken
+    play music feast_theme fadein 0.8
+    if _return:
+        $ jail = "feast"
+        play sound applause
+        show guard laugh
+        guard laugh "ОДНІЄЮ РУКОЮ! Відчиняйте камеру, там гість! Тобто ні, не відчиняйте, там найкраще місце!¦ОДНОЙ РУКОЙ! Открывайте камеру, там гость! То есть нет, не открывайте, там лучшее место!¦ONE-HANDED! Open the cell, there's a guest in there! I mean, don't, it's the best seat in the house!"
+        "До півночі вся варта сидить у камері. На лаві, на підлозі, на ґратах. Вільним лишається тільки коридор.¦К полуночи вся стража сидит в камере. На лавке, на полу, на решётке. Свободным остаётся только коридор.¦By midnight the whole watch is in the cell. On the bench, on the floor, on the bars. Only the corridor is free."
+        $ bond("toru", 8)
+    else:
+        $ jail = "mop"
+        play sound crash
+        "Запізно. Курка влучає в шолом начальника варти й лишається на ньому, як гребінь. Повільно стікає соус. Тиша.¦Поздно. Курица попадает в шлем начальника стражи и остаётся на нём, как гребень. Медленно стекает соус. Тишина.¦Too late. The chicken lands on the watch commander's helmet and stays there like a crest. Sauce slowly drips down. Silence."
+        if near("toru", 71):
+            show toru laugh
+            toru laugh "Вам… личить. Ви тепер півень. Бойовий.¦Вам… идёт. Вы теперь петух. Боевой.¦It… suits you. You're a rooster now. A fighting one."
+            "Начальник варти думає. Потім кукурікає. Сторожка лягає від сміху. Від тієї ночі в них такий герб.¦Начальник стражи думает. Потом кукарекает. Караулка падает от смеха. С той ночи у них такой герб.¦The commander thinks it over. Then he crows. The guardroom collapses laughing. Since that night it has been their coat of arms."
+            $ bond("toru", 5)
+        else:
+            show guard gloomy
+            guard gloomy "Відро там. Ганчірка там. Коридор довгий.¦Ведро там. Тряпка там. Коридор длинный.¦Bucket's there. Mop's there. It's a long corridor."
+            "Ти миєш коридор до світанку. Тору миє його поруч, хоча його ніхто не просив. На п’ятдесятому метрі стає навіть весело.¦Ты моешь коридор до рассвета. Тору моет его рядом, хотя его никто не просил. На пятидесятом метре становится даже весело.¦You mop the corridor till dawn. Toru mops beside you though nobody asked him to. By the fiftieth metre it's even fun."
+    if jail == "feast":
+        "Уранці двадцять стражників проводжають вас до брами й кланяються. Один плаче: «Такого арешту більше не буде».¦Утром двадцать стражников провожают вас до ворот и кланяются. Один плачет: «Такого ареста больше не будет».¦In the morning twenty guards see you to the gate and bow. One of them weeps: “There'll never be another arrest like it.”"
+    else:
+        "Уранці начальник варти тисне вам руки: «Чисто. Ніколи не було так чисто. Приходьте ще. Можна без арешту».¦Утром начальник стражи жмёт вам руки: «Чисто. Никогда не было так чисто. Приходите ещё. Можно без ареста».¦In the morning the commander shakes your hands: “Clean. It has never been so clean. Come again. No arrest needed.”"
+    if not owns("charm"):
+        call awaken("charm")
+    else:
+        call awaken("double")
+    call quest_close(44)
+    jump lavan_fortress
+
+
+label lavan_fortress:
+    $ hud_on = False
+    play ambience wind fadein 1.0
+    play music villain_theme fadein 1.5
+    scene bg lavan with turn("flame")
+    show sein smug at center
+    show lisa gloomy at left
+    show stranger calm at right
+    with dissolve
+    "Тим часом. Лавана, фортеця на краю світу. Сейн знайшов собі нову соратницю. Вона ще про це не знає.¦Тем временем. Лавана, крепость на краю света. Сейн нашёл себе новую соратницу. Она ещё об этом не знает.¦Meanwhile. Lavan, the fortress at the edge of the world. Sein has found himself a new companion. She does not know it yet."
+    sein smug "Бачиш сяйво? Це я. Подивись мені в очі. Уважно.¦Видишь сияние? Это я. Посмотри мне в глаза. Внимательно.¦See that glow? That's me. Look into my eyes. Closely."
+    window hide
+    play sound snap
+    call screen alien_note(_("ОКО ЗВАБЛЕННЯ: ВІДМОВА¦ГЛАЗ ОБОЛЬЩЕНИЯ: ОТКАЗ¦EYE OF ALLURE: DENIED"), [_("Каблучка на її пальці каже «ні».¦Кольцо на её пальце говорит «нет».¦The ring on her finger says “no”."), _("Вона сама теж каже «ні».¦Она сама тоже говорит «нет».¦She herself also says “no”.")], "eye")
+    newcomer thoughtful "У тебе щось рожеве в оці. Промий. І відійди від світла, ти заступив карту.¦У тебя что-то розовое в глазу. Промой. И отойди от света, ты заслонил карту.¦There's something pink in your eye. Rinse it. And move out of the light, you're blocking my map."
+    hide stranger
+    play music boss_theme fadein 0.5
+    play sound explosion
+    with vpunch
+    show demon_captain laugh at right with moveinright
+    demon_captain laugh "Де герой? Мені сказали, тут герой!¦Где герой? Мне сказали, тут герой!¦Where's the hero? I was told there's a hero here!"
+    show sein scared
+    sein scared "Він… вийшов! Щойно! Туди!¦Он… вышел! Только что! Туда!¦He… just left! A moment ago! That way!"
+    hide sein
+    play sound steps
+    with hpunch
+    "Сяйво біжить. Командир демонів регоче так, що осипається мур. Ліза не біжить. Вона стоїть і тримається за шию, де нічого немає.¦Сияние бежит. Командир демонов хохочет так, что осыпается стена. Лиза не бежит. Она стоит и держится за шею, где ничего нет.¦The glow runs. The demon commander laughs until the wall crumbles. Lisa doesn't run. She stands there, holding her neck, where there is nothing."
+    play ambience night
+    play sound bell
+    "Починається дощ. «Парасолька…» — каже вона нікому. І теж іде за сяйвом. Повільно. Озираючись.¦Начинается дождь. «Зонтик…» — говорит она никому. И тоже идёт за сиянием. Медленно. Оглядываясь.¦It starts to rain. “The umbrella…” she says to no one. And she follows the glow too. Slowly. Looking back."
+    hide lisa
+    hide demon_captain
+    with dissolve
+    play music friends_theme fadein 2.0
+    scene bg greyfield_gate with turn("portal")
+    show toru thoughtful at right
+    show kaede smile at center behind toru
+    show frau determined at floating(0.22, 0.34)
+    with dissolve
+    "А на пагорбі навпроти фортеці спиняється карета. Дах у неї тримають троє: подушка, дим і дуже спокійна риба.¦А на холме напротив крепости останавливается карета. Крышу у неё держат трое: подушка, дым и очень спокойная рыба.¦And on the hill across from the fortress a carriage stops. Three hold up its roof: a pillow, some smoke and a very calm fish."
+    "Тору дістає з кишені медальйон. Двоє дітей. Одна парасолька. Дощ.¦Тору достаёт из кармана медальон. Двое детей. Один зонтик. Дождь.¦Toru takes the locket out of his pocket. Two children. One umbrella. Rain."
+    toru thoughtful "Вона тоді стояла під зливою і тримала її наді мною. Сама мокла. Я тільки зараз помітив на малюнку.¦Она тогда стояла под ливнем и держала его надо мной. Сама мокла. Я только сейчас заметил на рисунке.¦She stood in the downpour that day and held it over me. She was getting soaked herself. I only noticed it in the picture now."
+    me smile "Тоді ходімо. Віддамо.¦Тогда пойдём. Отдадим.¦Then let's go. And give it back."
+    hide frau
+    show elia_mini joy at floating(0.24, 0.3) with dissolve
+    mini joy "Наступна зупинка — Лавана! Прошу пристебнути хвости, подушки й рибу! Богиня везе. Сама. За власним підписом!¦Следующая остановка — Лавана! Прошу пристегнуть хвосты, подушки и рыбу! Богиня везёт. Сама. За собственной подписью!¦Next stop, Lavan! Please fasten your tails, pillows and fish! The goddess is driving. Herself. Signed in her own hand!"
+    window hide
+    stop ambience fadeout 2.0
+    stop music fadeout 3.0
+    $ quick_menu = False
+    call screen chapter_card(_("Кінець другої дії¦Конец второго акта¦End of Act Two"))
+    call chapter(_("Дія третя¦Третий акт¦Act Three"), _("Парасолька на двох¦Зонтик на двоих¦An Umbrella for Two"), "bg lavan", "portal", _("Далі буде¦Продолжение следует¦To be continued"))
+    pause 1.5
+    $ quick_menu = True
+    return

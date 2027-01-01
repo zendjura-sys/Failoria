@@ -1,0 +1,242 @@
+# Розділ 13 за сценарієм власника, припасований до нашої історії.
+# Лінн — доросла найманка (21), з нею є романтика. Полоа — її напарник.
+# Нитки сюжету: Роїс служить Шостому Генералу й шукає ключі; на печатці в його кишені — око Сейна.
+
+define grigit_queen = Character(_("Королева Григіта¦Королева Григита¦Queen of Grigit"), image="queen", color="#f0b8d8")
+define hunkel = Character(_("Принц Хюнкель¦Принц Хюнкель¦Prince Hünkel"), image="hunkel", color="#ffd9a0")
+define linn = Character(_("Лінн¦Линн¦Linn"), image="linn", color="#ffc98a")
+define poloa = Character(_("Полоа¦Полоа¦Poloa"), image="poloa", color="#b8c8e0")
+define rois = Character(_("Роїс¦Роис¦Rois"), image="rois", color="#b0e8a0")
+default boulder = ""       # як зупинили валун: palm, stew
+default heart_linn = False
+
+
+label chapter_thirteen:
+    $ hud_on = False
+    window hide
+    play music capital_theme fadein 1.5
+    call chapter(_("Розділ 13¦Глава 13¦Chapter 13"), _("Королева плаче першою¦Королева плачет первой¦The Queen Cries First"), "bg grigit_palace", "page", _("гучний принц, фіолетове рагу й третій генерал за три дні¦громкий принц, фиолетовое рагу и третий генерал за три дня¦a loud prince, a purple stew and the third general in three days"))
+    $ hud_on = True
+    $ quick_menu = True
+    $ health = MAX_HEALTH
+    scene bg grigit_palace with turn("page")
+    call quest_open(39)
+    show queen proud at center
+    show toru scared at right
+    with dissolve
+    "Палац Григіта. Трон, килим, сто гвардійців. Королева велична, як гора. Ви кланяєтеся. Тору кланяється так низько, що губить ложку.¦Дворец Григита. Трон, ковёр, сто гвардейцев. Королева величественна, как гора. Вы кланяетесь. Тору кланяется так низко, что теряет ложку.¦The palace of Grigit. A throne, a carpet, a hundred guards. The Queen is as grand as a mountain. You bow. Toru bows so low that he drops a spoon."
+    play sound door
+    show hunkel rage at left with moveinleft
+    hunkel rage "МАМО! Це ВОНИ! Вони врятували Анну! Дай їм усе! Дай їм корону! Дай їм МОЮ корону!¦МАМА! Это ОНИ! Они спасли Анну! Дай им всё! Дай им корону! Дай им МОЮ корону!¦MOTHER! It's THEM! They saved Anna! Give them everything! Give them a crown! Give them MY crown!"
+    grigit_queen angry "Хюнкелю. Ми це обговорювали. Корону не роздаємо. І двері відчиняємо рукою.¦Хюнкель. Мы это обсуждали. Корону не раздаём. И двери открываем рукой.¦Hünkel. We have discussed this. We do not hand out crowns. And we open doors with our hands."
+    show hunkel shy
+    "Принц червоніє. Усі в палаці знають, чому він тричі на день питає про здоров’я Анни. Крім Анни.¦Принц краснеет. Все во дворце знают, почему он трижды в день спрашивает о здоровье Анны. Кроме Анны.¦The prince blushes. Everyone in the palace knows why he asks about Anna's health three times a day. Everyone but Anna."
+    menu:
+        "Королева чекає, що ви скажете. Її рука міцно тримає підлокітник. Надто міцно.¦Королева ждёт, что вы скажете. Её рука крепко держит подлокотник. Слишком крепко.¦The Queen waits for your words. Her hand holds the armrest firmly. Too firmly."
+        "«Ваша Величносте, ви теж три доби не спали через Анну?»¦«Ваше Величество, вы тоже трое суток не спали из-за Анны?»¦“Your Majesty, did you lose three nights of sleep over Anna too?”":
+            show queen cry
+            grigit_queen cry "Я… НЕ ПЛАЧУ! Це велич! Вона іноді тече!¦Я… НЕ ПЛАЧУ! Это величие! Оно иногда течёт!¦I am… NOT CRYING! This is majesty! It leaks sometimes!"
+            "Сто гвардійців дружно дивляться в стелю. Двоє шморгають.¦Сто гвардейцев дружно смотрят в потолок. Двое шмыгают.¦A hundred guards look at the ceiling together. Two of them sniffle."
+            $ bond("frau", 5)
+        "«Корона не потрібна. А от ложку б ми підняли»¦«Корона не нужна. А вот ложку мы бы подняли»¦“We don't need a crown. But we would like that spoon back”":
+            show queen laugh
+            grigit_queen laugh "Ложку! За двадцять років — перші, хто просить своє, а не моє!¦Ложку! За двадцать лет — первые, кто просит своё, а не моё!¦A spoon! In twenty years you are the first to ask for what's yours and not for what's mine!"
+            $ bond("toru", 10)
+    show queen determined
+    grigit_queen determined "Тоді слухайте. Перевал до Грейфілда закрив некромант Роїс. Третій Генерал демонів. Мої полки туди йдуть, а звідти… теж ідуть. Але вже за нього.¦Тогда слушайте. Перевал к Грейфилду закрыл некромант Роис. Третий Генерал демонов. Мои полки туда идут, а оттуда… тоже идут. Но уже за него.¦Then listen. The pass to Greyfield is held by the necromancer Rois, Third General of the demons. My regiments march in, and then… they march out. On his side."
+    hide hunkel
+    show linn joy at left with moveinleft
+    linn joy "А ми — ваш ескорт, ня! Лінн, ранг S! А це Полоа. Він теж радий. Просто обличчям не вміє.¦А мы — ваш эскорт, ня! Линн, ранг S! А это Полоа. Он тоже рад. Просто лицом не умеет.¦And we're your escort, nya! Linn, S rank! And this is Poloa. He's happy too. His face just can't do it."
+    hide queen
+    show poloa calm at center behind linn with dissolve
+    poloa calm "Радий.¦Рад.¦Delighted."
+    call quest_close(39)
+    jump purple_stew
+
+
+label purple_stew:
+    play music road_theme fadein 1.5
+    play ambience campfire fadein 1.0
+    scene bg camp_forest with turn("clock")
+    call quest_open(40)
+    show linn scared at left
+    show kaede joy at center behind linn
+    show toru calm at right
+    with dissolve
+    "Привал під перевалом. Каеде знімає кришку. Рагу фіолетове. Воно побулькує й, здається, щось наспівує.¦Привал под перевалом. Каэдэ снимает крышку. Рагу фиолетовое. Оно булькает и, кажется, что-то напевает.¦A halt below the pass. Kaede lifts the lid. The stew is purple. It bubbles and seems to be humming."
+    linn scared "Полоа. Я бачила двадцять чотири отрути, ня. Дев’ятнадцять були схожі на це.¦Полоа. Я видела двадцать четыре яда, ня. Девятнадцать были похожи на это.¦Poloa. I have seen twenty-four poisons, nya. Nineteen looked like this."
+    "Полоа мовчки знімає шолом. Так роблять перед боєм, якого не переживуть. Куштує. Завмирає.¦Полоа молча снимает шлем. Так делают перед боем, который не переживут. Пробует. Замирает.¦Poloa silently takes off his helmet, as one does before a battle one will not survive. He tastes it. He freezes."
+    show poloa shock at left
+    hide linn
+    poloa cry "…Бабусю.¦…Бабушка.¦…Grandma."
+    hide poloa
+    show linn shock at left
+    linn shock "Він говорить друге слово за тиждень! Дай сюди, ня! …ДОБАВКИ!¦Он говорит второе слово за неделю! Дай сюда, ня! …ДОБАВКИ!¦That's his second word this week! Give me that, nya! …SECONDS!"
+    show kaede grateful
+    $ bond("kaede", 10)
+    stop ambience fadeout 1.0
+    play music danger fadein 0.6
+    scene bg grey_pass with turn("page")
+    show linn angry at left
+    show toru calm at right
+    with dissolve
+    play sound rubble
+    with vpunch
+    "Ранок. Гірська стежка завширшки в одну козу. Згори щось гуде. Валун. Завбільшки з пекарню. Ти ще тримаєш казанок із рагу.¦Утро. Горная тропа шириной в одну козу. Сверху что-то гудит. Валун. Величиной с пекарню. Ты ещё держишь котелок с рагу.¦Morning. A mountain path as wide as one goat. Something rumbles above. A boulder the size of a bakery. You are still holding the pot of stew."
+    window hide
+    $ tries = 0
+    label .boulder:
+        call screen grab(1.3 + 0.3 * tries, 0.1 + 0.05 * tries, "images/skill/fist.png", _("Валун котиться! Підстав долоню в золотому полі!¦Валун катится! Подставь ладонь в золотом поле!¦The boulder is rolling! Put your palm up in the golden zone!"), _("Стій!¦Стой!¦Stop!"))
+        if not _return and tries < 2 and not late:
+            $ tries += 1
+            play sound rubble
+            with hpunch
+            "Валун підстрибує на уступі й летить далі. Тобто ближче.¦Валун подпрыгивает на уступе и летит дальше. То есть ближе.¦The boulder bounces off a ledge and flies on. That is, closer."
+            jump .boulder
+    if _return:
+        $ boulder = "palm"
+        play sound hit
+        with hpunch
+        "Плесь. Долоня. Валун зупиняється, думає й котиться назад угору. Йому ніяково.¦Шлёп. Ладонь. Валун останавливается, думает и катится обратно вверх. Ему неловко.¦Slap. One palm. The boulder stops, thinks, and rolls back uphill. It is embarrassed."
+        show linn shock
+        linn shock "Ти його… ВІДМАХНУВ. Як муху. Ня. Я забула, як закінчуються слова, ня.¦Ты его… ОТМАХНУЛ. Как муху. Ня. Я забыла, как заканчиваются слова, ня.¦You… SWATTED it. Like a fly. Nya. I forgot how words end, nya."
+        $ bond("linn", 15)
+    else:
+        $ boulder = "stew"
+        play sound crash
+        with vpunch
+        "Запізно. Тору ловить валун плечем, і той розсипається на гравій. Увесь гравій падає в казанок. Рагу ображено замовкає.¦Поздно. Тору ловит валун плечом, и тот рассыпается в гравий. Весь гравий падает в котелок. Рагу обиженно замолкает.¦Too late. Toru catches the boulder with his shoulder and it crumbles into gravel. All the gravel lands in the pot. The stew falls silent, offended."
+        if near("toru", 71):
+            show toru laugh
+            toru laugh "Нічого! Тепер воно хрумке! Полоа, будеш?¦Ничего! Теперь оно хрустящее! Полоа, будешь?¦Never mind! Now it's crunchy! Poloa, want some?"
+            "Полоа їсть. Хрумтить. Просить добавки й каменів. Лінн сміється так, що сповзає стіною.¦Полоа ест. Хрустит. Просит добавки и камней. Линн смеётся так, что сползает по стене.¦Poloa eats. It crunches. He asks for more, with extra stones. Linn laughs until she slides down the cliff wall."
+        else:
+            show linn gloomy
+            linn angry "Герой, який думає довше, ніж каміння котиться. Попереду піду я, ня. А казанок несеш ти.¦Герой, который думает дольше, чем камни катятся. Впереди пойду я, ня. А котелок несёшь ты.¦A hero who thinks slower than rocks roll. I'll walk in front, nya. And you carry the pot."
+    jump rois_pass
+
+
+label rois_pass:
+    play ambience wind fadein 1.0
+    play music dungeon_theme fadein 1.0
+    scene bg grey_pass with turn("flame")
+    show rois smug at left
+    show linn angry at center behind rois
+    show toru angry at right
+    with dissolve
+    play sound bones
+    "Перевал. Сірий туман, і в ньому хтось вишикувався рівними рядами. Дуже рівними. Дуже тихими. Перед ними — сивий пан із зеленим вогником замість ліхтаря.¦Перевал. Серый туман, и в нём кто-то выстроился ровными рядами. Очень ровными. Очень тихими. Перед ними — седой господин с зелёным огоньком вместо фонаря.¦The pass. Grey mist, and someone standing in it in neat rows. Very neat. Very quiet. In front of them, a grey-haired gentleman with a green flame for a lantern."
+    rois smug "Ласкаво прошу до мого полку. Платні немає. Відпусток немає. Зате ніхто ще не звільнявся.¦Добро пожаловать в мой полк. Жалованья нет. Отпусков нет. Зато никто ещё не увольнялся.¦Welcome to my regiment. No pay. No leave. But then, nobody has ever resigned."
+    kaede sorrow "Хазяїне… вони втомлені. Я чую. Вони дуже хочуть додому.¦Хозяин… они устали. Я слышу. Они очень хотят домой.¦Master… they're tired. I can hear it. They want so much to go home."
+    me angry "Тоді зараз будуть звільнення. Масові.¦Тогда сейчас будут увольнения. Массовые.¦Then there are about to be resignations. Lots of them."
+    label .graves:
+        scene bg grey_pass
+        window hide
+        call battle("rois", ["toru angry", "kaede angry"], "again_rois")
+    play music friends_theme fadein 1.0
+    play sound name_glow
+    with Fade(0.2, 0.4, 1.0, color="#e8ffe0")
+    scene bg grey_pass
+    show rois shock at left
+    show toru calm at right
+    with dissolve
+    if owns("shield"):
+        "Його найтемніше прокляття вдаряє у твій щит, каже «перепрошую» й повертається до господаря. Роїс сидить у пилюці. Полк стоїть. І вперше за довгий час дихає вільно.¦Его самое тёмное проклятие ударяет в твой щит, говорит «извините» и возвращается к хозяину. Роис сидит в пыли. Полк стоит. И впервые за долгое время дышит свободно.¦His darkest curse hits your shield, says “excuse me” and goes back to its owner. Rois sits in the dust. The regiment stands. And breathes freely for the first time in ages."
+    else:
+        "Тору ловить його найтемніше прокляття двома пальцями й чемно повертає. Роїс сидить у пилюці. Полк стоїть. І вперше за довгий час дихає вільно.¦Тору ловит его самое тёмное проклятие двумя пальцами и вежливо возвращает. Роис сидит в пыли. Полк стоит. И впервые за долгое время дышит свободно.¦Toru catches his darkest curse with two fingers and politely hands it back. Rois sits in the dust. The regiment stands. And breathes freely for the first time in ages."
+    play sound bell
+    "Каеде кланяється рядам. Один за одним солдати віддають честь і тихо стають світлом. Останній лишає на камені ґудзик. На пам’ять.¦Каэдэ кланяется рядам. Один за другим солдаты отдают честь и тихо становятся светом. Последний оставляет на камне пуговицу. На память.¦Kaede bows to the rows. One after another the soldiers salute and quietly turn to light. The last one leaves a button on a stone. To be remembered by."
+    rois sorrow "Три століття кар’єри… Шостий мене звільнить. Він казав: «Ключі самі прийдуть». Не казав, що вони б’ються!¦Три века карьеры… Шестой меня уволит. Он говорил: «Ключи сами придут». Не говорил, что они дерутся!¦Three centuries of career… The Sixth will fire me. He said, “The keys will come on their own.” He never said they hit!"
+    me shock "Які ще ключі? …Тору, чому він дивиться на Розуке?¦Какие ещё ключи? …Тору, почему он смотрит на Розуке?¦What keys? …Toru, why is he looking at Rozuke?"
+    hide rois
+    play sound snap
+    "Але Роїс уже розсипається зеленими іскрами. На камені лишається його печатка. На ній око. Рожеве. Ви таке вже бачили.¦Но Роис уже рассыпается зелёными искрами. На камне остаётся его печать. На ней глаз. Розовый. Вы такой уже видели.¦But Rois is already scattering into green sparks. His seal stays on the stone. There is an eye on it. A pink one. You have seen it before."
+    toru thoughtful "Око Сейна… робили демони? Тоді він сам не знає, кому служить.¦Глаз Сейна… сделали демоны? Тогда он сам не знает, кому служит.¦Sein's Eye… was made by the demons? Then he doesn't even know who he serves."
+    jump linn_promise
+
+
+label again_rois:
+    scene bg hall with turn("flame")
+    show elia scared with dissolve
+    elia scared "Він уже писав на тебе військовий квиток! Я ледве вихопила!¦Он уже выписывал на тебя военный билет! Я еле выхватила!¦He was already filling in your enlistment papers! I barely snatched them!"
+    elia proud "Зелений вогонь росте — збивай навичкою або вбік! Гасне — бий! І не соромся бити тих, хто хоче додому! Перемотую!¦Зелёный огонь растёт — сбивай навыком или в сторону! Гаснет — бей! И не стесняйся бить тех, кто хочет домой! Перематываю!¦When the green fire grows, interrupt it or jump aside! When it fades, strike! And don't be shy about hitting those who want to go home! Rewinding!"
+    scene bg grey_pass with turn("portal")
+    return
+
+
+label linn_promise:
+    play music evening_theme fadein 2.0
+    play ambience night fadein 1.0
+    scene bg camp_forest with Dissolve(1.0)
+    show linn thoughtful at center with dissolve
+    "Вечір. Полоа спить сидячи. Лінн не спить. Очі в неї світяться, як два ліхтарики, і обидва дивляться на тебе.¦Вечер. Полоа спит сидя. Линн не спит. Глаза у неё светятся, как два фонарика, и оба смотрят на тебя.¦Evening. Poloa sleeps sitting up. Linn doesn't. Her eyes glow like two little lanterns, and both are looking at you."
+    linn thoughtful "Мені двадцять один, і з них десять я рахую чужі рівні. Хто сильніший — за тим і йду, ня. А ти свій ховаєш. Навіщо?¦Мне двадцать один, и из них десять я считаю чужие уровни. Кто сильнее — за тем и иду, ня. А ты свой прячешь. Зачем?¦I'm twenty-one, and for ten of those years I've been counting other people's levels. I follow whoever's stronger, nya. But you hide yours. Why?"
+    menu:
+        "Кінчик її хвоста постукує по колоді. Вона нервує. Ранг S нервує.¦Кончик её хвоста постукивает по бревну. Она нервничает. Ранг S нервничает.¦The tip of her tail taps the log. She is nervous. S rank, nervous."
+        "«Бо тоді дивляться на цифру. А ти сьогодні пішла вперед, не дочекавшись мого рівня»¦«Потому что тогда смотрят на цифру. А ты сегодня пошла вперёд, не дождавшись моего уровня»¦“Because then people look at the number. But you walked ahead today without waiting for my level”":
+            show linn love
+            linn shy "Це… ти помітив? Ніхто не помічає, коли я перша. Бачать лише, коли я голосна, ня.¦Это… ты заметил? Никто не замечает, когда я первая. Видят только, когда я громкая, ня.¦You… noticed? Nobody notices when I go first. They only see it when I'm loud, nya."
+            $ bond("linn", 20)
+        "«Я не ховаю. Він просто не вміщується в рамку. Чесно. Показати?»¦«Я не прячу. Он просто не помещается в рамку. Честно. Показать?»¦“I'm not hiding it. It just doesn't fit in the frame. Honestly. Want to see?”":
+            show linn shock
+            "Вона дивиться. Довго. Потім дуже акуратно сідає рівніше й поправляє вуха.¦Она смотрит. Долго. Потом очень аккуратно садится ровнее и поправляет уши.¦She looks. For a long time. Then she very carefully sits up straighter and fixes her ears."
+            linn laugh "Я СПЕРЕЧАЛАСЯ З ЦИМ ПРО КАЗАНОК, НЯ!¦Я СПОРИЛА С ЭТИМ О КОТЕЛКЕ, НЯ!¦I ARGUED WITH THAT ABOUT A POT, NYA!"
+            $ bond("linn", 15)
+    linn smile "Обіцяй, що покличеш мене на наступну справу. Не як ескорт. Як… просто поклич, ня.¦Обещай, что позовёшь меня на следующее дело. Не как эскорт. Как… просто позови, ня.¦Promise you'll call me for the next job. Not as an escort. As… just call me, nya."
+    me smile "Обіцяю. Але рагу буде фіолетове.¦Обещаю. Но рагу будет фиолетовым.¦I promise. But the stew will be purple."
+    if not owns("sync"):
+        call awaken("sync")
+    else:
+        call awaken("shield")
+    call quest_close(40)
+    jump mansion_key
+
+
+label mansion_key:
+    stop ambience fadeout 1.0
+    play music capital_theme fadein 1.0
+    scene bg grigit_palace with turn("page")
+    call quest_open(41)
+    show queen calm at center
+    show linn proud at left
+    show toru calm at right
+    with dissolve
+    "Три дні по тому. Королева п’є чай на троні. Чай — її єдина година спокою на тиждень.¦Три дня спустя. Королева пьёт чай на троне. Чай — её единственный час покоя в неделю.¦Three days later. The Queen is having tea on the throne. Tea is her one hour of peace a week."
+    me smile "Ми впоралися.¦Мы справились.¦We're done."
+    grigit_queen calm "З підготовкою? Чудово. За місяць я надішлю вам…¦С подготовкой? Чудесно. Через месяц я пришлю вам…¦With the preparations? Splendid. In a month I shall send you…"
+    linn proud "З генералом, ня.¦С генералом, ня.¦With the general, nya."
+    play sound glass
+    with vpunch
+    show queen shock
+    "Чашка падає. За нею Королева. Трон лишається сам. Сто гвардійців не дихають: такого розділу в статуті немає.¦Чашка падает. За ней Королева. Трон остаётся один. Сто гвардейцев не дышат: такого раздела в уставе нет.¦The cup falls. The Queen follows. The throne is left alone. A hundred guards hold their breath: there is no such chapter in the regulations."
+    grigit_queen cry "Три… ДНІ?! Я три РОКИ писала цим родинам листи! Сама! Щовечора!¦Три… ДНЯ?! Я три ГОДА писала этим семьям письма! Сама! Каждый вечер!¦Three… DAYS?! For three YEARS I have written to those families! Myself! Every night!"
+    "Каеде обережно кладе їй у долоню ґудзик із перевалу. Королева стискає його. І тепер уже ніхто не дивиться в стелю.¦Каэдэ осторожно кладёт ей в ладонь пуговицу с перевала. Королева сжимает её. И теперь уже никто не смотрит в потолок.¦Kaede carefully puts the button from the pass into her palm. The Queen closes her hand around it. And this time nobody looks at the ceiling."
+    grigit_queen smile "Сьогодні напишу останнього листа. «Вони вдома». …Дякую. А тепер ваша черга мати дім.¦Сегодня напишу последнее письмо. «Они дома». …Спасибо. А теперь ваша очередь иметь дом.¦Tonight I'll write the last letter. “They are home.” …Thank you. And now it is your turn to have a home."
+    play sound chime
+    $ take("keys")
+    scene bg new_mansion with turn("portal")
+    show toru shock at right
+    show kaede shock at center behind toru
+    show frau joy at floating(0.22, 0.34)
+    with dissolve
+    "Особняк. Двадцять вікон, сад, фонтан. Акуленя вже у фонтані. Воно каже «буль», і фонтан відповідає.¦Особняк. Двадцать окон, сад, фонтан. Акулёнок уже в фонтане. Он говорит «буль», и фонтан отвечает.¦A mansion. Twenty windows, a garden, a fountain. The little shark is already in the fountain. It says “glub”, and the fountain answers."
+    toru confused "А котра кімната… для того, хто носить сумки?¦А какая комната… для того, кто носит сумки?¦And which room is… for the one who carries the bags?"
+    menu:
+        "Він питає серйозно. Він ніколи не мав кімнати з дверима.¦Он спрашивает серьёзно. У него никогда не было комнаты с дверью.¦He is asking seriously. He has never had a room with a door."
+        "«Найбільша. Із вікном на кухню»¦«Самая большая. С окном на кухню»¦“The biggest one. With a window to the kitchen”":
+            show toru sorrow
+            "Він заходить. Торкається дверей. Зачиняє. Відчиняє. Зачиняє. За дверима довго тихо, а потім хтось дуже голосно шморгає.¦Он входит. Трогает дверь. Закрывает. Открывает. Закрывает. За дверью долго тихо, а потом кто-то очень громко шмыгает.¦He goes in. Touches the door. Closes it. Opens it. Closes it. For a long while there is silence, and then someone sniffs very loudly."
+            $ bond("toru", 15)
+        "«Тут немає такого. Тут є Тору. Обирай першим»¦«Тут нет такого. Тут есть Тору. Выбирай первым»¦“There's no such person here. There's Toru. You choose first”":
+            show toru smile
+            toru smile "Тоді… поруч із вашими. Щоб було чути, як ви сваритеся.¦Тогда… рядом с вашими. Чтобы было слышно, как вы ругаетесь.¦Then… next to yours. So I can hear you arguing."
+            $ bond("toru", 15)
+            $ bond("kaede", 5)
+    if alusha_word == "scout":
+        "У поштовій скриньці вже стримить стріла. До неї прив’язано записку: «Рівно посередині. Як і було задумано. Вітаю з домом. А.»¦В почтовом ящике уже торчит стрела. К ней привязана записка: «Ровно посередине. Как и было задумано. С новым домом. А.»¦There is already an arrow in the letterbox with a note tied to it: “Exactly down the middle. As planned. Congratulations on the house. A.”"
+    else:
+        "У поштовій скриньці вже стримить стріла. До неї прив’язано булочку: «Ця на мене теж дивиться. Тепер дивіться ви. Вітаю з домом. А.»¦В почтовом ящике уже торчит стрела. К ней привязана булочка: «Эта на меня тоже смотрит. Теперь смотрите вы. С новым домом. А.»¦There is already an arrow in the letterbox with a bun tied to it: “This one stares at me too. Your turn. Congratulations on the house. A.”"
+    call quest_close(41)
+    window hide
+    call screen chapter_card(_("Кінець розділу 13¦Конец главы 13¦End of Chapter 13"))
+    jump chapter_fourteen

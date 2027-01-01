@@ -359,19 +359,7 @@ translate english strings:
     old "Мрія"
     new "Dream"
 
-    # game/story_15_chapter12.rpy:215
+    # game/story_15_chapter12.rpy:214
     old "Кінець розділу 12"
     new "End of Chapter 12"
-
-    # game/story_15_chapter12.rpy:216
-    old "Розділ 13"
-    new "Chapter 13"
-
-    # game/story_15_chapter12.rpy:216
-    old "Королева плаче першою"
-    new "The Queen Cries First"
-
-    # game/story_15_chapter12.rpy:216
-    old "Далі буде"
-    new "To be continued"
 

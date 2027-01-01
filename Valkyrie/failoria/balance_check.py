@@ -14,7 +14,7 @@ PARITY_LUA = r"""
 local tick = update
 local rest = coroutine.yield -- Every frame has its own budget of instructions.
 local check = coroutine.wrap(function()
- -- 1. Defeat & retry + bag restore for ALL 11 battles (including save/load during rewind)
+ -- 1. Defeat & retry + bag restore for ALL 12 battles (including save/load during rewind)
  local battles = {
   {'Fight', {}, 'battle_rewind'},
   {'Duel', {'toru angry'}, 'mountain_rewind'},
@@ -27,6 +27,7 @@ local check = coroutine.wrap(function()
   {'bio_golem', {'toru angry', 'kaede angry'}, 'again_bio'},
   {'general', {'toru rage', 'kaede angry'}, 'again_general'},
   {'alligator', {'toru calm', 'kaede angry'}, 'again_jaws'},
+  {'rois', {'toru angry', 'kaede angry'}, 'again_rois'},
  }
  for idx, spec in ipairs(battles) do
   local battlePc
@@ -299,7 +300,7 @@ local check = coroutine.wrap(function()
  assert(not index(D.LOVES, 'kaede') and not index(D.LOVES, 'toru') and #D.ROMANCE.kaede[3] == 0 and #D.ROMANCE.toru[3] == 0)
  start();assert(test('date_mia == ""') and not test('near("mia", 46) and date_mia and not heart_mia'))
  S.trust.mia = 46;S.date_mia = 'one';assert(test('near("mia", 46) and date_mia and not heart_mia'))
- for _, who in ipairs(D.LOVES) do if who ~= 'alusha' then -- She comes after the ball: her evening is in chapter 11.
+ for _, who in ipairs(D.LOVES) do if not ({alusha=true, linn=true})[who] then -- These two come after the ball: chapters 11 and 14.
   start();S.hero = 'Марко';S.trust[who] = 46;S['date_'..who] = 'two';S.hud_on = true
   S.stack = {1};S.pc = labels.last_dance;step()
   local guard = 0
@@ -313,6 +314,9 @@ local check = coroutine.wrap(function()
  start();S.hero = 'Марко';S.trust.alusha = 46;S.hud_on = true;S.stack = {1};S.pc = labels.alusha_evening;step()
  for i = 1, 60 do if S.heart_alusha then break end;if S.screen == 'menu' then action('choice1') else S.start = -100000;action('next') end end
  assert(S.heart_alusha and beloved(), 'no dance with alusha')
+ start();S.hero = 'Марко';S.trust.linn = 46;S.hud_on = true;S.stack = {1};S.pc = labels.lake_sunset;step()
+ for i = 1, 60 do if S.heart_linn then break end;if S.screen == 'menu' then action('choice1') else S.start = -100000;action('next') end end
+ assert(S.heart_linn and beloved(), 'no sunset with linn')
  A.mode('balance-ok '..table.concat(odds,' '), false)
  while true do rest() end
 end)
@@ -335,4 +339,4 @@ with tempfile.TemporaryDirectory(dir=src.parent / "build") as temp:
     status = json.loads(out.stdout)["status"]
     assert status.startswith("balance-ok"), status
     print("Battles won in a hundred with six F-E skills:", status[11:])
-    print("OK: G50.5 parity (11 battles defeat/retry, boss rest/alternation, passives, TEAM_KEYS, beloved, rewards, bag, skill_select, lesson, goblin grab, ranks, wonders, ordinary skills win, confessions)")
+    print("OK: G50.5 parity (12 battles defeat/retry, boss rest/alternation, passives, TEAM_KEYS, beloved, rewards, bag, skill_select, lesson, goblin grab, ranks, wonders, ordinary skills win, confessions)")

@@ -21,7 +21,7 @@ function update(dt)
  elseif frame==3 then clickId='close'
  elseif k=='title' then
   if frame>4 then
-   assert(checkpoints==13,'Missing chapter ends: '..checkpoints)
+   assert(checkpoints==16,'Missing chapter ends: '..checkpoints)
    assert(not lazy or lates>=10,'Small games without an end by the clock: '..lates)
    done=true;A.mode('complete',false);return
   end

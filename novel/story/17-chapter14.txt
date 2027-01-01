@@ -1,0 +1,219 @@
+# Розділ 14 за сценарієм власника, припасований до нашої історії.
+# Літній одяг закритий: шорти, сорочки, сарафани. Каеде й Фрау — друзі, романтика лише з дорослими (Лінн, Елія).
+# Нитки сюжету: Ліза; кому служить Сейн; міні-Елія щось пам’ятає про печиво й підпис.
+
+default fishing = ""       # хто кого впіймав: fish, hero
+default sunset = ""        # з ким провели захід сонця
+
+
+label chapter_fourteen:
+    $ hud_on = False
+    window hide
+    play music shore_theme fadein 1.5
+    call chapter(_("Розділ 14¦Глава 14¦Chapter 14"), _("Риба впіймала героя¦Рыба поймала героя¦The Fish Caught a Hero"), "bg lake_day", "portal", _("одна сітка, два герої й забуте «буль»¦одна сеть, два героя и забытое «буль»¦one net, two heroes and a forgotten “glub”"))
+    $ hud_on = True
+    $ quick_menu = True
+    $ health = MAX_HEALTH
+    scene bg mansion_living with turn("page")
+    call quest_open(42)
+    show frau rage at floating(0.3, 0.34)
+    show toru gloomy at right
+    with dissolve
+    "Перший ранок у новому домі. Тору встав о четвертій і помив двадцять вікон. Двічі. Фрау висить перед його носом, руки в боки.¦Первое утро в новом доме. Тору встал в четыре и помыл двадцать окон. Дважды. Фрау висит перед его носом, руки в боки.¦The first morning in the new house. Toru got up at four and washed twenty windows. Twice. Frau hovers before his nose, hands on her hips."
+    frau rage "ВІДПУСТКА! Я читала про неї в книжці! Це коли НІЧОГО! Сьогодні озеро, а хто візьме ганчірку — того вкушу!¦ОТПУСК! Я читала о нём в книжке! Это когда НИЧЕГО! Сегодня озеро, а кто возьмёт тряпку — того укушу!¦HOLIDAY! I read about it in a book! It's when you do NOTHING! Today it's the lake, and whoever picks up a cloth gets bitten!"
+    toru confused "А нічого… це як робиться?¦А ничего… это как делается?¦And nothing… how do you do that?"
+    $ outfit = "summer"
+    jump lake_net
+
+
+label lake_net:
+    play ambience surf fadein 1.0
+    play music prank_theme fadein 1.5
+    scene bg lake_day with turn("portal")
+    show linn joy at left
+    show kaede joy at center behind linn
+    show toru calm at right
+    with dissolve
+    "Лісове озеро. Каеде в сарафані й капелюсі, на який ледве вмістилися вуха. Лінн у шортах і з вудкою. Капітан Орлос у повній броні: «Це моя літня броня».¦Лесное озеро. Каэдэ в сарафане и шляпе, под которую еле поместились уши. Линн в шортах и с удочкой. Капитан Орлос в полной броне: «Это моя летняя броня».¦A forest lake. Kaede in a sundress and a hat that barely fits over her ears. Linn in shorts with a fishing rod. Captain Orlos in full plate: “This is my summer armour.”"
+    linn joy "Я з котячого роду, ня! Риба сама здається, коли мене бачить! Тримай вудку, навчу!¦Я из кошачьего рода, ня! Рыба сама сдаётся, когда меня видит! Держи удочку, научу!¦I come from cats, nya! Fish surrender when they see me! Take the rod, I'll teach you!"
+    play sound splash
+    "Поплавок смикається. Під водою щось велике. Дуже велике. І, здається, воно теж рибалить.¦Поплавок дёргается. Под водой что-то большое. Очень большое. И, кажется, оно тоже рыбачит.¦The float twitches. Something big is under the water. Very big. And it seems to be fishing too."
+    window hide
+    $ tries = 0
+    label .fish:
+        call screen grab(1.2 + 0.3 * tries, 0.1 + 0.05 * tries, "images/item/net.png", _("Клює! Тягни, коли воно в золотому полі!¦Клюёт! Тяни, когда оно в золотом поле!¦A bite! Pull when it's in the golden zone!"), _("Підсікай!¦Подсекай!¦Strike!"))
+        if not _return and tries < 2 and not late:
+            $ tries += 1
+            play sound splash
+            "Вудка згинається в бублик. Лінн радісно шипить на воду.¦Удочка сгибается в бублик. Линн радостно шипит на воду.¦The rod bends into a pretzel. Linn hisses happily at the water."
+            jump .fish
+    play sound splash
+    with vpunch
+    if _return:
+        $ fishing = "fish"
+        show linn shock
+        "Короп. Завдовжки з Тору. Він вилітає з води, робить сальто й падає просто в казанок. Сам. Із гідністю.¦Карп. Длиной с Тору. Он вылетает из воды, делает сальто и падает прямо в котелок. Сам. С достоинством.¦A carp as long as Toru. It flies out of the water, does a somersault and lands right in the pot. By itself. With dignity."
+        linn love "Ти впіймав дідуся озера, ня! Я на нього полюю п’ять років! …Можна мені хвіст? Риб’ячий, ня!¦Ты поймал дедушку озера, ня! Я на него охочусь пять лет! …Можно мне хвост? Рыбий, ня!¦You caught the grandfather of the lake, nya! I've hunted him for five years! …May I have the tail? The fish's tail, nya!"
+        $ bond("linn", 12)
+    else:
+        $ fishing = "hero"
+        "Запізно. Тягне ВОНО. Ти летиш над водою, пишеш п’ятами рівну лінію й зникаєш. На поверхню спливає тільки капелюх.¦Поздно. Тянет ОНО. Ты летишь над водой, чертишь пятками ровную линию и исчезаешь. На поверхность всплывает только шляпа.¦Too late. IT pulls. You fly across the water, drawing a neat line with your heels, and vanish. Only a hat floats up."
+        if near("linn", 46):
+            show linn laugh
+            linn laugh "Риба впіймала героя! Ха-ха! Не бійся, ня, я тебе в неї відіб’ю! Ти мій улов!¦Рыба поймала героя! Ха-ха! Не бойся, ня, я тебя у неё отобью! Ты мой улов!¦The fish caught a hero! Ha-ha! Don't worry, nya, I'll win you back! You're MY catch!"
+            "Вона пірнає просто в шортах і витягає тебе за комір. Сміються всі. Навіть короп, здається.¦Она ныряет прямо в шортах и вытаскивает тебя за воротник. Смеются все. Даже карп, кажется.¦She dives in, shorts and all, and drags you out by the collar. Everyone laughs. Even the carp, it seems."
+            $ bond("linn", 8)
+        else:
+            show linn gloomy
+            linn angry "П’ять років я його прикормлювала, ня. П’ять. Вудку віддай. Піди… збирай шишки.¦Пять лет я его прикармливала, ня. Пять. Удочку отдай. Иди… собирай шишки.¦Five years I've been feeding him, nya. Five. Give me the rod. Go and… collect pine cones."
+            "Ти збираєш шишки. Поруч збирає шишки капітан Орлос. Його теж колись прогнали від вудки.¦Ты собираешь шишки. Рядом собирает шишки капитан Орлос. Его тоже когда-то прогнали от удочки.¦You collect pine cones. Captain Orlos is collecting them next to you. He too was once banished from the rod."
+    hide linn
+    hide kaede
+    hide toru
+    show frau smug at floating(0.4, 0.34)
+    show panta joy at floating(0.62, 0.28)
+    with dissolve
+    "Тим часом на тому боці озера. Фрау, [panta_name!t] і сітка завбільшки з вітрило. У Фрау є План. Це завжди погано.¦Тем временем на той стороне озера. Фрау, [panta_name!t] и сеть величиной с парус. У Фрау есть План. Это всегда плохо.¦Meanwhile, across the lake: Frau, [panta_name!t] and a net the size of a sail. Frau has a Plan. That is always bad."
+    frau smug "Навіщо ловити по одній, якщо можна ВСЕ ОЗЕРО?! Пухнастику, злітай!¦Зачем ловить по одной, если можно ВСЁ ОЗЕРО?! Пушистик, взлетай!¦Why catch them one by one when you can catch THE WHOLE LAKE?! Fluffball, take off!"
+    play sound wings
+    with vpunch
+    play sound splash
+    hide frau
+    hide panta
+    show toru shock at right
+    show sharkling joy at floating(0.4, 0.34)
+    with dissolve
+    "На берег гепається гора. У горі: сорок рибин, черевик, акуленя, Тору і ти. Ви двоє якраз пливли наввипередки.¦На берег шлёпается гора. В горе: сорок рыбин, сапог, акулёнок, Тору и ты. Вы двое как раз плыли наперегонки.¦A mountain flops onto the shore. In it: forty fish, a boot, the little shark, Toru and you. The two of you had been having a swimming race."
+    "«Буль», — щасливо каже акуленя. Йому сподобалося. Йому одному.¦«Буль», — счастливо говорит акулёнок. Ему понравилось. Ему одному.¦“Glub,” says the little shark happily. It enjoyed that. It alone."
+    hide sharkling
+    show frau scared at floating(0.3, 0.36) with dissolve
+    play sound wings
+    "[panta_name!t] дивиться на ваші обличчя. Потім на Фрау. Потім на ліс. І дуже швидко стає крапкою в небі.¦[panta_name!t] смотрит на ваши лица. Потом на Фрау. Потом на лес. И очень быстро становится точкой в небе.¦[panta_name!t] looks at your faces. Then at Frau. Then at the forest. And very quickly becomes a dot in the sky."
+    frau scared "ЗРАДНИК! Вона… це вона придумала! Подушка! Підступна подушка!¦ПРЕДАТЕЛЬ! Это… это она придумала! Подушка! Коварная подушка!¦TRAITOR! It… it was her idea! The pillow! That scheming pillow!"
+    menu:
+        "Фрау стискається в грудочку. Сорок рибин дивляться на неї з докором.¦Фрау сжимается в комочек. Сорок рыбин смотрят на неё с укором.¦Frau shrinks into a little ball. Forty fish look at her reproachfully."
+        "«Покарання: рахуєш рибу. Вголос. І кожній кажеш “вибач”»¦«Наказание: считаешь рыбу. Вслух. И каждой говоришь “извини”»¦“Your punishment: count the fish. Aloud. And say sorry to each one”":
+            "До двадцятої вона бурчить. На тридцятій дає їм імена. На сороковій просить усіх відпустити. Ви відпускаєте тридцять вісім. Дві були згодні на юшку.¦До двадцатой она ворчит. На тридцатой даёт им имена. На сороковой просит всех отпустить. Вы отпускаете тридцать восемь. Две были согласны на уху.¦Up to twenty she grumbles. At thirty she gives them names. At forty she begs you to let them go. You release thirty-eight. Two had agreed to be soup."
+            $ bond("frau", 12)
+        "Загорнути її в сухий рушник: «Наступного разу клич і нас»¦Завернуть её в сухое полотенце: «В следующий раз зови и нас»¦Wrap her in a dry towel: “Next time invite us too”":
+            show frau shy
+            frau shy "…Ти дивний великий. Великі зазвичай кричать. Наступного разу буде ДВІ сітки.¦…Ты странный большой. Большие обычно кричат. В следующий раз будет ДВЕ сети.¦…You're a strange big person. Big ones usually shout. Next time there'll be TWO nets."
+            $ bond("frau", 15)
+    jump lake_fire
+
+
+label lake_fire:
+    play ambience campfire fadein 1.0
+    play music friends_theme fadein 1.5
+    scene bg lake_day with Dissolve(0.8)
+    show orlos smile at left
+    show kaede joy at center behind orlos
+    show toru smile at right
+    with dissolve
+    if kitchen == "ban":
+        "Риба на вогні. Навколо тебе хтось викопав рівчак, щоб ти не підійшов. У рівчаку плаває акуленя й пильнує.¦Рыба на огне. Вокруг тебя кто-то вырыл канавку, чтобы ты не подошёл. В канавке плавает акулёнок и сторожит.¦Fish over the fire. Someone has dug a moat around you so that you can't come near. The little shark swims in it, on guard."
+    elif kitchen == "joke":
+        "Риба на вогні. Каеде рахує тобі вголос: «Сім хвилин, хазяїне, не сімдесят!» Усі рахують хором. Навіть Орлос.¦Рыба на огне. Каэдэ считает тебе вслух: «Семь минут, хозяин, не семьдесят!» Все считают хором. Даже Орлос.¦Fish over the fire. Kaede counts aloud for you: “Seven minutes, Master, not seventy!” Everyone counts in chorus. Even Orlos."
+    else:
+        "Риба на вогні. Скоринка тріщить. Орлос уперше за двадцять років знімає шолом за столом. У нього, виявляється, кучері.¦Рыба на огне. Корочка трещит. Орлос впервые за двадцать лет снимает шлем за столом. У него, оказывается, кудри.¦Fish over the fire. The skin crackles. For the first time in twenty years Orlos takes his helmet off at a meal. He has curls, it turns out."
+    orlos smile "Нічого не робити… Складно. Але я, здається, починаю опановувати.¦Ничего не делать… Сложно. Но я, кажется, начинаю осваивать.¦Doing nothing… It's hard. But I believe I'm getting the hang of it."
+    show elia_mini angry at floating(0.5, 0.26) with dissolve
+    play sound name_glow
+    mini angry "А мене хто покличе?! Я теж у відпустці! Ось! Капелюх! Солом’яний! Я його сама сплела із соломинок від соку!¦А меня кто позовёт?! Я тоже в отпуске! Вот! Шляпа! Соломенная! Я её сама сплела из соломинок от сока!¦And who's going to invite ME?! I'm on holiday too! Look! A hat! A straw hat! I wove it myself out of juice straws!"
+    me laugh "Найкращий капелюх на озері.¦Лучшая шляпа на озере.¦The finest hat on the lake."
+    show elia_mini shy
+    mini shy "…І дивися тільки на нього. Десять хвилин. Ні, двадцять.¦…И смотри только на неё. Десять минут. Нет, двадцать.¦…And look only at it. For ten minutes. No, twenty."
+    $ bond("elia", 8)
+    jump lake_sunset
+
+
+label lake_sunset:
+    stop ambience fadeout 1.5
+    play ambience surf fadein 1.5
+    play music evening_theme fadein 2.0
+    scene bg lake_sunset with Dissolve(1.5)
+    "Сонце сідає просто у воду. Кожен знайшов собі камінь, колоду чи гілку. Є ще година тиші. З ким її провести?¦Солнце садится прямо в воду. Каждый нашёл себе камень, бревно или ветку. Есть ещё час тишины. С кем его провести?¦The sun sets straight into the water. Everyone has found a stone, a log or a branch. There is an hour of quiet left. Who will you spend it with?"
+    menu:
+        "Вода рожева й зовсім гладенька.¦Вода розовая и совсем гладкая.¦The water is pink and perfectly smooth."
+        "Лінн на теплому камені: вона вперше мовчить¦Линн на тёплом камне: она впервые молчит¦Linn on a warm stone: for once she is silent":
+            $ sunset = "linn"
+            show linn thoughtful at center with dissolve
+            linn thoughtful "Знаєш, чому я говорю «ня»? У дитинстві казали: «Поводься як людина». От я і… на зло. А потім звикла, ня.¦Знаешь, почему я говорю «ня»? В детстве говорили: «Веди себя как человек». Вот я и… назло. А потом привыкла, ня.¦Know why I say “nya”? When I was little they told me, “Behave like a human.” So I did it… out of spite. Then it stuck, nya."
+            me smile "А мені з ним краще чути, що це ти.¦А мне с ним лучше слышно, что это ты.¦With it I can hear that it's you."
+            show linn love
+            $ bond("linn", 15)
+            if near("linn", 46):
+                "Вона кладе голову тобі на плече. Обережно, наче перевіряє лід. Лід тримає. І десь у неї в грудях вмикається тихе, рівне муркотіння.¦Она кладёт голову тебе на плечо. Осторожно, будто проверяет лёд. Лёд держит. И где-то у неё в груди включается тихое, ровное мурлыканье.¦She lays her head on your shoulder. Carefully, as if testing ice. The ice holds. And somewhere in her chest a quiet, steady purr begins."
+                play sound purr
+                linn shy "Це… не я. Це горло. Не дивися, ня. …Ні. Дивися.¦Это… не я. Это горло. Не смотри, ня. …Нет. Смотри.¦That's… not me. It's my throat. Don't look, nya. …No. Do look."
+                $ heart_linn = True
+                $ bond("linn", 10)
+            else:
+                "Ви рахуєте качок. Лінн виграє з рахунком дев’ять — вісім і вимагає реваншу завтра. І післязавтра.¦Вы считаете уток. Линн выигрывает со счётом девять — восемь и требует реванша завтра. И послезавтра.¦You count ducks. Linn wins nine to eight and demands a rematch tomorrow. And the day after."
+        "Міні-Елія на твоєму плечі: «Двадцять хвилин ще не минули!»¦Мини-Элия на твоём плече: «Двадцать минут ещё не прошли!»¦Mini-Elia on your shoulder: “The twenty minutes aren't up!”":
+            $ sunset = "elia"
+            show elia_mini sweet at floating(0.5, 0.36) with dissolve
+            mini sweet "Згори захід сонця — це просто рядок у розкладі. А звідси… він пахне рибою і тобою.¦Сверху закат — это просто строчка в расписании. А отсюда… он пахнет рыбой и тобой.¦From up there a sunset is a line in the timetable. From here… it smells of fish and of you."
+            if heart_elia:
+                "Вона тримається за твій палець обіруч. Найменша хватка на світі. І найміцніша.¦Она держится за твой палец обеими руками. Самая маленькая хватка на свете. И самая крепкая.¦She holds your finger with both hands. The smallest grip in the world. And the firmest."
+            show elia_mini cry
+            mini cry "[hero]… Якщо виявиться, що я колись зробила щось дуже погане, ти… ще купиш мені печива?¦[hero]… Если окажется, что я когда-то сделала что-то очень плохое, ты… ещё купишь мне печенья?¦[hero]… If it turns out that I once did something very bad, will you… still buy me cookies?"
+            me thoughtful "Два пакети. А що сталося?¦Два пакета. А что случилось?¦Two bags. Why, what happened?"
+            "Вона мовчить. Це вперше. Ти запам’ятовуєш.¦Она молчит. Это впервые. Ты запоминаешь.¦She says nothing. That's a first. You make a note of it."
+            $ bond("elia", 15)
+        "Каеде на містку: вона вчить хвіст не мокнути¦Каэдэ на мостике: она учит хвост не мокнуть¦Kaede on the jetty: she is teaching her tail not to get wet":
+            $ sunset = "kaede"
+            show kaede thoughtful at center with dissolve
+            kaede thoughtful "Хазяїне, раніше я щовечора думала: чи прокинуся завтра. А тепер думаю, що зварити. Це дуже гарна думка.¦Хозяин, раньше я каждый вечер думала: проснусь ли завтра. А теперь думаю, что сварить. Это очень хорошая мысль.¦Master, every evening I used to wonder if I'd wake up tomorrow. Now I wonder what to cook. It's a very nice thing to wonder."
+            me smile "І що ж?¦И что же?¦And what is it?"
+            show kaede joy
+            kaede joy "Фіолетове! Але з кружечками! Полоа просив!¦Фиолетовое! Но с кружочками! Полоа просил!¦Purple! But with little circles! Poloa asked for it!"
+            "Хвіст таки падає у воду. Ви вичавлюєте його вдвох, як ковдру.¦Хвост всё-таки падает в воду. Вы выжимаете его вдвоём, как одеяло.¦The tail falls into the water after all. The two of you wring it out like a blanket."
+            $ bond("kaede", 20)
+        "Фрау на лататті: вона пише книжку¦Фрау на кувшинке: она пишет книжку¦Frau on a water lily: she is writing her book":
+            $ sunset = "frau"
+            show frau thoughtful at floating(0.5, 0.36) with dissolve
+            frau thoughtful "«День сорок перший. Великі навчилися нічого не робити. Погано, але стараються». Як пишеться «щастя»?¦«День сорок первый. Большие научились ничего не делать. Плохо, но стараются». Как пишется «счастье»?¦“Day forty-one. The big ones have learned to do nothing. Badly, but they try.” How do you spell “happiness”?"
+            "Ти диктуєш по літерах. Вона пише й ховає сторінку. Але ти встигаєш побачити: там намальовано всіх. Навіть черевик.¦Ты диктуешь по буквам. Она пишет и прячет страницу. Но ты успеваешь увидеть: там нарисованы все. Даже сапог.¦You spell it out. She writes it down and hides the page. But you glimpse it: everyone is drawn there. Even the boot."
+            $ bond("frau", 20)
+    if owns("magnet"):
+        play sound steps
+        "За п’ять хвилин сідають і всі інші. Просто «мимо йшли». На камені стає тісно, і нікому це не заважає.¦Через пять минут садятся и все остальные. Просто «мимо шли». На камне становится тесно, и никому это не мешает.¦Five minutes later everyone else sits down too. They were “just passing”. The stone gets crowded, and nobody minds."
+        call awaken("chef")
+    else:
+        call awaken("magnet")
+    jump forgotten_glub
+
+
+label forgotten_glub:
+    play ambience night fadein 1.0
+    play music danger fadein 1.0
+    scene bg lake_sunset with Dissolve(0.8)
+    show orlos angry at left
+    show toru angry at right
+    with dissolve
+    play sound steps
+    "З лісу вилітає гінець. Орлос читає донесення й одягає шолом. Кучері зникають. Капітан повертається.¦Из леса вылетает гонец. Орлос читает донесение и надевает шлем. Кудри исчезают. Капитан возвращается.¦A messenger bursts out of the forest. Orlos reads the dispatch and puts on his helmet. The curls vanish. The captain is back."
+    orlos determined "Сейн перейшов кордон Грейфілда. З ним лише дівчина в капелюсі. Третього, кажуть, він… лишив у заставу. За борги.¦Сейн перешёл границу Грейфилда. С ним только девушка в шляпе. Третьего, говорят, он… оставил в залог. За долги.¦Sein has crossed into Greyfield. Only the girl in the hat is with him. The third one, they say, he… left as a pledge. For his debts."
+    show toru rage
+    toru rage "Соару?! Людину — в ЗАСТАВУ?!¦Соару?! Человека — в ЗАЛОГ?!¦Soara?! A PERSON — as a PLEDGE?!"
+    me angry "Збираємося. Зараз.¦Собираемся. Сейчас.¦Pack up. Now."
+    play sound steps
+    "Намет, казанок, вудка, Орлос, черевик. Усе в Комору. Усі в карету. Фрау робить переклик. Усі є. Рушаємо.¦Палатка, котелок, удочка, Орлос, сапог. Всё в Кладовую. Все в карету. Фрау делает перекличку. Все есть. Трогаемся.¦Tent, pot, rod, Orlos, boot. Everything into the Pantry. Everyone into the carriage. Frau takes the roll. All present. Off we go."
+    stop music fadeout 1.0
+    "Сто метрів. Двісті. І раптом ззаду, зовсім тихо:¦Сто метров. Двести. И вдруг сзади, совсем тихо:¦A hundred metres. Two hundred. And suddenly, from behind, very softly:"
+    hide orlos
+    hide toru
+    play sound splash
+    show sharkling sad at floating(0.5, 0.42) with dissolve
+    "«…Буль?»¦«…Буль?»¦“…Glub?”"
+    play music love_theme fadein 1.0
+    me shock "СТІЙТЕ!¦СТОЙТЕ!¦STOP!"
+    "Ти біжиш двісті метрів швидше, ніж від дракона. Береш мокре, кругле, сумне на руки. Воно притискається і дуже тихо пускає одну бульбашку.¦Ты бежишь двести метров быстрее, чем от дракона. Берёшь мокрое, круглое, грустное на руки. Оно прижимается и очень тихо пускает один пузырь.¦You run two hundred metres faster than you ran from the dragon. You pick up the wet, round, sad thing. It nestles close and very quietly blows one bubble."
+    show sharkling joy
+    "Розуке всю дорогу тримає його хвостом. Більше нікого тут не забувають. Це тепер правило.¦Розуке всю дорогу держит его хвостом. Больше никого здесь не забывают. Теперь это правило.¦Rozuke holds on to it with his tail the whole way. Nobody gets forgotten here any more. That is now a rule."
+    $ outfit = ""
+    call quest_close(42)
+    window hide
+    call screen chapter_card(_("Кінець розділу 14¦Конец главы 14¦End of Chapter 14"))
+    jump chapter_fifteen

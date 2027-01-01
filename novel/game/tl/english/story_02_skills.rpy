@@ -841,903 +841,1011 @@ translate english strings:
     old "Запрошення до палацу"
     new "Palace invitation"
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:147
+    old "Ложка й корона"
+    new "The Spoon and the Crown"
+
+    # game/story_02_skills.rpy:147
+    old "Палац Григіта"
+    new "Palace of Grigit"
+
+    # game/story_02_skills.rpy:147
+    old "Третій генерал за три дні"
+    new "The Third General in Three Days"
+
+    # game/story_02_skills.rpy:147
+    old "Сірий перевал"
+    new "The Grey Pass"
+
+    # game/story_02_skills.rpy:147
+    old "Двадцять вікон"
+    new "Twenty Windows"
+
+    # game/story_02_skills.rpy:147
+    old "Столиця Григіта"
+    new "Capital of Grigit"
+
+    # game/story_02_skills.rpy:147
+    old "Ключі від дому"
+    new "House keys"
+
+    # game/story_02_skills.rpy:147
+    old "Робити нічого"
+    new "Doing Nothing"
+
+    # game/story_02_skills.rpy:147
+    old "Лісове озеро"
+    new "The forest lake"
+
+    # game/story_02_skills.rpy:147
+    old "Щітка, збережена шість років"
+    new "A Brush Kept for Six Years"
+
+    # game/story_02_skills.rpy:147
+    old "Грейфілд"
+    new "Greyfield"
+
+    # game/story_02_skills.rpy:147
+    old "Найзатишніша камера"
+    new "The Cosiest Cell"
+
+    # game/story_02_skills.rpy:147
+    old "Дорога на Лавану"
+    new "The road to Lavan"
+
+    # game/story_02_skills.rpy:240
     old "Червоне зілля"
     new "Red potion"
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Повертає 40 здоров’я. На смак як вишня."
     new "Restores 40 health. Tastes like cherry."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Трохи тупий, зате твій."
     new "A bit dull, but it's yours."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Чужа. На ній слід мани. Хтось викинув її з люттю."
     new "Someone else's. It holds a trace of mana. It was thrown away in rage."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Ще теплий. Торговці таке люблять."
     new "Still warm. Merchants love these."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Лівіо обведено тричі. Там найкраще м’ясо."
     new "Livio is circled three times. Best meat around."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Печатка справжня. Майже."
     new "The seal is real. Mostly."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Тепла навіть на морозі. Аптекарка дивиться на неї з любов’ю."
     new "Warm even in the frost. The apothecary gazes at it with love."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Драконяча вирізка"
     new "Dragon tenderloin"
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Мармурова. Кухар ще не знає, що на нього чекає."
     new "Finely marbled. The cook has no idea what is coming."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Темний сплав, легкий, як пір’їна. Несеш, доки вона не зміцніє."
     new "A dark alloy, light as a feather. You carry it until she gets stronger."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Амулет Покликання"
     new "Amulet of Calling"
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Навички в бою готові на хід раніше."
     new "Battle skills are ready one turn sooner."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Металева. На портреті ти кліпнув."
     new "Made of metal. You blinked in the portrait."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Перстень Маскування"
     new "Ring of Disguise"
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Для чужої Оцінки ти тепер скромний тридцятий рівень. Для Елії — усе той самий."
     new "To anyone's Appraisal you're a modest level thirty. To Elia you're still you."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Еліксир"
     new "Elixir"
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Веселка в пляшці. Берегти на чорний день або на дуже поганий понеділок."
     new "A bottled rainbow. Save it for a rainy day, or a very bad Monday."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "На етикетці перекреслений гриб. І підпис: «Казали ж тобі»."
     new "A crossed-out mushroom on the label. And a note: “We told you.”"
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Прадавній шампунь"
     new "Ancient shampoo"
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Велика раса зникла, а блиск волосся лишився."
     new "The Great Race is gone, but the shine remains."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Плащ із каптуром"
     new "Hooded cloak"
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "З одного боку не беруть вогонь і мороз, з другого — цікаві погляди."
     new "One side stops fire and frost, the other stops curious looks."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Тепле. Коли ти поруч, воно тихенько муркоче."
     new "Warm. It purrs softly when you are near."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Лист графа Роана"
     new "Count Roan's letter"
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Зелений сургуч, гарний почерк і маленький підступ між рядками."
     new "Green wax, fine handwriting and a small catch between the lines."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Біле золото"
     new "White gold"
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Одна монета важить як добрий будинок. Не загуби під диваном."
     new "One coin is worth a good house. Don't lose it under the couch."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Раз за бій дух приймає смертельний удар на себе."
     new "Once per battle the spirit takes a lethal blow for you."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Така сама зникла в кишені покоївки. Вона це заперечує."
     new "One just like it vanished into a maid's pocket. She denies it."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Зірка Героя Армана"
     new "Star of the Hero of Arman"
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Золота. Сейн віддав би за неї все, крім дзеркала."
     new "Golden. Sein would trade anything for it, except his mirror."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Дрібним шрифтом: «Мурахи — ваш клопіт»."
     new "In small print: “The ants are your problem.”"
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Валюта, за яку можна найняти фею. Курс зростає."
     new "A currency that hires fairies. The rate is going up."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Обладунок Того, Хто Носить"
     new "Armour of the One Who Carries"
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Колись був мечем. Йому подобається прикривати, а не різати."
     new "It used to be a sword. It prefers covering to cutting."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Медовий напій фей"
     new "Fairy honey drink"
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Без хмелю. Але ноги танцюють самі."
     new "No alcohol in it. Your feet dance all the same."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Сувій «Не хвилююся»"
     new "The “Not Worried” scroll"
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Папау просив Фрау записувати кожен день. Сторінки вже пахнуть печивом."
     new "Papau asked Frau to write down every day. The pages already smell of cookies."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Медальйон Лізи"
     new "Lisa's locket"
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Двоє дітей і одна парасолька. Віддати, коли вона згадає."
     new "Two children and one umbrella. To be returned when she remembers."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Пахне корицею. Дивиться в душу."
     new "Smells of cinnamon. Stares into your soul."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Ключ від усього"
     new "Key to Everything"
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "На вигляд дротинка. Двері вдають, що не бояться."
     new "Looks like a bit of wire. Doors pretend not to be afraid."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Стріла Алуші"
     new "Alusha's arrow"
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Пролетіла рівно посередині. Так і було задумано."
     new "Flew exactly down the middle. As planned."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Читати не догори ногами."
     new "Do not read upside down."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "У листі сріблянки. Гасить ліхтарі."
     new "Wrapped in silverleaf. Puts out lanterns."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Схожий на кролика. Або на хмару."
     new "Looks like a rabbit. Or a cloud."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Блакитне яйце"
     new "Pale blue egg"
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Усередині плескає."
     new "Something splashes inside."
 
-    # game/story_02_skills.rpy:228
+    # game/story_02_skills.rpy:240
     old "Відмовитися можна. Якщо втекти від килима."
     new "You may decline. If you can outrun the carpet."
 
-    # game/story_02_skills.rpy:268
+    # game/story_02_skills.rpy:240
+    old "Двадцять вікон, один фонтан. І кімната з дверима."
+    new "Twenty windows, one fountain. And a room with a door."
+
+    # game/story_02_skills.rpy:281
     old "Пси кружляють. Стеж за тим, хто готується."
     new "The hounds are circling. Watch the one getting ready."
 
-    # game/story_02_skills.rpy:268
+    # game/story_02_skills.rpy:281
     old "Пес присів і гарчить: зараз стрибне. Ухиляйся!"
     new "A hound crouches and growls: it's about to leap. Dodge!"
 
-    # game/story_02_skills.rpy:268
+    # game/story_02_skills.rpy:281
     old "Пес вишкірився: буде кусати. Бий першим!"
     new "A hound bares its teeth: it will bite. Strike first!"
 
-    # game/story_02_skills.rpy:268
+    # game/story_02_skills.rpy:281
     old "Пес оглушений. Наступний удар буде критичним!"
     new "A hound is stunned. The next strike will be critical!"
 
-    # game/story_02_skills.rpy:268
+    # game/story_02_skills.rpy:281
     old "Пес пролітає повз і врізається мордою в землю!"
     new "The hound flies past and ploughs into the dirt!"
 
-    # game/story_02_skills.rpy:268
+    # game/story_02_skills.rpy:281
     old "Ухилитися вдалося лише наполовину."
     new "You only half dodged that."
 
-    # game/story_02_skills.rpy:268
+    # game/story_02_skills.rpy:281
     old "Боляче! Тримайся."
     new "Ouch! Hang on."
 
-    # game/story_02_skills.rpy:268
+    # game/story_02_skills.rpy:281
     old "БІ-БІП! Невидима вантажівка збиває пса замість тебе."
     new "HONK! An invisible truck hits the hound instead of you."
 
-    # game/story_02_skills.rpy:268
+    # game/story_02_skills.rpy:281
     old "Пес спотикається об власний хвіст. Удача переписана!"
     new "The hound trips over its own tail. Luck rewritten!"
 
-    # game/story_02_skills.rpy:268
+    # game/story_02_skills.rpy:281
     old "Магніт спрацював не на того: пес виляє хвостом і забув напасти."
     new "The Magnet hit the wrong target: the hound wags its tail and forgets to attack."
 
-    # game/story_02_skills.rpy:268
+    # game/story_02_skills.rpy:281
     old "Чашка чаю посеред бою. Пси чемно чекають."
     new "A cup of tea mid-battle. The hounds wait politely."
 
-    # game/story_02_skills.rpy:268
+    # game/story_02_skills.rpy:281
     old "Вишнева! Здоров’я повертається."
     new "Cherry! Your health returns."
 
-    # game/story_02_skills.rpy:268
+    # game/story_02_skills.rpy:281
     old "Клинок Небесної Помилки спалахує!"
     new "The Blade of Heaven's Error blazes!"
 
-    # game/story_02_skills.rpy:268
+    # game/story_02_skills.rpy:281
     old "Ривок! Ти вже в нього за спиною."
     new "Dash! You're already behind it."
 
-    # game/story_02_skills.rpy:268
+    # game/story_02_skills.rpy:281
     old "Шквал! П’ять ударів зливаються в один."
     new "Flurry! Five strikes blur into one."
 
-    # game/story_02_skills.rpy:268
+    # game/story_02_skills.rpy:281
     old "Удар! Непогано для першого бою."
     new "A hit! Not bad for a first fight."
 
-    # game/story_02_skills.rpy:268
+    # game/story_02_skills.rpy:281
     old "Фламіра видихає вогонь: дістається всім!"
     new "Flamira breathes fire: everyone gets some!"
 
-    # game/story_02_skills.rpy:268
+    # game/story_02_skills.rpy:281
     old "Критичний удар!"
     new "Critical hit!"
 
-    # game/story_02_skills.rpy:289
+    # game/story_02_skills.rpy:302
     old "«Я сьогодні не снідав!»"
     new "“I skipped breakfast!”"
 
-    # game/story_02_skills.rpy:289
+    # game/story_02_skills.rpy:302
     old "«Усі дивляться? Стрибаю красиво!»"
     new "“Everyone watching? I'll leap in style!”"
 
-    # game/story_02_skills.rpy:289
+    # game/story_02_skills.rpy:302
     old "«Чому завжди я перший…»"
     new "“Why do I always go first…”"
 
-    # game/story_02_skills.rpy:295
+    # game/story_02_skills.rpy:308
     old "Дух: «Оце стійка? Моя бабуся-привид страшніша»."
     new "Spirit: “Call that a stance? My ghost granny is scarier.”"
 
-    # game/story_02_skills.rpy:295
+    # game/story_02_skills.rpy:308
     old "Дух: «Лівий кульгає. Правий дурний. Середній — обидва разом»."
     new "Spirit: “Left one limps. Right one's dim. Middle one's both.”"
 
-    # game/story_02_skills.rpy:295
+    # game/story_02_skills.rpy:308
     old "Дух: «Бий уже, я на обід запізнююся»."
     new "Spirit: “Hit it already, I'm late for lunch.”"
 
-    # game/story_02_skills.rpy:302
+    # game/story_02_skills.rpy:315
     old "Дракон втягує повітря! Збий вдих навичкою або відволічи ухилом."
     new "The dragon draws a breath! Break it with a skill or distract it with a dodge."
 
-    # game/story_02_skills.rpy:302
+    # game/story_02_skills.rpy:315
     old "Вітер тягне листя йому в пащу: зараз дихне вогнем. Збий вдих!"
     new "The wind drags leaves into its jaws: fire is coming. Break its breath!"
 
-    # game/story_02_skills.rpy:302
+    # game/story_02_skills.rpy:315
     old "Дракон заносить лапу. Бий першим!"
     new "The dragon raises a claw. Strike first!"
 
-    # game/story_02_skills.rpy:302
+    # game/story_02_skills.rpy:315
     old "Дракон закашлявся димом. Бий, Тору вже поруч!"
     new "The dragon chokes on its smoke. Strike, Toru is right there!"
 
-    # game/story_02_skills.rpy:302
+    # game/story_02_skills.rpy:315
     old "Дракон крутить головою за тобою й видихає в скелю!"
     new "The dragon twists after you and breathes into the cliff!"
 
-    # game/story_02_skills.rpy:302
+    # game/story_02_skills.rpy:315
     old "Вдих збито! Дракон гикає димом."
     new "Breath broken! The dragon hiccups smoke."
 
-    # game/story_02_skills.rpy:302
+    # game/story_02_skills.rpy:315
     old "Спільний удар! Ти знизу, Тору згори."
     new "A joint strike! You from below, Toru from above."
 
-    # game/story_02_skills.rpy:302
+    # game/story_02_skills.rpy:315
     old "Удар! Луска дзвенить, як дзвін."
     new "A hit! The scales ring like a bell."
 
-    # game/story_02_skills.rpy:302
+    # game/story_02_skills.rpy:315
     old "Лапа зачепила краєм."
     new "The claw grazed you."
 
-    # game/story_02_skills.rpy:302
+    # game/story_02_skills.rpy:315
     old "Гаряче й боляче! Тримайся."
     new "Hot and painful! Hang on."
 
-    # game/story_02_skills.rpy:302
+    # game/story_02_skills.rpy:315
     old "БІ-БІП! Невидима вантажівка буцає дракона в бік."
     new "BEEP-BEEP! An invisible truck rams the dragon's side."
 
-    # game/story_02_skills.rpy:302
+    # game/story_02_skills.rpy:315
     old "Дракон послизнувся на власній лусці. Удача переписана!"
     new "The dragon slips on its own scales. Luck rewritten!"
 
-    # game/story_02_skills.rpy:302
+    # game/story_02_skills.rpy:315
     old "Магніт спрацював не на того: дракон чепуриться й забув напасти."
     new "The magnet hit the wrong target: the dragon preens and forgets to attack."
 
-    # game/story_02_skills.rpy:302
+    # game/story_02_skills.rpy:315
     old "Чашка чаю під крилом дракона. Тору вражений."
     new "A cup of tea under a dragon's wing. Toru is impressed."
 
-    # game/story_02_skills.rpy:302
+    # game/story_02_skills.rpy:315
     old "Фламіра дає братові щигля хвостом. По-сімейному."
     new "Flamira flicks her brother with her tail. Family style."
 
-    # game/story_02_skills.rpy:319
+    # game/story_02_skills.rpy:332
     old "«Хто гупає? Я щойно задрімав!»"
     new "“Who's stomping? I'd just dozed off!”"
 
-    # game/story_02_skills.rpy:319
+    # game/story_02_skills.rpy:332
     old "«Не лоскочи мене мечем!»"
     new "“Don't tickle me with that sword!”"
 
-    # game/story_02_skills.rpy:319
+    # game/story_02_skills.rpy:332
     old "«Нечесно, їх двоє!»"
     new "“No fair, there are two of them!”"
 
-    # game/story_02_skills.rpy:324
+    # game/story_02_skills.rpy:337
     old "Дух: «Великий. А розуму на одну голову»."
     new "Spirit: “Big. But only one head's worth of brains.”"
 
-    # game/story_02_skills.rpy:324
+    # game/story_02_skills.rpy:337
     old "Дух: «Як дихне — я тебе не знаю»."
     new "Spirit: “If it breathes fire, I don't know you.”"
 
-    # game/story_02_skills.rpy:324
+    # game/story_02_skills.rpy:337
     old "Дух: «Твій друг б’є, ти стрибаєш. Працює»."
     new "Spirit: “Your friend hits, you hop about. It works.”"
 
-    # game/story_02_skills.rpy:331
+    # game/story_02_skills.rpy:344
     old "Мія"
     new "Mia"
 
-    # game/story_02_skills.rpy:331
+    # game/story_02_skills.rpy:344
     old "Маріанна"
     new "Marianna"
 
-    # game/story_02_skills.rpy:331
+    # game/story_02_skills.rpy:344
     old "Урара"
     new "Urara"
 
-    # game/story_02_skills.rpy:331
+    # game/story_02_skills.rpy:344
     old "Фрау"
     new "Frau"
 
-    # game/story_02_skills.rpy:331
+    # game/story_02_skills.rpy:344
     old "Алуша"
     new "Alusha"
 
-    # game/story_02_skills.rpy:335
+    # game/story_02_skills.rpy:344
+    old "Лінн"
+    new "Linn"
+
+    # game/story_02_skills.rpy:348
     old "Знайомі"
     new "Acquaintances"
 
-    # game/story_02_skills.rpy:335
+    # game/story_02_skills.rpy:348
     old "Товариші"
     new "Companions"
 
-    # game/story_02_skills.rpy:335
+    # game/story_02_skills.rpy:348
     old "Вірні друзі"
     new "True friends"
 
-    # game/story_02_skills.rpy:335
+    # game/story_02_skills.rpy:348
     old "Не розлити водою"
     new "Thick as thieves"
 
-    # game/story_02_skills.rpy:335
+    # game/story_02_skills.rpy:348
     old "Одна родина"
     new "One family"
 
-    # game/story_02_skills.rpy:336
+    # game/story_02_skills.rpy:349
     old "Особлива довіра"
     new "Special trust"
 
-    # game/story_02_skills.rpy:336
+    # game/story_02_skills.rpy:349
     old "Закоханість"
     new "In love"
 
-    # game/story_02_skills.rpy:336
+    # game/story_02_skills.rpy:349
     old "Союз сердець"
     new "Union of hearts"
 
-    # game/story_02_skills.rpy:344
+    # game/story_02_skills.rpy:357
     old "Вороги кружляють. Стеж за тим, хто готується."
     new "The enemies are circling. Watch the one getting ready."
 
-    # game/story_02_skills.rpy:344
+    # game/story_02_skills.rpy:357
     old "Один замахується щосили: ухиляйся!"
     new "One of them winds up with all its might: dodge!"
 
-    # game/story_02_skills.rpy:344
+    # game/story_02_skills.rpy:357
     old "Один підбирається ближче. Бий першим!"
     new "One of them creeps closer. Strike first!"
 
-    # game/story_02_skills.rpy:344
+    # game/story_02_skills.rpy:357
     old "Ворог приголомшений. Наступний удар буде критичним!"
     new "The enemy is dazed. The next strike will be critical!"
 
-    # game/story_02_skills.rpy:344
+    # game/story_02_skills.rpy:357
     old "Ворог промахується й сам себе збиває з ніг!"
     new "The enemy misses and knocks itself over!"
 
-    # game/story_02_skills.rpy:344
+    # game/story_02_skills.rpy:357
     old "Удар! Чисто й красиво."
     new "A hit! Clean and pretty."
 
-    # game/story_02_skills.rpy:344
+    # game/story_02_skills.rpy:357
     old "БІ-БІП! Невидима вантажівка збиває ворога замість тебе."
     new "HONK! An invisible truck hits the enemy instead of you."
 
-    # game/story_02_skills.rpy:344
+    # game/story_02_skills.rpy:357
     old "Ворог перечіпається на рівному місці. Удача переписана!"
     new "The enemy trips over nothing. Luck rewritten!"
 
-    # game/story_02_skills.rpy:344
+    # game/story_02_skills.rpy:357
     old "Магніт спрацював не на того: ворог зашарівся й забув напасти."
     new "The Magnet hit the wrong target: the enemy blushes and forgets to attack."
 
-    # game/story_02_skills.rpy:344
+    # game/story_02_skills.rpy:357
     old "Чашка чаю посеред бою. Вороги чемно чекають."
     new "A cup of tea mid-battle. The enemies wait politely."
 
-    # game/story_02_skills.rpy:344
+    # game/story_02_skills.rpy:357
     old "Срібний дим закриває тебе. Розуке чхає ворогові в очі!"
     new "Silver smoke covers you. Rozuke sneezes in the enemy's eyes!"
 
-    # game/story_02_skills.rpy:357
+    # game/story_02_skills.rpy:370
     old "Бос готує сильний удар! Збий його навичкою або відволічи ухилом."
     new "The boss is charging a big attack! Break it with a skill or distract it with a dodge."
 
-    # game/story_02_skills.rpy:357
+    # game/story_02_skills.rpy:370
     old "Готується страшний удар. Збий його навичкою або ухилися!"
     new "A terrible blow is coming. Break it with a skill or dodge!"
 
-    # game/story_02_skills.rpy:357
+    # game/story_02_skills.rpy:370
     old "Бос б’є просто перед собою. Бий першим!"
     new "The boss strikes right in front. Hit first!"
 
-    # game/story_02_skills.rpy:357
+    # game/story_02_skills.rpy:370
     old "Бос приголомшений. Бий, Тору вже поруч!"
     new "The boss is dazed. Strike, Toru is right there!"
 
-    # game/story_02_skills.rpy:357
+    # game/story_02_skills.rpy:370
     old "Бос промахується й б’є власні меблі!"
     new "The boss misses and smashes its own furniture!"
 
-    # game/story_02_skills.rpy:357
+    # game/story_02_skills.rpy:370
     old "Удар збито! Бос розгублено кліпає."
     new "The attack is broken! The boss blinks in confusion."
 
-    # game/story_02_skills.rpy:357
+    # game/story_02_skills.rpy:370
     old "Удар! Бос помітив, що ти тут є."
     new "A hit! The boss has noticed you exist."
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Щури завбільшки з теля. Один уже міряє твій черевик."
     new "Rats the size of calves. One is already trying on your shoe."
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Щур присів і завиляв задом: зараз стрибне!"
     new "A rat crouches and wiggles its rear: it's about to jump!"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "«Сир? Це не сир!»"
     new "“Cheese? That's not cheese!”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "«Лампу не чіпай, я за неї кредит плачу!»"
     new "“Hands off the lamp, I'm still paying for it!”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "«У тієї білої хвіст більший за мій!»"
     new "“The white one's tail is bigger than mine!”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Дух: «Щури. Почесно. Літописці вже точать пера»."
     new "Spirit: “Rats. How noble. The bards are sharpening their quills.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Дух: «Лівий краде твою вечерю. Просто кажу»."
     new "Spirit: “The left one's stealing your dinner. Just saying.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Дух: «Мене вкусили. Я дух! Як?!»"
     new "Spirit: “It bit me. I'm a spirit! How?!”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Двадцять дев’ятий поверх. Звідси інші загони тікають із криком."
     new "Floor twenty-nine. This is where other parties run away screaming."
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Здіймається важка зброя: ухиляйся!"
     new "A heavy weapon goes up: dodge!"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "«Хто знову переставив мій череп?»"
     new "“Who moved my skull again?”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "«Чотириста років на посту, і жодної перерви!»"
     new "“Four hundred years on duty and not one break!”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "«Роги щойно відполірував, обережніше!»"
     new "“I just polished these horns, careful!”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Дух: «Скелети мені винні гроші. Бий сильніше»."
     new "Spirit: “Those skeletons owe me money. Hit harder.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Дух: «Рогатий плаче під сумні пісні. Я знаю»."
     new "Spirit: “Horny head there cries at sad songs. I know him.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Дух: «Обережно, кістки слизькі»."
     new "Spirit: “Careful, bones are slippery.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Підривник кидає желе бомбу, і те замахується. Збий кидок навичкою або ухилися!"
     new "The bomber tosses the jelly a bomb, and it winds up. Break the throw with a skill or dodge!"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Чотириметрове желе здіймає всі щупальця. Збий удар навичкою або відволічи ухилом!"
     new "Four metres of jelly raise every tentacle. Break the blow with a skill or distract it with a dodge!"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Щупальця злітають під стелю: зараз ляснуть усі разом!"
     new "The tentacles fly up to the ceiling: they'll slap down all at once!"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Одне щупальце повзе до твого черевика. Бий!"
     new "One tentacle creeps towards your shoe. Strike!"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Удар! Желе тремтить від маківки до калюжі."
     new "A hit! The jelly wobbles from top to puddle."
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Спільний удар! Тору згори, ти знизу, желе на всі боки."
     new "A joint strike! Toru above, you below, jelly everywhere."
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "«Буль. Ці люди такі смикані»."
     new "“Blub. These humans are so twitchy.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "«Мені обіцяли відпустку біля моря!»"
     new "“I was promised a seaside holiday!”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "«Ліхтар мій. Я його перший з’їв»."
     new "“The lantern's mine. I ate it first.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Дух: «Не їж його. Хоч і схоже на десерт»."
     new "Spirit: “Don't eat it. Even if it looks like dessert.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Дух: «Очей двоє, думок — жодної»."
     new "Spirit: “Two eyes, zero thoughts.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Дух: «Покоївка кидає голки краще, ніж ти мечем махаєш»."
     new "Spirit: “The maid throws needles better than you swing that sword.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Гриб надимається: зараз чхне спорами. Ухиляйся!"
     new "The mushroom puffs up: it's about to sneeze spores. Dodge!"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Камінь скрегоче. Два големи й один гриб, який просто заблукав."
     new "Stone grinds. Two golems, and one mushroom that simply got lost."
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Величезний кулак відходить назад. Ухиляйся!"
     new "A huge fist draws back. Dodge!"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "«Режим: прибирання. Ви — сміття»."
     new "“Mode: cleaning. You are litter.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "«Де моя друга рука? А, ось»."
     new "“Where's my other arm? Ah, there.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "«Я гриб. Я просто йшов на кухню»."
     new "“I'm a mushroom. I was just heading to the kitchen.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Дух: «Бий у колону, вона ліва. Тобто права. Тобто нога»."
     new "Spirit: “Hit the left column. The right. I mean the leg.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Дух: «Гриба не чіпай, він нормальний»."
     new "Spirit: “Leave the mushroom, he's all right.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Дух: «Графська донька б’є краще за тебе. Записую»."
     new "Spirit: “The count's daughter hits better than you. I'm taking notes.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Королева Мурах набирає повну пащу кислоти. Збий плювок навичкою або відволічи ухилом!"
     new "The Ant Queen fills her mouth with acid. Break the spit with a skill or distract her with a dodge!"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Горло Королеви світиться зеленим: зараз плюне!"
     new "The Queen's throat glows green: she's about to spit!"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Королева клацає жвалами. Бий першим!"
     new "The Queen snaps her jaws. Strike first!"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Плювок летить повз і плавить її власний трон. Ой."
     new "The spit flies past and melts her own throne. Oops."
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Плювок збито! Королева ковтає власну кислоту й кривиться."
     new "Spit broken! The Queen swallows her own acid and grimaces."
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Удар! Панцир гуде, як дзвін на ратуші."
     new "A hit! The shell rings like a town hall bell."
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "«На коліна! Їх у мене шість, і я не втомлююся!»"
     new "“Kneel! I have six knees and I never tire!”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "«Де моя варта? Знову на перерві?!»"
     new "“Where are my guards? On break again?!”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "«Корону не чіпай, це моє обличчя!»"
     new "“Don't touch the crown, that's my face!”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Дух: «Королева. Кланятися не буду, в мене колін немає»."
     new "Spirit: “A queen. I'm not bowing, I have no knees.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Дух: «Зелене — не лимонад!»"
     new "Spirit: “The green stuff is not lemonade!”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Дух: «Новенький на твоїй руці хропе. Під час бою. Поважаю»."
     new "Spirit: “The newbie on your hand is snoring. Mid-battle. Respect.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Вершники кружляють між стовбурами. Вовки гарчать, гобліни лічать, хто перший."
     new "The riders circle between the trunks. The wolves growl, the goblins argue who goes first."
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Вершник пришпорює вовка: зараз наскочить! Вбік!"
     new "A rider spurs his wolf: here he comes! Jump aside!"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "«Я за кермом!»"
     new "“I'm driving!”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "«Сфоткай, як я герой!»"
     new "“Somebody paint me, I look heroic!”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Вовк: «Він важкий і без вечері»."
     new "Wolf: “He's heavy and he forgot my dinner.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Дух: «Вовки тут розумніші. Бий верхнього»."
     new "Spirit: “The wolves are the clever half. Hit the top one.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Дух: «Фея кидає шишки. Влучно. Мені соромно за тебе»."
     new "Spirit: “The fairy is throwing pine cones. She hits. I'm ashamed of you.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Дух: «Проїзд без квитка! Штраф!»"
     new "Spirit: “Riding without a ticket! That's a fine!”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Голем перехоплює мітлу. Око червоне — збий навичкою або стрибай убік!"
     new "The golem shifts its grip on the broom. Red eye: interrupt with a skill or jump aside!"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Око спалахує червоним: зараз підмете!"
     new "The eye flares red: it's about to sweep!"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Голем шукає совок. Бий, доки нахилився!"
     new "The golem is looking for its dustpan. Strike while it's bending!"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Мітла застрягла між колонами. Голем чемно смикає."
     new "The broom is stuck between two pillars. The golem tugs politely."
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Збито! «ПОМИЛКА ПРИБИРАННЯ. ПЕРЕЗАПУСК»."
     new "Interrupted! “CLEANING ERROR. RESTARTING.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Удар! З лози сиплеться пелюстя."
     new "A hit! Petals fall from the vines."
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "«ВИТИРАЙТЕ НОГИ»."
     new "“WIPE YOUR FEET.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "«ПИЛ ВИЯВЛЕНО. ПИЛ — ЦЕ ВИ»."
     new "“DUST DETECTED. YOU ARE THE DUST.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "«НЕ ХОДІТЬ ПО МОКРОМУ»."
     new "“CAUTION: WET FLOOR.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Дух: «Він прибирає три тисячі років. А ти вчора не склав ковдру»."
     new "Spirit: “It's been cleaning for three thousand years. You didn't even fold your blanket.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Дух: «Мітлу! Бий по мітлі!»"
     new "Spirit: “The broom! Go for the broom!”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Дух: «Я з ним згоден. Ти справді запилився»."
     new "Spirit: “I agree with it. You really are dusty.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Генерал підіймає меч. Тінь росте — збивай навичкою або вбік!"
     new "The General raises his sword. The shadow grows: interrupt it or jump aside!"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Тінь накриває площу: зараз рубоне!"
     new "The shadow covers the square: he's about to cut!"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Генерал спирається на меч і поправляє плащ. Бий!"
     new "The General leans on his sword and adjusts his cloak. Strike!"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Меч розсікає сніг. Генерал по коліна в заметі."
     new "The sword splits the snow. The General is knee-deep in a drift."
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Замах збито! Генерал здивовано дивиться на руку."
     new "Swing broken! The General looks at his own arm in surprise."
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Удар! Тінь тріскає, як крига."
     new "A hit! The shadow cracks like ice."
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "«Сто п’ятдесятий рівень! І мене б’ють на очах у снігу!»"
     new "“Level one hundred and fifty! Beaten in front of the snow!”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "«Хто з вас герой? Той утік? А ви хто?!»"
     new "“Which of you is the hero? He ran? Then who are YOU?!”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "«Плащ щойно з хімчистки!»"
     new "“This cloak just came back from the cleaner's!”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Дух: «Грійся об нього. Він гарячий»."
     new "Spirit: “Warm yourself on him. He's hot.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Дух: «Хлопець із сокирою простояв десять хвилин. Ти простоїш п’ять?»"
     new "Spirit: “The axe fellow held out for ten minutes. Can you manage five?”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Дух: «Тору сердитий. Я б на місці генерала вже писав заповіт»."
     new "Spirit: “Toru is angry. If I were the General I'd be writing my will.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Білий роззявляє пащу, як ворота. Збий навичкою або відстрибни!"
     new "The White One opens his jaws like a gate. Interrupt with a skill or jump aside!"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Паща ширшає: зараз клацне!"
     new "The jaws open wider: he's about to snap!"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Білий закрив пащу й сопе. Бий!"
     new "The White One shuts his mouth and huffs. Strike!"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Клац! Він укусив сталактит. Сталактит переміг."
     new "Snap! He bit a stalactite. The stalactite won."
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Пащу закрито ударом! Він проковтнув власний рик."
     new "Jaws shut with a blow! He swallowed his own roar."
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Удар! Луска дзвенить, як сервіз."
     new "A hit! His scales ring like a tea set."
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "«Чотириста років! І жодного стоматолога!»"
     new "“Four hundred years! And not one dentist!”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "«Хто кусає залізо, той я!»"
     new "“Who bites iron? I do!”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "«Моя печера! Мої кролики! Тобто кристали!»"
     new "“My cave! My rabbits! I mean crystals!”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Дух: «З нього вийде довгий килим»."
     new "Spirit: “He'd make a long carpet.”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Дух: «Не клади руку до рота. Чуєш, Тору?»"
     new "Spirit: “Don't put your hand in his mouth. Hear me, Toru?”"
 
-    # game/story_02_skills.rpy:368
+    # game/story_02_skills.rpy:381
     old "Дух: «Ельфійка кричить за всіх. Економно»."
     new "Spirit: “The elf is screaming for all of us. Efficient.”"
 
-    # game/story_02_skills.rpy:448
+    # game/story_02_skills.rpy:381
+    old "Роїс підіймає зелений вогник. Ряди хитаються. Збивай закляття або вбік!"
+    new "Rois raises his green flame. The rows sway. Interrupt the spell or jump aside!"
+
+    # game/story_02_skills.rpy:381
+    old "Зелений вогонь росте: зараз накриє!"
+    new "The green fire grows: it's about to hit!"
+
+    # game/story_02_skills.rpy:381
+    old "Вогник гасне. Роїс шукає сірники. Бий!"
+    new "The flame goes out. Rois is looking for matches. Strike!"
+
+    # game/story_02_skills.rpy:381
+    old "Повз! Закляття влучає в скелю. Скеля тепер теж у полку."
+    new "Missed! The spell hits a rock. The rock is in the regiment now too."
+
+    # game/story_02_skills.rpy:381
+    old "Закляття збито! Солдати озираються: де це ми?"
+    new "Spell broken! The soldiers look around: where are we?"
+
+    # game/story_02_skills.rpy:381
+    old "Удар! З мантії летить пил трьох століть."
+    new "A hit! Three centuries of dust fly off his robe."
+
+    # game/story_02_skills.rpy:381
+    old "«Триста років без вихідних! І без скарг!»"
+    new "“Three hundred years without a day off! And without a complaint!”"
+
+    # game/story_02_skills.rpy:381
+    old "«Не псуйте мені стрій!»"
+    new "“Don't spoil my formation!”"
+
+    # game/story_02_skills.rpy:381
+    old "«Ключі! Мені потрібні лише ключі!»"
+    new "“The keys! All I need is the keys!”"
+
+    # game/story_02_skills.rpy:381
+    old "Дух: «Я теж дух. Але я працюю за совість»."
+    new "Spirit: “I'm a ghost too. But I work out of principle.”"
+
+    # game/story_02_skills.rpy:381
+    old "Дух: «Не бий їх сильно. Вони хочуть додому»."
+    new "Spirit: “Don't hit them hard. They want to go home.”"
+
+    # game/story_02_skills.rpy:381
+    old "Дух: «Триста років, а манери як у скелета»."
+    new "Spirit: “Three hundred years old, and the manners of a skeleton.”"
+
+    # game/story_02_skills.rpy:471
     old "Стежка роздвоюється. Ліворуч зламана гілка й пучок трав. Праворуч тихо."
     new "The path forks. A broken branch and a bunch of herbs to the left. Silence to the right."
 
-    # game/story_02_skills.rpy:448
+    # game/story_02_skills.rpy:471
     old "Струмок. Ліворуч сухе каміння. Праворуч мокрі сліди маленьких ніг."
     new "A stream. Dry stones to the left. Small wet footprints to the right."
 
-    # game/story_02_skills.rpy:448
+    # game/story_02_skills.rpy:471
     old "Галявина. Праворуч дзвякнуло відро, а ліворуч лежить надто охайна купка листя."
     new "A clearing. A bucket clanks on the right, and there's a suspiciously tidy pile of leaves on the left."
 

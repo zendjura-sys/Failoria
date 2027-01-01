@@ -57,12 +57,12 @@ with tempfile.TemporaryDirectory(dir=src.parent / 'build') as temp:
     replay([settings,about,(640,321),back,back], "title:0")
     replay([settings,(447,179),back], "title:0") # The finger on a slider never closes the window.
     down, up, enter = dict(key="down"), dict(key="up"), dict(press=True)
-    replay([mods, up, enter], "chapter:4468")
+    replay([mods, up, enter], "chapter:5117")
     replay([settings, about, up, up, up, enter], "help:0")
     replay([accounts, down, down, down, down, enter], "rename:0")
     replay([load, down, down, down, enter], "title:0")
     replay([load], "load:0")
-    replay([mods,(641,605)], "chapter:4468")
+    replay([mods,(641,605)], "chapter:5117")
     replay([resume], "title:0")
     replay([fresh,back,home,resume], "say:4")
     replay([settings,about,(640,321)], "updates:0")
@@ -354,7 +354,7 @@ end
         (copy/"game.lua").unlink()
         config = f"\nlocal seed,route,language={20+route},{route},{route%3+1}\n"
         (copy/"game.lua").write_text(game+config+driver,encoding="utf8")
-        output = subprocess.run([binary, "--headless", copy, "--frames", "4200"], capture_output=True, text=True, encoding="utf8")
+        output = subprocess.run([binary, "--headless", copy, "--frames", "5200"], capture_output=True, text=True, encoding="utf8")
         return route, json.loads(output.stdout)["status"] if output.returncode==0 else output.stderr[-500:]
     with ThreadPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
         for route, status in pool.map(walk, range(1,7)):

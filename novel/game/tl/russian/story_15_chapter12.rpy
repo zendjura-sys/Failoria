@@ -359,19 +359,7 @@ translate russian strings:
     old "Мрія"
     new "Мечта"
 
-    # game/story_15_chapter12.rpy:215
+    # game/story_15_chapter12.rpy:214
     old "Кінець розділу 12"
     new "Конец главы 12"
-
-    # game/story_15_chapter12.rpy:216
-    old "Розділ 13"
-    new "Глава 13"
-
-    # game/story_15_chapter12.rpy:216
-    old "Королева плаче першою"
-    new "Королева плачет первой"
-
-    # game/story_15_chapter12.rpy:216
-    old "Далі буде"
-    new "Продолжение следует"
 
