@@ -33,6 +33,7 @@ const legal = document.getElementById('legal')?.dataset;
 const legalSections = legal ? JSON.parse(legal.sections) : [];
 
 function LegalDocument({ lang, t }) {
+    const l = pick(lang);
     return (
         <article className="legal-doc surface-card">
             {legalSections.map(([heading, body], index) => (
@@ -45,6 +46,27 @@ function LegalDocument({ lang, t }) {
             <p>
                 {legal.operator} · <a href={'mailto:' + legal.email}>{legal.email}</a>
             </p>
+            {(legal.taxId || legal.registry || legal.taxStatus) && (
+                <p className="muted-copy small">
+                    {[
+                        legal.taxId ? `${l('РНОКПП', 'РНОКПП', 'Tax ID')}: ${legal.taxId}` : '',
+                        legal.registry || '',
+                        legal.taxStatus || '',
+                    ]
+                        .filter(Boolean)
+                        .join(' · ')}
+                </p>
+            )}
+            {(legal.address || legal.country) && (
+                <p className="muted-copy small">
+                    {[legal.address, legal.country].filter(Boolean).join(', ')}
+                </p>
+            )}
+            {legal.updated && (
+                <p className="muted-copy small">
+                    {l('Оновлено', 'Обновлено', 'Last updated')}: {legal.updated}
+                </p>
+            )}
             <div className="legal-links-row">
                 {[page === 'privacy' ? 'terms' : 'privacy', 'rules'].map((id) => (
                     <a className="btn outline sm" href={'/' + id} key={id}>

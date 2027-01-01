@@ -4,6 +4,7 @@
         'terms' => require resource_path('legal/terms.php'),
         default => null,
     };
+    $portalCfg = app(\App\Services\PortalSettings::class)->forPublic();
     $title = match ($page) {
         'app' => 'Завантажити гру',
         'mods' => 'Бібліотека модів',
@@ -16,7 +17,7 @@
         'admin' => 'Панель керування',
         'privacy' => 'Політика конфіденційності',
         'terms' => 'Умови використання',
-        default => 'Не той призов, не та Система',
+        default => ($portalCfg['site_tagline'] ?? '') !== '' ? $portalCfg['site_tagline'] : 'Не той призов, не та Система',
     };
     $canonicalPath = match ($page) {
         'home' => '',
@@ -24,7 +25,6 @@
         'mod-detail' => 'mods/'.($modSlug ?? ''),
         default => $page,
     };
-    $portalCfg = app(\App\Services\PortalSettings::class)->forPublic();
     $fb = config('services.firebase');
     $firebaseConfig = (! empty($fb['api_key']) && ! empty($fb['project_id']) && ($portalCfg['firebase_auth_enabled'] || $portalCfg['firebase_analytics_enabled'])) ? array_filter([
         'apiKey' => $fb['api_key'],
@@ -54,6 +54,23 @@
             ? ($title.' · '.$siteName.' · '.config('legal.operator'))
             : $portalCfg['site_description'];
         $canonicalUrl = 'https://failoria.sbs/'.$canonicalPath;
+        $ldAuthor = array_filter([
+            '@type' => 'Organization',
+            'name' => config('legal.operator', 'GCDEV Studio'),
+            'sameAs' => $portalCfg['seo_same_as'] ?: null,
+        ]);
+        $ldGame = array_filter([
+            '@context' => 'https://schema.org',
+            '@type' => 'VideoGame',
+            'name' => $siteName,
+            'description' => $metaDesc,
+            'url' => 'https://failoria.sbs/',
+            'image' => 'https://failoria.sbs/art/cover.jpg',
+            'genre' => ['Visual Novel', 'Fantasy RPG'],
+            'gamePlatform' => ['Android', 'Windows', 'Linux'],
+            'sameAs' => $portalCfg['seo_same_as'] ?: null,
+            'author' => $ldAuthor,
+        ]);
     @endphp
     <title>{{ $siteName }} — {{ $title }}</title>
     <meta name="description" content="{{ $metaDesc }}">
@@ -71,17 +88,7 @@
     <meta name="twitter:image" content="https://failoria.sbs/art/cover.jpg">
     @if ($page === 'home')
     <link rel="preload" href="/art/cover.webp" as="image" type="image/webp">
-    <script type="application/ld+json">{!! json_encode([
-        '@context' => 'https://schema.org',
-        '@type' => 'VideoGame',
-        'name' => $siteName,
-        'description' => $metaDesc,
-        'url' => 'https://failoria.sbs/',
-        'image' => 'https://failoria.sbs/art/cover.jpg',
-        'genre' => ['Visual Novel', 'Fantasy RPG'],
-        'gamePlatform' => ['Android', 'Windows', 'Linux'],
-        'author' => ['@type' => 'Organization', 'name' => config('legal.operator', 'GCDEV Studio')],
-    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+    <script type="application/ld+json">{!! json_encode($ldGame, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
     @endif
     @viteReactRefresh
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
@@ -90,7 +97,10 @@
     <div id="app" data-page="{{ $page }}" data-slug="{{ $modSlug ?? '' }}" data-release="{{ json_encode($release ?? null, JSON_UNESCAPED_SLASHES) }}" data-firebase="{{ json_encode($firebaseConfig, JSON_UNESCAPED_SLASHES) }}" data-portal="{{ json_encode($portalCfg, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}">
         @if ($legal)
             <article id="legal" class="wrap subpage legal" data-sections="{{ json_encode($legal, JSON_UNESCAPED_UNICODE) }}"
-                     data-operator="{{ config('legal.operator') }}" data-email="{{ config('legal.email') }}">
+                     data-operator="{{ config('legal.operator') }}" data-email="{{ config('legal.email') }}"
+                     data-address="{{ config('legal.address') }}" data-country="{{ config('legal.country') }}"
+                     data-updated="{{ config('legal.updated') }}" data-tax-id="{{ config('legal.tax_id') }}"
+                     data-registry="{{ config('legal.registry') }}" data-tax-status="{{ config('legal.tax_status') }}">
                 <a href="/">Failoria</a>
                 <h1>{{ $title }}</h1>
                 @foreach ($legal as [$heading, $body])
@@ -98,6 +108,12 @@
                     <p>{{ $body[0] }}</p>
                 @endforeach
                 <p>{{ config('legal.operator') }} · <a href="mailto:{{ config('legal.email') }}">{{ config('legal.email') }}</a></p>
+                @if (config('legal.tax_id'))
+                    <p>РНОКПП: {{ config('legal.tax_id') }}@if (config('legal.registry')) · {{ config('legal.registry') }}@endif</p>
+                @endif
+                @if (config('legal.address'))
+                    <p>{{ config('legal.address') }}@if (config('legal.country')), {{ config('legal.country') }}@endif</p>
+                @endif
                 <a href="/privacy">Політика конфіденційності</a> · <a href="/terms">Умови використання</a>
             </article>
         @else

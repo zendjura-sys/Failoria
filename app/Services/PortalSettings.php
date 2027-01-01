@@ -23,25 +23,50 @@ class PortalSettings
         'show_app_page',
         'allow_nsfw_mods',
         'cookie_banner_enabled',
+        'announcement_enabled',
+        'play_store_enabled',
         'discord_enabled',
         'firebase_auth_enabled',
         'firebase_analytics_enabled',
     ];
 
     public const ALLOWED_KEYS = [
-        // General / System
+        // General / System & SEO
         'site_name',
+        'site_tagline',
         'site_description',
+        'seo_same_as',
+        'analytics_ga_id',
         'default_locale',
         'maintenance_mode',
+        'maintenance_message',
         'registration_enabled',
         'show_app_page',
         'allow_nsfw_mods',
         'cookie_banner_enabled',
+        // Announcement Banner
+        'announcement_enabled',
+        'announcement_text',
+        'announcement_url',
+        'announcement_tone',
+        // Store & Platform Links
         'android_fallback_url',
+        'play_store_enabled',
+        'play_store_url',
+        'play_store_badge',
+        'steam_url',
+        'itch_url',
+        // Access & Legal Requisites
         'admin_ids',
         'legal_operator',
         'legal_email',
+        'legal_address',
+        'legal_country',
+        'legal_updated',
+        'legal_tax_id',
+        'legal_registry',
+        'legal_phone',
+        'legal_tax_status',
         // Integrations: Firebase
         'firebase_auth_enabled',
         'firebase_analytics_enabled',
@@ -71,6 +96,11 @@ class PortalSettings
         'mail_from_address',
         'mail_from_name',
     ];
+
+    public function forgetCache(): void
+    {
+        Cache::forget(self::CACHE_KEY);
+    }
 
     public function raw(): array
     {
@@ -115,21 +145,49 @@ class PortalSettings
         $str = fn (string $key, ?string $default = ''): string => array_key_exists($key, $db) && $db[$key] !== null
             ? (string) $db[$key]
             : (string) ($default ?? '');
+        $nonEmpty = fn (string $key, ?string $default = ''): string => (array_key_exists($key, $db) && $db[$key] !== null && trim((string) $db[$key]) !== '')
+            ? (string) $db[$key]
+            : (string) ($default ?? '');
 
         return [
-            // System
-            'site_name' => $str('site_name', config('app.name', 'Failoria')),
-            'site_description' => $str('site_description', 'Фентезійна візуальна новела від GCDEV Studio. Знайомтеся з героями, обирайте навички та завантажуйте Failoria.'),
-            'default_locale' => $str('default_locale', config('app.locale', 'uk')),
+            // System & SEO
+            'site_name' => $nonEmpty('site_name', config('app.name', 'Failoria')),
+            'site_tagline' => $str('site_tagline', ''),
+            'site_description' => $nonEmpty('site_description', 'Фентезійна візуальна новела від GCDEV Studio. Знайомтеся з героями, обирайте навички та завантажуйте Failoria.'),
+            'seo_same_as' => $str('seo_same_as', ''),
+            'analytics_ga_id' => $str('analytics_ga_id', ''),
+            'default_locale' => $nonEmpty('default_locale', config('app.locale', 'uk')),
             'maintenance_mode' => $bool('maintenance_mode', false),
+            'maintenance_message' => $str('maintenance_message', ''),
             'registration_enabled' => $bool('registration_enabled', true),
             'show_app_page' => $bool('show_app_page', true),
             'allow_nsfw_mods' => $bool('allow_nsfw_mods', true),
             'cookie_banner_enabled' => $bool('cookie_banner_enabled', true),
+            // Announcement Banner
+            'announcement_enabled' => $bool('announcement_enabled', false),
+            'announcement_text' => $str('announcement_text', ''),
+            'announcement_url' => $str('announcement_url', ''),
+            'announcement_tone' => in_array($str('announcement_tone', 'gold'), ['gold', 'cyan', 'danger'], true)
+                ? $str('announcement_tone', 'gold')
+                : 'gold',
+            // Store Links
             'android_fallback_url' => $str('android_fallback_url', config('app.android_url', '')),
+            'play_store_enabled' => $bool('play_store_enabled', false),
+            'play_store_url' => $str('play_store_url', ''),
+            'play_store_badge' => $str('play_store_badge', 'get') === 'preregister' ? 'preregister' : 'get',
+            'steam_url' => $str('steam_url', ''),
+            'itch_url' => $str('itch_url', ''),
+            // Access & Legal
             'admin_ids' => $str('admin_ids', implode(',', array_filter((array) config('services.admin_ids', [])))),
-            'legal_operator' => $str('legal_operator', config('legal.operator', 'GCDEV Studio')),
-            'legal_email' => $str('legal_email', config('legal.email', 'support@failoria.sbs')),
+            'legal_operator' => $nonEmpty('legal_operator', config('legal.operator', 'GCDEV Studio')),
+            'legal_email' => $nonEmpty('legal_email', config('legal.email', 'support@failoria.sbs')),
+            'legal_address' => $nonEmpty('legal_address', config('legal.address', '')),
+            'legal_country' => $nonEmpty('legal_country', config('legal.country', 'Ukraine')),
+            'legal_updated' => $nonEmpty('legal_updated', config('legal.updated', '')),
+            'legal_tax_id' => $nonEmpty('legal_tax_id', config('legal.tax_id', '')),
+            'legal_registry' => $nonEmpty('legal_registry', config('legal.registry', '')),
+            'legal_phone' => $nonEmpty('legal_phone', config('legal.phone', '')),
+            'legal_tax_status' => $nonEmpty('legal_tax_status', config('legal.tax_status', '')),
             // Firebase
             'firebase_auth_enabled' => $bool('firebase_auth_enabled', true),
             'firebase_analytics_enabled' => $bool('firebase_analytics_enabled', true),
@@ -199,21 +257,38 @@ class PortalSettings
     }
 
     /**
-     * Safe public runtime flags injected into welcome.blade.php.
+     * Safe public runtime flags injected into welcome.blade.php (never leaks secrets or legal_phone).
      */
     public function forPublic(): array
     {
         $all = $this->all();
+        $sameAs = array_values(array_filter(
+            array_map('trim', preg_split('/\R/', $all['seo_same_as']) ?: []),
+            fn ($line) => $line !== '' && preg_match('#\Ahttps://[^\s<>"]+\z#i', $line) === 1,
+        ));
 
         return [
             'site_name' => $all['site_name'],
+            'site_tagline' => $all['site_tagline'],
             'site_description' => $all['site_description'],
+            'seo_same_as' => $sameAs,
+            'analytics_ga_id' => $all['analytics_ga_id'],
             'default_locale' => $all['default_locale'],
             'maintenance_mode' => $all['maintenance_mode'],
+            'maintenance_message' => $all['maintenance_message'],
             'registration_enabled' => $all['registration_enabled'],
             'show_app_page' => $all['show_app_page'],
             'allow_nsfw_mods' => $all['allow_nsfw_mods'],
             'cookie_banner_enabled' => $all['cookie_banner_enabled'],
+            'announcement_enabled' => $all['announcement_enabled'] && trim($all['announcement_text']) !== '',
+            'announcement_text' => $all['announcement_text'],
+            'announcement_url' => $all['announcement_url'],
+            'announcement_tone' => $all['announcement_tone'],
+            'play_store_enabled' => $all['play_store_enabled'] && $all['play_store_url'] !== '',
+            'play_store_url' => $all['play_store_url'],
+            'play_store_badge' => $all['play_store_badge'],
+            'steam_url' => $all['steam_url'],
+            'itch_url' => $all['itch_url'],
             'discord_enabled' => $all['discord_enabled'] && $all['discord_client_id'] !== '' && $all['discord_client_secret'] !== '',
             'discord_invite_url' => $all['discord_invite_url'],
             'firebase_auth_enabled' => $all['firebase_auth_enabled'],
@@ -266,6 +341,13 @@ class PortalSettings
             'android_fallback_url' => ['app.android_url', ''],
             'legal_operator' => ['legal.operator', 'GCDEV Studio'],
             'legal_email' => ['legal.email', 'support@failoria.sbs'],
+            'legal_address' => ['legal.address', ''],
+            'legal_country' => ['legal.country', 'Ukraine'],
+            'legal_updated' => ['legal.updated', ''],
+            'legal_tax_id' => ['legal.tax_id', ''],
+            'legal_registry' => ['legal.registry', ''],
+            'legal_phone' => ['legal.phone', ''],
+            'legal_tax_status' => ['legal.tax_status', ''],
             'firebase_api_key' => ['services.firebase.api_key', ''],
             'firebase_auth_domain' => ['services.firebase.auth_domain', ''],
             'firebase_project_id' => ['services.firebase.project_id', ''],

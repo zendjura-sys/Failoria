@@ -334,14 +334,16 @@ function App() {
             <main className="maintenance-screen">
                 <div className="maintenance-card surface-card">
                     <img src="/art/logo.webp" alt="Failoria" className="maint-logo" />
-                    <span className="pill gold">Failoria · Maintenance</span>
+                    <span className="pill gold">{portalSettings.site_name || 'Failoria'}</span>
                     <h1>{lang === 2 ? 'Scheduled Maintenance' : lang === 1 ? 'Технические работы' : 'Технічні роботи'}</h1>
                     <p className="muted-copy">
-                        {lang === 2
-                            ? 'We are updating the Failoria portal. Please check back shortly.'
-                            : lang === 1
-                              ? 'Обновляем портал Failoria. Загляните чуть позже.'
-                              : 'Оновлюємо портал Failoria. Завітайте трохи пізніше.'}
+                        {portalSettings.maintenance_message
+                            ? portalSettings.maintenance_message
+                            : lang === 2
+                              ? 'We are updating the Failoria portal. Please check back shortly.'
+                              : lang === 1
+                                ? 'Обновляем портал Failoria. Загляните чуть позже.'
+                                : 'Оновлюємо портал Failoria. Завітайте трохи пізніше.'}
                     </p>
                     {portalSettings.discord_invite_url && (
                         <a className="btn gold sm" href={portalSettings.discord_invite_url} target="_blank" rel="noreferrer">
@@ -375,12 +377,29 @@ function App() {
         return page === id;
     };
 
+    const showAnnouncement = Boolean(portalSettings.announcement_enabled && portalSettings.announcement_text);
 
     return (
         <>
             <a className="skip-link" href="#main-content">
                 {lang === 2 ? 'Skip to content' : lang === 1 ? 'Перейти к содержимому' : 'Перейти до вмісту'}
             </a>
+            {showAnnouncement && (
+                <div className={'site-announcement ' + (portalSettings.announcement_tone || 'gold')} role="region" aria-label="Announcement">
+                    {portalSettings.announcement_url ? (
+                        <a
+                            href={portalSettings.announcement_url}
+                            target={portalSettings.announcement_url.startsWith('https://') ? '_blank' : undefined}
+                            rel={portalSettings.announcement_url.startsWith('https://') ? 'noreferrer' : undefined}
+                        >
+                            <span>{portalSettings.announcement_text}</span>
+                            <ArrowUpRight size={14} />
+                        </a>
+                    ) : (
+                        <span>{portalSettings.announcement_text}</span>
+                    )}
+                </div>
+            )}
             {/* Clean Player-Only Top Navigation Bar */}
             <header className={'site-header ' + (scrolled || page !== 'home' ? 'solid' : '')}>
                 <div className="header-inner">

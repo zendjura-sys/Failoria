@@ -755,4 +755,132 @@ class PortalRedesignTest extends TestCase
             ->assertSee('404', false)
             ->assertSee('Failoria', false);
     }
+
+    public function test_full_admin_settings_legal_privacy_and_system_health(): void
+    {
+        $this->migrateMemory();
+        \Illuminate\Support\Facades\Cache::flush();
+
+        $admin = 'https://admin.'.parse_url(config('app.url'), PHP_URL_HOST);
+        $api = config('app.url').'/api/failoria/';
+
+        $creatorToken = $this->postJson($api.'auth/register', [
+            'login' => 'Monsory',
+            'password' => 'creator-monsory-pass',
+        ])->assertOk()->json('token');
+
+        $playerToken = $this->postJson($api.'auth/register', [
+            'login' => 'regularplayer',
+            'password' => 'player-secret-pass',
+        ])->assertOk()->json('token');
+
+        // 1. Strict validation rejects unsafe / malformed fields
+        $this->withToken($creatorToken)->putJson($admin.'/settings', [
+            'seo_same_as' => "https://discord.gg/failoria\nhttp://insecure.example",
+        ])->assertStatus(422);
+
+        $this->withToken($creatorToken)->putJson($admin.'/settings', [
+            'announcement_url' => 'javascript:alert(1)',
+        ])->assertStatus(422);
+
+        $this->withToken($creatorToken)->putJson($admin.'/settings', [
+            'legal_tax_id' => 'not-digits',
+        ])->assertStatus(422);
+
+        $this->withToken($creatorToken)->putJson($admin.'/settings', [
+            'analytics_ga_id' => 'BAD-ID',
+        ])->assertStatus(422);
+
+        // 2. Save full Glendale-grade settings (SEO, Announcement, Stores, Legal Requisites including private phone)
+        $this->withToken($creatorToken)->putJson($admin.'/settings', [
+            'site_tagline' => 'Dark Fantasy RPG & Visual Novel',
+            'seo_same_as' => "https://discord.gg/failoria\nhttps://x.com/failoriagame",
+            'analytics_ga_id' => 'G-FAILORIA99',
+            'maintenance_message' => 'Оновлюємо ігрові сервери до v0.23.',
+            'announcement_enabled' => true,
+            'announcement_text' => 'Доступна нова глава «Тіні Ешвейлу»!',
+            'announcement_url' => '/app',
+            'announcement_tone' => 'cyan',
+            'play_store_enabled' => true,
+            'play_store_url' => 'https://play.google.com/store/apps/details?id=com.gcdev.failoria',
+            'play_store_badge' => 'preregister',
+            'steam_url' => 'https://store.steampowered.com/app/999999/Failoria/',
+            'itch_url' => 'https://gcdev.itch.io/failoria',
+            'legal_operator' => 'ФОП Монсорі',
+            'legal_email' => 'legal@failoria.sbs',
+            'legal_address' => 'м. Київ, вул. Хрещатик, 1',
+            'legal_country' => 'Україна',
+            'legal_updated' => '2027-01-01',
+            'legal_tax_id' => '1234567890',
+            'legal_registry' => 'ЄДР №20270101',
+            'legal_phone' => '+380671234567',
+            'legal_tax_status' => 'Платник єдиного податку 3 групи',
+        ])->assertOk()
+            ->assertJsonPath('site_tagline', 'Dark Fantasy RPG & Visual Novel')
+            ->assertJsonPath('announcement_enabled', true)
+            ->assertJsonPath('play_store_badge', 'preregister')
+            ->assertJsonPath('legal_tax_id', '1234567890')
+            ->assertJsonPath('legal_phone', '+380671234567');
+
+        // 3. Public pages reflect tagline, JSON-LD sameAs, announcement, store URLs, legal requisites,
+        //    and NEVER expose private legal_phone!
+        $site = rtrim((string) config('app.url'), '/');
+        $homeHtml = $this->withoutVite()->get($site.'/')
+            ->assertOk()
+            ->assertSee('Dark Fantasy RPG &amp; Visual Novel', false)
+            ->assertSee('https://discord.gg/failoria', false)
+            ->assertSee('https://x.com/failoriagame', false)
+            ->assertSee('announcement_enabled', false)
+            ->assertSee('https://store.steampowered.com/app/999999/Failoria/', false)
+            ->getContent();
+        $this->assertStringNotContainsString('+380671234567', $homeHtml);
+
+        $privacyHtml = $this->withoutVite()->get($site.'/privacy')
+            ->assertOk()
+            ->assertSee('ФОП Монсорі', false)
+            ->assertSee('1234567890', false)
+            ->assertSee('ЄДР №20270101', false)
+            ->assertSee('м. Київ, вул. Хрещатик, 1', false)
+            ->getContent();
+        $this->assertStringNotContainsString('+380671234567', $privacyHtml);
+
+        // 4. Non-admin player gets 403 on system health & operations
+        $this->withToken($playerToken)->getJson($admin.'/system/health')->assertForbidden();
+        $this->withToken($playerToken)->postJson($admin.'/system/cache-clear')->assertForbidden();
+        $this->withToken($playerToken)->postJson($admin.'/integrations/test')->assertForbidden();
+
+        // 5. System health, cache clear, log clear, and integrations self-test work & record audit log
+        $this->withToken($creatorToken)->getJson($admin.'/system/health')
+            ->assertOk()
+            ->assertJsonPath('database.ok', true)
+            ->assertJsonStructure([
+                'runtime' => ['php', 'laravel', 'env', 'upload_max', 'post_max', 'memory_limit'],
+                'database' => ['ok', 'driver', 'latency_ms', 'tables'],
+                'storage' => ['storage_writable', 'cache_writable', 'covers_dir_ready'],
+                'queue' => ['pending', 'failed_total', 'failed'],
+                'log' => ['size_kb', 'entries'],
+                'integrations',
+            ]);
+
+        $this->withToken($creatorToken)->postJson($admin.'/system/cache-clear')
+            ->assertOk()
+            ->assertJsonPath('ok', true);
+
+        $this->withToken($creatorToken)->postJson($admin.'/system/log-clear')
+            ->assertOk()
+            ->assertJsonPath('ok', true);
+
+        $this->withToken($creatorToken)->postJson($admin.'/integrations/test')
+            ->assertOk()
+            ->assertJsonPath('ok', true)
+            ->assertJsonCount(4, 'checks');
+
+        $auditActions = collect($this->withToken($creatorToken)->getJson($admin.'/audit')->assertOk()->json('logs'))
+            ->pluck('action')->all();
+        $this->assertContains('system.cache_cleared', $auditActions);
+        $this->assertContains('system.log_cleared', $auditActions);
+        $this->assertContains('integrations.tested', $auditActions);
+
+        \Illuminate\Support\Facades\Cache::flush();
+    }
 }

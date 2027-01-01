@@ -39,19 +39,50 @@ class SettingsController extends Controller
         abort_unless($allowed, 403, 'Недостатньо прав для зміни цих налаштувань.');
 
         $data = $request->validate([
-            // System
+            // System & SEO
             'site_name' => ['sometimes', 'nullable', 'string', 'max:64'],
+            'site_tagline' => ['sometimes', 'nullable', 'string', 'max:140'],
             'site_description' => ['sometimes', 'nullable', 'string', 'max:300'],
+            'seo_same_as' => ['sometimes', 'nullable', 'string', 'max:2000', function (string $attribute, mixed $value, \Closure $fail) {
+                foreach (preg_split('/\R/', (string) $value) ?: [] as $line) {
+                    if (trim($line) !== '' && preg_match('#\Ahttps://[^\s<>"]+\z#i', trim($line)) !== 1) {
+                        $fail('Кожен рядок має бути повною адресою з https://');
+
+                        return;
+                    }
+                }
+            }],
+            'analytics_ga_id' => ['sometimes', 'nullable', 'string', 'regex:/^G-[A-Za-z0-9]{4,16}$/'],
             'default_locale' => ['sometimes', 'string', 'in:uk,ru,en'],
             'maintenance_mode' => ['sometimes', 'boolean'],
+            'maintenance_message' => ['sometimes', 'nullable', 'string', 'max:500'],
             'registration_enabled' => ['sometimes', 'boolean'],
             'show_app_page' => ['sometimes', 'boolean'],
             'allow_nsfw_mods' => ['sometimes', 'boolean'],
             'cookie_banner_enabled' => ['sometimes', 'boolean'],
+            // Announcement Banner
+            'announcement_enabled' => ['sometimes', 'boolean'],
+            'announcement_text' => ['sometimes', 'nullable', 'string', 'max:240'],
+            'announcement_url' => ['sometimes', 'nullable', 'string', 'max:300', 'regex:#^(/[^/\s][^\s]*|/|https://[^\s]+)$#'],
+            'announcement_tone' => ['sometimes', 'string', 'in:gold,cyan,danger'],
+            // Store Links
             'android_fallback_url' => ['sometimes', 'nullable', 'url:https', 'max:2048', 'regex:/^https:\/\//'],
+            'play_store_enabled' => ['sometimes', 'boolean'],
+            'play_store_url' => ['sometimes', 'nullable', 'url:https', 'max:512', 'regex:/^https:\/\//'],
+            'play_store_badge' => ['sometimes', 'string', 'in:get,preregister'],
+            'steam_url' => ['sometimes', 'nullable', 'url:https', 'max:512', 'regex:/^https:\/\//'],
+            'itch_url' => ['sometimes', 'nullable', 'url:https', 'max:512', 'regex:/^https:\/\//'],
+            // Access & Legal Requisites
             'admin_ids' => ['sometimes', 'nullable', 'string', 'max:500'],
-            'legal_operator' => ['sometimes', 'nullable', 'string', 'max:120'],
-            'legal_email' => ['sometimes', 'nullable', 'email', 'max:160'],
+            'legal_operator' => ['sometimes', 'nullable', 'string', 'max:160'],
+            'legal_email' => ['sometimes', 'nullable', 'email', 'max:190'],
+            'legal_address' => ['sometimes', 'nullable', 'string', 'max:250'],
+            'legal_country' => ['sometimes', 'nullable', 'string', 'max:80'],
+            'legal_updated' => ['sometimes', 'nullable', 'date_format:Y-m-d'],
+            'legal_tax_id' => ['sometimes', 'nullable', 'string', 'regex:/^\d{8,10}$/'],
+            'legal_registry' => ['sometimes', 'nullable', 'string', 'max:120'],
+            'legal_phone' => ['sometimes', 'nullable', 'string', 'max:32', 'regex:/^[+\d\s()\-]{7,32}$/'],
+            'legal_tax_status' => ['sometimes', 'nullable', 'string', 'max:200'],
             // Firebase
             'firebase_auth_enabled' => ['sometimes', 'boolean'],
             'firebase_analytics_enabled' => ['sometimes', 'boolean'],

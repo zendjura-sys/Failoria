@@ -38,6 +38,7 @@ import { AdminUsersPanel, roleLabels } from './admin-users';
 import { AdminMailPanel } from './admin-mail';
 import { AdminDlcPanel } from './admin-dlc';
 import { AdminNewsPanel } from './admin-news';
+import { AdminSettingsPanel } from './admin-settings';
 
 const pick = (lang) => (uk, ru, en) => [uk, ru, en][lang];
 
@@ -983,243 +984,19 @@ export function Admin({ account, t, lang, changeLang }) {
                                FULL SYSTEM SETTINGS TAB (Zero-.env portal administration)
                                ================================================================= */}
                             {tab === 'settings' && settingsDraft && (
-                                <div className="adm-stack">
-                                    {settingsMsg && <div className="status-msg" role="status">{settingsMsg}</div>}
-                                    {settingsErr && <div className="status-msg error" role="alert">{settingsErr}</div>}
-
-                                    <form
-                                        className="adm-stack"
-                                        onSubmit={(e) => {
-                                            e.preventDefault();
-                                            saveSettings({
-                                                site_name: settingsDraft.site_name || 'Failoria',
-                                                site_description: settingsDraft.site_description || '',
-                                                default_locale: settingsDraft.default_locale || 'uk',
-                                                maintenance_mode: Boolean(settingsDraft.maintenance_mode),
-                                                registration_enabled: Boolean(settingsDraft.registration_enabled),
-                                                show_app_page: Boolean(settingsDraft.show_app_page),
-                                                allow_nsfw_mods: Boolean(settingsDraft.allow_nsfw_mods),
-                                                cookie_banner_enabled: Boolean(settingsDraft.cookie_banner_enabled),
-                                                android_fallback_url: settingsDraft.android_fallback_url || null,
-                                                admin_ids: settingsDraft.admin_ids || '',
-                                                legal_operator: settingsDraft.legal_operator || '',
-                                                legal_email: settingsDraft.legal_email || null,
-                                            });
-                                        }}
-                                    >
-                                        <div className="adm-split-even">
-                                            {/* Left: General & Feature Flags */}
-                                            <section className="adm-panel adm-form">
-                                                <div className="adm-panel-head">
-                                                    <div className="adm-head-title">
-                                                        <Settings size={17} className="gold-ico" />
-                                                        <h3>{l('Основні параметри та режими', 'Основные параметры и режимы', 'General & feature flags')}</h3>
-                                                    </div>
-                                                </div>
-
-                                                <div className="adm-field-pair">
-                                                    <label>
-                                                        {l('Назва порталу', 'Название портала', 'Portal name')}
-                                                        <input
-                                                            value={settingsDraft.site_name || ''}
-                                                            onChange={(e) => updateDraft('site_name', e.target.value)}
-                                                            placeholder="Failoria"
-                                                        />
-                                                    </label>
-                                                    <label>
-                                                        {l('Мова за замовчуванням', 'Язык по умолчанию', 'Default language')}
-                                                        <select
-                                                            value={settingsDraft.default_locale || 'uk'}
-                                                            onChange={(e) => updateDraft('default_locale', e.target.value)}
-                                                        >
-                                                            <option value="uk">Українська (uk)</option>
-                                                            <option value="ru">Русский (ru)</option>
-                                                            <option value="en">English (en)</option>
-                                                        </select>
-                                                    </label>
-                                                </div>
-
-                                                <label>
-                                                    {l('Опис сайту (SEO meta description)', 'Описание сайта (SEO meta description)', 'Site meta description')}
-                                                    <textarea
-                                                        rows={2}
-                                                        value={settingsDraft.site_description || ''}
-                                                        onChange={(e) => updateDraft('site_description', e.target.value)}
-                                                    />
-                                                </label>
-
-                                                <div className="adm-toggle-stack">
-                                                    <label className={'adm-toggle-card ' + (settingsDraft.maintenance_mode ? 'danger-card' : '')}>
-                                                        <div>
-                                                            <strong>{l('Режим технічних робіт', 'Режим технических работ', 'Maintenance mode')}</strong>
-                                                            <span>{l('Тимчасово закриває публічний сайт, залишаючи адмінку доступною.', 'Временно закрывает публичный сайт, оставляя админку доступной.', 'Shows a maintenance screen on failoria.sbs while keeping admin open.')}</span>
-                                                        </div>
-                                                        <input
-                                                            type="checkbox"
-                                                            className="switch-input danger"
-                                                            checked={Boolean(settingsDraft.maintenance_mode)}
-                                                            onChange={(e) => updateDraft('maintenance_mode', e.target.checked)}
-                                                        />
-                                                    </label>
-
-                                                    <label className="adm-toggle-card">
-                                                        <div>
-                                                            <strong>{l('Реєстрація нових акаунтів', 'Регистрация новых аккаунтов', 'New user registrations')}</strong>
-                                                            <span>{l('Дозволяє створення нових акаунтів на /account.', 'Разрешает создание новых аккаунтов на /account.', 'Allow new players to register on /account.')}</span>
-                                                        </div>
-                                                        <input
-                                                            type="checkbox"
-                                                            className="switch-input cyan"
-                                                            checked={Boolean(settingsDraft.registration_enabled)}
-                                                            onChange={(e) => updateDraft('registration_enabled', e.target.checked)}
-                                                        />
-                                                    </label>
-
-                                                    <label className="adm-toggle-card">
-                                                        <div>
-                                                            <strong>{l('Сторінка завантаження /app', 'Страница загрузки /app', 'Show /app download page')}</strong>
-                                                            <span>{l('Публічний доступ до релізів і магазинів.', 'Публичный доступ к релизам и магазинам.', 'Public access to release downloads and stores.')}</span>
-                                                        </div>
-                                                        <input
-                                                            type="checkbox"
-                                                            className="switch-input cyan"
-                                                            checked={Boolean(settingsDraft.show_app_page)}
-                                                            onChange={(e) => updateDraft('show_app_page', e.target.checked)}
-                                                        />
-                                                    </label>
-
-                                                    <label className="adm-toggle-card">
-                                                        <div>
-                                                            <strong>{l('Категорія модів 18+ у каталозі', 'Категория модов 18+ в каталоге', 'Allow 18+ mod category')}</strong>
-                                                            <span>{l('Якщо вимкнено — фільтр 18+ та дорослі моди повністю приховані.', 'Если выключено — фильтр 18+ и взрослые моды полностью скрыты.', 'When disabled, 18+ filter and tagged mods are hidden globally.')}</span>
-                                                        </div>
-                                                        <input
-                                                            type="checkbox"
-                                                            className="switch-input cyan"
-                                                            checked={Boolean(settingsDraft.allow_nsfw_mods)}
-                                                            onChange={(e) => updateDraft('allow_nsfw_mods', e.target.checked)}
-                                                        />
-                                                    </label>
-
-                                                    <label className="adm-toggle-card">
-                                                        <div>
-                                                            <strong>{l('Банер згоди на файли cookie', 'Баннер согласия на файлы cookie', 'Cookie consent banner')}</strong>
-                                                            <span>{l('Показує запит на згоду та керує запуском Firebase Analytics.', 'Показывает запрос согласия и управляет запуском Firebase Analytics.', 'Displays the consent prompt and gates Firebase Analytics.')}</span>
-                                                        </div>
-                                                        <input
-                                                            type="checkbox"
-                                                            className="switch-input cyan"
-                                                            checked={settingsDraft.cookie_banner_enabled !== false}
-                                                            onChange={(e) => updateDraft('cookie_banner_enabled', e.target.checked)}
-                                                        />
-                                                    </label>
-                                                </div>
-                                            </section>
-
-                                            {/* Right: Access, Legal & System Diagnostics */}
-                                            <div className="adm-stack">
-                                                <section className="adm-panel adm-form">
-                                                    <div className="adm-panel-head">
-                                                        <div className="adm-head-title">
-                                                            <KeyRound size={17} className="cyan-ico" />
-                                                            <h3>{l('Права доступу та юридичні реквізити', 'Права доступа и юридические реквизиты', 'Admin access & legal details')}</h3>
-                                                        </div>
-                                                    </div>
-
-                                                    <label>
-                                                        {l('ID адміністраторів (users.id через кому)', 'ID администраторов (users.id через запятую)', 'Administrator IDs (comma-separated users.id)')}
-                                                        <input
-                                                            value={settingsDraft.admin_ids || ''}
-                                                            onChange={(e) => updateDraft('admin_ids', e.target.value)}
-                                                            placeholder="1, 2"
-                                                        />
-                                                        <small className="muted-copy small">
-                                                            {l('Ваш поточний ID захищено від випадкового видалення.', 'Ваш текущий ID защищён от случайного удаления.', 'Your current admin ID is protected against accidental lockout.')}
-                                                        </small>
-                                                    </label>
-
-                                                    <label>
-                                                        {l('Запасне посилання Android APK (HTTPS)', 'Запасная ссылка Android APK (HTTPS)', 'Fallback Android APK URL (HTTPS)')}
-                                                        <input
-                                                            type="url"
-                                                            value={settingsDraft.android_fallback_url || ''}
-                                                            onChange={(e) => updateDraft('android_fallback_url', e.target.value)}
-                                                            placeholder="https://..."
-                                                        />
-                                                    </label>
-
-                                                    <div className="adm-field-pair">
-                                                        <label>
-                                                            {l('Оператор даних (/privacy, /terms)', 'Оператор данных (/privacy, /terms)', 'Legal operator (/privacy, /terms)')}
-                                                            <input
-                                                                value={settingsDraft.legal_operator || ''}
-                                                                onChange={(e) => updateDraft('legal_operator', e.target.value)}
-                                                                placeholder="GCDEV Studio"
-                                                            />
-                                                        </label>
-                                                        <label>
-                                                            {l('Юридичний e-mail', 'Юридический e-mail', 'Legal contact e-mail')}
-                                                            <input
-                                                                type="email"
-                                                                value={settingsDraft.legal_email || ''}
-                                                                onChange={(e) => updateDraft('legal_email', e.target.value)}
-                                                                placeholder="support@failoria.sbs"
-                                                            />
-                                                        </label>
-                                                    </div>
-
-                                                    <button type="submit" className="btn gold full" disabled={savingSettings}>
-                                                        <Save size={16} />
-                                                        {l('Зберегти системні налаштування', 'Сохранить системные настройки', 'Save system settings')}
-                                                    </button>
-                                                </section>
-
-                                                <section className="adm-panel">
-                                                    <div className="adm-panel-head">
-                                                        <div className="adm-head-title">
-                                                            <Server size={17} className="gold-ico" />
-                                                            <h3>{l('Діагностика сервера та розділи', 'Диагностика сервера и разделы', 'Server diagnostics & links')}</h3>
-                                                        </div>
-                                                    </div>
-                                                    <div className="adm-diag-box">
-                                                        <div>
-                                                            <span>APP_URL</span>
-                                                            <code>{diag.app_url}</code>
-                                                        </div>
-                                                        <div>
-                                                            <span>DB Driver</span>
-                                                            <code>{diag.db_connection}</code>
-                                                        </div>
-                                                        <div>
-                                                            <span>PHP / Laravel</span>
-                                                            <code>{diag.php_version} / {diag.laravel_version}</code>
-                                                        </div>
-                                                        <div>
-                                                            <span>Firebase / Discord</span>
-                                                            <strong className="cyan-txt">
-                                                                {diag.firebase_configured ? 'FB ✓' : 'FB —'} · {diag.discord_configured ? 'DC ✓' : 'DC —'}
-                                                            </strong>
-                                                        </div>
-                                                    </div>
-                                                    <div className="adm-links-grid spaced-top">
-                                                        {[
-                                                            [t.mods, '/mods', data.mod ? t.ready : t.pending],
-                                                            [t.wiki, '/wiki', data.wiki + ' skills'],
-                                                            [t.developers, '/developers', 'Valkyrie v' + engineVer],
-                                                            [t.docs, '/docs', t.ready],
-                                                        ].map(([name, url, val]) => (
-                                                            <a key={url} className="adm-link-row" href={data.site + url} target="_blank" rel="noreferrer">
-                                                                <span>{name}</span>
-                                                                <em className="adm-badge cyan">{val}</em>
-                                                                <ArrowUpRight size={15} />
-                                                            </a>
-                                                        ))}
-                                                    </div>
-                                                </section>
-                                            </div>
-                                        </div>
-                                    </form>
-                                </div>
+                                <AdminSettingsPanel
+                                    user={user}
+                                    data={data}
+                                    engineVer={engineVer}
+                                    settingsDraft={settingsDraft}
+                                    updateDraft={updateDraft}
+                                    saveSettings={saveSettings}
+                                    savingSettings={savingSettings}
+                                    settingsMsg={settingsMsg}
+                                    settingsErr={settingsErr}
+                                    lang={lang}
+                                    t={t}
+                                />
                             )}
 
                             {tab === 'deploy' && <SiteUpdatePanel user={user} lang={lang} t={t} />}

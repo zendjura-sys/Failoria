@@ -5208,6 +5208,103 @@ textarea:focus-visible {
     min-width: 0;
 }
 
+/* Site-wide Announcement Bar & Admin Full Settings Subtabs / Health / Logs */
+.site-announcement {
+    position: relative;
+    z-index: 45;
+    padding: 9px 16px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border-gold);
+    background: #1a1c38;
+    color: var(--accent-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.site-announcement a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: inherit;
+    text-decoration: none;
+}
+.site-announcement a:hover {
+    text-decoration: underline;
+}
+.site-announcement.cyan {
+    border-bottom-color: var(--border-cyan);
+    background: #112237;
+    color: var(--accent-cyan);
+}
+.site-announcement.danger {
+    border-bottom-color: var(--border-danger);
+    background: #2b1322;
+    color: #ff9ab1;
+}
+.site-announcement.preview {
+    border: 1px solid var(--border-gold);
+    border-radius: var(--radius-md);
+}
+.adm-subtabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.adm-subtab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    transition: border-color var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
+}
+.adm-subtab:hover {
+    color: var(--text-primary);
+    background: var(--bg-elevated);
+}
+.adm-subtab.active {
+    border-color: var(--accent-cyan);
+    background: var(--bg-elevated);
+    color: var(--accent-cyan);
+}
+.adm-health-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+}
+.adm-action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+.adm-log-box {
+    max-height: 300px;
+    overflow: auto;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background: var(--bg-code);
+    border: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: #d4d8ee;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+.danger-txt {
+    color: #ff9ab1;
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;

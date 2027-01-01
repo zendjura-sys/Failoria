@@ -90,6 +90,7 @@ Route::middleware(['throttle:60,1', PortalAdmin::class])->group(function () {
 
     Route::get('/audit', [AdminUserController::class, 'audit']);
     Route::get('/settings', [SettingsController::class, 'show']);
+    Route::get('/system/health', [\App\Http\Controllers\AdminSystemController::class, 'health'])->middleware(PortalAdmin::class.':settings');
     Route::get('/users', [AdminUserController::class, 'index'])->middleware(PortalAdmin::class.':users');
     Route::get('/mail', [MailBroadcastController::class, 'index'])->middleware(PortalAdmin::class.':mail');
     Route::get('/dlc', [DlcAdminController::class, 'index'])->middleware(PortalAdmin::class.':releases');
@@ -102,6 +103,11 @@ Route::middleware(['throttle:400,1', PortalAdmin::class])->group(function () {
     Route::post('/update', [SiteUpdateController::class, 'trigger'])->middleware(PortalAdmin::class.':deploy');
 
     Route::put('/settings', [SettingsController::class, 'update']);
+    Route::post('/system/cache-clear', [\App\Http\Controllers\AdminSystemController::class, 'clearCache'])->middleware(PortalAdmin::class.':settings');
+    Route::post('/system/log-clear', [\App\Http\Controllers\AdminSystemController::class, 'clearLog'])->middleware(PortalAdmin::class.':settings');
+    Route::post('/system/queue/retry', [\App\Http\Controllers\AdminSystemController::class, 'retryFailedJobs'])->middleware(PortalAdmin::class.':settings');
+    Route::post('/system/queue/flush', [\App\Http\Controllers\AdminSystemController::class, 'flushFailedJobs'])->middleware(PortalAdmin::class.':settings');
+    Route::post('/integrations/test', [\App\Http\Controllers\AdminSystemController::class, 'testIntegrations'])->middleware(PortalAdmin::class.':integrations');
     Route::put('/users/{id}/access', [AdminUserController::class, 'updateAccess'])->whereNumber('id')->middleware(PortalAdmin::class.':roles');
     Route::delete('/users/{id}/devices', [AdminUserController::class, 'revokeDevices'])->whereNumber('id')->middleware(PortalAdmin::class.':users');
 

@@ -99,24 +99,25 @@ function device() {
 }
 
 export function DownloadPage({ lang, t }) {
-    const raw = document.getElementById('app').dataset.release;
-    const { version, engine_version: engineVersion = '1.0.0', links = {}, files = {} } = raw ? JSON.parse(raw) : {};
-    const [shot, show] = useState(0);
-    const [copiedSha, setCopiedSha] = useState('');
-    const names = labels.shots[lang].split('|');
-    const available = (k) => files[k] || links[k];
-    const preferred = device().find(available);
-    const groups = desktop.includes(preferred) ? [desktop, mobile] : [mobile, desktop];
+    const appEl = document.getElementById('app');
+    const raw = appEl?.dataset.release;
+    const rawSettings = appEl?.dataset.settings;
+    const { version, links = {}, files = {} } = raw ? JSON.parse(raw) : {};
+    const pSettings = rawSettings ? JSON.parse(rawSettings) : {};
+    const mergedLinks = { ...links };
+    if (pSettings.play_store_enabled && pSettings.play_store_url && !mergedLinks.google_play) {
+        mergedLinks.google_play = pSettings.play_store_url;
+    }
+    if (pSettings.steam_url) mergedLinks.steam = pSettings.steam_url;
+    if (pSettings.itch_url) mergedLinks.itch = pSettings.itch_url;
+    const displayNames = { ...platforms, steam: 'Steam', itch: 'itch.io' };
+    const desktopWithStores = [...desktop, 'steam', 'itch'];
 
-    const copySha = async (sha) => {
-        try {
-            await navigator.clipboard.writeText(sha);
-            setCopiedSha(sha);
-            setTimeout(() => setCopiedSha(''), 1800);
-        } catch {
-            /* Clipboard unavailable. */
-        }
-    };
+    const [shot, show] = useState(0);
+    const names = labels.shots[lang].split('|');
+    const available = (k) => files[k] || mergedLinks[k];
+    const preferred = device().find(available);
+    const groups = desktopWithStores.includes(preferred) ? [desktopWithStores, mobile] : [mobile, desktopWithStores];
 
     return (
         <div className="release-grid">
@@ -125,7 +126,7 @@ export function DownloadPage({ lang, t }) {
                     <span className="pill gold">Failoria {version ? 'v' + version : 'v0.22'}</span>
                 </div>
                 <p className="lead-text">{t.chapters}</p>
-                {!Object.keys(platforms).some(available) && <p className="callout-box">{labels.pending[lang]}</p>}
+                {!Object.keys(displayNames).some(available) && <p className="callout-box">{labels.pending[lang]}</p>}
                 {groups.map((group) => {
                     const keys = group
                         .filter(available)
@@ -134,22 +135,26 @@ export function DownloadPage({ lang, t }) {
                     return (
                         <section key={group[0]} className="platform-group">
                             <h3>
-                                {group === desktop ? <Monitor size={20} /> : <Smartphone size={20} />}
-                                {(group === desktop ? labels.desktop : labels.phone)[lang]}
+                                {group === desktopWithStores ? <Monitor size={20} /> : <Smartphone size={20} />}
+                                {(group === desktopWithStores ? labels.desktop : labels.phone)[lang]}
                             </h3>
                             <div className="build-cards">
                                 {keys.map((k) => {
                                     const file = files[k];
+                                    const badge = k === 'google_play' && pSettings.play_store_badge === 'preregister'
+                                        ? ['Передреєстрація', 'Предрегистрация', 'Pre-register'][lang]
+                                        : null;
                                     return (
                                         <div className={'build-card ' + (preferred === k ? 'featured' : '')} key={k}>
                                             <div className="build-card-top">
                                                 <div>
-                                                    <div className="build-name">{platforms[k]}</div>
+                                                    <div className="build-name">{displayNames[k]}</div>
                                                     {preferred === k && <span className="pill cyan">{labels.recommended[lang]}</span>}
+                                                    {badge && <span className="pill gold">{badge}</span>}
                                                 </div>
                                                 <a
                                                     className={'btn ' + (preferred === k ? 'gold' : 'outline')}
-                                                    href={file ? '/app/files/' + k + '/' + file.sha256 : links[k]}
+                                                    href={file ? '/app/files/' + k + '/' + file.sha256 : mergedLinks[k]}
                                                     target={file ? undefined : '_blank'}
                                                     rel={file ? undefined : 'noreferrer'}
                                                 >
