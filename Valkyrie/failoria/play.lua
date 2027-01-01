@@ -180,7 +180,7 @@ local function action(id)
   end
  elseif id=='prev' then page=page-1
  elseif id=='more' then page=page+1
- elseif id=='settings' or id=='history' or shelf[id] or id=='updates' or id=='help' or id=='mods' or id=='bag' or id=='people' or id=='pause' or id=='awards' then
+ elseif id=='settings' or id=='history' or shelf[id] or id=='updates' or id=='credits' or id=='help' or id=='mods' or id=='bag' or id=='people' or id=='pause' or id=='awards' then
   open(id)
   if id=='mods' then modNotice='';if #library==0 and #dlcItems==0 and phase=='' then modsTab='mods' end end
   if shelf[id] then refreshSlots() end

@@ -47,15 +47,18 @@ init python:
 
 label start:
     scene bg crossroads with Dissolve(1.2)
+    play ambience street fadein 1.5
+    play sound steps
     "Вечір після дощу. У пакеті ще тепла локшина. До дому лишився один перехід.¦Вечер после дождя. В пакете ещё тёплая лапша. До дома остался один переход.¦Evening after the rain. The noodles in your bag are still warm. One more crossing and you're home."
     $ quick_menu = False
     window hide
-    play sound horn
+    play sound truck
     scene bg crossroads at headlights
-    pause 0.9
+    pause 1.6
     scene white
     with Dissolve(0.15)
-    play sound wood
+    play sound crash
+    stop ambience fadeout 0.5
     scene black
     with Dissolve(0.7)
     $ quick_menu = True
@@ -279,6 +282,7 @@ label road:
         "Блискавичний Ривок — і ти вже стоїш у гобліна на дорозі. Він в’їжджає відром тобі в груди.¦Молниеносный Рывок — и ты уже стоишь у гоблина на пути. Он въезжает ведром тебе в грудь.¦Lightning Dash, and you're already in the goblin's way. He rams his bucket into your chest."
     else:
         "Ти хапаєш мішок. Гоблін ще кілька кроків біжить на місці й лише тоді помічає.¦Ты хватаешь мешок. Гоблин ещё несколько шагов бежит на месте и только потом замечает.¦You grab the sack. The goblin runs on the spot for a few steps before he notices."
+    play sound goblin
     goblin scared "Ґик! Не їж Бубу! Буба невинний! Відро саме наділося!¦Гык! Не ешь Бубу! Буба невиновен! Ведро само наделось!¦Eek! No eat Buba! Buba innocent! Bucket put itself on!"
 
     menu:
@@ -434,6 +438,7 @@ label livio:
 # Приручення: невеликий шанс. Невдача нічого не забирає, а іскра на долоні додає шансу наступного разу.
 label tame_dragon:
     $ tamed = renpy.random.randint(1, 100) <= chance
+    play sound wings
     "Ти простягаєш порожню долоню. Червона тінь робить коло над брамою й каменем падає вниз.¦Ты протягиваешь пустую ладонь. Алая тень делает круг над воротами и камнем падает вниз.¦You hold out an empty palm. The crimson shadow circles the gate and drops like a stone."
     if not tamed:
         $ dragon_spark = True

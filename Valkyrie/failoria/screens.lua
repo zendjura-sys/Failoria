@@ -182,7 +182,7 @@ local library,dlcItems,episode,node,episodeBg={},{},nil,nil,nil
 local modsTab,modNotice='mods',''
 local dlActive,dlDone,dlTotal,dlItemsDone,dlItemsTotal,dlItem=false,0,0,0,0,''
 local cloud,lastCloudStatus={},''
-local GAME_VERSION,ENGINE_VERSION='0.23','1.0.0'
+local GAME_VERSION,ENGINE_VERSION='0.25','1.0.0'
 local syncedDlcCsv=nil
 local function disabledDlcCsv()
  local ids={}
@@ -1014,8 +1014,8 @@ local function settings()
   img('gui/title/failoria.png',110,146,330,110)
   txt(tr('Версія ','Версия ','Version ')..GAME_VERSION,480,150,680,40,26,navy,'boldLeft')
   txt('GCDEV Studio  ·  Valkyrie Game Engine',480,192,680,36,22,soft,'textLeft')
-  for i,v in ipairs{{'updates',tr('Що нового','Что нового','What’s new'),'news'},{'help',tr('Як грати','Как играть','How to play'),'help'},{'catalog',tr('Сайт гри','Сайт игры','Website'),'globe'}} do
-   button(v[1],v[2],110,288+(i-1)*82,1060,66,false,v[3],24)
+  for i,v in ipairs{{'updates',tr('Що нового','Что нового','What’s new'),'news'},{'help',tr('Як грати','Как играть','How to play'),'help'},{'credits',tr('Автори звуків і музики','Авторы звуков и музыки','Sound and music authors'),'sound'},{'catalog',tr('Сайт гри','Сайт игры','Website'),'globe'}} do
+   button(v[1],v[2],110,262+(i-1)*76,1060,64,false,v[3],24)
   end
  end
  box(108,574,1064,1.5,0x434b7450)
@@ -1354,6 +1354,13 @@ local function popup()
  elseif overlay=='settings' then settings()
  elseif overlay=='awards' then awards()
  elseif overlay=='pause' then pause()
+ elseif overlay=='credits' then
+  -- CC BY asks for the title, the author, the licence and what was changed.
+  local list=D.CREDITS[math.min(page,#D.CREDITS)]
+  window(150,50,980,620,lang(list[1]),true)
+  local y=122
+  for i=2,#list do y=y+para(lang(list[i]),190,y,890,20,navy)+12 end
+  pageButtons(#D.CREDITS,640,596)
  elseif overlay=='updates' then
   local entry=D.updates[page]
   window(150,50,980,620,lang(entry[2]),true)

@@ -44,7 +44,7 @@ with tempfile.TemporaryDirectory(dir=src.parent / 'build') as temp:
     original = [fresh,back,home]
     secondary = original + [accounts,(631,334),(622,268),(959,116),resume]
     replay(secondary, 'title:0')
-    replay(secondary+[accounts,(631,196),resume], 'say:2')
+    replay(secondary+[accounts,(631,196),resume], 'say:4')
     replay([accounts,(631,426)], 'rename:0')
     rename = [accounts,(631,426)]
     replay(rename + [back], "accounts:0")
@@ -54,14 +54,14 @@ with tempfile.TemporaryDirectory(dir=src.parent / 'build') as temp:
     replay([settings,about,(640,321),back,back], "title:0")
     replay([settings,(447,179),back], "title:0") # The finger on a slider never closes the window.
     down, up, enter = dict(key="down"), dict(key="up"), dict(press=True)
-    replay([mods, up, enter], "chapter:2860")
-    replay([settings, about, up, up, enter], "help:0")
+    replay([mods, up, enter], "chapter:2925")
+    replay([settings, about, up, up, up, enter], "help:0")
     replay([accounts, down, down, down, down, enter], "rename:0")
     replay([load, down, down, down, enter], "title:0")
     replay([load], "load:0")
-    replay([mods,(641,605)], "chapter:2860")
+    replay([mods,(641,605)], "chapter:2925")
     replay([resume], "title:0")
-    replay([fresh,back,home,resume], "say:2")
+    replay([fresh,back,home,resume], "say:4")
     replay([settings,about,(640,321)], "updates:0")
     replay([(950,650)], "awards:0")
     replay([(1160,650),back], "title:0")

@@ -1,935 +1,935 @@
 
-# game/story_01_prologue.rpy:52
+# game/story_01_prologue.rpy:54
 translate russian start_d45d18a4:
 
     # "Вечір після дощу. У пакеті ще тепла локшина. До дому лишився один перехід."
     "Вечер после дождя. В пакете ещё тёплая лапша. До дома остался один переход."
 
-# game/story_01_prologue.rpy:64
+# game/story_01_prologue.rpy:67
 translate russian start_d991b861:
 
     # "Вереск гальм. Сліпучі фари. Глухий удар, і асфальт зникає з-під ніг."
     "Визг тормозов. Ослепительные фары. Глухой удар, и асфальт исчезает из-под ног."
 
-# game/story_01_prologue.rpy:65
+# game/story_01_prologue.rpy:68
 translate russian start_eb314625:
 
     # "Болю немає. Лише дивна невагомість і запах озону."
     "Боли нет. Только странная невесомость и запах озона."
 
-# game/story_01_prologue.rpy:69
+# game/story_01_prologue.rpy:72
 translate russian start_ce6f9b48:
 
     # "Ані лікарні, ані дороги. Ти стоїш босоніж на гладкому мармурі посеред білої зали. Під стелею пливуть золоті годинники без стрілок."
     "Ни больницы, ни дороги. Ты стоишь босиком на гладком мраморе посреди белого зала. Под потолком плывут золотые часы без стрелок."
 
-# game/story_01_prologue.rpy:71
+# game/story_01_prologue.rpy:74
 translate russian start_6f3c1c91:
 
     # "На троні з хмар срібноволоса дівчина гарячково гортає товсту сяйну книгу. Книга догори дриґом."
     "На троне из облаков сереброволосая девушка судорожно листает толстую светящуюся книгу. Книга вверх ногами."
 
-# game/story_01_prologue.rpy:72
+# game/story_01_prologue.rpy:75
 translate russian start_dd084fbb:
 
     # goddess joy "О! Ласкаво просимо до Чертога Переродження, благородна душе! Я — Елія, богиня доль і… кхм… стоп."
     goddess joy "О! Добро пожаловать в Чертог Перерождения, благородная душа! Я — Элия, богиня судеб и… кхм… стоп."
 
-# game/story_01_prologue.rpy:74
+# game/story_01_prologue.rpy:77
 translate russian start_fa259302:
 
     # "Вона перевертає книгу правильним боком. Мружиться. Переводить погляд на тебе, і очі повільно ширшають."
     "Она переворачивает книгу правильной стороной. Прищуривается. Переводит взгляд на тебя, и глаза медленно расширяются."
 
-# game/story_01_prologue.rpy:75
+# game/story_01_prologue.rpy:78
 translate russian start_05b1069e:
 
     # elia confused "Чекай-но… А де твоя блідість? Де кашель? Де сліди невиліковної хвороби, що мала забрати тебе в розквіті сил?"
     elia confused "Погоди-ка… А где твоя бледность? Где кашель? Где следы неизлечимой болезни, которая должна была забрать тебя в расцвете сил?"
 
-# game/story_01_prologue.rpy:76
+# game/story_01_prologue.rpy:79
 translate russian start_67ea2e3d:
 
     # soul "Чого?! Яка ще хвороба? Мене дві хвилини тому вантажівка збила! Я просто йшов додому з крамниці з локшиною!"
     soul "Чего?! Какая ещё болезнь? Меня две минуты назад грузовик сбил! Я просто шёл домой из магазина с лапшой!"
 
-# game/story_01_prologue.rpy:77
+# game/story_01_prologue.rpy:80
 translate russian start_4ef13079:
 
     # elia scared "З… локшиною?! Ой. Ой-ой-ой…"
     elia scared "С… лапшой?! Ой. Ой-ой-ой…"
 
-# game/story_01_prologue.rpy:79
+# game/story_01_prologue.rpy:82
 translate russian start_f5ba24fb:
 
     # "Елія схоплюється, впускає книгу, ловить її й водить пальцем по рядках. У повітрі спалахують червоні хрестики."
     "Элия вскакивает, роняет книгу, подхватывает её и водит пальцем по строчкам. В воздухе вспыхивают красные крестики."
 
-# game/story_01_prologue.rpy:84
+# game/story_01_prologue.rpy:87
 translate russian start_5f6128d4:
 
     # soul "Я що, помер? Чому ти дивишся на мене так, ніби переплутала замовлення в кафе?!"
     soul "Я что, умер? Почему ты смотришь на меня так, будто перепутала заказы в кафе?!"
 
-# game/story_01_prologue.rpy:85
+# game/story_01_prologue.rpy:88
 translate russian start_c4607206:
 
     # elia shy "Т-технічно… я не переплутала замовлення… я переплутала… адресата."
     elia shy "Т-технически… я не перепутала заказ… я перепутала… адресата."
 
-# game/story_01_prologue.rpy:87
+# game/story_01_prologue.rpy:90
 translate russian start_046f5e30:
 
     # elia sorrow "Локшина… теж загинула. Геройськи. Але річ не в ній! Я, здається, переплутала… адресата."
     elia sorrow "Лапша… тоже погибла. Геройски. Но дело не в ней! Я, кажется, перепутала… адресата."
 
-# game/story_01_prologue.rpy:89
+# game/story_01_prologue.rpy:92
 translate russian start_5a36e409:
 
     # soul "Що?!"
     soul "Что?!"
 
-# game/story_01_prologue.rpy:90
+# game/story_01_prologue.rpy:93
 translate russian start_b7e6da08:
 
     # elia cry "Пробач! Тільки не кричи, в мене від гучних звуків німб блимає! Поруч із тобою стояв інший хлопець. Йому лишалося жити кілька тижнів."
     elia cry "Прости! Только не кричи, у меня от громких звуков нимб мигает! Рядом с тобой стоял другой парень. Ему оставалось жить пару недель."
 
-# game/story_01_prologue.rpy:91
+# game/story_01_prologue.rpy:94
 translate russian start_83c1e37f:
 
     # elia sorry "Я хотіла забрати його душу й подарувати йому другий шанс у світі меча й магії!"
     elia sorry "Я хотела забрать его душу и подарить ему второй шанс в мире меча и магии!"
 
-# game/story_01_prologue.rpy:92
+# game/story_01_prologue.rpy:95
 translate russian start_222c1cb8:
 
     # soul "А я тут до чого?! Я вчора навіть медогляд пройшов, у мене аналізи кращі, ніж у космонавта!"
     soul "А я-то тут при чём?! Я вчера даже диспансеризацию прошёл, у меня анализы лучше, чем у космонавта!"
 
-# game/story_01_prologue.rpy:93
+# game/story_01_prologue.rpy:96
 translate russian start_0e03bf95:
 
     # elia worried "Ти стояв за крок від нього! А хвиля мани у вас однакова, до сотої частки! Заклинання зачепило тебе, а тут ще й вантажівка з-за рогу…"
     elia worried "Ты стоял в шаге от него! А волна маны у вас одинаковая, до сотой доли! Заклинание зацепило тебя, а там ещё и грузовик из-за угла…"
 
-# game/story_01_prologue.rpy:94
+# game/story_01_prologue.rpy:97
 translate russian start_c2b5dbe4:
 
     # soul "Тобто я загинув, бо ти промахнулася заклинанням?! Ти ж богиня! У вас там що, прицілу немає?!"
     soul "То есть я погиб, потому что ты промахнулась заклинанием?! Ты же богиня! У вас там что, прицела нет?!"
 
-# game/story_01_prologue.rpy:97
+# game/story_01_prologue.rpy:100
 translate russian start_bce26735:
 
     # "Елія падає на коліна просто на мармур і схиляє голову так низько, що сріблясте волосся розсипається по підлозі."
     "Элия бухается на колени прямо на мрамор и склоняет голову так низко, что серебристые волосы рассыпаются по полу."
 
-# game/story_01_prologue.rpy:98
+# game/story_01_prologue.rpy:101
 translate russian start_a8e68b39:
 
     # elia cry "П-пробач мені! Це моя провина! Того хлопця, до речі, врятували. Я йому тихенько підправила здоров’я, доживе до глибокої старості."
     elia cry "П-прости меня! Это моя вина! Того парня, кстати, спасли. Я ему тихонько подправила здоровье, доживёт до глубокой старости."
 
-# game/story_01_prologue.rpy:99
+# game/story_01_prologue.rpy:102
 translate russian start_af95437f:
 
     # elia sad "А от твоє тіло… е-е… вантажівка була надто важка. Повернути тебе на Землю я вже не можу."
     elia sad "А вот твоё тело… э-э… грузовик был слишком тяжёлый. Вернуть тебя на Землю я уже не могу."
 
-# game/story_01_prologue.rpy:100
+# game/story_01_prologue.rpy:103
 translate russian start_7ae17a9f:
 
     # soul "Чудово. Просто чудово. І тепер я маю сказати «ну гаразд» і піти далі?"
     soul "Прекрасно. Просто замечательно. И теперь я должен сказать «ну ладно» и пойти дальше?"
 
-# game/story_01_prologue.rpy:101
+# game/story_01_prologue.rpy:104
 translate russian start_e77ae8cb:
 
     # elia scared "Ні! Якщо старші боги дізнаються, мене на тисячу років зашлють перебирати архіви без вихідних! Тож я зроблю для тебе все, що можу!"
     elia scared "Нет! Если старшие боги узнают, меня на тысячу лет сошлют перебирать архивы без выходных! Поэтому я сделаю для тебя всё, что могу!"
 
-# game/story_01_prologue.rpy:102
+# game/story_01_prologue.rpy:105
 translate russian start_a25be472:
 
     # elia joy "Я відправлю тебе у світ меча й магії, до королівств Бальсей і Арман. Там гарні міста, гільдії, пригоди… і багато чарівних дам, чесне слово!"
     elia joy "Я отправлю тебя в мир меча и магии, в королевства Бальсей и Арман. Там красивые города, гильдии, приключения… и много очаровательных дам, честное слово!"
 
-# game/story_01_prologue.rpy:103
+# game/story_01_prologue.rpy:106
 translate russian start_905fc9f1:
 
     # elia proud "А головне — я дам тобі власну Систему й відчиню закрите сховище навичок!"
     elia proud "А главное — я выдам тебе собственную Систему и открою закрытое хранилище навыков!"
 
-# game/story_01_prologue.rpy:104
+# game/story_01_prologue.rpy:107
 translate russian start_15db7d74:
 
     # soul "І що там? Звичайне «розпалювання багаття» й «носіння мішків»?"
     soul "И что там? Обычное «разжигание костра» и «переноска мешков»?"
 
-# game/story_01_prologue.rpy:105
+# game/story_01_prologue.rpy:108
 translate russian start_df4afd4f:
 
     # elia proud "Не смійся! Є там і «носіння мішків», ранг F. Але є й SSS, і навіть EX: зламані, до абсурду сильні! Обереш цілих шість!"
     elia proud "Не смейся! Есть там и «переноска мешков», ранг F. Но есть и SSS, и даже EX: сломанные, абсурдно сильные! Выберешь целых шесть!"
 
-# game/story_01_prologue.rpy:106
+# game/story_01_prologue.rpy:109
 translate russian start_a5de1c66:
 
     # soul "Шість навичок, і серед них можуть бути найсильніші у світі. І в чому каверза?"
     soul "Шесть навыков, и среди них могут быть сильнейшие в мире. И в чём подвох?"
 
-# game/story_01_prologue.rpy:107
+# game/story_01_prologue.rpy:110
 translate russian start_a2fc2e07:
 
     # elia shy "Маленький технічний нюанс… Навичок сорок дві, а покаже сховище лише дванадцять. Випадкових. Звичайні трапляються часто, а EX… е-е… тримай кулачки."
     elia shy "Маленький технический нюанс… Навыков сорок два, а покажет хранилище только двенадцать. Случайных. Обычные попадаются часто, а EX… э-э… держи кулачки."
 
-# game/story_01_prologue.rpy:108
+# game/story_01_prologue.rpy:111
 translate russian start_b6656a9e:
 
     # soul "Тобто ще й лотерея? А решта зникне назавжди?"
     soul "То есть ещё и лотерея? А остальные пропадут навсегда?"
 
-# game/story_01_prologue.rpy:109
+# game/story_01_prologue.rpy:112
 translate russian start_71ae7437:
 
     # elia joy "Не зовсім! Система пам’ятає все. Утнеш щось божевільне в потрібну мить — і навичка може пробудитися сама! А Системний Огляд буде з тобою завжди."
     elia joy "Не совсем! Система помнит всё. Провернёшь что-то безумное в нужный момент — и навык может пробудиться сам! А Системный Осмотр будет с тобой всегда."
 
-# game/story_01_prologue.rpy:110
+# game/story_01_prologue.rpy:113
 translate russian start_4c9af5fe:
 
     # elia sorry "Ну… пробачиш мені хоча б наполовину?"
     elia sorry "Ну… простишь меня хотя бы наполовину?"
 
-# game/story_01_prologue.rpy:115
+# game/story_01_prologue.rpy:118
 translate russian start_4897ce20:
 
     # soul "Дороги назад немає, тож беремо по максимуму. Відчиняй, поки я не передумав."
     soul "Раз обратно дороги нет, будем брать по максимуму. Открывай, пока я не передумал."
 
-# game/story_01_prologue.rpy:117
+# game/story_01_prologue.rpy:120
 translate russian start_f46f5ede:
 
     # elia joy "Відпрацюю! Буду голосом у твоїй голові! Безкоштовно! Цілодобово!"
     elia joy "Отработаю! Буду голосом у тебя в голове! Бесплатно! Круглосуточно!"
 
-# game/story_01_prologue.rpy:118
+# game/story_01_prologue.rpy:121
 translate russian start_479bd348:
 
     # soul "…Я вже шкодую."
     soul "…Я уже жалею."
 
-# game/story_01_prologue.rpy:121
+# game/story_01_prologue.rpy:124
 translate russian start_5d2166b4:
 
     # "Елія підскакує, витирає куточки очей і дістає золоте перо."
     "Элия вскакивает, вытирает уголки глаз и достаёт золотое перо."
 
-# game/story_01_prologue.rpy:122
+# game/story_01_prologue.rpy:125
 translate russian start_0134edae:
 
     # elia laugh "Ура! Дякую! Тільки спершу… кхм… у моїй книзі досі записано чуже ім’я. Назви своє справжнє, щоб цього разу без промахів!"
     elia laugh "Ура! Спасибо! Только сначала… кхм… в моей книге до сих пор записано чужое имя. Назови своё настоящее, чтобы в этот раз без промахов!"
 
-# game/story_01_prologue.rpy:127
+# game/story_01_prologue.rpy:130
 translate russian ask_name_be5850bd:
 
     # elia confused "Не розчула. У мене ще дзвенить у вухах від твого крику. Ще раз?"
     elia confused "Не расслышала. У меня ещё звенит в ушах от твоего крика. Ещё раз?"
 
-# game/story_01_prologue.rpy:130
+# game/story_01_prologue.rpy:133
 translate russian ask_name_d1c16c1f:
 
     # "Вона старанно виводить літери. Рядок спалахує м’яким золотом."
     "Она аккуратно выводит буквы. Строчка вспыхивает мягким золотом."
 
-# game/story_01_prologue.rpy:131
+# game/story_01_prologue.rpy:134
 translate russian ask_name_9266ce58:
 
     # elia love "[hero]! Гарне ім’я, тепер точно не переплутаю! А тепер — Вікно Системи! Обирай з розумом!"
     elia love "[hero]! Красивое имя, теперь точно не перепутаю! А теперь — Окно Системы! Выбирай с умом!"
 
-# game/story_01_prologue.rpy:138
+# game/story_01_prologue.rpy:141
 translate russian ask_name_f6fe0249:
 
     # elia joy "Чудово, підпис є! Стрибай у портал, поки старші не помітили!"
     elia joy "Отлично, подпись есть! Прыгай в портал, пока старшие не заметили!"
 
-# game/story_01_prologue.rpy:140
+# game/story_01_prologue.rpy:143
 translate russian ask_name_4a8c0f95:
 
     # elia shock "І постарайся не зламати там місцевий сюжет… ой, пізно, ти вже летиш!"
     elia shock "И постарайся не сломать там местный сюжет… ой, поздно, ты уже летишь!"
 
-# game/story_01_prologue.rpy:157
+# game/story_01_prologue.rpy:160
 translate russian meadow_c97e93cd:
 
     # "Бух. Приземлення виходить не надто героїчним: ти падаєш у стіг сіна неподалік від воріт Бальсея. Назовні стирчить один черевик."
     "Бух. Приземление выходит не слишком героическим: ты падаешь в стог сена неподалёку от ворот Бальсея. Наружу торчит один ботинок."
 
-# game/story_01_prologue.rpy:158
+# game/story_01_prologue.rpy:161
 translate russian meadow_140476ab:
 
     # mind worried "Кхм… [hero], живий? Поправка на вітер! Десь поруч твоя Сумка новачка. Вилазь, поки корови не сприйняли тебе за вечерю!"
     mind worried "Кхм… [hero], живой? Поправка на ветер! Где-то рядом твоя Сумка новичка. Вылезай, пока коровы не приняли тебя за ужин!"
 
-# game/story_01_prologue.rpy:162
+# game/story_01_prologue.rpy:165
 translate russian meadow_4e279123:
 
     # "Під сумкою лежить меч. А трохи далі, у прим’ятій траві, — тонка срібна каблучка. Поруч свіжі сліди: хтось жбурнув її з усієї сили."
     "Под сумкой лежит меч. А чуть дальше, в примятой траве, — тонкое серебряное кольцо. Рядом свежие следы: кто-то швырнул его изо всех сил."
 
-# game/story_01_prologue.rpy:163
+# game/story_01_prologue.rpy:166
 translate russian meadow_a16ff998:
 
     # mind joy "Ого, каблучка! Ще й зі слідом чужої мани… Хтось недавно влаштував тут драму. Забирай! Викинуті каблучки завжди ведуть до гарного сюжету."
     mind joy "Ого, кольцо! Да ещё со следом чужой маны… Кто-то недавно устроил здесь драму. Забирай! Выброшенные кольца всегда ведут к хорошему сюжету."
 
-# game/story_01_prologue.rpy:164
+# game/story_01_prologue.rpy:167
 translate russian meadow_a6c2cc4f:
 
     # mind thoughtful "А тепер зазирни в Систему. Візьми меч у руки й випий зілля, бо ти забився."
     mind thoughtful "А теперь загляни в Систему. Возьми меч в руки и выпей зелье, ты же ушибся."
 
-# game/story_01_prologue.rpy:176
+# game/story_01_prologue.rpy:179
 translate russian fangs_1a0a4be1:
 
     # "Далі по дорозі, біля таверни, лунає гучний самовдоволений сміх. На ґанок виходить четвірка в начищених обладунках і дорогих мантіях."
     "Дальше по дороге, у таверны, раздаётся громкий самодовольный смех. На крыльцо выходит четвёрка в начищенных доспехах и дорогих мантиях."
 
-# game/story_01_prologue.rpy:180
+# game/story_01_prologue.rpy:183
 translate russian fangs_d38b816b:
 
     # "Попереду красунчик із мечем у золотих піхвах. Руда відьма тримає його під руку й поправляє нову каблучку на пальці."
     "Впереди смазливый парень с мечом в золотых ножнах. Рыжая ведьма держит его под руку и поправляет новое кольцо на пальце."
 
-# game/story_01_prologue.rpy:181
+# game/story_01_prologue.rpy:184
 translate russian fangs_65ef0dad:
 
     # lisa laugh "Нарешті позбулися цього тягаря! Уявляєш, Сейне, він справді думав, що піде з нами в похід героїв зі своїм двадцятим рівнем!"
     lisa laugh "Наконец-то избавились от этой обузы! Представляешь, Сэйн, он правда думал, что пойдёт с нами в поход героев со своим двадцатым уровнем!"
 
-# game/story_01_prologue.rpy:182
+# game/story_01_prologue.rpy:185
 translate russian fangs_bc86c4ab:
 
     # sein smug "Тихіше, Лізо. Тору все ж був нашим другом дитинства. Хай повернеться в село й милується нашими перемогами здалеку."
     sein smug "Тише, Лиза. Тору всё-таки был нашим другом детства. Пусть вернётся в деревню и любуется нашими победами издалека."
 
-# game/story_01_prologue.rpy:184
+# game/story_01_prologue.rpy:187
 translate russian fangs_ca709754:
 
     # nei laugh "Та годі, Сейне, ти й так надто м’який. Він сам винен, що застряг на місці."
     nei laugh "Да ладно, Сэйн, ты и так слишком мягкий. Он сам виноват, что застрял на месте."
 
-# game/story_01_prologue.rpy:188
+# game/story_01_prologue.rpy:191
 translate russian fangs_d30cc85c:
 
     # soara smug "Згоден. Без нього ми лише сильніші. О, гляньте, якийсь волоцюга в сіні порпається."
     soara smug "Согласен. Без него мы только сильнее. О, смотрите, какой-то бродяга в сене копошится."
 
-# game/story_01_prologue.rpy:189
+# game/story_01_prologue.rpy:192
 translate russian fangs_5ca3df96:
 
     # lisa indifferent "Фу. Гей, хлопче, з дороги! Перед тобою майбутній Герой Сейн і великі «Білі ікла»!"
     lisa indifferent "Фу. Эй, парень, отойди с дороги! Перед тобой будущий Герой Сэйн и великие «Белые клыки»!"
 
-# game/story_01_prologue.rpy:190
+# game/story_01_prologue.rpy:193
 translate russian fangs_c0db3229:
 
     # mind shy "Ану ввімкни Системний Огляд. Просто цікаво."
     mind shy "Ну-ка включи Системный Осмотр. Просто интересно."
 
-# game/story_01_prologue.rpy:194
+# game/story_01_prologue.rpy:197
 translate russian fangs_a835758f:
 
     # "Рівні сорок із гаком, а пафосу на всі п’ятсот. Ти ледве стримуєш смішок."
     "Уровни сорок с небольшим, а пафоса на все пятьсот. Ты с трудом сдерживаешь смешок."
 
-# game/story_01_prologue.rpy:199
+# game/story_01_prologue.rpy:202
 translate russian fangs_2320a1c3:
 
     # me confused "І ви, часом, нікого тут недавно не кинули?"
     me confused "И вы, случайно, никого тут недавно не кинули?"
 
-# game/story_01_prologue.rpy:200
+# game/story_01_prologue.rpy:203
 translate russian fangs_373a15d3:
 
     # lisa rage "Щ-що ти сказав?! Та як ти смієш так говорити з нареченою Героя!"
     lisa rage "Ч-что ты сказал?! Да как ты смеешь так разговаривать с невестой Героя!"
 
-# game/story_01_prologue.rpy:203
+# game/story_01_prologue.rpy:206
 translate russian fangs_d76dee43:
 
     # lisa shock "З-звідки ти… Сейне! Він хамить нареченій Героя!"
     lisa shock "О-откуда ты… Сэйн! Он хамит невесте Героя!"
 
-# game/story_01_prologue.rpy:206
+# game/story_01_prologue.rpy:209
 translate russian fangs_f8fcce8b:
 
     # sein confused "Це… що?"
     sein confused "Это… что?"
 
-# game/story_01_prologue.rpy:207
+# game/story_01_prologue.rpy:210
 translate russian fangs_440ed5b0:
 
     # me joy "Автограф. Продаси, коли я стану відомим."
     me joy "Автограф. Продашь, когда я стану известным."
 
-# game/story_01_prologue.rpy:208
+# game/story_01_prologue.rpy:211
 translate russian fangs_9becd32d:
 
     # lisa angry "Та він знущається з нареченого… тобто з Героя!"
     lisa angry "Да он издевается над женихом… то есть над Героем!"
 
-# game/story_01_prologue.rpy:213
+# game/story_01_prologue.rpy:216
 translate russian fangs_9c63d144:
 
     # "Магніт Гарему тихо дзенькає. Ліза раптом шаріється, злиться на себе й ховається за капелюхом."
     "Магнит Гарема тихо звякает. Лиза вдруг краснеет, злится на себя и прячется за шляпой."
 
-# game/story_01_prologue.rpy:214
+# game/story_01_prologue.rpy:217
 translate russian fangs_0b2ac9d4:
 
     # mind scared "Ой. Ні. Не на цю! Вимкни, вимкни!"
     mind scared "Ой. Нет. Не на эту! Выключи, выключи!"
 
-# game/story_01_prologue.rpy:216
+# game/story_01_prologue.rpy:219
 translate russian fangs_2ee4143d:
 
     # lisa rage "Ось тобі за нахабство! Іскро!"
     lisa rage "Вот тебе за наглость! Искра!"
 
-# game/story_01_prologue.rpy:220
+# game/story_01_prologue.rpy:223
 translate russian fangs_97c958d6:
 
     # "Щит «Я Не Винен!» чемно повертає іскру власниці. Криси капелюха димлять."
     "Щит «Я Не Виноват!» вежливо возвращает искру владелице. Поля шляпы дымятся."
 
-# game/story_01_prologue.rpy:221
+# game/story_01_prologue.rpy:224
 translate russian fangs_15781a5a:
 
     # me scared "Я не винен!"
     me scared "Я не виноват!"
 
-# game/story_01_prologue.rpy:227
+# game/story_01_prologue.rpy:230
 translate russian fangs_3a5dc3b9:
 
     # "Сейн картинно кладе руку на руків’я. Але тут із кущів із хрипким риком вискакують три чорні демонічні пси."
     "Сэйн картинно кладёт руку на рукоять. Но тут из кустов с хриплым рыком выпрыгивают три чёрных демонических пса."
 
-# game/story_01_prologue.rpy:228
+# game/story_01_prologue.rpy:231
 translate russian fangs_db263c6e:
 
     # lisa scared "Чудовиська, так близько до міста?! Сейне, не бруднися. Хай цей нахаба сам із ними розбирається!"
     lisa scared "Монстры, так близко к городу?! Сэйн, не пачкайся. Пусть этот нахал сам с ними разбирается!"
 
-# game/story_01_prologue.rpy:229
+# game/story_01_prologue.rpy:232
 translate russian fangs_07d9132e:
 
     # sein thoughtful "Гм. Чудовий урок чемності. Ходімо, не заважатимемо новому знайомому годувати псів."
     sein thoughtful "Хм. Отличный урок вежливости. Идём, не будем мешать новому знакомому кормить псов."
 
-# game/story_01_prologue.rpy:234
+# game/story_01_prologue.rpy:237
 translate russian fangs_76321218:
 
     # mind angry "Запам’ятай: присів і гарчить — зараз стрибне, тож ухиляйся. Вискалив зуби — бий першим!"
     mind angry "Запомни: присел и рычит — сейчас прыгнет, уклоняйся. Оскалился — бей первым!"
 
-# game/story_01_prologue.rpy:243
+# game/story_01_prologue.rpy:246
 translate russian fangs_3a418425:
 
     # "Останній пес перекидом летить просто до ніг Лізи й обдає її хмарою пилу."
     "Последний пёс кувырком летит прямо к ногам Лизы и обдаёт её облаком пыли."
 
-# game/story_01_prologue.rpy:245
+# game/story_01_prologue.rpy:248
 translate russian fangs_532ccff9:
 
     # lisa shock "Кх-кх! Моя мантія!! Звідки в якогось селюка така сила?!"
     lisa shock "Кх-кх! Моя мантия!! Откуда у какого-то деревенщины такая сила?!"
 
-# game/story_01_prologue.rpy:246
+# game/story_01_prologue.rpy:249
 translate russian fangs_441aca02:
 
     # sein angry "Тц… Дешевий одноразовий артефакт, не інакше. Ходімо, нема чого на нього час гаяти!"
     sein angry "Тц… Дешёвый одноразовый артефакт, не иначе. Уходим, нечего на него время тратить!"
 
-# game/story_01_prologue.rpy:252
+# game/story_01_prologue.rpy:255
 translate russian fangs_af828857:
 
     # "Бездонна Комора жадібно ковтає ще п’ять іклів. Місця ще — безмежність."
     "Бездонная Кладовая жадно проглатывает ещё пять клыков. Места ещё — бесконечность."
 
-# game/story_01_prologue.rpy:253
+# game/story_01_prologue.rpy:256
 translate russian fangs_f981dde3:
 
     # mind laugh "Ха-ха-ха! [hero], бачив її обличчя?! Просто бальзам на душу!"
     mind laugh "Ха-ха-ха! [hero], видел её лицо?! Прямо бальзам на душу!"
 
-# game/story_01_prologue.rpy:256
+# game/story_01_prologue.rpy:259
 translate russian fangs_33ffa97c:
 
     # mind thoughtful "Дорога на схід веде в Арман, до міста Лівіо. Передчуваю, що власник каблучки пішов саме туди!"
     mind thoughtful "Дорога на восток ведёт в Арман, в город Ливио. Предчувствую, что владелец кольца пошёл именно туда!"
 
-# game/story_01_prologue.rpy:263
+# game/story_01_prologue.rpy:266
 translate russian battle_rewind_0505e368:
 
     # mind scared "Стоп-стоп-стоп! Бланки на смерть скінчилися, я перемотаю! Ніхто не бачив!"
     mind scared "Стоп-стоп-стоп! Бланки на смерть закончились, я перемотаю! Никто не видел!"
 
-# game/story_01_prologue.rpy:264
+# game/story_01_prologue.rpy:267
 translate russian battle_rewind_e066a634:
 
     # mind worried "Присів — ухиляйся. Оглушений — бий. І не забувай про зілля!"
     mind worried "Присел — уклоняйся. Оглушён — бей. И не забывай про зелье!"
 
-# game/story_01_prologue.rpy:273
+# game/story_01_prologue.rpy:276
 translate russian road_ba0d0113:
 
     # "За кордоном, біля зламаного воза, гірко зітхає торговець."
     "За границей, у сломанной телеги, горько вздыхает торговец."
 
-# game/story_01_prologue.rpy:274
+# game/story_01_prologue.rpy:277
 translate russian road_e2ac0a3b:
 
     # merchant "Мішок із травами для аптеки! Потягнув якийсь гоблін із відром на голові! А в Лівіо на ці трави чекають хворі…"
     merchant "Мешок с травами для аптеки! Утащил какой-то гоблин с ведром на голове! А в Ливио эти травы ждут больные…"
 
-# game/story_01_prologue.rpy:276
+# game/story_01_prologue.rpy:279
 translate russian road_bd3eb870:
 
     # "Детектор Брехні мовчить: торговець каже правду. Лише про ціну мішка трохи перебільшує."
     "Детектор Лжи молчит: торговец говорит правду. Только про цену мешка слегка привирает."
 
-# game/story_01_prologue.rpy:277
+# game/story_01_prologue.rpy:280
 translate russian road_2b75bda9:
 
     # me proud "Відро, кажете? Далеко не втече."
     me proud "Ведро, говорите? Далеко не убежит."
 
-# game/story_01_prologue.rpy:281
+# game/story_01_prologue.rpy:284
 translate russian road_98f927db:
 
     # "Блискавичний Ривок — і ти вже стоїш у гобліна на дорозі. Він в’їжджає відром тобі в груди."
     "Молниеносный Рывок — и ты уже стоишь у гоблина на пути. Он въезжает ведром тебе в грудь."
 
-# game/story_01_prologue.rpy:283
+# game/story_01_prologue.rpy:286
 translate russian road_b97830e6:
 
     # "Ти хапаєш мішок. Гоблін ще кілька кроків біжить на місці й лише тоді помічає."
     "Ты хватаешь мешок. Гоблин ещё несколько шагов бежит на месте и только потом замечает."
 
-# game/story_01_prologue.rpy:284
+# game/story_01_prologue.rpy:288
 translate russian road_1f2877cd:
 
     # goblin scared "Ґик! Не їж Бубу! Буба невинний! Відро саме наділося!"
     goblin scared "Гык! Не ешь Бубу! Буба невиновен! Ведро само наделось!"
 
-# game/story_01_prologue.rpy:291
+# game/story_01_prologue.rpy:295
 translate russian road_b74313b6:
 
     # goblin sad "Мала захворіла… Кашляє. Буба бачив: люди п’ють зелене й не кашляють."
     goblin sad "Мелкая заболела… Кашляет. Буба видел: люди пьют зелёное и не кашляют."
 
-# game/story_01_prologue.rpy:293
+# game/story_01_prologue.rpy:297
 translate russian road_4184cab3:
 
     # goblin sorrow "Мала. Кхе-кхе. Зелене — не кхе-кхе!"
     goblin sorrow "Мелкая. Кхе-кхе. Зелёное — не кхе-кхе!"
 
-# game/story_01_prologue.rpy:295
+# game/story_01_prologue.rpy:299
 translate russian road_2b28c34f:
 
     # "Ти відсипаєш йому жменю трав. Гоблін довго думає, а тоді віддає тобі найкоштовніше: блискучий ґудзик."
     "Ты отсыпаешь ему горсть трав. Гоблин долго думает, а потом отдаёт тебе самое дорогое: блестящую пуговицу."
 
-# game/story_01_prologue.rpy:303
+# game/story_01_prologue.rpy:307
 translate russian road_70e4c504:
 
     # "Бо-о-ом. Гоблін робить три кола на місці, віддає мішок, свій обід і зникає в кущах."
     "Бо-о-ом. Гоблин делает три круга на месте, отдаёт мешок, свой обед и исчезает в кустах."
 
-# game/story_01_prologue.rpy:307
+# game/story_01_prologue.rpy:311
 translate russian road_4d0954b8:
 
     # goblin joy "Правда?! Усі сміються, а ти… Тримай мішок! Буба запам’ятає доброго!"
     goblin joy "Правда?! Все смеются, а ты… Держи мешок! Буба запомнит доброго!"
 
-# game/story_01_prologue.rpy:312
+# game/story_01_prologue.rpy:316
 translate russian road_e7e3193a:
 
     # merchant "Мої трави! Рятівнику! Ось мапа, перепустка в Лівіо й вісімдесят монет. Від щирого серця!"
     merchant "Мои травы! Спаситель! Вот карта, пропуск в Ливио и восемьдесят монет. От чистого сердца!"
 
-# game/story_01_prologue.rpy:314
+# game/story_01_prologue.rpy:318
 translate russian road_1822d858:
 
     # "Ти скромно відмахуєшся. Чарівність Скромняги діє: торговець червоніє й додає ще жменю."
     "Ты скромно отмахиваешься. Обаяние Скромняги действует: торговец краснеет и добавляет ещё горсть."
 
-# game/story_01_prologue.rpy:324
+# game/story_01_prologue.rpy:328
 translate russian livio_b0e76ad5:
 
     # "Лівіо гомінке й живе. Пахне смаженим м’ясом і спеціями, торговці зазивають покупців, а над дахами видніються зелені гори."
     "Ливио шумный и живой. Пахнет жареным мясом и специями, торговцы зазывают покупателей, а над крышами виднеются зелёные горы."
 
-# game/story_01_prologue.rpy:326
+# game/story_01_prologue.rpy:330
 translate russian livio_0bc2eaef:
 
     # "Польовий Шеф-Кухар шепоче: «М’ясо пересолене. Чебрецю мало». Ти вже знаєш, що приготуєш на вечерю."
     "Полевой Шеф-Повар шепчет: «Мясо пересолено. Чабреца мало». Ты уже знаешь, что приготовишь на ужин."
 
-# game/story_01_prologue.rpy:330
+# game/story_01_prologue.rpy:334
 translate russian livio_9ed7406e:
 
     # "Біля аптеки стоять високий хлопець із потертим мечем і худенька біловолоса дівчина з вертикальними зіницями. Вона тулить до себе згорток трав."
     "У аптеки стоят высокий парень с потёртым мечом и худенькая беловолосая девушка с вертикальными зрачками. Она прижимает к себе свёрток с травами."
 
-# game/story_01_prologue.rpy:332
+# game/story_01_prologue.rpy:336
 translate russian livio_353b5e91:
 
     # girl tired "Кх-кх… Ой! Пробачте, будь ласка… я зараз зберу…"
     girl tired "Кх-кх… Ой! Простите, пожалуйста… я сейчас соберу…"
 
-# game/story_01_prologue.rpy:333
+# game/story_01_prologue.rpy:337
 translate russian livio_1bb18d91:
 
     # stranger sad "Тихіше, Каеде, не нахиляйся так різко, у тебе ще жар. Я сам."
     stranger sad "Тише, Каэдэ, не наклоняйся так резко, у тебя ещё жар. Я сам."
 
-# game/story_01_prologue.rpy:334
+# game/story_01_prologue.rpy:338
 translate russian livio_a27b8bf6:
 
     # "Згорток падає просто тобі під ноги. Ти нахиляєшся першим."
     "Свёрток падает прямо тебе под ноги. Ты наклоняешься первым."
 
-# game/story_01_prologue.rpy:340
+# game/story_01_prologue.rpy:344
 translate russian livio_3ee89bba:
 
     # "Чашка з’являється в руці сама, гаряча й запашна. Каеде робить ковток, і на щоках проступає колір."
     "Чашка появляется в руке сама, горячая и ароматная. Каэдэ делает глоток, и на щеках проступает цвет."
 
-# game/story_01_prologue.rpy:342
+# game/story_01_prologue.rpy:346
 translate russian livio_ba792865:
 
     # "Аптекарка дає окріп, ти кидаєш у чашку дрібку трав. Вода раптом спалахує золотом."
     "Аптекарша даёт кипяток, ты бросаешь в чашку щепотку трав. Вода вдруг вспыхивает золотом."
 
-# game/story_01_prologue.rpy:344
+# game/story_01_prologue.rpy:348
 translate russian livio_81edfe5b:
 
     # girl grateful "Тепло… Дякую вам. Кашель відступив."
     girl grateful "Тепло… Спасибо вам. Кашель отступил."
 
-# game/story_01_prologue.rpy:346
+# game/story_01_prologue.rpy:350
 translate russian livio_72eba558:
 
     # me smile "Тримай, усе ціле, навіть пил не потрапив. Тобі б гарячого чаю й нормально відпочити."
     me smile "Держи, всё цело, даже пыль не попала. Тебе бы горячего чаю и нормально отдохнуть."
 
-# game/story_01_prologue.rpy:348
+# game/story_01_prologue.rpy:352
 translate russian livio_0f8fd316:
 
     # "Каеде підводить погляд, і її зіниці різко звужуються. Вона відступає й чіпляється за рукав супутника."
     "Каэдэ поднимает взгляд, и её зрачки резко сужаются. Она отступает и вцепляется в рукав спутника."
 
-# game/story_01_prologue.rpy:349
+# game/story_01_prologue.rpy:353
 translate russian livio_f0c5ded1:
 
     # kaede scared "Г-господарю… Стривайте… Ця людина…"
     kaede scared "Х-хозяин… Постойте… Этот человек…"
 
-# game/story_01_prologue.rpy:350
+# game/story_01_prologue.rpy:354
 translate russian livio_8d3c8adf:
 
     # stranger confused "Що таке, Каеде? Він же просто допоміг нам."
     stranger confused "Что такое, Каэдэ? Он же просто помог нам."
 
-# game/story_01_prologue.rpy:352
+# game/story_01_prologue.rpy:356
 translate russian livio_fa9ca3e1:
 
     # kaede confused "Там написано: «Звичайний селянин, рівень 1. Точно не підозрілий». Але літери тремтять, а під ними…"
     kaede confused "Там написано: «Обычный крестьянин, уровень 1. Точно не подозрительный». Но буквы дрожат, а под ними…"
 
-# game/story_01_prologue.rpy:354
+# game/story_01_prologue.rpy:358
 translate russian livio_38b1bba7:
 
     # kaede shock "Я бачу його статус… Там одразу й EX, і SSS! Я таких літер поруч зроду не бачила!"
     kaede shock "Я вижу его статус… Там сразу и EX, и SSS! Я таких букв рядом в жизни не видела!"
 
-# game/story_01_prologue.rpy:356
+# game/story_01_prologue.rpy:360
 translate russian livio_23273de0:
 
     # kaede shock "Я бачу його статус… Там самі навички рангу EX! Жодної звичайної, лише EX!"
     kaede shock "Я вижу его статус… Там сплошные навыки ранга EX! Ни одного обычного — только EX!"
 
-# game/story_01_prologue.rpy:358
+# game/story_01_prologue.rpy:362
 translate russian livio_db79c10e:
 
     # kaede shock "Я бачу його статус… Там самі навички рангу SSS! Навіть у столичних героїв такого немає!"
     kaede shock "Я вижу его статус… Там одни навыки ранга SSS! Даже у столичных героев такого нет!"
 
-# game/story_01_prologue.rpy:360
+# game/story_01_prologue.rpy:364
 translate russian livio_1fcd7ff7:
 
     # kaede shock "Я бачу його статус… Шість навичок одразу, і на кожній печатка: «Дар богині»! Вищої печатки не буває!"
     kaede shock "Я вижу его статус… Шесть навыков сразу, и на каждом печать: «Дар богини»! Выше печати не бывает!"
 
-# game/story_01_prologue.rpy:361
+# game/story_01_prologue.rpy:365
 translate russian livio_d6819f16:
 
     # stranger angry "Навички такого рангу? Ти хто такий? Тебе підіслали «Білі ікла» чи гільдія?"
     stranger angry "Навыки такого ранга? Ты кто такой? Тебя подослали «Белые клыки» или гильдия?"
 
-# game/story_01_prologue.rpy:362
+# game/story_01_prologue.rpy:366
 translate russian livio_91623e63:
 
     # "Хлопець затуляє Каеде собою, а його рука лягає на руків’я."
     "Парень заслоняет собой Каэдэ, а его рука ложится на рукоять."
 
-# game/story_01_prologue.rpy:367
+# game/story_01_prologue.rpy:371
 translate russian livio_b909ed00:
 
     # "Ти показуєш порожні руки. Він не відступає, але й меча не витягає."
     "Ты показываешь пустые руки. Он не отступает, но и меч не достаёт."
 
-# game/story_01_prologue.rpy:369
+# game/story_01_prologue.rpy:373
 translate russian livio_268df364:
 
     # kaede shock "Літери… змінюються просто на очах. «Селянин, рівень 5, любить ріпу»?"
     kaede shock "Буквы… меняются прямо на глазах. «Крестьянин, уровень 5, любит репу»?"
 
-# game/story_01_prologue.rpy:371
+# game/story_01_prologue.rpy:375
 translate russian livio_bfadfdd2:
 
     # stranger indifferent "Я жив у селі двадцять років. Селяни так не потіють."
     stranger indifferent "Я жил в деревне двадцать лет. Крестьяне так не потеют."
 
-# game/story_01_prologue.rpy:373
+# game/story_01_prologue.rpy:377
 translate russian livio_7cdf0bcd:
 
     # "Із цікавості ти вмикаєш Системний Огляд. Вікно починає блимати, тріщати завадами, і поверх нього розкривається чуже."
     "Из любопытства ты включаешь Системный Осмотр. Окно начинает мигать, трещать помехами, и поверх него открывается чужое."
 
-# game/story_01_prologue.rpy:378
+# game/story_01_prologue.rpy:382
 translate russian livio_3acb0dbe:
 
     # mind shock "[hero], ТРИСТА?! І раса Дракон?! Звідки в місцевого своя Система?! Я такої точно не видавала!"
     mind shock "[hero], ТРИСТА?! И раса Дракон?! Откуда у местного своя Система?! Я такого точно не выдавала!"
 
-# game/story_01_prologue.rpy:379
+# game/story_01_prologue.rpy:383
 translate russian livio_4b6d5a1f:
 
     # me shock "Стривай… «Скарбничка досвіду» на відновленні, трьохсотий рівень… і ти тепер Дракон?! У тебе що, своя окрема Система?!"
     me shock "Погоди… «Копилка опыта» на восстановлении, трёхсотый уровень… и ты теперь Дракон?! У тебя что, своя отдельная Система?!"
 
-# game/story_01_prologue.rpy:380
+# game/story_01_prologue.rpy:384
 translate russian livio_7b0d2af4:
 
     # "Він завмирає як укопаний. Рука повільно сповзає з руків’я."
     "Он замирает как вкопанный. Рука медленно соскальзывает с рукояти."
 
-# game/story_01_prologue.rpy:381
+# game/story_01_prologue.rpy:385
 translate russian livio_e8c97d69:
 
     # stranger shock "Ти назвав «Скарбничку досвіду»?! Ніхто, крім Каеде, не бачив навіть мого рівня. А про расу взагалі ніхто не знає!"
     stranger shock "Ты назвал «Копилку опыта»?! Никто, кроме Каэдэ, не видел даже мой уровень. А про расу вообще никто не знает!"
 
-# game/story_01_prologue.rpy:382
+# game/story_01_prologue.rpy:386
 translate russian livio_ea18e902:
 
     # me smile "Спокійно, я не від «Білих іклів». У мене теж є системне вікно. Тільки, схоже, від іншого постачальника. Мене звати [hero]."
     me smile "Спокойно, я не от «Белых клыков». У меня тоже есть системное окно. Только, похоже, от другого поставщика. Меня зовут [hero]."
 
-# game/story_01_prologue.rpy:383
+# game/story_01_prologue.rpy:387
 translate russian livio_7241aa3d:
 
     # toru calm "Гаразд… Хотів би напасти, давно б ударив. Я Тору Ейбан. Колишній воїн, а тепер просто мандрівник."
     toru calm "Ладно… Хотел бы напасть, давно бы ударил. Я Тору Эйбан. Бывший воин, а теперь просто странник."
 
-# game/story_01_prologue.rpy:384
+# game/story_01_prologue.rpy:388
 translate russian livio_50ea59d5:
 
     # kaede grateful "А я Каеде… Дякую за допомогу, пане [hero]. Вибачте, що злякалася. Моя Оцінка ніколи не показувала нічого подібного…"
     kaede grateful "А я Каэдэ… Спасибо за помощь, господин [hero]. Извините, что испугалась. Моя Оценка никогда не показывала ничего подобного…"
 
-# game/story_01_prologue.rpy:385
+# game/story_01_prologue.rpy:389
 translate russian livio_24a67ded:
 
     # me thoughtful "Можна просто [hero], без «пане». До речі, Тору… здається, я знайшов дещо твоє на лузі за Бальсеєм."
     me thoughtful "Можно просто [hero], без «господина». Кстати, Тору… кажется, я нашёл кое-что твоё на лугу за Бальсеем."
 
-# game/story_01_prologue.rpy:388
+# game/story_01_prologue.rpy:392
 translate russian livio_1651bc14:
 
     # toru gloomy "Чорт… Я ж пожбурив її так далеко, як міг. Отже, ти бачив, як мене виставили з групи?"
     toru gloomy "Чёрт… Я же зашвырнул его так далеко, как смог. Значит, ты видел, как меня выставили из группы?"
 
-# game/story_01_prologue.rpy:389
+# game/story_01_prologue.rpy:393
 translate russian livio_67995aa8:
 
     # me laugh "Саму сцену пропустив, але з Лізою та Сейном познайомився. Рідкісні зануди. Випадково обдав їх пилом за допомогою трьох демонічних псів."
     me laugh "Саму сцену пропустил, но с Лизой и Сэйном познакомился. Редкостные зануды. Случайно обдал их пылью с помощью трёх демонических псов."
 
-# game/story_01_prologue.rpy:390
+# game/story_01_prologue.rpy:394
 translate russian livio_ec46ad96:
 
     # "На губах Тору з’являється щира, жива усмішка. Каеде прикриває рота долонькою й тихо хихоче."
     "На губах Тору появляется искренняя, живая улыбка. Каэдэ прикрывает рот ладошкой и тихо хихикает."
 
-# game/story_01_prologue.rpy:391
+# game/story_01_prologue.rpy:395
 translate russian livio_0716e13d:
 
     # toru laugh "Серйозно? Обдав Лізу пилом? Ха… За таке я точно винен тобі обід."
     toru laugh "Серьёзно? Обдал Лизу пылью? Ха… За такое я точно должен угостить тебя обедом."
 
-# game/story_01_prologue.rpy:392
+# game/story_01_prologue.rpy:396
 translate russian livio_e01d3158:
 
     # kaede joy "Господар нарешті усміхнувся по-справжньому…"
     kaede joy "Хозяин наконец-то улыбнулся по-настоящему…"
 
-# game/story_01_prologue.rpy:400
+# game/story_01_prologue.rpy:404
 translate russian livio_cdec68dd:
 
     # "Із гір долинає громовий рев. У вікнах аптеки деренчать шибки, небом проноситься величезна червона тінь. Варта б’є на сполох."
     "Со стороны гор раздаётся громовой рёв. В окнах аптеки дребезжат стёкла, по небу проносится огромная алая тень. Стража бьёт в набат."
 
-# game/story_01_prologue.rpy:407
+# game/story_01_prologue.rpy:411
 translate russian livio_07664c21:
 
     # "Коліна тремтять, але стоять. Дракон першим відводить погляд."
     "Колени дрожат, но стоят. Дракон первым отводит взгляд."
 
-# game/story_01_prologue.rpy:410
+# game/story_01_prologue.rpy:414
 translate russian livio_ec563934:
 
     # toru indifferent "…Ти серйозно?"
     toru indifferent "…Ты серьёзно?"
 
-# game/story_01_prologue.rpy:411
+# game/story_01_prologue.rpy:415
 translate russian livio_1bee943f:
 
     # me proud "Це називається тактика."
     me proud "Это называется тактика."
 
-# game/story_01_prologue.rpy:416
+# game/story_01_prologue.rpy:420
 translate russian livio_7a3d5c15:
 
     # toru gloomy "Мушу сказати прямо. Каеде вилікує лише зілля із серця справжнього дракона."
     toru gloomy "Должен сказать прямо. Каэдэ вылечит только зелье из сердца настоящего дракона."
 
-# game/story_01_prologue.rpy:417
+# game/story_01_prologue.rpy:421
 translate russian livio_8d292e13:
 
     # flamira smug "Серце лишиться при мені. А краплю його живого полум’я віддам сама. Вона дозріває в моєму лігві, у горах."
     flamira smug "Сердце останется при мне. А каплю его живого пламени отдам сама. Она зреет в моём логове, в горах."
 
-# game/story_01_prologue.rpy:418
+# game/story_01_prologue.rpy:422
 translate russian livio_77b0bef1:
 
     # mind joy "[hero], нікого не треба вбивати! Просто сходити в гості до дракона! Це найкраща моя помилка за весь день!"
     mind joy "[hero], никого не надо убивать! Просто сходить в гости к дракону! Это лучшая моя ошибка за весь день!"
 
-# game/story_01_prologue.rpy:420
+# game/story_01_prologue.rpy:424
 translate russian livio_c7ae4acd:
 
     # me joy "Отже, обід переноситься, ідемо в гості до Фламіри? Я в ділі, Тору."
     me joy "Значит, обед переносится, идём в гости к Фламире? Я в деле, Тору."
 
-# game/story_01_prologue.rpy:423
+# game/story_01_prologue.rpy:427
 translate russian livio_fee3a450:
 
     # toru thoughtful "Лікар сказав: Каеде вилікує лише зілля із серця справжнього дракона. Схоже, наша ціль щойно прокинулася."
     toru thoughtful "Лекарь сказал: Каэдэ вылечит только зелье из сердца настоящего дракона. Похоже, наша цель как раз проснулась."
 
-# game/story_01_prologue.rpy:424
+# game/story_01_prologue.rpy:428
 translate russian livio_d0656ef3:
 
     # mind joy "[hero], двоє з різними Системами й червоний дракон на вечерю! Погоджуйся! Заодно з’ясуємо, звідки в нього друга Система!"
     mind joy "[hero], двое с разными Системами и красный дракон на ужин! Соглашайся! Заодно выясним, откуда у него вторая Система!"
 
-# game/story_01_prologue.rpy:425
+# game/story_01_prologue.rpy:429
 translate russian livio_758284c9:
 
     # me joy "Отже, обід переноситься, ідемо на дракона? Я в ділі, Тору. Самому в незнайомому світі все одно нудно."
     me joy "Значит, обед переносится, идём на дракона? Я в деле, Тору. Одному в незнакомом мире всё равно скучно."
 
-# game/story_01_prologue.rpy:428
+# game/story_01_prologue.rpy:432
 translate russian livio_4b653914:
 
     # "Синхронізація Загону тихо спалахує. Між тобою й Тору простягається золота нитка й одразу ховається."
     "Синхронизация Отряда тихо вспыхивает. Между тобой и Тору протягивается золотая нить и сразу прячется."
 
-# game/story_01_prologue.rpy:430
+# game/story_01_prologue.rpy:434
 translate russian livio_ddbd61f4:
 
     # toru smile "Домовилися, [hero]. Каеде, чекай на нас у готелі й прийми ліки. Ми швидко!"
     toru smile "Договорились, [hero]. Каэдэ, жди нас в гостинице и прими лекарство. Мы быстро!"
 
-# game/story_01_prologue.rpy:431
+# game/story_01_prologue.rpy:435
 translate russian livio_f0943806:
 
     # kaede smile "Бережіть себе, господарю… і ви теж, [hero]!"
     kaede smile "Будьте осторожны, хозяин… и вы тоже, [hero]!"
 
-# game/story_01_prologue.rpy:439
+# game/story_01_prologue.rpy:444
 translate russian tame_dragon_cd143bc4:
 
     # "Ти простягаєш порожню долоню. Червона тінь робить коло над брамою й каменем падає вниз."
     "Ты протягиваешь пустую ладонь. Алая тень делает круг над воротами и камнем падает вниз."
 
-# game/story_01_prologue.rpy:444
+# game/story_01_prologue.rpy:449
 translate russian tame_dragon_9398e915:
 
     # "Дракон чмихає димом просто тобі в обличчя. На долоні спалахує золота іскра… і гасне."
     "Дракон фыркает дымом прямо тебе в лицо. На ладони вспыхивает золотая искра… и гаснет."
 
-# game/story_01_prologue.rpy:445
+# game/story_01_prologue.rpy:450
 translate russian tame_dragon_3c86bfd6:
 
     # mind laugh "Брови майже цілі! Не засмучуйся: він тебе запам’ятав. Наступного разу шанс буде більший."
     mind laugh "Брови почти целы! Не расстраивайся: он тебя запомнил. В следующий раз шанс будет больше."
 
-# game/story_01_prologue.rpy:448
+# game/story_01_prologue.rpy:453
 translate russian tame_dragon_efa448a8:
 
     # "Гаряче дихання торкається пальців. Дракон схиляє голову до твоєї долоні, і на ній загоряється золотий знак."
     "Горячее дыхание касается пальцев. Дракон склоняет голову к твоей ладони, и на ней загорается золотой знак."
 
-# game/story_01_prologue.rpy:453
+# game/story_01_prologue.rpy:458
 translate russian tame_dragon_170d07ab:
 
     # "Спалах. Там, де щойно були крила, стоїть висока жінка з рубіновим волоссям і золотими рогами."
     "Вспышка. Там, где только что были крылья, стоит высокая женщина с рубиновыми волосами и золотыми рогами."
 
-# game/story_01_prologue.rpy:454
+# game/story_01_prologue.rpy:459
 translate russian tame_dragon_fccf6f2a:
 
     # kaede shock "Дракон… став людиною?!"
     kaede shock "Дракон… стал человеком?!"
 
-# game/story_01_prologue.rpy:455
+# game/story_01_prologue.rpy:460
 translate russian tame_dragon_f144b17f:
 
     # toru confused "Дивно. У мене вийшло навпаки."
     toru confused "Странно. У меня вышло наоборот."
 
-# game/story_01_prologue.rpy:456
+# game/story_01_prologue.rpy:461
 translate russian tame_dragon_1a0c14f4:
 
     # flamira thoughtful "Триста років мені показували лише списи. А ти показав порожню руку. Я Фламіра з роду Червоних драконів."
     flamira thoughtful "Триста лет мне показывали только копья. А ты показал пустую руку. Я Фламира из рода Красных драконов."
 
-# game/story_01_prologue.rpy:457
+# game/story_01_prologue.rpy:462
 translate russian tame_dragon_5d9f540e:
 
     # me shy "Чесно? Я просто хотів показати, що руки порожні."
     me shy "Честно? Я просто хотел показать, что руки пустые."
 
-# game/story_01_prologue.rpy:459
+# game/story_01_prologue.rpy:464
 translate russian tame_dragon_7daca6c6:
 
     # flamira smile "Цього досить. Відтепер мій вогонь — твій вогонь."
@@ -1057,127 +1057,127 @@ translate russian strings:
     old "Молиться переважно на дзеркало."
     new "Молится в основном на зеркало."
 
-    # game/story_01_prologue.rpy:67
+    # game/story_01_prologue.rpy:70
     old "Пролог"
     new "Пролог"
 
-    # game/story_01_prologue.rpy:67
+    # game/story_01_prologue.rpy:70
     old "Дякувати вантажівці"
     new "Спасибо грузовику"
 
-    # game/story_01_prologue.rpy:81
+    # game/story_01_prologue.rpy:84
     old "Вона щось приховує."
     new "Она что-то скрывает."
 
-    # game/story_01_prologue.rpy:83
+    # game/story_01_prologue.rpy:86
     old "«Не “ой-ой-ой”, а поясни нормально!»"
     new "«Не “ой-ой-ой”, а объясняй нормально!»"
 
-    # game/story_01_prologue.rpy:86
+    # game/story_01_prologue.rpy:89
     old "«Моя локшина. Де вона?»"
     new "«Моя лапша. Где она?»"
 
-    # game/story_01_prologue.rpy:112
+    # game/story_01_prologue.rpy:115
     old "Богиня тремтить."
     new "Богиня дрожит."
 
-    # game/story_01_prologue.rpy:114
+    # game/story_01_prologue.rpy:117
     old "«Гаразд. Відчиняй своє сховище»"
     new "«Ладно. Открывай своё хранилище»"
 
-    # game/story_01_prologue.rpy:116
+    # game/story_01_prologue.rpy:119
     old "«Наполовину. Другу половину відпрацюєш»"
     new "«Наполовину. Вторую половину отработаешь»"
 
-    # game/story_01_prologue.rpy:125
+    # game/story_01_prologue.rpy:128
     old "Твоє ім’я"
     new "Твоё имя"
 
-    # game/story_01_prologue.rpy:196
+    # game/story_01_prologue.rpy:199
     old "Вони чекають, що ти вклонишся."
     new "Они ждут, что ты поклонишься."
 
-    # game/story_01_prologue.rpy:198
+    # game/story_01_prologue.rpy:201
     old "«Чому від великих іклів тхне дешевою показухою?»"
     new "«Почему от великих клыков пахнет дешёвой показухой?»"
 
-    # game/story_01_prologue.rpy:201
+    # game/story_01_prologue.rpy:204
     old "«Гарна каблучка. Стара теж була нічого»"
     new "«Красивое кольцо. Старое тоже было ничего»"
 
-    # game/story_01_prologue.rpy:204
+    # game/story_01_prologue.rpy:207
     old "Мовчки витягти соломинку з волосся й подарувати Сейну"
     new "Молча вытащить соломинку из волос и подарить Сэйну"
 
-    # game/story_01_prologue.rpy:286
+    # game/story_01_prologue.rpy:290
     old "Гоблін тремтить так, що відро дзвенить."
     new "Гоблин дрожит так, что ведро звенит."
 
-    # game/story_01_prologue.rpy:288
+    # game/story_01_prologue.rpy:292
     old "Присісти поруч і спитати, навіщо йому трави"
     new "Присесть рядом и спросить, зачем ему травы"
 
-    # game/story_01_prologue.rpy:298
+    # game/story_01_prologue.rpy:302
     old "Грізно постукати по відру"
     new "Грозно постучать по ведру"
 
-    # game/story_01_prologue.rpy:305
+    # game/story_01_prologue.rpy:309
     old "«Гарне відро. Де брав?»"
     new "«Хорошее ведро. Где брал?»"
 
-    # game/story_01_prologue.rpy:336
+    # game/story_01_prologue.rpy:340
     old "Дівчина важко дихає."
     new "Девушка тяжело дышит."
 
-    # game/story_01_prologue.rpy:338
+    # game/story_01_prologue.rpy:342
     old "Зібрати трави й заварити їй чаю просто тут"
     new "Собрать травы и заварить ей чаю прямо здесь"
 
-    # game/story_01_prologue.rpy:345
+    # game/story_01_prologue.rpy:349
     old "Зібрати трави й віддати згорток"
     new "Собрать травы и отдать свёрток"
 
-    # game/story_01_prologue.rpy:364
+    # game/story_01_prologue.rpy:368
     old "Треба якось пояснити шість божевільних навичок."
     new "Надо как-то объяснить шесть безумных навыков."
 
-    # game/story_01_prologue.rpy:366
+    # game/story_01_prologue.rpy:370
     old "Підняти долоні: «Спокійно, я не битися»"
     new "Поднять ладони: «Спокойно, я не драться»"
 
-    # game/story_01_prologue.rpy:368
+    # game/story_01_prologue.rpy:372
     old "«Це помилка друку! Я простий селянин!»"
     new "«Это опечатка! Я простой крестьянин!»"
 
-    # game/story_01_prologue.rpy:403
+    # game/story_01_prologue.rpy:407
     old "Аура давить на плечі, ноги хочуть бігти."
     new "Аура давит на плечи, ноги хотят бежать."
 
-    # game/story_01_prologue.rpy:405
+    # game/story_01_prologue.rpy:409
     old "Стояти й дивитися дракону просто в очі"
     new "Стоять и смотреть дракону прямо в глаза"
 
-    # game/story_01_prologue.rpy:409
+    # game/story_01_prologue.rpy:413
     old "Сховатися за того, хто сам дракон"
     new "Спрятаться за того, кто сам дракон"
 
-    # game/story_01_prologue.rpy:412
+    # game/story_01_prologue.rpy:416
     old "Простягти дракону руку. Шанс приручити: [chance] зі 100"
     new "Протянуть дракону руку. Шанс приручить: [chance] из 100"
 
-    # game/story_01_prologue.rpy:469
+    # game/story_01_prologue.rpy:474
     old "Кінець прологу"
     new "Конец пролога"
 
-    # game/story_01_prologue.rpy:514
+    # game/story_01_prologue.rpy:519
     old "[hero] · рівень [level()] · монет: [thousands(coins)]"
     new "[hero] · уровень [level()] · монет: [thousands(coins)]"
 
-    # game/story_01_prologue.rpy:517
+    # game/story_01_prologue.rpy:522
     old "Пробудилося в дорозі: [len(awakened)]"
     new "Пробудилось в пути: [len(awakened)]"
 
-    # game/story_01_prologue.rpy:532
+    # game/story_01_prologue.rpy:537
     old "Далі"
     new "Дальше"
 

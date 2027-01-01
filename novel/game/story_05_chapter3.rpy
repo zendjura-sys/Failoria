@@ -177,12 +177,12 @@ label mattress:
 
 label collapse:
     stop music fadeout 0.8
-    play sound roar
+    play sound rubble
     with vpunch
     play music danger fadein 0.5
     show marianna shock
     "Бруківка здригається. Статуя графського прадіда хитається, ніби щось згадала."
-    play sound wood
+    play sound explosion
     with vpunch
     scene bg einark_pit with Fade(0.1, 0.2, 0.6, color="#d8c8b0")
     show urara shock at center
@@ -200,6 +200,7 @@ label collapse:
 
     stop ambience fadeout 1.0
     play music dungeon_theme fadein 1.0
+    play ambience cave fadein 2.0
     scene bg ruins with turn("flame")
     show urara gloomy at left
     show toru angry at right
@@ -304,7 +305,7 @@ label bomber_hall:
     menu:
         "Ґніт шипить. Маріанна стоїть найближче."
         "Стати перед Маріанною":
-            play sound fire
+            play sound explosion
             with Fade(0.1, 0.2, 0.7, color="#ffd0a0")
             with vpunch
             "Спалах летить просто в тебе… і раптом передумує."
@@ -340,12 +341,14 @@ label bomber_hall:
     call screen grab(1.5, 0.14, "images/item/bag.png", _("Раз, два… Смикай, коли гірлянда буде в золотому полі!"), _("Тягни!"))
     $ garland = _return
     play sound swing
+    stop ambience fadeout 1.0
     scene bg einark_pit with Fade(0.1, 0.2, 0.6, color="#ffffff")
     show toru smile at right
     show marianna laugh at left
     show urara tired at center behind marianna
     with dissolve
     if garland:
+        play sound applause
         "Із ями вилітає гірлянда з вісімнадцяти містян і рівненько сідає на лавки. Площа плескає."
     else:
         "Із ями вилітає гірлянда з вісімнадцяти містян, робить коло над ратушею й сідає з другого разу. Площа плескає ще гучніше."
@@ -393,6 +396,7 @@ label feast:
 # Вечір в особняку: до кого підеш. Глибша сцена — від 46 довіри.
 label evening_guests:
     play music evening_theme fadein 2.0
+    play ambience night fadein 2.0
     scene bg roan_house_night with Dissolve(1.0)
     menu:
         "Вечір пахне трояндами. Особняк затихає. Куди підеш?"

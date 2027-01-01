@@ -140,7 +140,7 @@ struct Audio {
     float volume = 1;
     void load(const Files &files, const Json &config) {
         auto sounds = config.value("sounds", Json::object());
-        check(sounds.is_object() && sounds.size() <= 32, "Invalid sounds");
+        check(sounds.is_object() && sounds.size() <= 64, "Invalid sounds");
         size_t total = 0;
         for (auto &[key, path] : sounds.items()) {
             auto bytes = files.read(path, 2097152);
@@ -169,7 +169,7 @@ struct Audio {
                   "Conversion failed " + key);
             std::unique_ptr<Uint8, decltype(&SDL_free)> handle(data, SDL_free);
             total += size;
-            check(total <= 16777216, "Sound budget exceeded");
+            check(total <= 25165824, "Sound budget exceeded");
             samples[key].assign((short *)data, (short *)data + size / 2);
         }
     }

@@ -49,15 +49,18 @@ init python:
 
 label start:
     scene bg crossroads with Dissolve(1.2)
+    play ambience street fadein 1.5
+    play sound steps
     "Вечір після дощу. У пакеті ще тепла локшина. До дому лишився один перехід."
     $ quick_menu = False
     window hide
-    play sound horn
+    play sound truck
     scene bg crossroads at headlights
-    pause 0.9
+    pause 1.6
     scene white
     with Dissolve(0.15)
-    play sound wood
+    play sound crash
+    stop ambience fadeout 0.5
     scene black
     with Dissolve(0.7)
     $ quick_menu = True
@@ -281,6 +284,7 @@ label road:
         "Блискавичний Ривок — і ти вже стоїш у гобліна на дорозі. Він в’їжджає відром тобі в груди."
     else:
         "Ти хапаєш мішок. Гоблін ще кілька кроків біжить на місці й лише тоді помічає."
+    play sound goblin
     goblin scared "Ґик! Не їж Бубу! Буба невинний! Відро саме наділося!"
 
     menu:
@@ -436,6 +440,7 @@ label livio:
 # Приручення: невеликий шанс. Невдача нічого не забирає, а іскра на долоні додає шансу наступного разу.
 label tame_dragon:
     $ tamed = renpy.random.randint(1, 100) <= chance
+    play sound wings
     "Ти простягаєш порожню долоню. Червона тінь робить коло над брамою й каменем падає вниз."
     if not tamed:
         $ dragon_spark = True

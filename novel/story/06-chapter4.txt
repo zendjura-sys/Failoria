@@ -9,6 +9,7 @@ default panta_name = _("Панта¦Панта¦Panta")
 label chapter_four:
     $ hud_on = False
     play music einark_theme fadein 2.0
+    stop ambience fadeout 1.0
     call chapter(_("Розділ 4¦Глава 4¦Chapter 4"), _("Сто грибів, подушка й п’ятсот мільйонів¦Сто грибов, подушка и пятьсот миллионов¦A Hundred Mushrooms, a Pillow and Five Hundred Million"), "bg roan_office", "page")
     $ hud_on = True
     $ quick_menu = True
@@ -53,6 +54,7 @@ label chapter_four:
 label mushrooms:
     stop ambience fadeout 1.0
     play music dungeon_theme fadein 2.0
+    play ambience cave fadein 2.0
     scene bg ruins with turn("flame")
     call quest_open(18)
     show marianna joy at left
@@ -130,7 +132,7 @@ label lessons:
             show marianna shock
             $ bond("urara", 10)
             $ bond("marianna")
-    play sound roar
+    play sound rubble
     with vpunch
     show marianna shock
     "Статуї біля стіни повертають голови. Блакитні лінії на них спалахують.¦Статуи у стены поворачивают головы. Голубые линии на них вспыхивают.¦The statues by the wall turn their heads. The blue lines on them flare up."
@@ -174,6 +176,7 @@ label lessons:
     hide kaede
     show panta joy at floating(0.5, 0.34) with dissolve
     panta joy "Кюї!¦Кюи!¦Kyui!"
+    play sound purr
     "З яйця випливає пухнаста біла подушка з кришталево-синіми очима. Вона підлітає до Тору й лягає йому на голову. Наче завжди там жила.¦Из яйца выплывает пушистая белая подушка с хрустально-синими глазами. Она подлетает к Тору и ложится ему на голову. Будто всегда там жила.¦Out of the egg floats a fluffy white pillow with crystal-blue eyes. It drifts over to Toru and settles on his head, as if it had always lived there."
     show toru love
     toru love "Воно… не зламалося.¦Оно… не сломалось.¦It… didn't break."
@@ -208,6 +211,7 @@ label again_golems:
 
 label sale:
     play music einark_theme fadein 2.0
+    stop ambience fadeout 1.0
     scene bg roan_office with turn("page")
     call quest_open(20)
     show roan shock at left
@@ -222,7 +226,7 @@ label sale:
     "Тору сідає на вазу. На щастя, на нашу.¦Тору садится на вазу. К счастью, на нашу.¦Toru sits down on a vase. Luckily, one of ours."
     call quiet_night
     $ trousers = False
-    play music chase_theme fadein 0.6
+    play music prank_theme fadein 0.6
     play sound splash
     scene bg guest_room with turn("clock")
     show roan smug at left
@@ -279,6 +283,7 @@ label sale:
 # Другий вечір в особняку: продовження особистих історій.
 label quiet_night:
     play music evening_theme fadein 2.0
+    play ambience night fadein 2.0
     scene bg roan_house_night with turn("clock")
     menu:
         "П’ятсот мільйонів лежать під ліжком. Заснути не виходить. Куди підеш?¦Пятьсот миллионов лежат под кроватью. Уснуть не получается. Куда пойдёшь?¦Five hundred million is lying under the bed. You can't sleep. Where will you go?"
@@ -296,6 +301,7 @@ label quiet_night:
                 me smile "То й ти відпочинь. Завтра ще сто колон не зрушено.¦Так и ты отдохни. Завтра ещё сто колонн не сдвинуто.¦Then you rest as well. There are a hundred more columns to nudge tomorrow."
                 $ bond("marianna", 12)
         "Перевірити, чому в саду свистять голки¦Проверить, почему в саду свистят иглы¦See why needles are whistling in the garden":
+            play sound swing
             show urara thoughtful with dissolve
             urara indifferent "Не спиться. Я рахую не овець, а влучання. Триста дванадцять.¦Не спится. Я считаю не овец, а попадания. Триста двенадцать.¦I can't sleep. I don't count sheep, I count hits. Three hundred and twelve."
             if near("urara"):
@@ -337,4 +343,5 @@ label quiet_night:
             if near("elia"):
                 mind love "Знаєш, я не боюся помилятися. Одна моя помилка зараз лежить на траві й питає, як я.¦Знаешь, я не боюсь ошибаться. Одна моя ошибка сейчас лежит на траве и спрашивает, как я.¦You know, I'm not afraid of mistakes. One of mine is lying on the grass right now, asking how I am."
             $ bond("elia", 12)
+    stop ambience fadeout 1.0
     return

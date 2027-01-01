@@ -25,6 +25,7 @@ label chapter_five:
     show urara indifferent at center behind marianna
     show toru calm at right
     with dissolve
+    play sound carriage
     "Біля воріт чекає екіпаж. Себас уже втретє перев’язує той самий мотузок, аби ви поїхали на хвилину пізніше."
     marianna sad "Я потрібна місту: полагодити площу, поставити прадіда на місце. Я це знаю. Просто… за фонтаном так цікаво."
     menu:
@@ -114,6 +115,7 @@ label purple_soup:
     if owns("oath"):
         show flamira smile at left behind kaede with dissolve
     kaede cook "Сьогодні готую Я! Ніхто не допомагає! Усі сидять!"
+    play ambience cauldron fadein 1.0
     "Казанок булькає. Суп фіолетовий. З нього піднімається бульбашка у формі маленького здивованого обличчя."
     if owns("detector"):
         "Детектор довго думає. «Не отрута. Мабуть»."
@@ -158,7 +160,7 @@ label purple_soup:
             play sound wood
             "Зарано! Він лише здивувався. Зате трохи пригальмував."
             jump .stop
-    play sound horn
+    play sound honk
     show ceratops scared
     with vpunch
     "БІ-БІ-И-ИП!"
@@ -225,6 +227,7 @@ label capital:
 # Вечір перед боєм: головні особисті сцени. Освідчення — від 71 довіри.
 label capital_evening:
     play music evening_theme fadein 2.0
+    play ambience night fadein 2.0
     scene bg capital_gate_night with turn("clock")
     "Вечір перед дорогою. Столиця запалює ліхтарі. На столику в готелі лежить пошта: три листи."
     menu:
@@ -306,11 +309,12 @@ label capital_evening:
                         $ bond("elia", 20)
                     "«Я твій найкращий друг. Це теж не заборонено»":
                         mind joy "Запишу! Золотим чорнилом!"
+    stop ambience fadeout 1.0
     return
 
 
 label ants:
-    stop ambience fadeout 1.0
+    play ambience ants fadein 2.0
     play music danger fadein 1.0
     scene bg ant_forest with turn("flame")
     call quest_open(24)
@@ -353,8 +357,9 @@ label ants:
     kaede angry "І я!"
     label .queen:
         scene bg ant_nest
-        play music boss_theme fadein 0.5
+        play music queen_theme fadein 0.5
         call battle("queen", ["toru angry", "kaede angry"], "again_queen")
+    stop ambience fadeout 1.0
     play music road_theme fadein 1.5
     scene bg ant_nest
     show toru smile at right
@@ -400,6 +405,7 @@ label throne_room:
     king proud "Відсьогодні «[party!t]» — Герої королівства Арман!"
     play sound horn
     show toru sorrow
+    play sound applause
     toru sorrow "Ні. Тобто… дякую. Але мене ж вигнали. Я той, хто носить сумки."
     menu:
         "Уся зала дивиться на Тору."

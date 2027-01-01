@@ -13,6 +13,7 @@ label chapter_two:
     $ hud_on = False
     $ travel = False
     play music dungeon_theme fadein 2.0
+    play ambience cave fadein 2.0
     call chapter(_("Розділ 2¦Глава 2¦Chapter 2"), _("Діра на дев’ятнадцять поверхів¦Дыра в девятнадцать этажей¦A Hole Nineteen Floors Deep"), "bg dungeon_upper", "portal")
     $ hud_on = True
     $ quick_menu = True
@@ -28,7 +29,7 @@ label chapter_two:
     toru calm "Тримайся за мною. Поріжеш когось — скажеш. Тебе поріжуть — я скажу їм.¦Держись за мной. Порежешь кого-то — скажешь. Тебя порежут — я скажу им.¦Stay behind me. If you cut someone, tell me. If someone cuts you, I'll tell them."
     if owns("oath"):
         flamira smug "Затишно. Мій двоюрідний дядько тримав таке підземелля під комору.¦Уютно. Мой двоюродный дядя держал такое подземелье под кладовку.¦Cosy. My great-uncle kept a dungeon like this as a pantry."
-    play sound growl
+    play sound rats
     with hpunch
     show kaede shock
     "Із темряви світяться три пари очей. Тепер зрозуміло, хто з’їв сир.¦Из темноты светятся три пары глаз. Теперь понятно, кто съел сыр.¦Three pairs of eyes glow in the dark. Now we know who ate the cheese."
@@ -169,6 +170,7 @@ label big_tail:
 
 label deeper:
     play music dungeon_theme fadein 2.0
+    play ambience cave fadein 2.0
     scene bg dungeon_upper with turn("flame")
     call quest_open(11)
     show toru calm at right
@@ -179,7 +181,7 @@ label deeper:
     show wolfrider rage at beast(0.2, 0.6)
     with dissolve
     "Десятий поверх. Назустріч вилітає десяток гоблінів верхи на вовках: списи, каструлі на головах, бойовий клич.¦Десятый этаж. Навстречу вылетает десяток гоблинов верхом на волках: копья, кастрюли на головах, боевой клич.¦Floor ten. A dozen goblins charge at you on wolves: spears, pots on their heads, a war cry."
-    play sound horn
+    play sound howl
     show kaede rage
     show wolfrider scared
     "Каеде розкриває віяло. Один помах — і десяток гоблінів летить назад тією самою дорогою, але вже без вовків.¦Каэдэ раскрывает веер. Один взмах — и десяток гоблинов летит назад той же дорогой, но уже без волков.¦Kaede snaps open her fan. One sweep, and a dozen goblins fly back the way they came, now without wolves."
@@ -193,6 +195,7 @@ label deeper:
         "З темряви тремтливо: «Буба КАЗАВ не лізти до того, хто любить відра! Чому ми не слухали Бубу?!»¦Из темноты дрожащим голосом: «Буба ГОВОРИЛ не лезть к тому, кто любит вёдра! Почему мы не слушали Бубу?!»¦From the dark, trembling: “Buba TOLD us to leave the bucket person alone! Why didn't we listen to Buba?!”"
 
     play music evening_theme fadein 2.0
+    play ambience campfire fadein 2.0
     scene bg dungeon_camp with Dissolve(1.0)
     show toru calm at right
     show kaede tired at center behind toru
@@ -232,7 +235,7 @@ label deeper:
     play sound fire
     with Fade(0.1, 0.3, 0.6, color="#ffcf7a")
     with vpunch
-    play sound fire
+    play sound explosion
     "БА-БАХ.¦БА-БАХ.¦KA-BOOM."
     play sound chime
     show toru shock
@@ -282,6 +285,7 @@ label night_talk:
 
 label darkness:
     play music dungeon_theme fadein 2.0
+    play ambience cave fadein 2.0
     scene bg dungeon with turn("flame")
     call quest_open(12)
     show toru calm at right
@@ -291,6 +295,7 @@ label darkness:
     menu:
         "Попереду коридор, якого не видно.¦Впереди коридор, которого не видно.¦Ahead is a corridor you can't see."
         "Іти наосліп: Система якось виведе¦Идти вслепую: Система как-нибудь выведет¦Go in blind: the System will sort it out":
+            play sound steps
             me smile "Ідіть за моїм голосом. Якщо я скажу «ой» — обходьте.¦Идите на мой голос. Если я скажу «ой» — обходите.¦Follow my voice. If I say “ouch”, go around."
             play sound wood
             me shock "Ой.¦Ой.¦Ouch."
@@ -314,6 +319,7 @@ label darkness:
     play sound roar
     with hpunch
     show toru angry
+    play sound bones
     "Двадцять дев’ятий поверх. Скелети в іржавих обладунках. За ними здіймаються роги. Дуже високо здіймаються.¦Двадцать девятый этаж. Скелеты в ржавых доспехах. За ними поднимаются рога. Очень высоко поднимаются.¦Floor twenty-nine. Skeletons in rusty armour. Behind them, a pair of horns rises. And keeps rising."
     toru angry "Я беру лівий коридор, там їх сорок. Цих трьох залишаю тобі.¦Я беру левый коридор, там их сорок. Этих троих оставляю тебе.¦I'll take the left corridor, there are forty of them. These three are yours."
     me shock "Чекай, а домовлятися?..¦Стой, а договориться?..¦Wait, shouldn't we discuss…"
@@ -394,6 +400,7 @@ label core_hall:
 
     stop music fadeout 2.0
     play music friends_theme fadein 2.0
+    play ambience night fadein 2.0
     scene bg luntatta with turn("clock")
     show mirel shy at left with dissolve
     "Північ. Біля міських воріт стоїть Мія. У руках кошик, на плечах накинутий плащ.¦Полночь. У городских ворот стоит Мия. В руках корзина, на плечах накинутый плащ.¦Midnight. Mia is standing by the city gate. She has a basket in her hands and a cloak over her shoulders."

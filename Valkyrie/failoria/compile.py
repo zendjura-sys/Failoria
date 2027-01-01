@@ -13,7 +13,8 @@ out = here.parent / 'build-failoria'
 out.mkdir(exist_ok=True)
 sources = sorted((novel / 'story').glob('0[1345678]*.txt'))
 people, tags, labels, script = {}, {}, {}, []
-sounds, music = set(), set()
+# What Lua plays by itself; the story adds its own.
+sounds, music = {'blade','swing','chime','wood','chisel','name_glow','splash','fire','growl'}, set()
 data = {}
 places = set()
 warnings = set()
@@ -207,12 +208,29 @@ def localized(t):
 for entry in data['updates']:
     entry[1]=localized(entry[1])
     entry[2]=list(map(localized,entry[2]))
+sounds.update(foe['voice'] for foe in data['FOES'].values())
+# Shown in the game: «Про гру» → «Автори звуків і музики». Files and links: docs/licenses.md.
+data['CREDITS']=[
+ ["Музика¦Музыка¦Music",
+  "«Devonshire Waltz Moderato», «Reawakening», «Clash Defiant», «March of the Spoons» — Kevin MacLeod (incompetech.com)",
+  "Licensed under Creative Commons: By Attribution 4.0 License, https://creativecommons.org/licenses/by/4.0/",
+  "Зміни: мелодії скорочено й зациклено.¦Изменения: мелодии сокращены и зациклены.¦Changes: the tunes were shortened and looped.",
+  "Суспільне надбання (CC0): Juhani Junkala, RandomMind, Joth, Emma_MA, cynicmusic.¦Общественное достояние (CC0): Juhani Junkala, RandomMind, Joth, Emma_MA, cynicmusic.¦Public domain (CC0): Juhani Junkala, RandomMind, Joth, Emma_MA, cynicmusic."],
+ ["Звуки¦Звуки¦Sounds",
+  "Усі записи — суспільне надбання (CC0). Дякуємо авторам Freesound:¦Все записи — общественное достояние (CC0). Спасибо авторам Freesound:¦All recordings are in the public domain (CC0). Thanks to the authors on Freesound:",
+  "14FPanskaZummer_Jakub, 29chaza, Adam_N, Anthousai, CkSned, corkob, Denys, elliotlp, Fasolt, FractalStudios, FxKid2, giddster, guitarguy1985, HoBoTrails, jochen1988, kijjaz, krnash, kyles, ldezem, maadmacs, macdaddyno1, michaeljblake, NaturesTemper, qubodup, ragamuffin, Reitanna, SamuelGremaud, Samulis, Selector, spookymodem, syrvive, TylerAM, VKProduktion, wormer2, Zabuhailo.",
+  "OpenGameArt: Bobjt, TinyWorlds, rubberduck, Kenney.",
+  "Записи зібрано в наборі FSD50K, E. Fonseca, X. Favory, J. Pons, F. Font, X. Serra. CC BY 4.0.¦Записи собраны в наборе FSD50K, E. Fonseca, X. Favory, J. Pons, F. Font, X. Serra. CC BY 4.0.¦The recordings come from the dataset FSD50K, E. Fonseca, X. Favory, J. Pons, F. Font, X. Serra. CC BY 4.0."]]
 # What came with this engine only; the older game does not have it.
-data['updates'].insert(0,['0.24',"Романтика й ранги навичок¦Романтика и ранги навыков¦Romance and skill ranks",[
+data['updates'].insert(0,['0.25',"Гра заговорила звуками¦Игра заговорила звуками¦The game finds its voice",[
+  "Понад тридцять живих звуків: вантажівка й удар, вовки, гобліни, дракон, ярмарок, багаття, нічні цвіркуни.¦Больше тридцати живых звуков: грузовик и удар, волки, гоблины, дракон, ярмарка, костёр, ночные сверчки.¦Over thirty real sounds: the truck and the crash, wolves, goblins, the dragon, the market, campfires and night crickets.",
+  "Чотири нові мелодії: вальс для балу, тема побачень, бій із Королевою та весела погоня.¦Четыре новые мелодии: вальс для бала, тема свиданий, бой с Королевой и весёлая погоня.¦Four new tunes: a waltz for the ball, a theme for dates, the battle with the Queen and a merry chase.",
+  "У боях вороги подають голос. Автори записів — у вікні «Про гру».¦В боях враги подают голос. Авторы записей — в окне «Об игре».¦Foes have voices in battle. The authors are listed under About."]])
+data['updates'].insert(1,['0.24',"Романтика й ранги навичок¦Романтика и ранги навыков¦Romance and skill ranks",[
   "Вільні дні, десять побачень і Бал Героїв: освідчення, танець і книга «Близькі» з ваших спогадів.¦Свободные дни, десять свиданий и Бал Героев: признание, танец и книга «Близкие» с вашими воспоминаниями.¦Free days, ten dates and the Heroes' Ball: a confession, a dance and a book of your memories.",
   "Навички мають десять рангів: від F до EX. Прості трапляються часто, найсильніші — рідко.¦У навыков десять рангов: от F до EX. Простые попадаются часто, сильнейшие — редко.¦Skills have ten ranks, from F to EX. Simple ones are common, the strongest are rare.",
   "Двадцять чотири нові навички, і кожна справді допомагає: у бою, у гаманці чи в дружбі.¦Двадцать четыре новых навыка, и каждый правда помогает: в бою, в кошельке или в дружбе.¦Twenty-four new skills, and each one truly helps: in battle, with money or with friends."]])
-data['updates'].insert(1,['0.23',"Гра в новому вигляді¦Игра в новом виде¦A new look for the game",[
+data['updates'].insert(2,['0.23',"Гра в новому вигляді¦Игра в новом виде¦A new look for the game",[
   "Усі екрани стали світлими й скляними: меню, розмови, бій, сумка, збереження. Літери й кнопки більші.¦Все экраны стали светлыми и стеклянными: меню, разговоры, бой, сумка, сохранения. Буквы и кнопки крупнее.¦Every screen is bright glass now: menu, talks, battle, bag and saves. Letters and buttons are larger.",
   "Окрема гучність для музики, природи й ефектів, швидкість і розмір тексту.¦Отдельная громкость для музыки, природы и эффектов, скорость и размер текста.¦Separate volume for music, ambience and effects, and text speed and size.",
   "Збереження показують місце, розділ і час. З’явилися нагороди.¦Сохранения показывают место, главу и время. Появились награды.¦Saves show the place, chapter and time. Awards are here.",

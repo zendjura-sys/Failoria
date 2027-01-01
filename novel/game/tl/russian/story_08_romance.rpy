@@ -1,917 +1,917 @@
 
-# game/story_08_romance.rpy:59
+# game/story_08_romance.rpy:61
 translate russian day_friends_bec3139c:
 
     # "Ви купуєте три пиріжки й сідаєте на краю фонтана. Каеде рахує голубів, Тору рахує решту. Обоє збиваються на дев’яти."
     "Вы покупаете три пирожка и садитесь на краю фонтана. Каэдэ считает голубей, Тору считает сдачу. Оба сбиваются на девяти."
 
-# game/story_08_romance.rpy:60
+# game/story_08_romance.rpy:62
 translate russian day_friends_3b2a6f5d:
 
     # kaede laugh "Дев’ятий голуб з’їв десятого! Тобто пиріжок десятого! Тобто мій!"
     kaede laugh "Девятый голубь съел десятого! То есть пирожок десятого! То есть мой!"
 
-# game/story_08_romance.rpy:70
+# game/story_08_romance.rpy:73
 translate russian date_mia_one_e5042a73:
 
     # "Гільдія зачинена на обід. Мія висипає на стіл цілу гору листів. Деякі старші за вас обох."
     "Гильдия закрыта на обед. Мия высыпает на стол целую гору писем. Некоторые старше вас обоих."
 
-# game/story_08_romance.rpy:71
+# game/story_08_romance.rpy:74
 translate russian date_mia_one_f8867707:
 
     # mia thoughtful "Їх ніхто не забрав. За правилами — у піч. А я третій рік кажу начальству, що піч зламана."
     mia thoughtful "Их никто не забрал. По правилам — в печь. А я третий год говорю начальству, что печь сломана."
 
-# game/story_08_romance.rpy:72
+# game/story_08_romance.rpy:75
 translate russian date_mia_one_b020b9da:
 
     # me confused "А вона зламана?"
     me confused "А она сломана?"
 
-# game/story_08_romance.rpy:73
+# game/story_08_romance.rpy:76
 translate russian date_mia_one_b9ea3f53:
 
     # mia shy "Ні. Зате я чесна. Майже."
     mia shy "Нет. Зато я честная. Почти."
 
-# game/story_08_romance.rpy:74
+# game/story_08_romance.rpy:77
 translate russian date_mia_one_f8eb05f9:
 
     # "Ви розкладаєте листи по містах. Один конверт порвався, і з нього видно перші слова: «Якщо ти це читаєш, я нарешті наважився»."
     "Вы раскладываете письма по городам. Один конверт порвался, и видны первые слова: «Если ты это читаешь, я наконец решился»."
 
-# game/story_08_romance.rpy:78
+# game/story_08_romance.rpy:81
 translate russian date_mia_one_25f4d144:
 
     # mia shock "Сьогодні? У мене обід тридцять хвилин!"
     mia shock "Сегодня? У меня обед тридцать минут!"
 
-# game/story_08_romance.rpy:79
+# game/story_08_romance.rpy:82
 translate russian date_mia_one_4570ddb8:
 
     # "Адресатка продає ґудзики за два квартали звідси. Їй сімдесят. Вона читає листа тричі й зачиняє крамницю, щоб поплакати без покупців."
     "Адресат продаёт пуговицы в двух кварталах отсюда. Ей семьдесят. Она читает письмо трижды и закрывает лавку, чтобы поплакать без покупателей."
 
-# game/story_08_romance.rpy:81
+# game/story_08_romance.rpy:84
 translate russian date_mia_one_6f9898e0:
 
     # mia love "Він писав, що чекатиме біля млина. Вона каже, що млин досі стоїть. І пішла. Просто взяла й пішла."
     mia love "Он писал, что будет ждать у мельницы. Она говорит, мельница до сих пор стоит. И пошла. Просто взяла и пошла."
 
-# game/story_08_romance.rpy:84
+# game/story_08_romance.rpy:87
 translate russian date_mia_one_1db2581a:
 
     # mia thoughtful "Знаєш, скільки людей сказали б «та ну, цікаво ж»? Усі. Я перевіряла."
     mia thoughtful "Знаешь, сколько людей сказали бы «да ну, интересно же»? Все. Я проверяла."
 
-# game/story_08_romance.rpy:85
+# game/story_08_romance.rpy:88
 translate russian date_mia_one_4bf370ee:
 
     # "Вона заклеює конверт смужкою паперу й малює на ній маленький замок."
     "Она заклеивает конверт полоской бумаги и рисует на ней маленький замок."
 
-# game/story_08_romance.rpy:89
+# game/story_08_romance.rpy:92
 translate russian date_mia_one_3d7830de:
 
     # mia shy "Я цілими днями передаю чужі слова. А своїх якось… не накопичила. Напишеш мені колись? Хоч список покупок."
     mia shy "Я целыми днями передаю чужие слова. А своих как-то… не накопила. Напишешь мне когда-нибудь? Хоть список покупок."
 
-# game/story_08_romance.rpy:90
+# game/story_08_romance.rpy:93
 translate russian date_mia_one_a4ee2cd3:
 
     # me smile "Напишу. З помилками, щоб було що виправляти."
     me smile "Напишу. С ошибками, чтобы было что исправлять."
 
-# game/story_08_romance.rpy:92
+# game/story_08_romance.rpy:96
 translate russian date_mia_one_eb34e89b:
 
     # "Дзвонить дзвін. Обід скінчився сорок хвилин тому. Мія вперше за три роки цього не помітила."
     "Звонит колокол. Обед кончился сорок минут назад. Мия впервые за три года этого не заметила."
 
-# game/story_08_romance.rpy:100
+# game/story_08_romance.rpy:106
 translate russian date_mia_two_189d7d64:
 
     # "Поштова карета привезла три мішки листів і Мію. Мішки вона розвантажує сама, а на запитання «ти тут у справах?» відповідає надто швидко."
     "Почтовая карета привезла три мешка писем и Мию. Мешки она разгружает сама, а на вопрос «ты здесь по делам?» отвечает слишком быстро."
 
-# game/story_08_romance.rpy:101
+# game/story_08_romance.rpy:107
 translate russian date_mia_two_a3279a88:
 
     # mia joy "У справах! Перевіряю… траву. Гільдія мусить знати, яка тут трава."
     mia joy "По делам! Проверяю… траву. Гильдия должна знать, какая тут трава."
 
-# game/story_08_romance.rpy:102
+# game/story_08_romance.rpy:108
 translate russian date_mia_two_3d96e0b4:
 
     # me laugh "І яка?"
     me laugh "И какая?"
 
-# game/story_08_romance.rpy:103
+# game/story_08_romance.rpy:109
 translate russian date_mia_two_b562aeb2:
 
     # mia shy "Гарна. Лягай, бо звіт буде неповний."
     mia shy "Хорошая. Ложись, а то отчёт будет неполный."
 
-# game/story_08_romance.rpy:106
+# game/story_08_romance.rpy:112
 translate russian date_mia_two_eb43134d:
 
     # "Ви лежите голова до голови. Хмари пливуть повільно, наче теж у відпустці. На її щоці чорнильна пляма у вигляді коми."
     "Вы лежите голова к голове. Облака плывут медленно, будто тоже в отпуске. На её щеке чернильное пятно в виде запятой."
 
-# game/story_08_romance.rpy:107
+# game/story_08_romance.rpy:113
 translate russian date_mia_two_b74bc889:
 
     # mia thoughtful "Мені двадцять три, і я знаю адреси всіх, хто звідси поїхав. Жодного разу не їхала сама. Думала: а раптом там немає мого стола?"
     mia thoughtful "Мне двадцать три, и я знаю адреса всех, кто отсюда уехал. Ни разу не уезжала сама. Думала: а вдруг там нет моего стола?"
 
-# game/story_08_romance.rpy:112
+# game/story_08_romance.rpy:118
 translate russian date_mia_two_393bfcf2:
 
     # "Кома розмазується й стає тире. Мія завмирає. Тире, здається, означає «далі буде»."
     "Запятая размазывается и становится тире. Мия замирает. Тире, кажется, означает «продолжение следует»."
 
-# game/story_08_romance.rpy:113
+# game/story_08_romance.rpy:119
 translate russian date_mia_two_2b1bba25:
 
     # mia love "Ти щойно виправив мені пунктуацію. Це… дуже особисте."
     mia love "Ты только что исправил мне пунктуацию. Это… очень личное."
 
-# game/story_08_romance.rpy:116
+# game/story_08_romance.rpy:122
 translate russian date_mia_two_c059bd4c:
 
     # mia laugh "Ти б справді його поніс? Він дубовий! На ньому вирізано «Тут нудно» трьома почерками!"
     mia laugh "Ты бы правда его понёс? Он дубовый! На нём вырезано «Тут скучно» тремя почерками!"
 
-# game/story_08_romance.rpy:118
+# game/story_08_romance.rpy:124
 translate russian date_mia_two_0e366437:
 
     # "Увечері карета їде назад. Квиток на неї лежить у твоїй кишені: Мія поклала його туди й удала, що загубила."
     "Вечером карета едет обратно. Билет на неё лежит у тебя в кармане: Мия положила его туда и притворилась, что потеряла."
 
-# game/story_08_romance.rpy:119
+# game/story_08_romance.rpy:125
 translate russian date_mia_two_23506551:
 
     # mia smile "Ой. Доведеться їхати завтрашньою. Яка прикрість."
     mia smile "Ой. Придётся ехать завтрашней. Какая досада."
 
-# game/story_08_romance.rpy:128
+# game/story_08_romance.rpy:135
 translate russian date_flamira_one_d8e6e512:
 
     # flamira confused "Вони віддають блискуче за тістечко. Добровільно. Це хвороба?"
     flamira confused "Они отдают блестящее за пирожное. Добровольно. Это болезнь?"
 
-# game/story_08_romance.rpy:129
+# game/story_08_romance.rpy:136
 translate russian date_flamira_one_16f853ac:
 
     # me smile "Це ярмарок. Дай монету, візьми радість."
     me smile "Это ярмарка. Дай монету, возьми радость."
 
-# game/story_08_romance.rpy:130
+# game/story_08_romance.rpy:137
 translate russian date_flamira_one_5cb33347:
 
     # "Фламіра довго дивиться на свою монету, прощається з нею пошепки й купує яблуко в карамелі. Яблуко теж блищить. Вона приголомшена: її обміняли на рівне."
     "Фламира долго смотрит на свою монету, шёпотом прощается с ней и покупает яблоко в карамели. Яблоко тоже блестит. Она потрясена: обмен вышел равным."
 
-# game/story_08_romance.rpy:132
+# game/story_08_romance.rpy:139
 translate russian date_flamira_one_52266ca5:
 
     # flamira joy "Його можна їсти! Скарб, який МОЖНА ЇСТИ! Чому мені триста років ніхто не казав?!"
     flamira joy "Его можно есть! Сокровище, которое МОЖНО ЕСТЬ! Почему мне триста лет никто не говорил?!"
 
-# game/story_08_romance.rpy:133
+# game/story_08_romance.rpy:140
 translate russian date_flamira_one_26f3cbdb:
 
     # "Біля тиру хлопчисько показує на її роги й питає, чи справжні. Мати зблідла. Фламіра теж."
     "У тира мальчишка показывает на её рога и спрашивает, настоящие ли. Мать побледнела. Фламира тоже."
 
-# game/story_08_romance.rpy:137
+# game/story_08_romance.rpy:144
 translate russian date_flamira_one_39cfe716:
 
     # flamira shy "…Справжні. Можеш торкнутися. Один раз. Обережно."
     flamira shy "…Настоящие. Можешь потрогать. Один раз. Осторожно."
 
-# game/story_08_romance.rpy:138
+# game/story_08_romance.rpy:145
 translate russian date_flamira_one_7de7413a:
 
     # "Хлопчисько торкається й каже: «Теплі! Я теж такі хочу!» Фламіра виграє йому в тирі ведмедя. Тир більше не працює."
     "Мальчишка трогает и говорит: «Тёплые! Я тоже такие хочу!» Фламира выигрывает ему в тире медведя. Тир больше не работает."
 
-# game/story_08_romance.rpy:142
+# game/story_08_romance.rpy:149
 translate russian date_flamira_one_3c1932a2:
 
     # flamira smug "Так. Капелюх. Триста років не знімаю, такий модний."
     flamira smug "Да. Шляпа. Триста лет не снимаю, такая модная."
 
-# game/story_08_romance.rpy:143
+# game/story_08_romance.rpy:150
 translate russian date_flamira_one_f9209633:
 
     # "До вечора двоє торговців уже продають такі самі. З картону."
     "К вечеру двое торговцев уже продают такие же. Из картона."
 
-# game/story_08_romance.rpy:147
+# game/story_08_romance.rpy:154
 translate russian date_flamira_one_970ecc11:
 
     # flamira thoughtful "Я збирала золото, бо воно не йде. А сьогодні купила день, і він пройде. І мені… не шкода. Дивно."
     flamira thoughtful "Я собирала золото, потому что оно не уходит. А сегодня купила день, и он пройдёт. И мне… не жалко. Странно."
 
-# game/story_08_romance.rpy:148
+# game/story_08_romance.rpy:155
 translate russian date_flamira_one_50dbc5a6:
 
     # "Паличку від яблука вона ховає за пазуху. Для дракона це перший експонат нової колекції."
     "Палочку от яблока она прячет за пазуху. Для дракона это первый экспонат новой коллекции."
 
-# game/story_08_romance.rpy:156
+# game/story_08_romance.rpy:164
 translate russian date_flamira_two_af4c5ba9:
 
     # "Дві години польоту, і ви на скелі, де колись було її лігво. Тепер тут тихо. Вітер перебирає порожнє каміння."
     "Два часа полёта, и вы на скале, где когда-то было её логово. Теперь тут тихо. Ветер перебирает пустые камни."
 
-# game/story_08_romance.rpy:157
+# game/story_08_romance.rpy:165
 translate russian date_flamira_two_28951adb:
 
     # flamira gloomy "Отут я лежала. Отут — золото. А отут я чекала, що хтось прийде й не тицьне мечем. Двісті вісімдесят років у цьому кутку."
     flamira gloomy "Вот тут я лежала. Вот тут — золото. А вот тут я ждала, что кто-нибудь придёт и не ткнёт мечом. Двести восемьдесят лет в этом углу."
 
-# game/story_08_romance.rpy:158
+# game/story_08_romance.rpy:166
 translate russian date_flamira_two_12594eaf:
 
     # me shy "Я, взагалі-то, теж прийшов із мечем."
     me shy "Я, вообще-то, тоже пришёл с мечом."
 
-# game/story_08_romance.rpy:159
+# game/story_08_romance.rpy:167
 translate russian date_flamira_two_399fd267:
 
     # flamira laugh "Ти тримав його задом наперед!"
     flamira laugh "Ты держал его задом наперёд!"
 
-# game/story_08_romance.rpy:164
+# game/story_08_romance.rpy:172
 translate russian date_flamira_two_8f74a02a:
 
     # "Вона міряє його мовчки. Виймає дзеркальце. Ховає дзеркальце. Знову виймає."
     "Она примеряет его молча. Достаёт зеркальце. Прячет зеркальце. Снова достаёт."
 
-# game/story_08_romance.rpy:165
+# game/story_08_romance.rpy:173
 translate russian date_flamira_two_b9c2c9f4:
 
     # flamira love "Мені дарували дівчат, овець і погрози. Капелюх — уперше. Хтось думав про мої роги й не злякався."
     flamira love "Мне дарили девиц, овец и угрозы. Шляпу — впервые. Кто-то думал о моих рогах и не испугался."
 
-# game/story_08_romance.rpy:168
+# game/story_08_romance.rpy:176
 translate russian date_flamira_two_d7203294:
 
     # flamira smug "Відійди, аматоре."
     flamira smug "Отойди, любитель."
 
-# game/story_08_romance.rpy:169
+# game/story_08_romance.rpy:178
 translate russian date_flamira_two_c844144e:
 
     # "Багаття виходить заввишки з дзвіницю. Зігрілися ви, скеля й сусідня гора."
     "Костёр получается высотой с колокольню. Согрелись вы, скала и соседняя гора."
 
-# game/story_08_romance.rpy:174
+# game/story_08_romance.rpy:183
 translate russian date_flamira_two_b11aa223:
 
     # flamira thoughtful "Я більше не хочу сюди вертатися. Лігво — це де чекають. А мене тепер чекають унизу. Ходімо… додому?"
     flamira thoughtful "Я больше не хочу сюда возвращаться. Логово — это где ждут. А меня теперь ждут внизу. Пойдём… домой?"
 
-# game/story_08_romance.rpy:175
+# game/story_08_romance.rpy:184
 translate russian date_flamira_two_5dbbab63:
 
     # "Слово «додому» вона пробує обережно, наче гаряче молоко."
     "Слово «домой» она пробует осторожно, как горячее молоко."
 
-# game/story_08_romance.rpy:183
+# game/story_08_romance.rpy:192
 translate russian date_elia_one_4f6aecc5:
 
     # mind confused "Прогулянка? Зі мною? Але я ж… голос. У тебе в голові. Люди подумають, що ти говориш сам із собою!"
     mind confused "Прогулка? Со мной? Но я же… голос. У тебя в голове. Люди подумают, что ты говоришь сам с собой!"
 
-# game/story_08_romance.rpy:184
+# game/story_08_romance.rpy:193
 translate russian date_elia_one_b3942ad9:
 
     # me smile "Хай думають. Праворуч від мене зараз пекарня. Розповісти, як пахне?"
     me smile "Пусть думают. Справа от меня сейчас пекарня. Рассказать, как пахнет?"
 
-# game/story_08_romance.rpy:185
+# game/story_08_romance.rpy:194
 translate russian date_elia_one_41990754:
 
     # mind shy "…Так. Повільно. Я записую."
     mind shy "…Да. Медленно. Я записываю."
 
-# game/story_08_romance.rpy:186
+# game/story_08_romance.rpy:195
 translate russian date_elia_one_55991887:
 
     # "Ти описуєш корицю, теплі ґрати, кота на підвіконні й двох бабусь, які сперечаються про погоду. Богиня доль слухає, затамувавши подих."
     "Ты описываешь корицу, тёплую решётку, кота на подоконнике и двух бабушек, которые спорят о погоде. Богиня судеб слушает затаив дыхание."
 
-# game/story_08_romance.rpy:188
+# game/story_08_romance.rpy:197
 translate russian date_elia_one_a298b2b4:
 
     # mind thoughtful "Знаєш, я бачу всі життя одразу. Тисячі рядків. А запаху в рядках немає. Жодного разу ніхто не дописав: «пахло корицею»."
     mind thoughtful "Знаешь, я вижу все жизни сразу. Тысячи строк. А запаха в строках нет. Ни разу никто не дописал: «пахло корицей»."
 
-# game/story_08_romance.rpy:193
+# game/story_08_romance.rpy:202
 translate russian date_elia_one_42c56b51:
 
     # mind love "Записала. Золотим. «Пахло корицею. Поруч був [hero]». Ой. Це вже не протокол. Це щоденник."
     mind love "Записала. Золотым. «Пахло корицей. Рядом был [hero]». Ой. Это уже не протокол. Это дневник."
 
-# game/story_08_romance.rpy:196
+# game/story_08_romance.rpy:205
 translate russian date_elia_one_0941a7a9:
 
     # mind sad "Підносили. Кам’яну. Із мармуру. Дуже почесно. Зуб досі ниє."
     mind sad "Подносили. Каменную. Из мрамора. Очень почётно. Зуб до сих пор ноет."
 
-# game/story_08_romance.rpy:197
+# game/story_08_romance.rpy:206
 translate russian date_elia_one_cf7e8030:
 
     # me laugh "Чекай на справжню. Я знайду спосіб."
     me laugh "Жди настоящую. Я найду способ."
 
-# game/story_08_romance.rpy:199
+# game/story_08_romance.rpy:208
 translate russian date_elia_one_f81db463:
 
     # "Пекар дивиться, як ти киваєш порожньому місцю, і мовчки дає другу булочку. «Для неї», — каже він. Мабуть, бачив і не таке."
     "Пекарь смотрит, как ты киваешь пустому месту, и молча даёт вторую булочку. «Для неё», — говорит он. Видно, видал и не такое."
 
-# game/story_08_romance.rpy:207
+# game/story_08_romance.rpy:217
 translate russian date_elia_two_2eebc28d:
 
     # "Ти засинаєш і опиняєшся в білій залі. Годинники йдуть навшпиньки. Посеред мармуру розстелено картату ковдру."
     "Ты засыпаешь и оказываешься в белом зале. Часы идут на цыпочках. Посреди мрамора расстелен клетчатый плед."
 
-# game/story_08_romance.rpy:208
+# game/story_08_romance.rpy:218
 translate russian date_elia_two_5aa9cf9c:
 
     # elia shy "Це не порушення! Це… планова перевірка душі. З бутербродами. Я тренувалася різати хліб. Не дивися на третій."
     elia shy "Это не нарушение! Это… плановая проверка души. С бутербродами. Я тренировалась резать хлеб. Не смотри на третий."
 
-# game/story_08_romance.rpy:209
+# game/story_08_romance.rpy:219
 translate russian date_elia_two_1be3d447:
 
     # me smile "Третій мій улюблений. Він схожий на мапу Бальсея."
     me smile "Третий мой любимый. Он похож на карту Бальсея."
 
-# game/story_08_romance.rpy:210
+# game/story_08_romance.rpy:220
 translate russian date_elia_two_093362f8:
 
     # elia laugh "Ти жахливо брешеш! Кажи ще!"
     elia laugh "Ты ужасно врёшь! Говори ещё!"
 
-# game/story_08_romance.rpy:211
+# game/story_08_romance.rpy:221
 translate russian date_elia_two_3f11a070:
 
     # "Вона сміється, і стеля розчиняється. Над вами справжнє небо, яке вона позичила до ранку."
     "Она смеётся, и потолок растворяется. Над вами настоящее небо, которое она одолжила до утра."
 
-# game/story_08_romance.rpy:214
+# game/story_08_romance.rpy:224
 translate russian date_elia_two_6c07fc03:
 
     # elia sad "Знаєш, чого я боюся? Не архіву. Того, що одного дня ти проживеш свій рядок до крапки. А я лишуся перегортати."
     elia sad "Знаешь, чего я боюсь? Не архива. Того, что однажды ты проживёшь свою строку до точки. А я останусь перелистывать."
 
-# game/story_08_romance.rpy:219
+# game/story_08_romance.rpy:229
 translate russian date_elia_two_e808a9fa:
 
     # "Вона тепла. Не як мармур і не як світло. Як рука. Усі годинники в залі зупиняються на вдиху."
     "Она тёплая. Не как мрамор и не как свет. Как рука. Все часы в зале замирают на вдохе."
 
-# game/story_08_romance.rpy:220
+# game/story_08_romance.rpy:230
 translate russian date_elia_two_f835ab01:
 
     # elia love "Не відпускай. Ще хвилину. Я тут головна, я можу зробити хвилину довгою."
     elia love "Не отпускай. Ещё минуту. Я тут главная, я могу сделать минуту длинной."
 
-# game/story_08_romance.rpy:223
+# game/story_08_romance.rpy:233
 translate russian date_elia_two_9b82b23f:
 
     # elia joy "З дієприслівниковими зворотами? Обіцяєш?"
     elia joy "С деепричастными оборотами? Обещаешь?"
 
-# game/story_08_romance.rpy:224
+# game/story_08_romance.rpy:234
 translate russian date_elia_two_de6f8ec3:
 
     # me proud "І без жодної крапки,"
     me proud "И без единой точки,"
 
-# game/story_08_romance.rpy:226
+# game/story_08_romance.rpy:236
 translate russian date_elia_two_e8bb3b56:
 
     # "Ти прокидаєшся. На подушці лежить троянда, яку вдень бачили лише згори. Роса на ній зоряна."
     "Ты просыпаешься. На подушке лежит роза, которую днём видели только сверху. Роса на ней звёздная."
 
-# game/story_08_romance.rpy:262
+# game/story_08_romance.rpy:274
 translate russian day_idle_0c41c6f0:
 
     # "Ви лежите на теплих сходах ратуші. Тору вчиться нічого не робити й дуже старається. Каеде малює крейдою подушку з вухами."
     "Вы лежите на тёплых ступенях ратуши. Тору учится ничего не делать и очень старается. Каэдэ рисует мелом подушку с ушами."
 
-# game/story_08_romance.rpy:263
+# game/story_08_romance.rpy:275
 translate russian day_idle_e765c029:
 
     # toru confused "Я вже відпочив? Як це зрозуміти?"
     toru confused "Я уже отдохнул? Как это понять?"
 
-# game/story_08_romance.rpy:273
+# game/story_08_romance.rpy:286
 translate russian date_marianna_one_edeb33b8:
 
     # marianna determined "Сто дванадцять кроків за фонтаном. Сто тринадцять! Я ще ніколи не була так далеко від самої себе!"
     marianna determined "Сто двенадцать шагов за фонтаном. Сто тринадцать! Я ещё никогда не была так далеко от самой себя!"
 
-# game/story_08_romance.rpy:274
+# game/story_08_romance.rpy:287
 translate russian date_marianna_one_861e2333:
 
     # "У неї кошик завбільшки з бочку й власноруч намальована мапа. За міським муром на мапі написано: «Тут, мабуть, щось є»."
     "У неё корзина размером с бочку и собственноручно нарисованная карта. За городской стеной на карте написано: «Тут, наверное, что-то есть»."
 
-# game/story_08_romance.rpy:275
+# game/story_08_romance.rpy:288
 translate russian date_marianna_one_af275744:
 
     # me smile "То заповнюймо. Що бачиш?"
     me smile "Тогда заполняем. Что видишь?"
 
-# game/story_08_romance.rpy:276
+# game/story_08_romance.rpy:289
 translate russian date_marianna_one_5b6e41d2:
 
     # marianna joy "Пагорб. Дерево, схоже на тата, коли він сердиться. Струмок. І… корову! Справжню! Вона дивиться на мене без поваги!"
     marianna joy "Холм. Дерево, похожее на папу, когда он сердится. Ручей. И… корову! Настоящую! Она смотрит на меня без уважения!"
 
-# game/story_08_romance.rpy:277
+# game/story_08_romance.rpy:290
 translate russian date_marianna_one_a1537de4:
 
     # "Маріанна старанно виводить на мапі: «Корова. Неввічлива»."
     "Марианна старательно выводит на карте: «Корова. Невежливая»."
 
-# game/story_08_romance.rpy:282
+# game/story_08_romance.rpy:295
 translate russian date_marianna_one_50574fbc:
 
     # "Вона читає. Ще раз. Згортає мапу так, щоб цей куток був зверху."
     "Она читает. Ещё раз. Складывает карту так, чтобы этот уголок был сверху."
 
-# game/story_08_romance.rpy:283
+# game/story_08_romance.rpy:296
 translate russian date_marianna_one_a0b2a5fc:
 
     # marianna love "Тато показував мені, куди ходити не можна. А ти — куди можна. Я й не знала, що це різні мапи."
     marianna love "Папа показывал мне, куда ходить нельзя. А ты — куда можно. Я и не знала, что это разные карты."
 
-# game/story_08_romance.rpy:286
+# game/story_08_romance.rpy:299
 translate russian date_marianna_one_6f97a1b7:
 
     # marianna laugh "Чому в корови моя зачіска?!"
     marianna laugh "Почему у коровы моя причёска?!"
 
-# game/story_08_romance.rpy:287
+# game/story_08_romance.rpy:300
 translate russian date_marianna_one_3435f749:
 
     # "Корова підходить, дивиться й з’їдає куток мапи. Ви вирішуєте, що то рецензія."
     "Корова подходит, смотрит и съедает угол карты. Вы решаете, что это рецензия."
 
-# game/story_08_romance.rpy:291
+# game/story_08_romance.rpy:304
 translate russian date_marianna_one_b406e44e:
 
     # marianna shy "Дорогою назад можна йти повільно? Дуже повільно. Я хочу, щоб сто тринадцять кроків тривали довше."
     marianna shy "Обратно можно идти медленно? Очень медленно. Я хочу, чтобы сто тринадцать шагов длились дольше."
 
-# game/story_08_romance.rpy:299
+# game/story_08_romance.rpy:313
 translate russian date_marianna_two_694190b7:
 
     # "Маріанна приїхала на свято з однією валізою й одинадцятьма ліхтарями. «Валіза для мене, — пояснює вона. — Ліхтарі для дороги»."
     "Марианна приехала на праздник с одним чемоданом и одиннадцатью фонарями. «Чемодан для меня, — объясняет она. — Фонари для дороги»."
 
-# game/story_08_romance.rpy:300
+# game/story_08_romance.rpy:314
 translate russian date_marianna_two_557b02a3:
 
     # marianna proud "Я ставила по одному на кожному темному повороті. Тепер від Ейнарка до столиці видно. Прадід би сказав «молодець». Він так казав двічі за життя."
     marianna proud "Я ставила по одному на каждом тёмном повороте. Теперь от Эйнарка до столицы светло. Прадед сказал бы «молодец». Он так говорил дважды за жизнь."
 
-# game/story_08_romance.rpy:301
+# game/story_08_romance.rpy:315
 translate russian date_marianna_two_00a8271c:
 
     # me thoughtful "Ти ж їхала сама. Уночі. Не страшно було?"
     me thoughtful "Ты ведь ехала одна. Ночью. Не страшно было?"
 
-# game/story_08_romance.rpy:302
+# game/story_08_romance.rpy:316
 translate russian date_marianna_two_055169d1:
 
     # marianna shy "Страшно. Але я подумала: а раптом ти теж колись їхатимеш тут уночі? І якось стало ніколи боятися."
     marianna shy "Страшно. Но я подумала: а вдруг ты тоже когда-нибудь поедешь тут ночью? И бояться стало некогда."
 
-# game/story_08_romance.rpy:306
+# game/story_08_romance.rpy:320
 translate russian date_marianna_two_054a1699:
 
     # marianna shock "На н-наше?"
     marianna shock "На н-наше?"
 
-# game/story_08_romance.rpy:308
+# game/story_08_romance.rpy:322
 translate russian date_marianna_two_06fac186:
 
     # "Ліхтар стає на підвіконня. Вона відходить на три кроки, перевіряє, чи видно, і повертається на чотири."
     "Фонарь встаёт на подоконник. Она отходит на три шага, проверяет, видно ли, и возвращается на четыре."
 
-# game/story_08_romance.rpy:311
+# game/story_08_romance.rpy:325
 translate russian date_marianna_two_b8176bc8:
 
     # "Музика долинає з площі. Маріанна танцює з ліхтарем у руці, і ваші тіні кружляють по всіх дахах одразу."
     "Музыка доносится с площади. Марианна танцует с фонарём в руке, и ваши тени кружат по всем крышам сразу."
 
-# game/story_08_romance.rpy:312
+# game/story_08_romance.rpy:326
 translate russian date_marianna_two_a036a667:
 
     # marianna laugh "Я наступила на твою тінь! Вибач! І на ногу теж!"
     marianna laugh "Я наступила на твою тень! Прости! И на ногу тоже!"
 
-# game/story_08_romance.rpy:316
+# game/story_08_romance.rpy:330
 translate russian date_marianna_two_9a216059:
 
     # marianna thoughtful "Знаєш, герої йдуть уперед. А я хочу, щоб їм було куди повернутися. Це ж теж… робота?"
     marianna thoughtful "Знаешь, герои идут вперёд. А я хочу, чтобы им было куда вернуться. Это ведь тоже… работа?"
 
-# game/story_08_romance.rpy:317
+# game/story_08_romance.rpy:331
 translate russian date_marianna_two_f70a6c28:
 
     # me smile "Найважча."
     me smile "Самая трудная."
 
-# game/story_08_romance.rpy:326
+# game/story_08_romance.rpy:341
 translate russian date_urara_one_af5971e6:
 
     # "О шостій ранку Урара вже натерла підлогу, почистила чужі чоботи й наздогнала молочника. О шостій нуль п’ять вона згадала, що сьогодні вихідний."
     "В шесть утра Урара уже натёрла пол, почистила чужие сапоги и догнала молочника. В шесть ноль пять она вспомнила, что сегодня выходной."
 
-# game/story_08_romance.rpy:327
+# game/story_08_romance.rpy:342
 translate russian date_urara_one_4e482168:
 
     # urara thoughtful "Що роблять у вихідний? Я питаю з професійної цікавості."
     urara thoughtful "Что делают в выходной? Я спрашиваю из профессионального интереса."
 
-# game/story_08_romance.rpy:328
+# game/story_08_romance.rpy:343
 translate russian date_urara_one_8b5b351d:
 
     # me laugh "Сидять. П’ють чай. Не рахують виходи з кімнати."
     me laugh "Сидят. Пьют чай. Не считают выходы из комнаты."
 
-# game/story_08_romance.rpy:329
+# game/story_08_romance.rpy:344
 translate russian date_urara_one_709db098:
 
     # urara shock "Їх чотири. П’ять, якщо швидко."
     urara shock "Их четыре. Пять, если быстро."
 
-# game/story_08_romance.rpy:330
+# game/story_08_romance.rpy:345
 translate russian date_urara_one_c58e8b19:
 
     # "Ви домовляєтеся: сьогодні чай заварюєш ти. Урара тримає руки на колінах. Руки дуже страждають."
     "Вы договариваетесь: сегодня чай завариваешь ты. Урара держит руки на коленях. Руки очень страдают."
 
-# game/story_08_romance.rpy:335
+# game/story_08_romance.rpy:351
 translate russian date_urara_one_05aabfb5:
 
     # "Крапля падає. Світ не розвалюється. Урара чекає ще п’ять секунд, щоб переконатися. Долоню не забирає."
     "Капля падает. Мир не рушится. Урара ждёт ещё пять секунд, чтобы убедиться. Ладонь не убирает."
 
-# game/story_08_romance.rpy:336
+# game/story_08_romance.rpy:352
 translate russian date_urara_one_be3a6427:
 
     # urara love "Пляма. І ніхто не помер. Мені треба час, щоб це обдумати. Не прибирайте руку, вона… заважає мені думати про пляму."
     urara love "Пятно. И никто не умер. Мне нужно время, чтобы это обдумать. Не убирайте руку, она… мешает мне думать о пятне."
 
-# game/story_08_romance.rpy:339
+# game/story_08_romance.rpy:355
 translate russian date_urara_one_bb8e04f2:
 
     # "Серветка влучає в чайник, чайник у вазу, вазу ловить Урара. Ногою. Не встаючи."
     "Салфетка попадает в чайник, чайник в вазу, вазу ловит Урара. Ногой. Не вставая."
 
-# game/story_08_romance.rpy:340
+# game/story_08_romance.rpy:356
 translate russian date_urara_one_207cab87:
 
     # urara laugh "Гарний кидок. Жахлива ціль. Ще раз!"
     urara laugh "Хороший бросок. Ужасная цель. Ещё раз!"
 
-# game/story_08_romance.rpy:344
+# game/story_08_romance.rpy:360
 translate russian date_urara_one_e71af9fd:
 
     # urara thoughtful "Мене вчили помічати все, чого можна боятися. Сьогодні я помітила, що чай солодкий. У звіті такої графи немає."
     urara thoughtful "Меня учили замечать всё, чего можно бояться. Сегодня я заметила, что чай сладкий. В отчёте такой графы нет."
 
-# game/story_08_romance.rpy:345
+# game/story_08_romance.rpy:361
 translate russian date_urara_one_a72b123c:
 
     # "Три голки зі свого рукава вона перев’язує стрічкою й кладе перед тобою. «На сьогодні я беззбройна. Це довіра. Розписки не треба»."
     "Три иглы из своего рукава она перевязывает лентой и кладёт перед тобой. «На сегодня я безоружна. Это доверие. Расписки не нужно»."
 
-# game/story_08_romance.rpy:353
+# game/story_08_romance.rpy:370
 translate russian date_urara_two_7d003291:
 
     # "Свято в столиці. Урара приїхала «супроводжувати панну Маріанну». Панна Маріанна помахала вам обом і втекла танцювати. Навмисно."
     "Праздник в столице. Урара приехала «сопровождать госпожу Марианну». Госпожа Марианна помахала вам обоим и убежала танцевать. Нарочно."
 
-# game/story_08_romance.rpy:354
+# game/story_08_romance.rpy:371
 translate russian date_urara_two_fcced757:
 
     # urara shy "Мене покинули на посту. Які будуть накази?"
     urara shy "Меня бросили на посту. Какие будут приказы?"
 
-# game/story_08_romance.rpy:355
+# game/story_08_romance.rpy:372
 translate russian date_urara_two_fac981dd:
 
     # me joy "Кондитерська. Негайно. Це розвідка."
     me joy "Кондитерская. Немедленно. Это разведка."
 
-# game/story_08_romance.rpy:356
+# game/story_08_romance.rpy:373
 translate russian date_urara_two_ab439232:
 
     # "Вона обирає смугасту цукерку сім хвилин. За цей час ти встиг би здолати невеликого боса."
     "Она выбирает полосатую конфету семь минут. За это время ты успел бы победить небольшого босса."
 
-# game/story_08_romance.rpy:357
+# game/story_08_romance.rpy:374
 translate russian date_urara_two_8a9d3616:
 
     # urara sad "Колись я з’їла одну на завданні. Ту секунду, коли я усміхнулася, напарник закрив мене собою. Відтоді солодке й усмішка в мене на одній полиці. На верхній."
     urara sad "Когда-то я съела одну на задании. В ту секунду, когда я улыбнулась, напарник закрыл меня собой. С тех пор сладкое и улыбка у меня на одной полке. На верхней."
 
-# game/story_08_romance.rpy:362
+# game/story_08_romance.rpy:379
 translate russian date_urara_two_98e74479:
 
     # "Ти стаєш спиною до неї й пильнуєш натовп: жонглера, бабусю, підозрілого голуба. За спиною тихо хрустить."
     "Ты встаёшь к ней спиной и следишь за толпой: жонглёр, бабушка, подозрительный голубь. За спиной тихо хрустит."
 
-# game/story_08_romance.rpy:363
+# game/story_08_romance.rpy:380
 translate russian date_urara_two_d28f9e03:
 
     # urara love "Полуниця. Вона була полунична. Я шість років думала, що вишнева… Обернися. Я усміхаюся, а свідків немає."
     urara love "Клубника. Она была клубничная. Я шесть лет думала, что вишнёвая… Обернись. Я улыбаюсь, а свидетелей нет."
 
-# game/story_08_romance.rpy:366
+# game/story_08_romance.rpy:383
 translate russian date_urara_two_2df4d74f:
 
     # "Ви їсте по половинці з обличчями людей, які знешкоджують бомбу. Бомба виявляється полуничною."
     "Вы едите по половинке с лицами людей, которые обезвреживают бомбу. Бомба оказывается клубничной."
 
-# game/story_08_romance.rpy:367
+# game/story_08_romance.rpy:384
 translate russian date_urara_two_cf09578d:
 
     # urara laugh "Без втрат! Операцію завершено!"
     urara laugh "Без потерь! Операция завершена!"
 
-# game/story_08_romance.rpy:371
+# game/story_08_romance.rpy:388
 translate russian date_urara_two_941d9abc:
 
     # urara smile "Сьогодні десять секунд. Я рахувала. Це рекорд, і він… не службовий."
     urara smile "Сегодня десять секунд. Я считала. Это рекорд, и он… не служебный."
 
-# game/story_08_romance.rpy:378
+# game/story_08_romance.rpy:395
 translate russian hero_feast_1e951ab4:
 
     # "Королівство святкує три дні. Дороги відкрито, і поштові карети їдуть одна за одною: в столиці збираються всі, хто тебе знає."
     "Королевство празднует три дня. Дороги открыты, и почтовые кареты идут одна за другой: в столице собираются все, кто тебя знает."
 
-# game/story_08_romance.rpy:409
+# game/story_08_romance.rpy:429
 translate russian day_tailor_fc4f848a:
 
     # "Парадний камзол тримається на Тору рівно один вдих. Ґудзики летять, як стріли. Кравчиня ховається під стіл не вперше."
     "Парадный камзол держится на Тору ровно один вдох. Пуговицы летят, как стрелы. Портниха прячется под стол не впервые."
 
-# game/story_08_romance.rpy:410
+# game/story_08_romance.rpy:430
 translate russian day_tailor_50dcb696:
 
     # toru sorrow "Я просто піду в плащі. І не дихатиму."
     toru sorrow "Я просто пойду в плаще. И не буду дышать."
 
-# game/story_08_romance.rpy:421
+# game/story_08_romance.rpy:442
 translate russian hero_ball_8233053a:
 
     # "Бал Героїв. Тисяча свічок, скрипки, гора тістечок. Каеде веде гору в наступ. Тору стоїть біля колони й сам схожий на колону."
     "Бал Героев. Тысяча свечей, скрипки, гора пирожных. Каэдэ ведёт наступление на гору. Тору стоит у колонны и сам похож на колонну."
 
-# game/story_08_romance.rpy:422
+# game/story_08_romance.rpy:443
 translate russian hero_ball_c42795a7:
 
     # toru smile "Іди вже. Ти дивишся на двері сьомий раз."
     toru smile "Иди уже. Ты смотришь на двери седьмой раз."
 
-# game/story_08_romance.rpy:448
+# game/story_08_romance.rpy:471
 translate russian last_dance_8d40aaf1:
 
     # "Магніт Гарему тихо дзенькає, і музики грають ще раз. Сьогодні всі танцюють, доки тримають ноги."
     "Магнит Гарема тихо звякает, и музыканты играют ещё раз. Сегодня все танцуют, пока держат ноги."
 
-# game/story_08_romance.rpy:469
+# game/story_08_romance.rpy:493
 translate russian dance_party_75f0b7d7:
 
     # "Тору рахує вголос, Каеде кружляє під його рукою, як дзиґа, а ти ведеш обох. Підлога тримається. Король плескає."
     "Тору считает вслух, Каэдэ кружится под его рукой, как волчок, а ты ведёшь обоих. Пол держится. Король хлопает."
 
-# game/story_08_romance.rpy:470
+# game/story_08_romance.rpy:494
 translate russian dance_party_df261584:
 
     # toru love "Знаєш… Я колись думав, що загін — це де ти корисний. А це де тебе чекають до танцю."
     toru love "Знаешь… Я когда-то думал, что отряд — это где ты полезен. А это где тебя ждут к танцу."
 
-# game/story_08_romance.rpy:478
+# game/story_08_romance.rpy:502
 translate russian love_mia_5fcac6a7:
 
     # "Мія танцює, як сортує пошту: швидко, точно й трохи пошепки. «Раз — ліворуч. Два — до запитання. Три…» На третьому кроці вона збивається, бо глянула на тебе."
     "Мия танцует, как сортирует почту: быстро, точно и немного шёпотом. «Раз — налево. Два — до востребования. Три…» На третьем шаге она сбивается, потому что взглянула на тебя."
 
-# game/story_08_romance.rpy:481
+# game/story_08_romance.rpy:507
 translate russian love_mia_e5d15e95:
 
     # "Сходи палацу. Музика лишилася за дверима. Мія тримає теку, у якій немає жодного папера."
     "Лестница дворца. Музыка осталась за дверями. Мия держит папку, в которой нет ни одной бумаги."
 
-# game/story_08_romance.rpy:482
+# game/story_08_romance.rpy:508
 translate russian love_mia_d79c9d74:
 
     # mia shy "Я написала промову. Чотири сторінки. З виносками. І забула вдома. Тож… своїми словами. Ти просив без помилок? Ні? Добре."
     mia shy "Я написала речь. Четыре страницы. Со сносками. И забыла дома. Так что… своими словами. Ты просил без ошибок? Нет? Хорошо."
 
-# game/story_08_romance.rpy:483
+# game/story_08_romance.rpy:509
 translate russian love_mia_60f12c73:
 
     # mia love "Усе життя я передаю чуже «люблю» з рук у руки. Ставлю штамп. Сортую за містами. А сьогодні в мене одне своє. Без конверта. Забереш?"
     mia love "Всю жизнь я передаю чужое «люблю» из рук в руки. Ставлю штамп. Сортирую по городам. А сегодня у меня одно своё. Без конверта. Заберёшь?"
 
-# game/story_08_romance.rpy:489
+# game/story_08_romance.rpy:515
 translate russian love_mia_95fc6cde:
 
     # "Вона показує на свою щоку. Потім передумує й сама ставить підпис: швидко, у губи, і одразу ховається за теку."
     "Она показывает на свою щёку. Потом передумывает и сама ставит подпись: быстро, в губы, и сразу прячется за папку."
 
-# game/story_08_romance.rpy:490
+# game/story_08_romance.rpy:516
 translate russian love_mia_f5577402:
 
     # mia laugh "Вручено! Ні, стій. Треба два примірники."
     mia laugh "Вручено! Нет, стой. Нужно два экземпляра."
 
-# game/story_08_romance.rpy:495
+# game/story_08_romance.rpy:521
 translate russian love_mia_5250950b:
 
     # mia smile "Адресат вибув… Нічого. Я вмію зберігати листи. Ходімо, там тістечка без нагляду."
     mia smile "Адресат выбыл… Ничего. Я умею хранить письма. Пойдём, там пирожные без присмотра."
 
-# game/story_08_romance.rpy:501
+# game/story_08_romance.rpy:527
 translate russian love_marianna_9709eada:
 
     # "Маріанна не рахує кроків. Уперше в житті. Її сукня розлітається колом, і свічки нахиляються слідом, наче теж хочуть танцювати."
     "Марианна не считает шагов. Впервые в жизни. Её платье разлетается кругом, и свечи клонятся следом, будто тоже хотят танцевать."
 
-# game/story_08_romance.rpy:504
+# game/story_08_romance.rpy:532
 translate russian love_marianna_5ec18716:
 
     # "Балкон. На перилах горить одинадцятий ліхтар. Далеко внизу дорога додому, і на ній десять вогників."
     "Балкон. На перилах горит одиннадцатый фонарь. Далеко внизу дорога домой, и на ней десять огоньков."
 
-# game/story_08_romance.rpy:505
+# game/story_08_romance.rpy:533
 translate russian love_marianna_a3f34c67:
 
     # marianna determined "Я вирішила сказати це сама, вголос і за межами фонтана."
     marianna determined "Я решила сказать это сама, вслух и за пределами фонтана."
 
-# game/story_08_romance.rpy:506
+# game/story_08_romance.rpy:534
 translate russian love_marianna_45d12e20:
 
     # marianna love "Прадід світив усім, хто загубився. А я більше не хочу світити всім. Я хочу — одному. І щоб він приходив на світло не тому, що темно."
     marianna love "Прадед светил всем, кто потерялся. А я больше не хочу светить всем. Я хочу — одному. И чтобы он приходил на свет не потому, что темно."
 
-# game/story_08_romance.rpy:512
+# game/story_08_romance.rpy:540
 translate russian love_marianna_11a69f65:
 
     # "Вона робить останній крок. Сто чотирнадцятий. Поцілунок пахне воском і трояндами, а внизу на дорозі хтось махає вам шапкою."
     "Она делает последний шаг. Сто четырнадцатый. Поцелуй пахнет воском и розами, а внизу на дороге кто-то машет вам шапкой."
 
-# game/story_08_romance.rpy:513
+# game/story_08_romance.rpy:541
 translate russian love_marianna_74953f38:
 
     # marianna joy "Тато все бачив. Він стоїть за шторою. Тату, виходь!"
     marianna joy "Папа всё видел. Он стоит за шторой. Папа, выходи!"
 
-# game/story_08_romance.rpy:518
+# game/story_08_romance.rpy:546
 translate russian love_marianna_8d82ab99:
 
     # marianna thoughtful "Тоді залишу його на вікні. Друзям теж темно буває."
     marianna thoughtful "Тогда оставлю его на окне. Друзьям тоже бывает темно."
 
-# game/story_08_romance.rpy:524
+# game/story_08_romance.rpy:552
 translate russian love_urara_0d9d6926:
 
     # "Урара в сукні. Темно-синій, без жодної кишені для голок. Вона тримається так, наче її щойно роззброїли."
     "Урара в платье. Тёмно-синем, без единого кармана для игл. Она держится так, словно её только что разоружили."
 
-# game/story_08_romance.rpy:525
+# game/story_08_romance.rpy:553
 translate russian love_urara_24737dc2:
 
     # urara shy "Панна Маріанна сховала мою форму. Я програла їй у карти. Двічі. Можливо, навмисно."
     urara shy "Госпожа Марианна спрятала мою форму. Я проиграла ей в карты. Дважды. Возможно, нарочно."
 
-# game/story_08_romance.rpy:526
+# game/story_08_romance.rpy:554
 translate russian love_urara_f2e11128:
 
     # "Танцює вона бездоганно. Лише один раз збивається з кроку: коли ти кажеш, що синє їй личить."
     "Танцует она безупречно. Лишь раз сбивается с шага: когда ты говоришь, что синий ей идёт."
 
-# game/story_08_romance.rpy:527
+# game/story_08_romance.rpy:555
 translate russian love_urara_c8d09353:
 
     # urara love "Доповідаю. Об’єкт «[hero]». Спостереження тривало три місяці. Висновок: коли його немає, у кімнаті зайвий вихід. Прошу… перевести мене ближче. Назавжди."
     urara love "Докладываю. Объект «[hero]». Наблюдение длилось три месяца. Вывод: когда его нет, в комнате лишний выход. Прошу… перевести меня поближе. Навсегда."
 
-# game/story_08_romance.rpy:533
+# game/story_08_romance.rpy:562
 translate russian love_urara_124ba7cf:
 
     # "Вона видихає. Потім дуже серйозно, як роблять усе важливе, бере твоє обличчя в долоні й цілує."
     "Она выдыхает. Потом очень серьёзно, как делают всё важное, берёт твоё лицо в ладони и целует."
 
-# game/story_08_romance.rpy:534
+# game/story_08_romance.rpy:563
 translate russian love_urara_6ab0f8cc:
 
     # urara joy "Одинадцять… дванадцять… Я збилася з рахунку. Уперше."
     urara joy "Одиннадцать… двенадцать… Я сбилась со счёта. Впервые."
 
-# game/story_08_romance.rpy:539
+# game/story_08_romance.rpy:568
 translate russian love_urara_2d114dce:
 
     # urara smile "Напарник. Це слово я теж шість років не вимовляла. Приймаю."
     urara smile "Напарник. Это слово я тоже шесть лет не произносила. Принимаю."
 
-# game/story_08_romance.rpy:545
+# game/story_08_romance.rpy:574
 translate russian love_flamira_62ef876b:
 
     # "Фламіра веде. Потім ведеш ти. Потім веде її хвіст, і зала обачно відступає до стін. Від її сміху полум’я свічок стає рожевим."
     "Фламира ведёт. Потом ведёшь ты. Потом ведёт её хвост, и зал благоразумно отступает к стенам. От её смеха пламя свечей становится розовым."
 
-# game/story_08_romance.rpy:548
+# game/story_08_romance.rpy:579
 translate russian love_flamira_2a0cb24d:
 
     # "Дах палацу. Фламіра спершу показувала, де тут найкраще лежати, потім замовкла. Хвіст тричі обмотав димар."
     "Крыша дворца. Фламира сначала показывала, где тут лучше лежать, потом замолчала. Хвост трижды обмотал трубу."
 
-# game/story_08_romance.rpy:549
+# game/story_08_romance.rpy:580
 translate russian love_flamira_a1e8078a:
 
     # flamira shy "У драконів немає слова «кохаю». Є «моє». Але ти не золото, тебе не можна покласти в куток. Я думала три ночі, як сказати по-вашому."
     flamira shy "У драконов нет слова «люблю». Есть «моё». Но ты не золото, тебя нельзя положить в угол. Я три ночи думала, как сказать по-вашему."
 
-# game/story_08_romance.rpy:550
+# game/story_08_romance.rpy:581
 translate russian love_flamira_0eba83ef:
 
     # flamira love "Ось. Я вся — твоє. Бери або не бери. Тільки швидко, бо мені страшно, а драконам не можна."
     flamira love "Вот. Я вся — твоё. Бери или не бери. Только быстро, потому что мне страшно, а драконам нельзя."
 
-# game/story_08_romance.rpy:557
+# game/story_08_romance.rpy:588
 translate russian love_flamira_124fe915:
 
     # "Поцілунок смакує карамеллю й димом. Над столицею самі собою запалюються всі ліхтарі. І кілька капелюхів."
     "Поцелуй на вкус как карамель и дым. Над столицей сами собой загораются все фонари. И несколько шляп."
 
-# game/story_08_romance.rpy:558
+# game/story_08_romance.rpy:589
 translate russian love_flamira_9f578003:
 
     # flamira laugh "Це я! Вибачте! Це від щастя!"
     flamira laugh "Это я! Простите! Это от счастья!"
 
-# game/story_08_romance.rpy:563
+# game/story_08_romance.rpy:594
 translate russian love_flamira_42348920:
 
     # flamira thoughtful "Друг — це теж «моє». Тільки з крилами. Гаразд. Але луску носи."
     flamira thoughtful "Друг — это тоже «моё». Только с крыльями. Ладно. Но чешуйку носи."
 
-# game/story_08_romance.rpy:570
+# game/story_08_romance.rpy:603
 translate russian love_elia_b58e39a4:
 
     # "Свічки завмирають, скрипки тягнуть одну ноту. Бал зупинився між двома секундами, і в цій щілині стоїть вона. На повний зріст."
     "Свечи замирают, скрипки тянут одну ноту. Бал остановился между двумя секундами, и в этой щели стоит она. В полный рост."
 
-# game/story_08_romance.rpy:571
+# game/story_08_romance.rpy:604
 translate russian love_elia_d28caad6:
 
     # elia shy "У мене один танець. Потім мене помітять. Я вивчила кроки за книжкою, але книжка була догори дриґом."
     elia shy "У меня один танец. Потом меня заметят. Я выучила шаги по книжке, но книжка была вверх ногами."
 
-# game/story_08_romance.rpy:574
+# game/story_08_romance.rpy:607
 translate russian love_elia_9fee2f7a:
 
     # "Ви танцюєте задом наперед, і це найкращий танець на балу. Годинники на стелі вперше показують час: «зараз»."
     "Вы танцуете задом наперёд, и это лучший танец на балу. Часы на потолке впервые показывают время: «сейчас»."
 
-# game/story_08_romance.rpy:575
+# game/story_08_romance.rpy:608
 translate russian love_elia_c889947e:
 
     # elia love "Я переплутала адресу, хворобу й вантажівку. Але щоразу, як перечитую твій рядок, думаю: це єдина помилка, якої я не хочу виправляти."
     elia love "Я перепутала адрес, болезнь и грузовик. Но каждый раз, перечитывая твою строку, думаю: это единственная ошибка, которую я не хочу исправлять."
 
-# game/story_08_romance.rpy:582
+# game/story_08_romance.rpy:615
 translate russian love_elia_b1d05346:
 
     # "Вона стає навшпиньки. Поцілунок триває одну зупинену секунду, і довшої секунди ще не було."
     "Она встаёт на цыпочки. Поцелуй длится одну остановленную секунду, и длиннее секунды ещё не было."
 
-# game/story_08_romance.rpy:583
+# game/story_08_romance.rpy:616
 translate russian love_elia_4027bb21:
 
     # elia joy "Я скоро спущуся. По-справжньому. Тримай для мене місце за столом!"
     elia joy "Я скоро спущусь. По-настоящему. Держи мне место за столом!"
 
-# game/story_08_romance.rpy:588
+# game/story_08_romance.rpy:621
 translate russian love_elia_f1eaa770:
 
     # elia joy "На всі? Їх сорок тисяч. Це… дуже багато дружби. Я згодна!"
@@ -1007,287 +1007,287 @@ translate russian strings:
     old "Какао, кулінарні досліди й бути корисною."
     new "Какао, кулинарные опыты и быть полезной."
 
-    # game/story_08_romance.rpy:39
+    # game/story_08_romance.rpy:40
     old "Нижні поверхи почекають до завтра. Сьогодні вільний день. З ким його провести?"
     new "Нижние этажи подождут до завтра. Сегодня свободный день. С кем его провести?"
 
-    # game/story_08_romance.rpy:41
+    # game/story_08_romance.rpy:42
     old "Мія: допомогти з листами, які ніхто не забрав"
     new "Мия: помочь с письмами, которые никто не забрал"
 
-    # game/story_08_romance.rpy:43
+    # game/story_08_romance.rpy:44
     old "Фламіра: показати, навіщо людям ярмарок"
     new "Фламира: показать, зачем людям ярмарка"
 
-    # game/story_08_romance.rpy:45
+    # game/story_08_romance.rpy:46
     old "Елія: прогулянка для двох, хоча йде один"
     new "Элия: прогулка для двоих, хотя идёт один"
 
-    # game/story_08_romance.rpy:47
+    # game/story_08_romance.rpy:48
     old "Відпочити з Тору й Каеде"
     new "Отдохнуть с Тору и Каэдэ"
 
-    # game/story_08_romance.rpy:75
+    # game/story_08_romance.rpy:78
     old "Мія тримає його двома пальцями, наче пташеня."
     new "Мия держит его двумя пальцами, как птенца."
 
-    # game/story_08_romance.rpy:77
+    # game/story_08_romance.rpy:80
     old "«Знайдімо адресата. Сьогодні ж»"
     new "«Найдём адресата. Сегодня же»"
 
-    # game/story_08_romance.rpy:83
+    # game/story_08_romance.rpy:86
     old "«Не читай. Чуже серце не для нас»"
     new "«Не читай. Чужое сердце не для нас»"
 
-    # game/story_08_romance.rpy:108
+    # game/story_08_romance.rpy:114
     old "Вона сміється, але пальці мнуть край квитка."
     new "Она смеётся, но пальцы мнут край билета."
 
-    # game/story_08_romance.rpy:110
+    # game/story_08_romance.rpy:116
     old "Витерти чорнильну кому з її щоки"
     new "Стереть чернильную запятую с её щеки"
 
-    # game/story_08_romance.rpy:115
+    # game/story_08_romance.rpy:121
     old "«Стіл можна взяти з собою. У мене є комора»"
     new "«Стол можно взять с собой. У меня есть кладовая»"
 
-    # game/story_08_romance.rpy:134
+    # game/story_08_romance.rpy:141
     old "Вона дивиться на тебе: що роблять люди, коли їх питають про роги?"
     new "Она смотрит на тебя: что делают люди, когда их спрашивают о рогах?"
 
-    # game/story_08_romance.rpy:136
+    # game/story_08_romance.rpy:143
     old "«Скажи правду. Вона в тебе гарна»"
     new "«Скажи правду. Она у тебя красивая»"
 
-    # game/story_08_romance.rpy:141
+    # game/story_08_romance.rpy:148
     old "«Це капелюх. Дуже модний»"
     new "«Это шляпа. Очень модная»"
 
-    # game/story_08_romance.rpy:160
+    # game/story_08_romance.rpy:168
     old "Сонце сідає. На скелі стає холодно, і Фламіра підсуває хвіст ближче до твоїх ніг."
     new "Солнце садится. На скале холодает, и Фламира придвигает хвост поближе к твоим ногам."
 
-    # game/story_08_romance.rpy:162
+    # game/story_08_romance.rpy:170
     old "Подарувати їй солом’яний капелюх із дірками для рогів"
     new "Подарить ей соломенную шляпу с дырками для рогов"
 
-    # game/story_08_romance.rpy:167
+    # game/story_08_romance.rpy:175
     old "«Хочеш, складемо тут багаття? Одне на двох»"
     new "«Хочешь, сложим тут костёр? Один на двоих»"
 
-    # game/story_08_romance.rpy:189
+    # game/story_08_romance.rpy:198
     old "Її голос стає зовсім тихим."
     new "Её голос становится совсем тихим."
 
-    # game/story_08_romance.rpy:191
+    # game/story_08_romance.rpy:200
     old "«Дописуй. Сьогоднішній день — наш спільний рядок»"
     new "«Дописывай. Сегодняшний день — наша общая строка»"
 
-    # game/story_08_romance.rpy:195
+    # game/story_08_romance.rpy:204
     old "«А ти сама колись куштувала булочку?»"
     new "«А ты сама когда-нибудь пробовала булочку?»"
 
-    # game/story_08_romance.rpy:215
+    # game/story_08_romance.rpy:225
     old "Її рука лежить на ковдрі зовсім поруч."
     new "Её рука лежит на пледе совсем рядом."
 
-    # game/story_08_romance.rpy:217
+    # game/story_08_romance.rpy:227
     old "Узяти її за руку"
     new "Взять её за руку"
 
-    # game/story_08_romance.rpy:222
+    # game/story_08_romance.rpy:232
     old "«Тоді писатиму дуже довгими реченнями»"
     new "«Тогда буду писать очень длинными предложениями»"
 
-    # game/story_08_romance.rpy:238
+    # game/story_08_romance.rpy:249
     old "Руїни замкнено до завтра: механізми теж хочуть вихідний. З ким провести день?"
     new "Руины закрыты до завтра: механизмы тоже хотят выходной. С кем провести день?"
 
-    # game/story_08_romance.rpy:240
+    # game/story_08_romance.rpy:251
     old "Маріанна: піти далі, ніж фонтан"
     new "Марианна: пойти дальше, чем фонтан"
 
-    # game/story_08_romance.rpy:242
+    # game/story_08_romance.rpy:253
     old "Урара: пережити її вихідний"
     new "Урара: пережить её выходной"
 
-    # game/story_08_romance.rpy:244
+    # game/story_08_romance.rpy:255
     old "Мія: зустріти поштову карету"
     new "Мия: встретить почтовую карету"
 
-    # game/story_08_romance.rpy:246
+    # game/story_08_romance.rpy:257
     old "Фламіра: злітати туди, де було лігво"
     new "Фламира: слетать туда, где было логово"
 
-    # game/story_08_romance.rpy:248
+    # game/story_08_romance.rpy:259
     old "Елія: лягти спати раніше. Вона щось готує"
     new "Элия: лечь спать пораньше. Она что-то готовит"
 
-    # game/story_08_romance.rpy:250
+    # game/story_08_romance.rpy:261
     old "Нічого не робити разом із загоном"
     new "Ничего не делать вместе с отрядом"
 
-    # game/story_08_romance.rpy:278
+    # game/story_08_romance.rpy:291
     old "На мапі лишається порожнє місце біля струмка. Вона простягає тобі олівець."
     new "На карте остаётся пустое место у ручья. Она протягивает тебе карандаш."
 
-    # game/story_08_romance.rpy:280
+    # game/story_08_romance.rpy:293
     old "Написати: «Тут Маріанна вперше була вільна»"
     new "Написать: «Здесь Марианна впервые была свободна»"
 
-    # game/story_08_romance.rpy:285
+    # game/story_08_romance.rpy:298
     old "Намалювати вас двох і дуже злу корову"
     new "Нарисовать вас двоих и очень злую корову"
 
-    # game/story_08_romance.rpy:303
+    # game/story_08_romance.rpy:317
     old "Одинадцятий ліхтар вона тримає в руках. Він лишився, бо темних поворотів було десять."
     new "Одиннадцатый фонарь она держит в руках. Он остался, потому что тёмных поворотов было десять."
 
-    # game/story_08_romance.rpy:305
+    # game/story_08_romance.rpy:319
     old "«Поставмо його на наше вікно»"
     new "«Поставим его на наше окно»"
 
-    # game/story_08_romance.rpy:310
+    # game/story_08_romance.rpy:324
     old "«Тримай його. Освітиш мені танець»"
     new "«Держи его. Осветишь мне танец»"
 
-    # game/story_08_romance.rpy:331
+    # game/story_08_romance.rpy:347
     old "Ти перелив окріп. Краплина повзе до скатертини. Урара дивиться на неї, як на вбивцю."
     new "Ты перелил кипяток. Капля ползёт к скатерти. Урара смотрит на неё как на убийцу."
 
-    # game/story_08_romance.rpy:333
+    # game/story_08_romance.rpy:349
     old "Накрити її долоню своєю: «Хай капає»"
     new "Накрыть её ладонь своей: «Пусть капает»"
 
-    # game/story_08_romance.rpy:338
+    # game/story_08_romance.rpy:354
     old "Кинути серветку через усю кімнату"
     new "Бросить салфетку через всю комнату"
 
-    # game/story_08_romance.rpy:358
+    # game/story_08_romance.rpy:375
     old "Цукерка лежить у неї на долоні. Вона її не їсть."
     new "Конфета лежит у неё на ладони. Она её не ест."
 
-    # game/story_08_romance.rpy:360
+    # game/story_08_romance.rpy:377
     old "«Їж. Сьогодні вартую я»"
     new "«Ешь. Сегодня караулю я»"
 
-    # game/story_08_romance.rpy:365
+    # game/story_08_romance.rpy:382
     old "Розкусити навпіл: «Тоді ризикуємо разом»"
     new "Разделить пополам: «Тогда рискуем вместе»"
 
-    # game/story_08_romance.rpy:384
+    # game/story_08_romance.rpy:402
     old "До Балу Героїв ще є час. З ким провести день?"
     new "До Бала Героев ещё есть время. С кем провести день?"
 
-    # game/story_08_romance.rpy:386
+    # game/story_08_romance.rpy:404
     old "Маріанна: одинадцять ліхтарів"
     new "Марианна: одиннадцать фонарей"
 
-    # game/story_08_romance.rpy:388
+    # game/story_08_romance.rpy:406
     old "Урара: розвідка в кондитерській"
     new "Урара: разведка в кондитерской"
 
-    # game/story_08_romance.rpy:390
+    # game/story_08_romance.rpy:408
     old "Мія: перевірити траву за містом"
     new "Мия: проверить траву за городом"
 
-    # game/story_08_romance.rpy:392
+    # game/story_08_romance.rpy:410
     old "Фламіра: злітати до старої скелі"
     new "Фламира: слетать к старой скале"
 
-    # game/story_08_romance.rpy:394
+    # game/story_08_romance.rpy:412
     old "Елія: заснути просто неба"
     new "Элия: уснуть под открытым небом"
 
-    # game/story_08_romance.rpy:396
+    # game/story_08_romance.rpy:414
     old "Примірити парадні костюми з Тору й Каеде"
     new "Примерить парадные костюмы с Тору и Каэдэ"
 
-    # game/story_08_romance.rpy:432
+    # game/story_08_romance.rpy:455
     old "Оголошують останній танець. Кому простягнеш руку?"
     new "Объявляют последний танец. Кому протянешь руку?"
 
-    # game/story_08_romance.rpy:434
+    # game/story_08_romance.rpy:457
     old "Мії, яка рахує свічки, щоб не хвилюватися"
     new "Мие, которая считает свечи, чтобы не волноваться"
 
-    # game/story_08_romance.rpy:436
+    # game/story_08_romance.rpy:459
     old "Маріанні на балконі, де горить ліхтар"
     new "Марианне на балконе, где горит фонарь"
 
-    # game/story_08_romance.rpy:438
+    # game/story_08_romance.rpy:461
     old "Урарі, яка стоїть біля стіни «на посту»"
     new "Ураре, которая стоит у стены «на посту»"
 
-    # game/story_08_romance.rpy:440
+    # game/story_08_romance.rpy:463
     old "Фламірі, яка вдає, що танці — дурниця"
     new "Фламире, которая делает вид, что танцы — глупость"
 
-    # game/story_08_romance.rpy:442
+    # game/story_08_romance.rpy:465
     old "Порожньому місцю поруч: «Еліє, ти тут?»"
     new "Пустому месту рядом: «Элия, ты здесь?»"
 
-    # game/story_08_romance.rpy:444
+    # game/story_08_romance.rpy:467
     old "Загону: один танець на всіх"
     new "Отряду: один танец на всех"
 
-    # game/story_08_romance.rpy:484
+    # game/story_08_romance.rpy:510
     old "На її щоці знову кома."
     new "На её щеке снова запятая."
 
-    # game/story_08_romance.rpy:486
+    # game/story_08_romance.rpy:512
     old "«Одержувач тут. Де розписатися?»"
     new "«Получатель здесь. Где расписаться?»"
 
-    # game/story_08_romance.rpy:494
+    # game/story_08_romance.rpy:520
     old "«Ти мій найдорожчий друг, Міє»"
     new "«Ты мой самый дорогой друг, Мия»"
 
-    # game/story_08_romance.rpy:507
+    # game/story_08_romance.rpy:535
     old "Полум’я здригається, хоча вітру немає."
     new "Пламя вздрагивает, хотя ветра нет."
 
-    # game/story_08_romance.rpy:509
+    # game/story_08_romance.rpy:537
     old "«Я йшов на нього від самого фонтана»"
     new "«Я шёл на него от самого фонтана»"
 
-    # game/story_08_romance.rpy:517
+    # game/story_08_romance.rpy:545
     old "«Світи як друг. Я завжди прийду»"
     new "«Свети как друг. Я всегда приду»"
 
-    # game/story_08_romance.rpy:528
+    # game/story_08_romance.rpy:556
     old "Вона дивиться просто в очі. Це сміливіше за будь-який бій."
     new "Она смотрит прямо в глаза. Это смелее любого боя."
 
-    # game/story_08_romance.rpy:530
+    # game/story_08_romance.rpy:558
     old "«Переведення схвалено»"
     new "«Перевод одобрен»"
 
-    # game/story_08_romance.rpy:538
+    # game/story_08_romance.rpy:567
     old "«Залишся моїм найкращим напарником»"
     new "«Останься моим лучшим напарником»"
 
-    # game/story_08_romance.rpy:551
+    # game/story_08_romance.rpy:582
     old "Вона простягає маленьку червону луску на шнурку. Тепла. У формі серця."
     new "Она протягивает маленькую красную чешуйку на шнурке. Тёплая. В форме сердца."
 
-    # game/story_08_romance.rpy:553
+    # game/story_08_romance.rpy:584
     old "Надіти луску: «Тоді і я — твоє»"
     new "Надеть чешуйку: «Тогда и я — твоё»"
 
-    # game/story_08_romance.rpy:562
+    # game/story_08_romance.rpy:593
     old "«Залишмося друзями, які літають»"
     new "«Останемся друзьями, которые летают»"
 
-    # game/story_08_romance.rpy:576
+    # game/story_08_romance.rpy:609
     old "Німб сповз на одне вухо. Вона не поправляє."
     new "Нимб сполз на одно ухо. Она не поправляет."
 
-    # game/story_08_romance.rpy:578
+    # game/story_08_romance.rpy:611
     old "Поправити їй німб: «Я теж не хочу»"
     new "Поправить ей нимб: «Я тоже не хочу»"
 
-    # game/story_08_romance.rpy:587
+    # game/story_08_romance.rpy:620
     old "«Ти мій найкращий друг на всі світи»"
     new "«Ты мой лучший друг на все миры»"
 

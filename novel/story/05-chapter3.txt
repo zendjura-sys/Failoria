@@ -175,12 +175,12 @@ label mattress:
 
 label collapse:
     stop music fadeout 0.8
-    play sound roar
+    play sound rubble
     with vpunch
     play music danger fadein 0.5
     show marianna shock
     "Бруківка здригається. Статуя графського прадіда хитається, ніби щось згадала.¦Мостовая вздрагивает. Статуя графского прадеда качается, будто что-то вспомнила.¦The paving shudders. The statue of the great-grandfather sways as if it's remembered something."
-    play sound wood
+    play sound explosion
     with vpunch
     scene bg einark_pit with Fade(0.1, 0.2, 0.6, color="#d8c8b0")
     show urara shock at center
@@ -198,6 +198,7 @@ label collapse:
 
     stop ambience fadeout 1.0
     play music dungeon_theme fadein 1.0
+    play ambience cave fadein 2.0
     scene bg ruins with turn("flame")
     show urara gloomy at left
     show toru angry at right
@@ -302,7 +303,7 @@ label bomber_hall:
     menu:
         "Ґніт шипить. Маріанна стоїть найближче.¦Фитиль шипит. Марианна стоит ближе всех.¦The fuse hisses. Marianna is the closest."
         "Стати перед Маріанною¦Встать перед Марианной¦Step in front of Marianna":
-            play sound fire
+            play sound explosion
             with Fade(0.1, 0.2, 0.7, color="#ffd0a0")
             with vpunch
             "Спалах летить просто в тебе… і раптом передумує.¦Вспышка летит прямо в тебя… и вдруг передумывает.¦The blast flies straight at you… and suddenly changes its mind."
@@ -338,12 +339,14 @@ label bomber_hall:
     call screen grab(1.5, 0.14, "images/item/bag.png", _("Раз, два… Смикай, коли гірлянда буде в золотому полі!¦Раз, два… Дёргай, когда гирлянда будет в золотом поле!¦One, two… Pull when the garland is in the golden zone!"), _("Тягни!¦Тяни!¦Heave!"))
     $ garland = _return
     play sound swing
+    stop ambience fadeout 1.0
     scene bg einark_pit with Fade(0.1, 0.2, 0.6, color="#ffffff")
     show toru smile at right
     show marianna laugh at left
     show urara tired at center behind marianna
     with dissolve
     if garland:
+        play sound applause
         "Із ями вилітає гірлянда з вісімнадцяти містян і рівненько сідає на лавки. Площа плескає.¦Из ямы вылетает гирлянда из восемнадцати горожан и ровненько садится на скамейки. Площадь хлопает.¦A garland of eighteen townsfolk flies out of the pit and lands neatly on the benches. The square applauds."
     else:
         "Із ями вилітає гірлянда з вісімнадцяти містян, робить коло над ратушею й сідає з другого разу. Площа плескає ще гучніше.¦Из ямы вылетает гирлянда из восемнадцати горожан, делает круг над ратушей и садится со второго раза. Площадь хлопает ещё громче.¦A garland of eighteen townsfolk flies out of the pit, circles the town hall and lands on the second try. The square applauds even louder."
@@ -391,6 +394,7 @@ label feast:
 # Вечір в особняку: до кого підеш. Глибша сцена — від 46 довіри.
 label evening_guests:
     play music evening_theme fadein 2.0
+    play ambience night fadein 2.0
     scene bg roan_house_night with Dissolve(1.0)
     menu:
         "Вечір пахне трояндами. Особняк затихає. Куди підеш?¦Вечер пахнет розами. Особняк затихает. Куда пойдёшь?¦The evening smells of roses. The mansion grows quiet. Where will you go?"

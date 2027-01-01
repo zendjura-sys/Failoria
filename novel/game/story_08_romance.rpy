@@ -36,6 +36,7 @@ label day_luntatta:
 label free_luntatta:
     scene bg luntatta with turn("page")
     play music stone_theme fadein 1.5
+    play ambience crowd fadein 2.0
     menu:
         "Нижні поверхи почекають до завтра. Сьогодні вільний день. З ким його провести?"
         "Мія: допомогти з листами, які ніхто не забрав" if date_mia == "":
@@ -50,6 +51,7 @@ label free_luntatta:
     if spare == "two":
         $ spare = "one"
         jump free_luntatta
+    stop ambience fadeout 1.0
     return
 
 label day_friends:
@@ -65,6 +67,7 @@ label day_friends:
 # ---- Мія ----
 label date_mia_one:
     scene bg guild with turn("page")
+    stop ambience fadeout 1.0
     play music evening_theme fadein 2.0
     show mirel smile with dissolve
     "Гільдія зачинена на обід. Мія висипає на стіл цілу гору листів. Деякі старші за вас обох."
@@ -89,14 +92,17 @@ label date_mia_one:
     mia shy "Я цілими днями передаю чужі слова. А своїх якось… не накопичила. Напишеш мені колись? Хоч список покупок."
     me smile "Напишу. З помилками, щоб було що виправляти."
     show mirel laugh
+    play sound bell
     "Дзвонить дзвін. Обід скінчився сорок хвилин тому. Мія вперше за три роки цього не помітила."
     $ date_mia = "one"
     return
 
 label date_mia_two:
     scene bg meadow with turn("page")
-    play music evening_theme fadein 2.0
+    play music love_theme fadein 2.0
+    play ambience forest fadein 2.0
     show mirel joy with dissolve
+    play sound carriage
     "Поштова карета привезла три мішки листів і Мію. Мішки вона розвантажує сама, а на запитання «ти тут у справах?» відповідає надто швидко."
     mia joy "У справах! Перевіряю… траву. Гільдія мусить знати, яка тут трава."
     me laugh "І яка?"
@@ -124,6 +130,7 @@ label date_mia_two:
 label date_flamira_one:
     scene bg market with turn("page")
     play music feast_theme fadein 2.0
+    play ambience market fadein 2.0
     show flamira confused with dissolve
     flamira confused "Вони віддають блискуче за тістечко. Добровільно. Це хвороба?"
     me smile "Це ярмарок. Дай монету, візьми радість."
@@ -151,7 +158,8 @@ label date_flamira_one:
 
 label date_flamira_two:
     scene bg mountains with turn("flame")
-    play music evening_theme fadein 2.0
+    play music love_theme fadein 2.0
+    play ambience wind fadein 2.0
     show flamira invite with dissolve
     "Дві години польоту, і ви на скелі, де колись було її лігво. Тепер тут тихо. Вітер перебирає порожнє каміння."
     flamira gloomy "Отут я лежала. Отут — золото. А отут я чекала, що хтось прийде й не тицьне мечем. Двісті вісімдесят років у цьому кутку."
@@ -166,6 +174,7 @@ label date_flamira_two:
             $ bond("flamira", 15)
         "«Хочеш, складемо тут багаття? Одне на двох»":
             flamira smug "Відійди, аматоре."
+            play ambience campfire fadein 1.0
             "Багаття виходить заввишки з дзвіницю. Зігрілися ви, скеля й сусідня гора."
             $ bond("flamira", 11)
     show flamira thoughtful
@@ -202,7 +211,8 @@ label date_elia_one:
 
 label date_elia_two:
     scene bg hall with turn("clock")
-    play music menu_theme fadein 2.0
+    play music love_theme fadein 2.0
+    play ambience clock fadein 2.0
     show elia shy with dissolve
     "Ти засинаєш і опиняєшся в білій залі. Годинники йдуть навшпиньки. Посеред мармуру розстелено картату ковдру."
     elia shy "Це не порушення! Це… планова перевірка душі. З бутербродами. Я тренувалася різати хліб. Не дивися на третій."
@@ -235,6 +245,7 @@ label day_einark:
 label free_einark:
     scene bg einark with turn("page")
     play music einark_theme fadein 1.5
+    play ambience crowd fadein 2.0
     menu:
         "Руїни замкнено до завтра: механізми теж хочуть вихідний. З ким провести день?"
         "Маріанна: піти далі, ніж фонтан" if date_marianna == "":
@@ -253,6 +264,7 @@ label free_einark:
     if spare == "two":
         $ spare = "one"
         jump free_einark
+    stop ambience fadeout 1.0
     return
 
 label day_idle:
@@ -269,6 +281,7 @@ label day_idle:
 label date_marianna_one:
     scene bg meadow with turn("page")
     play music evening_theme fadein 2.0
+    play ambience forest fadein 2.0
     show marianna determined with dissolve
     marianna determined "Сто дванадцять кроків за фонтаном. Сто тринадцять! Я ще ніколи не була так далеко від самої себе!"
     "У неї кошик завбільшки з бочку й власноруч намальована мапа. За міським муром на мапі написано: «Тут, мабуть, щось є»."
@@ -294,7 +307,8 @@ label date_marianna_one:
 
 label date_marianna_two:
     scene bg capital_gate_night with turn("clock")
-    play music evening_theme fadein 2.0
+    play music love_theme fadein 2.0
+    play ambience night fadein 2.0
     show marianna joy with dissolve
     "Маріанна приїхала на свято з однією валізою й одинадцятьма ліхтарями. «Валіза для мене, — пояснює вона. — Ліхтарі для дороги»."
     marianna proud "Я ставила по одному на кожному темному повороті. Тепер від Ейнарка до столиці видно. Прадід би сказав «молодець». Він так казав двічі за життя."
@@ -322,12 +336,14 @@ label date_marianna_two:
 label date_urara_one:
     scene bg guest_room with turn("page")
     play music einark_theme fadein 2.0
+    stop ambience fadeout 1.0
     show urara tired with dissolve
     "О шостій ранку Урара вже натерла підлогу, почистила чужі чоботи й наздогнала молочника. О шостій нуль п’ять вона згадала, що сьогодні вихідний."
     urara thoughtful "Що роблять у вихідний? Я питаю з професійної цікавості."
     me laugh "Сидять. П’ють чай. Не рахують виходи з кімнати."
     urara shock "Їх чотири. П’ять, якщо швидко."
     "Ви домовляєтеся: сьогодні чай заварюєш ти. Урара тримає руки на колінах. Руки дуже страждають."
+    play sound pour
     menu:
         "Ти перелив окріп. Краплина повзе до скатертини. Урара дивиться на неї, як на вбивцю."
         "Накрити її долоню своєю: «Хай капає»":
@@ -348,7 +364,8 @@ label date_urara_one:
 
 label date_urara_two:
     scene bg market with turn("page")
-    play music feast_theme fadein 2.0
+    play music love_theme fadein 2.0
+    play ambience market fadein 2.0
     show urara indifferent with dissolve
     "Свято в столиці. Урара приїхала «супроводжувати панну Маріанну». Панна Маріанна помахала вам обом і втекла танцювати. Навмисно."
     urara shy "Мене покинули на посту. Які будуть накази?"
@@ -381,6 +398,7 @@ label hero_feast:
 label free_capital:
     scene bg capital_gate with turn("page")
     play music feast_theme fadein 1.5
+    play ambience crowd fadein 2.0
     menu:
         "До Балу Героїв ще є час. З ким провести день?"
         "Маріанна: одинадцять ліхтарів" if date_marianna == "one":
@@ -403,6 +421,8 @@ label free_capital:
 
 label day_tailor:
     scene bg atelier with turn("page")
+    stop ambience fadeout 1.0
+    play music prank_theme fadein 1.0
     show toru scared at right
     show kaede laugh at center behind toru
     with dissolve
@@ -414,7 +434,8 @@ label day_tailor:
 
 label hero_ball:
     scene bg ballroom with turn("clock")
-    play music evening_theme fadein 2.0
+    play music ball_theme fadein 2.0
+    stop ambience fadeout 1.0
     show toru confused at right
     show kaede joy at left
     with dissolve
@@ -429,6 +450,8 @@ label hero_ball:
 # Без Магніту Гарему — один останній танець. З ним кличуть і решту: серце велике, ноги болять.
 label last_dance:
     scene bg ballroom with Dissolve(0.8)
+    stop ambience fadeout 1.0
+    play music ball_theme fadein 2.0
     menu:
         "Оголошують останній танець. Кому простягнеш руку?"
         "Мії, яка рахує свічки, щоб не хвилюватися" if near("mia", 46) and date_mia and not heart_mia:
@@ -466,6 +489,7 @@ label dance_party:
     scene bg cg_dance_party with Dissolve(0.8)
     show toru laugh at right
     show kaede laugh at left
+    play sound applause
     "Тору рахує вголос, Каеде кружляє під його рукою, як дзиґа, а ти ведеш обох. Підлога тримається. Король плескає."
     toru love "Знаєш… Я колись думав, що загін — це де ти корисний. А це де тебе чекають до танцю."
     $ bond("toru", 12)
@@ -477,6 +501,8 @@ label love_mia:
     show mirel joy with dissolve
     "Мія танцює, як сортує пошту: швидко, точно й трохи пошепки. «Раз — ліворуч. Два — до запитання. Три…» На третьому кроці вона збивається, бо глянула на тебе."
     scene bg capital_gate_night with turn("page")
+    play music love_theme fadein 2.0
+    play ambience night fadein 2.0
     show mirel shy with dissolve
     "Сходи палацу. Музика лишилася за дверима. Мія тримає теку, у якій немає жодного папера."
     mia shy "Я написала промову. Чотири сторінки. З виносками. І забула вдома. Тож… своїми словами. Ти просив без помилок? Ні? Добре."
@@ -500,6 +526,8 @@ label love_marianna:
     show marianna love with dissolve
     "Маріанна не рахує кроків. Уперше в житті. Її сукня розлітається колом, і свічки нахиляються слідом, наче теж хочуть танцювати."
     scene bg capital_gate_night with turn("page")
+    play music love_theme fadein 2.0
+    play ambience night fadein 2.0
     show marianna shy with dissolve
     "Балкон. На перилах горить одинадцятий ліхтар. Далеко внизу дорога додому, і на ній десять вогників."
     marianna determined "Я вирішила сказати це сама, вголос і за межами фонтана."
@@ -529,6 +557,7 @@ label love_urara:
         "Вона дивиться просто в очі. Це сміливіше за будь-який бій."
         "«Переведення схвалено»":
             scene bg cg_kiss_urara with Dissolve(0.8)
+            play music love_theme fadein 2.0
             show urara love
             "Вона видихає. Потім дуже серйозно, як роблять усе важливе, бере твоє обличчя в долоні й цілує."
             urara joy "Одинадцять… дванадцять… Я збилася з рахунку. Уперше."
@@ -544,6 +573,8 @@ label love_flamira:
     show flamira shy with dissolve
     "Фламіра веде. Потім ведеш ти. Потім веде її хвіст, і зала обачно відступає до стін. Від її сміху полум’я свічок стає рожевим."
     scene bg capital_gate_night with turn("flame")
+    play music love_theme fadein 2.0
+    play ambience night fadein 2.0
     show flamira shy with dissolve
     "Дах палацу. Фламіра спершу показувала, де тут найкраще лежати, потім замовкла. Хвіст тричі обмотав димар."
     flamira shy "У драконів немає слова «кохаю». Є «моє». Але ти не золото, тебе не можна покласти в куток. Я думала три ночі, як сказати по-вашому."
@@ -565,6 +596,8 @@ label love_flamira:
 
 label love_elia:
     scene bg hall with turn("clock")
+    play music love_theme fadein 2.0
+    play ambience clock fadein 1.0
     show sparks with dissolve
     show elia shock with dissolve
     "Свічки завмирають, скрипки тягнуть одну ноту. Бал зупинився між двома секундами, і в цій щілині стоїть вона. На повний зріст."

@@ -48,10 +48,10 @@ def verify(tmp):
                 raise AssertionError(proc.communicate()[0][-1600:]) from None
             assert proc.returncode == 0 and 'save-test-ok' in output, output
 
-    # Slot 1 stands after five replies and one more branch (three commands) added to chapter 1 since the v1 samples were taken.
-    added = 8
+    # Commands added since the v1 samples were taken: slot 1 stands in chapter 1, the others in the prologue.
+    added = '16,3,3,3'
     first = compile_story(1)
-    run(first, f"local ADDED={{{added},0,0,0}}" + """
+    run(first, f"local ADDED={{{added}}}" + """
 for i=1,4 do
  local before=A.restore(i)
  local p=assert(readSave(i),'v1 slot '..i)
@@ -60,10 +60,10 @@ for i=1,4 do
  for item,n in pairs(before.bag) do assert(p.bag[item]==n) end
 end
 restore(1)
-assert(S.stack[1]==798+ADDED[1] and S.xp==495)
+assert(S.stack[1]==797+ADDED[1] and S.xp==495)
 save(5)
 restore(2)
-assert(S.current==29 and S.last==28 and S.options[2][2]==33)
+assert(S.current==29+ADDED[2] and S.last==28+ADDED[2] and S.options[2][2]==33+ADDED[2])
 save(6)
 for old,new in pairs(renamed) do assert(address[old] and address[old]==address[new],'renamed line '..old) end
 local p=readSave(1)
@@ -82,13 +82,13 @@ render()
     second = compile_story(2)
     run(second, f"local ADDED={{{added}}}" + """
 restore(5)
-assert(S.current==806+ADDED[1] and S.stack[1]==799+ADDED[1] and S.bag.amulet==1)
+assert(S.current==806+ADDED[1] and S.stack[1]==798+ADDED[1] and S.bag.amulet==1)
 for i=1,25 do if #S.stack==0 then break end;proceed() end
 assert(#S.stack==0)
 restore(6)
-assert(S.options[2][2]==34)
+assert(S.options[2][2]==34+ADDED[2])
 action('choice2')
-assert(S.current==34)
+assert(S.current==34+ADDED[2])
 for i=1,3 do
  action('profile'..i)
  action('new')

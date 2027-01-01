@@ -322,13 +322,13 @@ define BOSS = {
 # tricks: хто замінює сильний удар своїм — (значок із images/item, слова або "" для звичайних, раз на скільки ходів).
 # Це лише вигляд: шкода й відповіді ті самі.
 define FOES = {
-    "rats": {"pack": [("rat", 40), ("rat", 45), ("rat", 40)], "tall": 380, "voice": "growl",
+    "rats": {"pack": [("rat", 40), ("rat", 45), ("rat", 40)], "tall": 380, "voice": "rats",
         "words": {
             "start": _("Щури завбільшки з теля. Один уже міряє твій черевик.¦Крысы размером с телёнка. Одна уже примеряет твой ботинок.¦Rats the size of calves. One is already trying on your shoe."),
             "leap": _("Щур присів і завиляв задом: зараз стрибне!¦Крыса присела и завиляла задом: сейчас прыгнет!¦A rat crouches and wiggles its rear: it's about to jump!")},
         "growls": [_("«Сир? Це не сир!»¦«Сыр? Это не сыр!»¦“Cheese? That's not cheese!”"), _("«Лампу не чіпай, я за неї кредит плачу!»¦«Лампу не трогай, я за неё кредит плачу!»¦“Hands off the lamp, I'm still paying for it!”"), _("«У тієї білої хвіст більший за мій!»¦«У той белой хвост больше моего!»¦“The white one's tail is bigger than mine!”")],
         "grumbles": [_("Дух: «Щури. Почесно. Літописці вже точать пера».¦Дух: «Крысы. Почётно. Летописцы уже точат перья».¦Spirit: “Rats. How noble. The bards are sharpening their quills.”"), _("Дух: «Лівий краде твою вечерю. Просто кажу».¦Дух: «Левая крадёт твой ужин. Просто говорю».¦Spirit: “The left one's stealing your dinner. Just saying.”"), _("Дух: «Мене вкусили. Я дух! Як?!»¦Дух: «Меня укусили. Я дух! Как?!»¦Spirit: “It bit me. I'm a spirit! How?!”")]},
-    "elite": {"pack": [("skeleton", 60), ("minotaur", 95), ("skeleton", 60)], "tall": 560, "voice": "roar",
+    "elite": {"pack": [("skeleton", 60), ("minotaur", 95), ("skeleton", 60)], "tall": 560, "voice": "bones",
         "words": {
             "start": _("Двадцять дев’ятий поверх. Звідси інші загони тікають із криком.¦Двадцать девятый этаж. Отсюда другие отряды убегают с криком.¦Floor twenty-nine. This is where other parties run away screaming."),
             "leap": _("Здіймається важка зброя: ухиляйся!¦Поднимается тяжёлое оружие: уклоняйся!¦A heavy weapon goes up: dodge!")},
@@ -344,7 +344,7 @@ define FOES = {
             "both": _("Спільний удар! Тору згори, ти знизу, желе на всі боки.¦Совместный удар! Тору сверху, ты снизу, желе во все стороны.¦A joint strike! Toru above, you below, jelly everywhere.")},
         "growls": [_("«Буль. Ці люди такі смикані».¦«Буль. Эти люди такие дёрганые».¦“Blub. These humans are so twitchy.”"), _("«Мені обіцяли відпустку біля моря!»¦«Мне обещали отпуск у моря!»¦“I was promised a seaside holiday!”"), _("«Ліхтар мій. Я його перший з’їв».¦«Фонарь мой. Я его первый съел».¦“The lantern's mine. I ate it first.”")],
         "grumbles": [_("Дух: «Не їж його. Хоч і схоже на десерт».¦Дух: «Не ешь его. Хоть и похоже на десерт».¦Spirit: “Don't eat it. Even if it looks like dessert.”"), _("Дух: «Очей двоє, думок — жодної».¦Дух: «Глаз два, мыслей — ни одной».¦Spirit: “Two eyes, zero thoughts.”"), _("Дух: «Покоївка кидає голки краще, ніж ти мечем махаєш».¦Дух: «Горничная кидает иглы лучше, чем ты мечом машешь».¦Spirit: “The maid throws needles better than you swing that sword.”")]},
-    "golems": {"pack": [("golem", 80), ("mushroom", 40), ("golem", 80)], "tall": 520, "voice": "roar",
+    "golems": {"pack": [("golem", 80), ("mushroom", 40), ("golem", 80)], "tall": 520, "voice": "rubble",
         "tricks": {"mushroom": ("spores", _("Гриб надимається: зараз чхне спорами. Ухиляйся!¦Гриб надувается: сейчас чихнёт спорами. Уклоняйся!¦The mushroom puffs up: it's about to sneeze spores. Dodge!"), 1)},
         "words": {
             "start": _("Камінь скрегоче. Два големи й один гриб, який просто заблукав.¦Камень скрежещет. Два голема и один гриб, который просто заблудился.¦Stone grinds. Two golems, and one mushroom that simply got lost."),

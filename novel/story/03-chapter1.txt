@@ -54,6 +54,7 @@ label chapter_one:
         toru angry "Драконе! Мені потрібні ліки для Каеде. Без образ!¦Дракон! Мне нужно лекарство для Каэдэ. Без обид!¦Dragon! I need medicine for Kaede. No hard feelings!"
 
     $ flank = False
+    play sound wings
     menu:
         "Дракон розправляє крила.¦Дракон расправляет крылья.¦The dragon spreads its wings."
         "Розсміятися: «Лише десять метрів? А галасу!»¦Рассмеяться: «Всего десять метров? А шуму-то!»¦Laugh: “Only ten metres? All that noise for that?”":
@@ -356,7 +357,7 @@ label smithy:
     play music stone_theme fadein 2.0
     scene bg market with turn("page")
     call quest_open(7)
-    play sound hit
+    play sound explosion
     with vpunch
     "Ранок починається з гуркоту. Збройова ятка на ринку втрачає дах, вивіску й половину стіни.¦Утро начинается с грохота. Оружейная лавка на рынке теряет крышу, вывеску и половину стены.¦The morning starts with a crash. The weapon stall loses its roof, its sign and half a wall."
     show toru sad at right with dissolve
@@ -385,6 +386,7 @@ label smithy:
     "Храм давно вріс у скелю. Білий мармур, плющ, а на дверях золоте сонце-годинник без стрілок. Ні варти, ні паломників, лише запечатані двері.¦Храм давно врос в скалу. Белый мрамор, плющ, а на дверях золотое солнце-часы без стрелок. Ни стражи, ни паломников, лишь запечатанные двери.¦The temple has long since grown into the cliff. White marble, ivy, and on the doors a golden sun-clock without hands. No guards, no pilgrims, only sealed doors."
     if owns("oath"):
         flamira thoughtful "Мій дід дихав на ці двері тиждень. Навіть не нагрілися.¦Мой дед дышал на эти двери неделю. Даже не нагрелись.¦My grandfather breathed on that door for a week. It didn't even get warm."
+    play sound knock
     "Тору чемно стукає. По каменю пробігає хвиля світла, і стулки самі роз’їжджаються.¦Тору вежливо стучит. По камню пробегает волна света, и створки сами разъезжаются.¦Toru knocks politely. A wave of light runs across the stone, and the doors slide open by themselves."
     toru shock "Я… просто постукав.¦Я… просто постучал.¦I… just knocked."
 
@@ -401,7 +403,7 @@ label smithy:
     "Замість трону тут п’єдестал, а в ньому — тонкий одноручний меч. Тору береться за руків’я і тягне з усієї сили.¦Вместо трона здесь пьедестал, а в нём — тонкий одноручный меч. Тору берётся за рукоять и тянет изо всех сил.¦Instead of a throne there is a pedestal, and in it a slender one-handed sword. Toru grabs the hilt and pulls with all his might."
     play sound name_glow
     with Fade(0.1, 0.2, 0.7, color="#fff4d6")
-    play sound blade
+    play sound blade_draw
     with vpunch
     "Спалах! Меч вискакує, як морквина з грядки. Воїн трьохсотого рівня з’їжджає сходами на спині.¦Вспышка! Меч выскакивает, как морковка из грядки. Воин трёхсотого уровня съезжает по ступеням на спине.¦A flash! The sword pops out like a carrot. The level 300 warrior slides down the steps on his back."
     kaede scared "Хазяїне! Ви цілі?!¦Хозяин! Вы целы?!¦Master! Are you all right?!"
@@ -494,6 +496,7 @@ label errands:
     hide mirel
     hide kaede
     with dissolve
+    play sound cat
     "Доручення перше: зняти кота з вежі. Кіт триста разів казав, що йому там добре.¦Поручение первое: снять кота с башни. Кот триста раз говорил, что ему там хорошо.¦Errand one: get a cat off a tower. The cat has said three hundred times that it likes it there."
     if owns("dash"):
         "Блискавичний Ривок — і кіт у тебе на руках раніше, ніж устиг образитися.¦Молниеносный Рывок — и кот у тебя на руках раньше, чем успел обидеться.¦Lightning Dash, and the cat is in your arms before it can take offence."
@@ -540,7 +543,7 @@ label meanwhile:
         guard "Пане Герою! Радість! Дракона більше немає! Кажуть, він… пішов снідати з якимось хлопцем. Ввічливо зачинив за собою гори.¦Господин Герой! Радость! Дракона больше нет! Говорят, он… ушёл завтракать с каким-то парнем. Вежливо закрыл за собой горы.¦Sir Hero! Good news! The dragon is gone! They say it… went to breakfast with some fellow. Politely closed the mountains behind it."
     else:
         guard "Пане Герою! Радість! Дракона вже здолали! Кажуть, удвох і за пів хвилини!¦Господин Герой! Радость! Дракона уже одолели! Говорят, вдвоём и за полминуты!¦Sir Hero! Good news! The dragon has been beaten! They say two people did it in half a minute!"
-    play sound snap
+    play sound glass
     show sein shock
     "Келих у руці Сейна тріскає.¦Бокал в руке Сэйна трескается.¦The goblet cracks in Sein's hand."
     sein rage "ЩО?! Хто посмів украсти мій дебют?! Байдуже! Герой доводить себе мечем! До храму, негайно!¦ЧТО?! Кто посмел украсть мой дебют?! Плевать! Герой доказывает себя мечом! В храм, немедленно!¦WHAT?! Who dared steal my debut?! Never mind! A hero proves himself with a sword! To the temple, now!"

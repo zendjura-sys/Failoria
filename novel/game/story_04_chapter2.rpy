@@ -15,6 +15,7 @@ label chapter_two:
     $ hud_on = False
     $ travel = False
     play music dungeon_theme fadein 2.0
+    play ambience cave fadein 2.0
     call chapter(_("Розділ 2"), _("Діра на дев’ятнадцять поверхів"), "bg dungeon_upper", "portal")
     $ hud_on = True
     $ quick_menu = True
@@ -30,7 +31,7 @@ label chapter_two:
     toru calm "Тримайся за мною. Поріжеш когось — скажеш. Тебе поріжуть — я скажу їм."
     if owns("oath"):
         flamira smug "Затишно. Мій двоюрідний дядько тримав таке підземелля під комору."
-    play sound growl
+    play sound rats
     with hpunch
     show kaede shock
     "Із темряви світяться три пари очей. Тепер зрозуміло, хто з’їв сир."
@@ -171,6 +172,7 @@ label big_tail:
 
 label deeper:
     play music dungeon_theme fadein 2.0
+    play ambience cave fadein 2.0
     scene bg dungeon_upper with turn("flame")
     call quest_open(11)
     show toru calm at right
@@ -181,7 +183,7 @@ label deeper:
     show wolfrider rage at beast(0.2, 0.6)
     with dissolve
     "Десятий поверх. Назустріч вилітає десяток гоблінів верхи на вовках: списи, каструлі на головах, бойовий клич."
-    play sound horn
+    play sound howl
     show kaede rage
     show wolfrider scared
     "Каеде розкриває віяло. Один помах — і десяток гоблінів летить назад тією самою дорогою, але вже без вовків."
@@ -195,6 +197,7 @@ label deeper:
         "З темряви тремтливо: «Буба КАЗАВ не лізти до того, хто любить відра! Чому ми не слухали Бубу?!»"
 
     play music evening_theme fadein 2.0
+    play ambience campfire fadein 2.0
     scene bg dungeon_camp with Dissolve(1.0)
     show toru calm at right
     show kaede tired at center behind toru
@@ -234,7 +237,7 @@ label deeper:
     play sound fire
     with Fade(0.1, 0.3, 0.6, color="#ffcf7a")
     with vpunch
-    play sound fire
+    play sound explosion
     "БА-БАХ."
     play sound chime
     show toru shock
@@ -284,6 +287,7 @@ label night_talk:
 
 label darkness:
     play music dungeon_theme fadein 2.0
+    play ambience cave fadein 2.0
     scene bg dungeon with turn("flame")
     call quest_open(12)
     show toru calm at right
@@ -293,6 +297,7 @@ label darkness:
     menu:
         "Попереду коридор, якого не видно."
         "Іти наосліп: Система якось виведе":
+            play sound steps
             me smile "Ідіть за моїм голосом. Якщо я скажу «ой» — обходьте."
             play sound wood
             me shock "Ой."
@@ -316,6 +321,7 @@ label darkness:
     play sound roar
     with hpunch
     show toru angry
+    play sound bones
     "Двадцять дев’ятий поверх. Скелети в іржавих обладунках. За ними здіймаються роги. Дуже високо здіймаються."
     toru angry "Я беру лівий коридор, там їх сорок. Цих трьох залишаю тобі."
     me shock "Чекай, а домовлятися?.."
@@ -396,6 +402,7 @@ label core_hall:
 
     stop music fadeout 2.0
     play music friends_theme fadein 2.0
+    play ambience night fadein 2.0
     scene bg luntatta with turn("clock")
     show mirel shy at left with dissolve
     "Північ. Біля міських воріт стоїть Мія. У руках кошик, на плечах накинутий плащ."

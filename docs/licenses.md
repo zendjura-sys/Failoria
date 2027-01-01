@@ -15,7 +15,7 @@
 | `novel/mods/lantern.zip` | `novel/tools/mod_sample.py`, малює код | проєкт | своє |
 | `novel/archive/bereh/images` | ШІ за запитами `novel/archive/bereh/art`, 28.12.2026 | власник проєкту | своє, створено ШІ |
 | імена й події прологу новели | чужа видана книга, див. `novel.md` | — | **лише для проби; перед випуском замінити або взяти дозвіл** |
-| `novel/game/audio`: bell, chime, chisel, hit, horn, name_glow, splash, surf, wind, wood | `novel/tools/sound.py`, синтез | проєкт | своє |
+| `novel/game/audio`: bell, chime, name_glow, surf | `novel/tools/sound.py`, синтез | проєкт | своє |
 | `novel/game/audio`: `menu_theme` | https://opengameart.org/content/fantasy-orchestral-theme, 29.12.2026 | Joth | CC0 (сторінку перевірено) |
 | `novel/game/audio`: `shore_theme` | https://opengameart.org/content/jrpg-pack-2-towns, 29.12.2026 | Juhani Junkala (SubspaceAudio), «Where Time Stands Still» | CC0 (сторінку перевірено) |
 | `novel/game/audio`: `road_theme` | https://opengameart.org/content/jrpg-pack-1-exploration, 29.12.2026 | Juhani Junkala, «Grasslands» | CC0 (сторінку перевірено) |
@@ -35,10 +35,9 @@
 | `novel/game/audio`: `boss_theme` | https://opengameart.org/content/battle-theme-a, 29.12.2026 | cynicmusic | CC0 (сторінку перевірено) |
 | `novel/game/audio`: `crowd` | https://opengameart.org/content/crowded-pub, 29.12.2026 | Bobjt | CC0 (сторінку перевірено) |
 | `novel/game/audio`: `forest` | https://opengameart.org/content/forest-ambience, 29.12.2026 | TinyWorlds | CC0 (сторінку перевірено) |
-| `novel/game/audio`: `blade`, `coins`, `fire`, `growl`, `roar`, `snap` | https://opengameart.org/content/80-cc0-rpg-sfx, 29.12.2026 | rubberduck | CC0 (сторінку перевірено) |
-| `novel/game/audio`: `bark`, `cough` | https://opengameart.org/content/80-cc0-creature-sfx, 29.12.2026 | rubberduck | CC0 (сторінку перевірено) |
+| `novel/game/audio`: `blade`, `coins`, `fire`, `growl`, `snap` | https://opengameart.org/content/80-cc0-rpg-sfx, 29.12.2026 | rubberduck | CC0 (сторінку перевірено) |
+| `novel/game/audio`: `cough` | https://opengameart.org/content/80-cc0-creature-sfx, 29.12.2026 | rubberduck | CC0 (сторінку перевірено) |
 | `novel/game/audio`: `bucket`, `door`, `page` | https://opengameart.org/content/50-rpg-sound-effects, 29.12.2026 | Kenney | CC0 (сторінку перевірено) |
-| `novel/game/audio`: `swing` | https://opengameart.org/content/swishes-sound-pack, 29.12.2026 | artisticdude | CC0 (сторінку перевірено) |
 | `novel/game/fonts/ShoreTitle.ttf` | Forum (@fontsource/forum), складено й перейменовано | Denis Masharov | SIL OFL 1.1 |
 | `novel/game/fonts/ShoreText*.ttf` | Geologica (@fontsource/geologica), складено й перейменовано | The Geologisk Project Authors | SIL OFL 1.1 |
 | рушій Ren'Py 8.6.2 | renpy.org | Tom Rothamel та інші | MIT, частини LGPL |
@@ -91,3 +90,63 @@ Valkyrie/failoria/icons/*.svg намальовано кодом для цьог�
 Картинки SVG відкриває NanoSVG (zlib), текст ліцензії — у Valkyrie/LICENSES.md.
 Значки речей і навичок Valkyrie/failoria/art (аркуші sheets/items-1…items-4, skills, skills-2, skills-3) і тло
 novel/game/images/bg ballroom.jpg створено генератором зображень Figma AI за описами проєкту в обліковому записі власника.
+
+## Звуки й музика з версії 0.25
+
+Складає `novel/tools/sound_pack.py`: там видно, який шматок запису взято й що з ним зроблено. Додано 01.01.2027.
+
+**Звуки — усі CC0.** Записи з Freesound, взяті з набору [FSD50K](https://huggingface.co/datasets/Fhrozen/FSD50k)
+(E. Fonseca, X. Favory, J. Pons, F. Font, X. Serra; набір як ціле — CC BY 4.0). Ліцензію кожного запису звірено з описом набору
+(`dev_clips_info` та `eval_clips_info`); самі сторінки Freesound не відкривалися, бо сайт просить програми туди не заходити.
+
+| Файл `novel/game/audio` | | Записи й автори |
+|---|---|---|
+| `street` | новий | [Cars driving on a wet road (3).MP3](https://freesound.org/s/396488/), macdaddyno1 |
+| `truck` | новий | [dump truck engine work loud close pull away.wav](https://freesound.org/s/406194/), kyles; [airhorn-short.wav](https://freesound.org/s/68999/), guitarguy1985; [Car Accident with Squeal and Crash](https://freesound.org/s/426021/), HoBoTrails |
+| `crash` | новий | [Car Accident with Squeal and Crash](https://freesound.org/s/426021/), HoBoTrails; [Collision](https://freesound.org/s/332058/), qubodup; [Breaking Glass Window.wav](https://freesound.org/s/389793/), krnash |
+| `howl` | новий | [Wolf howl](https://freesound.org/s/398430/), NaturesTemper |
+| `bark` | замінено | [01_Barking b dog.wav](https://freesound.org/s/418156/), 14FPanskaZummer_Jakub |
+| `roar` | замінено | [Dino Hiss Dragon Roar](https://freesound.org/s/320345/), syrvive |
+| `goblin` | новий | [Goblin Cackle.wav](https://freesound.org/s/202096/), spookymodem |
+| `rats` | новий | [ratSqueak.wav](https://freesound.org/s/143125/), Zabuhailo |
+| `bones` | новий | [Crunching Bones.wav](https://freesound.org/s/249811/), spookymodem |
+| `wings` | новий | [Bird Flap B 04.wav](https://freesound.org/s/330963/), Adam_N |
+| `ants` | новий | [Crumple Dry Leaf 2](https://freesound.org/s/235754/), elliotlp |
+| `purr` | новий | [CatPurr.wav](https://freesound.org/s/401825/), jochen1988 |
+| `cat` | новий | [Cats meowing.wav](https://freesound.org/s/418153/), 14FPanskaZummer_Jakub |
+| `applause` | новий | [20170516 Applause in a small classical music recital](https://freesound.org/s/393571/), kijjaz |
+| `market` | новий | [People  02.wav](https://freesound.org/s/244947/), VKProduktion |
+| `knock` | новий | [Heavy Knock on Door.wav](https://freesound.org/s/389798/), krnash |
+| `steps` | новий | [male-foot-walk-marble-stereo.aif](https://freesound.org/s/118985/), ragamuffin |
+| `carriage` | новий | [Horse and Carriage.mp3](https://freesound.org/s/388391/), maadmacs |
+| `blade_draw` | новий | [Drawing a sword](https://freesound.org/s/394338/), Denys |
+| `glass` | новий | [Breaking Glass Window.wav](https://freesound.org/s/389793/), krnash |
+| `chisel` | замінено | [Anvil - Lokomo A 100 kg - Forging hot steel 1 time short](https://freesound.org/s/386117/), ldezem |
+| `pour` | новий | [Water, pouring into glass](https://freesound.org/s/386439/), giddster |
+| `splash` | замінено | [Water splash, emptying a bucket 6](https://freesound.org/s/417752/), wormer2 |
+| `wood` | замінено | [Thump; close.wav](https://freesound.org/s/389665/), TylerAM; [hit - wooden 09.wav](https://freesound.org/s/406278/), Anthousai |
+| `hit` | замінено | [big thud2.wav](https://freesound.org/s/332668/), Reitanna; [Thump; close.wav](https://freesound.org/s/389665/), TylerAM |
+| `swing` | замінено | [Swosh Sword Swing](https://freesound.org/s/59992/), qubodup |
+| `horn` | замінено | [F Horn - sustain - D3 (MOHorn_sus_D2_v4_1.wav)](https://freesound.org/s/373269/), Samulis; [F Horn - sustain - A3 (MOHorn_sus_A2_v3_1.wav)](https://freesound.org/s/373261/), Samulis |
+| `explosion` | новий | [Explosion with Debris.wav](https://freesound.org/s/367622/), FxKid2 |
+| `rubble` | новий | [Explosion and Rubble/Debris](https://freesound.org/s/132929/), CkSned |
+| `honk` | новий | [airhorn-short.wav](https://freesound.org/s/68999/), guitarguy1985 |
+| `night` | новий | [Crickets.wav](https://freesound.org/s/220281/), michaeljblake |
+| `campfire` | новий | [Fire_Wood_Crackle_Dry.WAV](https://freesound.org/s/418274/), 29chaza; [Fire Crackle and Flames 002](https://freesound.org/s/363092/), FractalStudios |
+| `cave` | новий | [Ambience INT water drip dropping cave grotto spooky (quinta da regaleira portugal).flac](https://freesound.org/s/392668/), corkob |
+| `cauldron` | новий | [pilaf is boiling in cauldron 1](https://freesound.org/s/415893/), Selector |
+| `clock` | новий | [Old clock ticking](https://freesound.org/s/414469/), giddster |
+| `wind` | замінено | [WIND CROSSING REEDS - 2](https://freesound.org/s/411846/), SamuelGremaud; [wind_howling_03.wav](https://freesound.org/s/113175/), Fasolt |
+
+**Музика — Kevin MacLeod, [incompetech.com](https://incompetech.com), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).**
+Мелодії скорочено й зациклено. Автора, назви, ліцензію та зміни показано в грі: «Про гру» → «Автори звуків і музики».
+Без цього вікна файли використовувати не можна; якщо колись вийде нова збірка старої версії на Ren'Py, його треба додати й туди.
+
+| Файл | Мелодія | Де звучить |
+|---|---|---|
+| `ball_theme` | Devonshire Waltz Moderato | Бал Героїв і танці |
+| `love_theme` | Reawakening | побачення й освідчення |
+| `queen_theme` | Clash Defiant | бій із Королевою |
+| `prank_theme` | March of the Spoons | погоня за подушкою, примірка |
+
+Записів з умовою «лише некомерційно» та «без змін» немає.

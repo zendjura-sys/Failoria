@@ -23,6 +23,7 @@ label chapter_five:
     show urara indifferent at center behind marianna
     show toru calm at right
     with dissolve
+    play sound carriage
     "Біля воріт чекає екіпаж. Себас уже втретє перев’язує той самий мотузок, аби ви поїхали на хвилину пізніше.¦У ворот ждёт экипаж. Себас уже в третий раз перевязывает ту же верёвку, чтобы вы уехали на минуту позже.¦A coach waits at the gate. Sebas is retying the same rope for the third time, so you'll leave a minute later."
     marianna sad "Я потрібна місту: полагодити площу, поставити прадіда на місце. Я це знаю. Просто… за фонтаном так цікаво.¦Я нужна городу: починить площадь, поставить прадеда на место. Я это знаю. Просто… за фонтаном так интересно.¦The city needs me: to mend the square, to put great-grandfather back. I know that. It's just… it's so interesting beyond the fountain."
     menu:
@@ -112,6 +113,7 @@ label purple_soup:
     if owns("oath"):
         show flamira smile at left behind kaede with dissolve
     kaede cook "Сьогодні готую Я! Ніхто не допомагає! Усі сидять!¦Сегодня готовлю Я! Никто не помогает! Все сидят!¦Today I'M cooking! No one helps! Everybody sit!"
+    play ambience cauldron fadein 1.0
     "Казанок булькає. Суп фіолетовий. З нього піднімається бульбашка у формі маленького здивованого обличчя.¦Котелок булькает. Суп фиолетовый. Из него поднимается пузырь в форме маленького удивлённого лица.¦The pot bubbles. The soup is purple. A bubble shaped like a tiny surprised face rises from it."
     if owns("detector"):
         "Детектор довго думає. «Не отрута. Мабуть».¦Детектор долго думает. «Не яд. Наверное».¦The Detector thinks for a long time. “Not poison. Probably.”"
@@ -156,7 +158,7 @@ label purple_soup:
             play sound wood
             "Зарано! Він лише здивувався. Зате трохи пригальмував.¦Рано! Он только удивился. Зато немного притормозил.¦Too soon! It's merely surprised. But it slows down a little."
             jump .stop
-    play sound horn
+    play sound honk
     show ceratops scared
     with vpunch
     "БІ-БІ-И-ИП!¦БИ-БИ-И-ИП!¦HO-O-ONK!"
@@ -223,6 +225,7 @@ label capital:
 # Вечір перед боєм: головні особисті сцени. Освідчення — від 71 довіри.
 label capital_evening:
     play music evening_theme fadein 2.0
+    play ambience night fadein 2.0
     scene bg capital_gate_night with turn("clock")
     "Вечір перед дорогою. Столиця запалює ліхтарі. На столику в готелі лежить пошта: три листи.¦Вечер перед дорогой. Столица зажигает фонари. На столике в гостинице лежит почта: три письма.¦The evening before the road. The capital lights its lanterns. There is post on the inn table: three letters."
     menu:
@@ -304,11 +307,12 @@ label capital_evening:
                         $ bond("elia", 20)
                     "«Я твій найкращий друг. Це теж не заборонено»¦«Я твой лучший друг. Это тоже не запрещено»¦“I'm your best friend. That's not forbidden either”":
                         mind joy "Запишу! Золотим чорнилом!¦Запишу! Золотыми чернилами!¦I'll write it down! In gold ink!"
+    stop ambience fadeout 1.0
     return
 
 
 label ants:
-    stop ambience fadeout 1.0
+    play ambience ants fadein 2.0
     play music danger fadein 1.0
     scene bg ant_forest with turn("flame")
     call quest_open(24)
@@ -351,8 +355,9 @@ label ants:
     kaede angry "І я!¦И я!¦Me too!"
     label .queen:
         scene bg ant_nest
-        play music boss_theme fadein 0.5
+        play music queen_theme fadein 0.5
         call battle("queen", ["toru angry", "kaede angry"], "again_queen")
+    stop ambience fadeout 1.0
     play music road_theme fadein 1.5
     scene bg ant_nest
     show toru smile at right
@@ -398,6 +403,7 @@ label throne_room:
     king proud "Відсьогодні «[party!t]» — Герої королівства Арман!¦С сегодняшнего дня «[party!t]» — Герои королевства Арман!¦From this day, “[party!t]” are Heroes of the Kingdom of Arman!"
     play sound horn
     show toru sorrow
+    play sound applause
     toru sorrow "Ні. Тобто… дякую. Але мене ж вигнали. Я той, хто носить сумки.¦Нет. То есть… спасибо. Но меня же выгнали. Я тот, кто носит сумки.¦No. I mean… thank you. But I was thrown out. I'm the one who carries the bags."
     menu:
         "Уся зала дивиться на Тору.¦Весь зал смотрит на Тору.¦The whole hall is looking at Toru."

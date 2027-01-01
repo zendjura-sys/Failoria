@@ -11,6 +11,7 @@ default panta_name = _("Панта")
 label chapter_four:
     $ hud_on = False
     play music einark_theme fadein 2.0
+    stop ambience fadeout 1.0
     call chapter(_("Розділ 4"), _("Сто грибів, подушка й п’ятсот мільйонів"), "bg roan_office", "page")
     $ hud_on = True
     $ quick_menu = True
@@ -55,6 +56,7 @@ label chapter_four:
 label mushrooms:
     stop ambience fadeout 1.0
     play music dungeon_theme fadein 2.0
+    play ambience cave fadein 2.0
     scene bg ruins with turn("flame")
     call quest_open(18)
     show marianna joy at left
@@ -132,7 +134,7 @@ label lessons:
             show marianna shock
             $ bond("urara", 10)
             $ bond("marianna")
-    play sound roar
+    play sound rubble
     with vpunch
     show marianna shock
     "Статуї біля стіни повертають голови. Блакитні лінії на них спалахують."
@@ -176,6 +178,7 @@ label lessons:
     hide kaede
     show panta joy at floating(0.5, 0.34) with dissolve
     panta joy "Кюї!"
+    play sound purr
     "З яйця випливає пухнаста біла подушка з кришталево-синіми очима. Вона підлітає до Тору й лягає йому на голову. Наче завжди там жила."
     show toru love
     toru love "Воно… не зламалося."
@@ -210,6 +213,7 @@ label again_golems:
 
 label sale:
     play music einark_theme fadein 2.0
+    stop ambience fadeout 1.0
     scene bg roan_office with turn("page")
     call quest_open(20)
     show roan shock at left
@@ -224,7 +228,7 @@ label sale:
     "Тору сідає на вазу. На щастя, на нашу."
     call quiet_night
     $ trousers = False
-    play music chase_theme fadein 0.6
+    play music prank_theme fadein 0.6
     play sound splash
     scene bg guest_room with turn("clock")
     show roan smug at left
@@ -281,6 +285,7 @@ label sale:
 # Другий вечір в особняку: продовження особистих історій.
 label quiet_night:
     play music evening_theme fadein 2.0
+    play ambience night fadein 2.0
     scene bg roan_house_night with turn("clock")
     menu:
         "П’ятсот мільйонів лежать під ліжком. Заснути не виходить. Куди підеш?"
@@ -298,6 +303,7 @@ label quiet_night:
                 me smile "То й ти відпочинь. Завтра ще сто колон не зрушено."
                 $ bond("marianna", 12)
         "Перевірити, чому в саду свистять голки":
+            play sound swing
             show urara thoughtful with dissolve
             urara indifferent "Не спиться. Я рахую не овець, а влучання. Триста дванадцять."
             if near("urara"):
@@ -339,4 +345,5 @@ label quiet_night:
             if near("elia"):
                 mind love "Знаєш, я не боюся помилятися. Одна моя помилка зараз лежить на траві й питає, як я."
             $ bond("elia", 12)
+    stop ambience fadeout 1.0
     return

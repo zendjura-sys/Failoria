@@ -80,7 +80,8 @@ local function move(action)
      if damage>0 then damage=math.max(1,damage-bonus('guard')) end
      if damage>=S.health and S.rozuke and not b.used.rozuke then b.used.rozuke=true
      elseif damage>=S.health and once('truck') then harm(a,40)
-     else S.health=math.max(0,S.health-damage);sound('wood') end
+     else S.health=math.max(0,S.health-damage);sound('wood')
+      if b.intent=='leap' then sound(D.FOES[b.key] and D.FOES[b.key].voice or b.key=='Duel' and 'fire' or 'growl') end end
    end
  end
  if S.health==0 then
