@@ -131,10 +131,9 @@ function portrait(name,mood)
  local path='pose/'..name..'/'..(mood or '')..'.webp'
  local alt=({angry='smug',confused='scared',calm='indifferent',windup='rage',attack='rage',cry='sad',tired='gloomy',shock='scared',determined='angry',sweet='joy',gloomy='sad',sorrow='sad',proud='smug',sad='sorrow',scared='shock'})[mood]
  if not images[path] and alt then path='pose/'..name..'/'..alt..'.webp' end
- -- Tears in a summer hat or a healed smile have no picture of their own: the face matters more than the clothes.
- if not images[path] and (S.outfit=='summer' and index({'cry','sad','sorrow','shy'},mood) or name=='nei_wounded' and mood=='smile') then
+ -- Tears in a summer hat have no picture of their own: the face matters more than the clothes.
+ if not images[path] and S.outfit=='summer' and index({'cry','sad','sorrow','shy'},mood) then
   path='pose/'..plain..'/'..mood..'.webp'
-  if not images[path] and mood=='smile' then path=plain..'.webp' end
  end
  if not images[path] then path=name..'.webp' end
  if images[path] then return 'images/'..path end
