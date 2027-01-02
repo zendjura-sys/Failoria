@@ -93,7 +93,7 @@ novel/game/images/bg ballroom.jpg створено генератором зоб
 
 Власник створив генератором зображень за описами з novel/art/romance-and-act-2.md (додано 01.01.2027):
 - великі картини побачень, танців і освідчень novel/game/images/bg cg_*.jpg (21 штука);
-- бальні вбрання novel/game/images/{hero,toru,kaede,mirel}_ball.webp і pose/*_ball (26 штук);
+- бальні вбрання novel/game/images/{hero,toru,kaede,mirel,marianna}_ball.webp і pose/*_ball (34 штуки);
 - крамниці й кафе novel/game/images/bg {bakery_cafe,einark_sweets,guild_cafe,livio_armory,luntatta_supplies}.jpg;
 - місця Акту 2: novel/game/images/bg {auction,forest_dungeon,pocket_room,sacred_temple,balsea_temple,circle_hall,old_corridor,northstar_inn,crystal_cave,grigit_palace,pattang_cafe,scotchell_house,white_tower_inside,mansion_living,greyfield_inn,prison}.jpg, решта чекає в novel/art/act-2 (разом 17);
 - замахи й удари novel/game/images/pose/{dog,dragon,slime,mimic}/{windup,attack}.webp (8 штук).
