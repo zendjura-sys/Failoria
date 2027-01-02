@@ -129,7 +129,7 @@ function portrait(name,mood)
  elseif name=='soara' and at>=labels.soara_wakes and has('free') then name='soara_free'
  elseif (name=='kaede' and S.travel) or (name=='marianna' and S.trousers) then name=name..'_travel' end
  local path='pose/'..name..'/'..(mood or '')..'.webp'
- local alt=({angry='smug',confused='scared',calm='indifferent',windup='rage',attack='rage',cry='sad',tired='gloomy',shock='scared',determined='angry',sweet='joy'})[mood]
+ local alt=({angry='smug',confused='scared',calm='indifferent',windup='rage',attack='rage',cry='sad',tired='gloomy',shock='scared',determined='angry',sweet='joy',gloomy='sad',sorrow='sad',proud='smug'})[mood]
  if not images[path] and alt then path='pose/'..name..'/'..alt..'.webp' end
  if not images[path] then path=name..'.webp' end
  if images[path] then return 'images/'..path end
