@@ -4,6 +4,7 @@ python3 tools/cutout.py elia.jpg game/images/elia.webp         — доросл�
 python3 tools/cutout.py kaede.jpg game/images/kaede.webp teen  — нижчі за дорослих: фігура дрібніша
 python3 tools/cutout.py healer.png game/images/healer.webp herbs — дорослий із зеленими речами: трави лишаються зеленими
 python3 tools/cutout.py marianna.png game/images/marianna.webp eyes — дорослий із зеленими очима: зелене бережемо лише далеко від краю
+python3 tools/cutout.py mirel_ball.png game/images/mirel_ball.webp dress — дорослий у зеленій сукні
 python3 tools/cutout.py dog.jpg game/images/dog.webp whole 800 — увесь малюнок, ширина 800
 python3 tools/cutout.py dragon.gif game/images/dragon whole 640 — кадри руху в теку: 00.webp, 01.webp…
 python3 tools/cutout.py dash.jpg game/images/skill/dash.png icon — круглий значок 256×256 без порожніх країв
@@ -22,7 +23,7 @@ WHOLE = (0, 0, 1, 1)
 SIZE = {ADULT: (975, 1066), TEEN: (975, 1040)}
 
 
-def cutout(source, frame=ADULT, size=None, herbs=False, eyes=False):
+def cutout(source, frame=ADULT, size=None, herbs=False, eyes=False, dress=False):
     size = size or SIZE[frame]
     image = np.asarray(source.convert("RGB")).astype(np.float32)
     key = np.median(image[:, :6].reshape(-1, 3), axis=0)
@@ -53,6 +54,13 @@ def cutout(source, frame=ADULT, size=None, herbs=False, eyes=False):
         else:
             wide = beside
         gem = ~beside & (((herbs | eyes) & ~wide & (red > green * 0.5)) | ((blue > red * 1.4) & (blue > 60)))
+        if dress:
+            # Зелена сукня й зелені очі: тлом є лише майже чистий колір тла й смужка біля нього, решту не чіпаємо.
+            # Щілини між пасмами вузькі: починаємо з найчистішого кольору й розходимося, доки навколо зелено.
+            pure = spill > 0.7
+            for _ in range(6):
+                pure = (np.asarray(Image.fromarray((pure * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3))) > 0) & (spill > 0.3)
+            gem = np.asarray(Image.fromarray((pure * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7))) == 0
         alpha = np.where(gem, 1, alpha)
     colour = (image - (1 - alpha[..., None]) * key) / np.maximum(alpha[..., None], 0.02)
     colour = np.clip(colour, 0, 255)
@@ -97,7 +105,7 @@ if __name__ == "__main__":
         width = int(sys.argv[4])
         frame, size = WHOLE, (width, round(width * source.height / source.width))
     else:
-        frame, size = {"adult": ADULT, "teen": TEEN, "herbs": ADULT, "eyes": ADULT}[kind], None
+        frame, size = {"adult": ADULT, "teen": TEEN, "herbs": ADULT, "eyes": ADULT, "dress": ADULT}[kind], None
     if kind in ("icon", "sign"):
         icon = cutout(source, frame, size)
         if kind == "sign":
@@ -117,4 +125,4 @@ if __name__ == "__main__":
             source.seek(n)
             cutout(source, frame, size).save(target / f"{n:02}.webp", quality=88, method=6)
     else:
-        cutout(source, frame, size, herbs=kind == "herbs", eyes=kind == "eyes").save(target, quality=92, method=6)
+        cutout(source, frame, size, herbs=kind == "herbs", eyes=kind == "eyes", dress=kind == "dress").save(target, quality=92, method=6)
