@@ -120,7 +120,7 @@ end
 local portrait
 function portrait(name,mood)
  -- Festive clothes come by themselves as soon as their pictures are in the game.
- local at=S.current or 0
+ local at,plain=S.current or 0,name
  local function has(kind) return images[name..'_'..kind..'.webp'] end
  if at>=labels.day_tailor and at<labels.chapter_six and has('ball') then name=name..'_ball'
  elseif (S.outfit or '')~='' and has(S.outfit) then name=name..'_'..S.outfit
@@ -129,8 +129,13 @@ function portrait(name,mood)
  elseif name=='soara' and at>=labels.soara_wakes and has('free') then name='soara_free'
  elseif (name=='kaede' and S.travel) or (name=='marianna' and S.trousers) then name=name..'_travel' end
  local path='pose/'..name..'/'..(mood or '')..'.webp'
- local alt=({angry='smug',confused='scared',calm='indifferent',windup='rage',attack='rage',cry='sad',tired='gloomy',shock='scared',determined='angry',sweet='joy',gloomy='sad',sorrow='sad',proud='smug'})[mood]
+ local alt=({angry='smug',confused='scared',calm='indifferent',windup='rage',attack='rage',cry='sad',tired='gloomy',shock='scared',determined='angry',sweet='joy',gloomy='sad',sorrow='sad',proud='smug',sad='sorrow',scared='shock'})[mood]
  if not images[path] and alt then path='pose/'..name..'/'..alt..'.webp' end
+ -- Tears in a summer hat or a healed smile have no picture of their own: the face matters more than the clothes.
+ if not images[path] and (S.outfit=='summer' and index({'cry','sad','sorrow','shy'},mood) or name=='nei_wounded' and mood=='smile') then
+  path='pose/'..plain..'/'..mood..'.webp'
+  if not images[path] and mood=='smile' then path=plain..'.webp' end
+ end
  if not images[path] then path=name..'.webp' end
  if images[path] then return 'images/'..path end
  -- No picture yet: somebody of the same build stands there as a dark shape.
