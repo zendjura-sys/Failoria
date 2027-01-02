@@ -250,11 +250,15 @@ data['updates'].insert(6,['0.24',"Романтика й ранги навичо�
   "Вільні дні, десять побачень і Бал Героїв: освідчення, танець і книга «Близькі» з ваших спогадів.¦Свободные дни, десять свиданий и Бал Героев: признание, танец и книга «Близкие» с вашими воспоминаниями.¦Free days, ten dates and the Heroes' Ball: a confession, a dance and a book of your memories.",
   "Навички мають десять рангів: від F до EX. Прості трапляються часто, найсильніші — рідко.¦У навыков десять рангов: от F до EX. Простые попадаются часто, сильнейшие — редко.¦Skills have ten ranks, from F to EX. Simple ones are common, the strongest are rare.",
   "Двадцять чотири нові навички, і кожна справді допомагає: у бою, у гаманці чи в дружбі.¦Двадцать четыре новых навыка, и каждый правда помогает: в бою, в кошельке или в дружбе.¦Twenty-four new skills, and each one truly helps: in battle, with money or with friends."]])
-data['updates'].insert(5,['0.23',"Гра в новому вигляді¦Игра в новом виде¦A new look for the game",[
+data['updates'].insert(7,['0.23',"Гра в новому вигляді¦Игра в новом виде¦A new look for the game",[
   "Усі екрани стали світлими й скляними: меню, розмови, бій, сумка, збереження. Літери й кнопки більші.¦Все экраны стали светлыми и стеклянными: меню, разговоры, бой, сумка, сохранения. Буквы и кнопки крупнее.¦Every screen is bright glass now: menu, talks, battle, bag and saves. Letters and buttons are larger.",
   "Окрема гучність для музики, природи й ефектів, швидкість і розмір тексту.¦Отдельная громкость для музыки, природы и эффектов, скорость и размер текста.¦Separate volume for music, ambience and effects, and text speed and size.",
   "Збереження показують місце, розділ і час. З’явилися нагороди.¦Сохранения показывают место, главу и время. Появились награды.¦Saves show the place, chapter and time. Awards are here.",
   "Вхід просто в грі: страж біля воріт перевірить перепустку.¦Вход прямо в игре: страж у ворот проверит пропуск.¦Sign in inside the game: the guard at the gate checks your pass."]])
+data['updates'].insert(0,['0.31',"Друга дія намальована¦Второй акт нарисован¦Act Two, painted",[
+  "Шістнадцять нових місць: село фей, ельфи на деревах, Біла вежа, лісове озеро, вогняна Лавана.¦Шестнадцать новых мест: деревня фей, эльфы на деревьях, Белая башня, лесное озеро, огненная Лавана.¦Sixteen new places: the fairy village, the elves in the trees, the White Tower, the forest lake, fiery Lavan.",
+  "У героїв другої дії свої обличчя й одяг: королева, Лінн, Алуша, Роїс, маски для аукціону, сукні для балу.¦У героев второго акта свои лица и одежда: королева, Линн, Алуша, Роис, маски для аукциона, платья для бала.¦Everyone in Act Two has a face and clothes of their own: the Queen, Linn, Alusha, Rois, masks for the auction, gowns for the ball.",
+  "Усі вороги замахуються перед ударом. Новий бій: горгулья, яку триста років забували змінити на посту.¦Все враги замахиваются перед ударом. Новый бой: горгулья, которую триста лет забывали сменить на посту.¦Every foe winds up before the strike. A new battle: a gargoyle nobody has relieved for three hundred years."]])
 for op,*args in script:
     if op in ('call','jump') and args[0] not in labels:
         raise ValueError(args)

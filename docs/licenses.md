@@ -93,9 +93,9 @@ novel/game/images/bg ballroom.jpg створено генератором зоб
 
 Власник створив генератором зображень за описами з novel/art/romance-and-act-2.md (додано 01.01.2027):
 - великі картини побачень, танців і освідчень novel/game/images/bg cg_*.jpg (21 штука);
-- бальні вбрання novel/game/images/{hero,toru,kaede,mirel,marianna}_ball.webp і pose/*_ball (34 штуки);
+- бальні вбрання novel/game/images/{hero,toru,kaede,mirel,marianna,urara,flamira,elia}_ball.webp і pose/*_ball (58 штук);
 - крамниці й кафе novel/game/images/bg {bakery_cafe,einark_sweets,guild_cafe,livio_armory,luntatta_supplies}.jpg;
-- місця Акту 2: novel/game/images/bg {auction,forest_dungeon,pocket_room,sacred_temple,balsea_temple,circle_hall,old_corridor,northstar_inn,crystal_cave,grigit_palace,pattang_cafe,scotchell_house,white_tower_inside,mansion_living,greyfield_inn,prison}.jpg, решта чекає в novel/art/act-2 (разом 17);
+- місця Акту 2: novel/game/images/bg {auction,forest_dungeon,pocket_room,sacred_temple,balsea_temple,circle_hall,old_corridor,northstar_inn,crystal_cave,grigit_palace,pattang_cafe,scotchell_house,white_tower_inside,mansion_living,greyfield_inn,prison,auction_outside,grigit_forest,fairy_village,fairy_feast,golem_ruins,northstar_fire,pattang,elf_village,elf_feast,white_tower,grey_pass,new_mansion,lake_day,lake_sunset,greyfield_gate,lavan}.jpg; запасне місце novel/art/act-2/bg balsea_throne.jpg;
 - герої Акту 2 novel/game/images/{stranger,frau,papau,fairy_elder,wagoner,soara_free,frau_summer,elia_mini_summer,nei_wounded,balsea_king,queen,hunkel,linn,orc,bio_golem,demon_general,demon_captain,gargoyle,rois,rois_full,white_alligator,zombie,great_egg,sharkling,alusha,elf_elder,scotchell,anna,orlos,poloa,auctioneer,noble_lady,hero_auction,toru_auction,kaede_auction,toru_armor,hero_summer,toru_summer,kaede_summer}.webp і pose/<хто>/*.webp;
 - замахи й удари novel/game/images/pose/{dog,dragon,slime,mimic,rat,wolfrider,demon_soldier,golem,minotaur,skeleton,ant,ceratops,kraken,mushroom,ant_queen,demon}/{windup,attack}.webp (32 штуки).
 

@@ -179,7 +179,7 @@ label truck_order:
 label cosy_cell:
     play ambience street fadein 1.0
     play music prank_theme fadein 1.5
-    scene bg lavan with turn("page")
+    scene bg gate with turn("page")
     call quest_open(44)
     show toru gloomy at right
     show kaede tired at center behind toru
