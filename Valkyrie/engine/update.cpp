@@ -2,6 +2,9 @@
 #include "packages.hpp"
 #include <curl/curl.h>
 #include <openssl/evp.h>
+#include <exception>
+#include <future>
+#include <mutex>
 #include <set>
 #include <thread>
 #include <cstdio>
@@ -154,7 +157,7 @@ int interrupted(void *p, curl_off_t, curl_off_t, curl_off_t, curl_off_t) {
 }
 // One handle for the whole update: the next file goes through the same connection.
 string fetch(CURL *h, const string &url, size_t limit, Progress &progress, const string &ca,
-             std::ofstream *output = nullptr) {
+             std::ofstream *output = nullptr, bool patient = false) {
     check(!progress.cancel && url.starts_with("https://") && url.find('\0') == string::npos,
           "HTTPS required");
     check(h != nullptr, "Cannot initialize HTTPS");
@@ -177,8 +180,8 @@ string fetch(CURL *h, const string &url, size_t limit, Progress &progress, const
     }
 #endif
     option(CURLOPT_NOSIGNAL, 1L);
-    option(CURLOPT_CONNECTTIMEOUT_MS, 3000L);
-    option(CURLOPT_TIMEOUT_MS, output ? 3600000L : 5000L);
+    option(CURLOPT_CONNECTTIMEOUT_MS, output || patient ? 15000L : 3000L);
+    option(CURLOPT_TIMEOUT_MS, output ? 3600000L : patient ? 60000L : 5000L);
     option(CURLOPT_LOW_SPEED_LIMIT, 1024L);
     option(CURLOPT_LOW_SPEED_TIME, 45L);
     option(CURLOPT_WRITEFUNCTION, receive);
@@ -189,8 +192,10 @@ string fetch(CURL *h, const string &url, size_t limit, Progress &progress, const
     option(CURLOPT_MAXFILESIZE_LARGE, static_cast<curl_off_t>(limit));
     long status = 0;
     auto code = curl_easy_perform(h);
-    check(code == CURLE_OK, curl_easy_strerror(code));
     curl_easy_getinfo(h, CURLINFO_RESPONSE_CODE, &status);
+    if (output && (code != CURLE_OK || status != 200))
+        progress.received -= transfer.written; // This file will be taken again from its beginning.
+    check(code == CURLE_OK, curl_easy_strerror(code));
     check(status == 200, "Content server HTTP " + std::to_string(status));
     return std::move(transfer.data);
 }
@@ -211,6 +216,51 @@ void publish(const fs::path &path, Writer write) {
         fs::remove(tmp, ec);
         throw;
     }
+}
+
+// Hundreds of small files: several at a time, and a short break in the network is not the end.
+void download(const fs::path &dir, const string &url, const std::map<string, size_t> &missing, Progress &progress,
+              const string &ca) {
+    const std::vector<std::pair<string, size_t>> queue(missing.begin(), missing.end());
+    std::atomic_size_t next{0};
+    std::atomic_bool broken{false};
+    std::mutex guard;
+    std::exception_ptr failure;
+    auto work = [&] {
+        try {
+            std::unique_ptr<CURL, decltype(&curl_easy_cleanup)> net(curl_easy_init(), curl_easy_cleanup);
+            for (size_t i; !broken && (i = next++) < queue.size();) {
+                const auto &[hash, size] = queue[i];
+                for (int attempt = 1;; ++attempt) {
+                    try {
+                        publish(dir / hash, [&](std::ofstream &out, const fs::path &tmp) {
+                            fetch(net.get(), url + "/objects/" + hash, size, progress, ca, &out);
+                            out.close();
+                            if (!out || fs::file_size(tmp) != size || fileDigest(tmp) != hash) {
+                                progress.received -= fs::file_size(tmp);
+                                throw std::runtime_error("Corrupt download");
+                            }
+                        });
+                        break;
+                    } catch (const std::exception &e) {
+                        if (attempt == 4 || progress.cancel || broken) throw;
+                        SDL_Log("Once more: %s", e.what());
+                        for (int wait = 0; wait < attempt * 20 && !progress.cancel && !broken; ++wait)
+                            std::this_thread::sleep_for(std::chrono::milliseconds(50));
+                    }
+                }
+            }
+        } catch (...) {
+            std::lock_guard lock(guard);
+            if (!failure) failure = std::current_exception();
+            broken = true;
+        }
+    };
+    {
+        std::vector<std::future<void>> hands; // Waits for everybody at the end of this block.
+        for (size_t i = 0; i < std::min<size_t>(6, queue.size()); ++i) hands.push_back(std::async(std::launch::async, work));
+    }
+    if (failure) std::rethrow_exception(failure);
 }
 
 // A new version is on trial until it has worked for a while. Two bad starts send it away for good.
@@ -276,19 +326,25 @@ Content updateContent(const Files &base, const fs::path &cache, const Json &sett
         const Files storage(dir);
         if (const auto [suspect, strikes] = readMark(dir / "trial"); strikes >= 2)
             writeMark(dir / "rejected", suspect, 1);
-        const int64_t bad = readMark(dir / "rejected").first;
+        int64_t bad = readMark(dir / "rejected").first;
+        // A thin client with a single version has nothing to go back to: it tries that version again.
+        if (thin && !(fs::exists(dir / "0") && fs::exists(dir / "1"))) bad = 0;
         std::set<string> retain;
         int active = -1;
         int64_t revision = own;
+        std::set<string> whole; // Hashed once per start: versions share most of their files.
         auto compose = [&](const Manifest &m, std::map<string, size_t> *missing) {
             Content next{base, m.revision, m.version, dir};
             for (const auto &item : m.files) {
                 if (carried(item)) continue;
                 const auto object = dir / item.hash;
                 next.files.overrides.emplace(item.path, object);
+                if (whole.contains(item.hash)) continue;
                 if (!fs::is_symlink(object) && fs::is_regular_file(object) && fs::file_size(object) == item.size &&
-                    fileDigest(object) == item.hash)
+                    fileDigest(object) == item.hash) {
+                    whole.insert(item.hash);
                     continue;
+                }
                 check(missing && !fs::is_symlink(object), "Invalid cached object");
                 if (auto it = places.find(item.hash); it != places.end()) {
                     // The application has these bytes under another name: nothing to download.
@@ -327,6 +383,18 @@ Content updateContent(const Files &base, const fs::path &cache, const Json &sett
             }
         }
         progress.installed = !thin || active >= 0;
+        // What an interrupted download has already brought stays for its next attempt.
+        if (fs::exists(dir / "pending")) {
+            try {
+                const auto m = verify(storage.read("pending", MaxManifest), key);
+                check(m.revision > revision, "Not needed any more");
+                for (const auto &item : m.files) retain.insert(item.hash);
+            } catch (const std::exception &e) {
+                SDL_Log("Forgetting a download: %s", e.what());
+                std::error_code ec;
+                fs::remove(dir / "pending", ec);
+            }
+        }
         try {
             // With the cache locked, partial transfers can only be from an interrupted run.
             for (auto &entry : fs::directory_iterator(dir)) {
@@ -347,9 +415,9 @@ Content updateContent(const Files &base, const fs::path &cache, const Json &sett
                     std::this_thread::sleep_for(std::chrono::milliseconds(16));
                 check(!progress.cancel, "Cancelled");
             };
-            const auto packet = fetch(net.get(), url + "/manifest.bin", MaxManifest, progress, ca);
+            const auto packet = fetch(net.get(), url + "/manifest.bin", MaxManifest, progress, ca, nullptr, !progress.installed);
             const auto m = verify(packet, key);
-            if (m.revision > revision && m.revision != bad) {
+            if (m.revision > revision && (m.revision != bad || !progress.installed)) {
                 progress.version = m.version;
                 if (m.engine > engineApi) {
                     ask(Prompt::application);
@@ -366,18 +434,23 @@ Content updateContent(const Files &base, const fs::path &cache, const Json &sett
                 // A small update comes by itself; a large one may cost money on a mobile network.
                 if (total > settings.value("silentBytes", uint64_t(5 * MiB)))
                     ask(progress.installed ? Prompt::update : Prompt::install);
-                for (auto &[hash, size] : missing)
-                    publish(dir / hash, [&](std::ofstream &out, const fs::path &tmp) {
-                        fetch(net.get(), url + "/objects/" + hash, size, progress, ca, &out);
+                auto keep = [&](const char *name) {
+                    publish(dir / name, [&](std::ofstream &out, const fs::path &) {
+                        out.write(packet.data(), packet.size());
                         out.close();
-                        check(out && fs::file_size(tmp) == size && fileDigest(tmp) == hash, "Corrupt download");
                     });
+                };
+                keep("pending");
+                download(dir, url, missing, progress, ca);
+                for (const auto &[path, object] : next.files.overrides)
+                    if (auto it = current.files.overrides.find(path);
+                        it == current.files.overrides.end() || it->second != object)
+                        progress.fresh.insert(path);
                 validate(next.files);
                 check(!progress.cancel, "Cancelled");
-                publish(dir / std::to_string(active == 0 ? 1 : 0), [&](std::ofstream &out, const fs::path &) {
-                    out.write(packet.data(), packet.size());
-                    out.close();
-                });
+                keep(active == 0 ? "1" : "0");
+                std::error_code ec;
+                fs::remove(dir / "pending", ec);
                 current = std::move(next);
                 revision = m.revision;
                 progress.installed = true;

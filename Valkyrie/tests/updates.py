@@ -12,6 +12,8 @@ import sys
 import tempfile
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
+from types import SimpleNamespace
 
 if not sys.platform.startswith("linux"):
     raise SystemExit("This test uses Linux XDG profile isolation")
@@ -29,7 +31,7 @@ def sign(key, body, tmp):
     return subprocess.check_output(["openssl", "pkeyutl", "-sign", "-rawin", "-inkey", key, "-in", message]) + body
 
 
-def check(tmp):
+def bench(tmp):
     subprocess.run(["openssl", "genpkey", "-algorithm", "ED25519", "-out", tmp / "test.pem"], check=True)
     key = tmp / "test.pem"
     source = tmp / "source"  # The game as its authors see it.
@@ -49,6 +51,7 @@ def check(tmp):
                     game / "updates-ca.pem", "-subj", "/CN=localhost", "-addext", "subjectAltName=IP:127.0.0.1"],
                    stderr=subprocess.DEVNULL, check=True)
     requests, slow = [], threading.Event()
+    stop_after, flaky = [None], set()  # Objects to give before the network goes; names to lose once.
 
     class Handler(http.server.SimpleHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
@@ -58,6 +61,15 @@ def check(tmp):
 
         def do_GET(self):
             requests.append(self.path)
+            name = self.path.rsplit("/", 1)[1]
+            gone = stop_after[0] is not None and len(requests) > stop_after[0] and name != "manifest.bin"
+            if gone:
+                self.close_connection = True
+                return
+            if name in flaky:
+                flaky.discard(name)
+                self.send_error(503)
+                return
             if slow.is_set() and self.path.startswith("/objects/"):
                 data = (site / self.path.lstrip("/")).read_bytes()
                 self.send_response(200)
@@ -112,6 +124,13 @@ def check(tmp):
     def store():
         return next((tmp / "home").rglob("update.lock")).parent
 
+    return SimpleNamespace(**locals())
+
+
+def full(t):
+    """An application with the whole game, and updates over it."""
+    tmp, env, key, source, game, site, tls, requests, slow, manifest, write, release, launch, store = (
+        t.tmp, t.env, t.key, t.source, t.game, t.site, t.tls, t.requests, t.slow, t.manifest, t.write, t.release, t.launch, t.store)
     # No site at all: the game starts from the application.
     launch(100, "Keeping installed content")
     # The same content as in the application: nothing to do.
@@ -234,23 +253,77 @@ def check(tmp):
     launch(800)
     assert not [p for p in store().iterdir() if len(p.name) == 64], "Old files stay on the phone"
 
-    # A thin client has nothing until the first download, then plays without the site.
-    release(900)
-    shutil.copyfile(game / "updates-ca.pem", tmp / "ca")
-    client = tmp / "client"
-    content.thin(source, client)
-    shutil.copyfile(tmp / "ca", client / "updates-ca.pem")
-    shutil.rmtree(tmp / "home")
-    launch(None, wait="Awaiting an answer", folder=client)
+
+def thin(t):
+    """An application without the game: everything comes at the first start."""
+    script = (t.source / "game.lua").read_text(encoding="utf8")
+    marker = "Valkyrie.log('chapter one')"
+    t.write("game.lua", script + "\n" + marker)
+    t.release(900)
+    client = t.tmp / "client"
+    content.thin(t.source, client)
+    shutil.copyfile(t.game / "updates-ca.pem", client / "updates-ca.pem")
+    assert sum(p.stat().st_size for p in client.rglob("*") if p.is_file()) < 12 << 20, "The client is not light"
+    # It asks first, and takes nothing without an answer.
+    t.launch(None, wait="Awaiting an answer", folder=client)
+    assert t.requests == ["/manifest.bin"], t.requests
     own = json.loads((client / "updates.json").read_text())
     (client / "updates.json").write_text(json.dumps(own | dict(silentBytes=1 << 30)))
-    launch(900, "chapter ten", folder=client)
-    shutil.rmtree(site)
-    launch(900, "chapter ten", folder=client)
-    server.shutdown()
-    server.server_close()
+
+    def objects(folder):
+        return {p.name for p in folder.iterdir() if len(p.name) == 64}
+
+    # Switched off half way: the next start goes on, it does not begin again.
+    own = {hashlib.sha256(p.read_bytes()).hexdigest() for p in client.rglob("*") if p.is_file()}
+    everything = objects(t.site / "objects") - own
+    t.stop_after[0] = len(everything) // 2
+    t.launch(None, wait="Once more", folder=client, kill=True)
+    have = objects(t.store())
+    assert len(everything) // 3 < len(have) < len(everything), (len(have), len(everything))
+    # No network in between: nothing is lost.
+    shutil.move(t.site, t.tmp / "away")
+    t.launch(None, wait="Keeping installed content", folder=client)
+    assert have == objects(t.store()) and not list(t.store().glob("*.partial"))
+    shutil.move(t.tmp / "away", t.site)
+    # Some answers are lost on the way: only those files are asked for again.
+    t.stop_after[0] = None
+    lost = sorted(everything - have)[:3]
+    t.flaky.update(lost)
+    t.launch(900, "Once more", "chapter one", folder=client)
+    asked = [r.rsplit("/", 1)[1] for r in t.requests if "/objects/" in r]
+    assert not have & set(asked), "The same files again"
+    assert sorted(name for name in asked if name in everything) == sorted([*(everything - have), *lost]), len(asked)
+    assert not (t.store() / "pending").exists()
+
+    # Off line it plays what it has, and an error in the only version does not lock the player out.
+    shutil.move(t.site, t.tmp / "away")
+    t.launch(900, "chapter one", folder=client)
+    (t.store() / "rejected").write_text("900 1")
+    t.launch(900, "chapter one", folder=client)
+    shutil.move(t.tmp / "away", t.site)
+
+    # A new chapter takes only what is new, and a broken one leaves the old game at every start.
+    t.write("game.lua", script + "\n" + marker.replace("one", "two"))
+    t.release(1000)
+    t.launch(1000, "chapter two", folder=client)
+    assert len(t.requests) == 2, t.requests
+    t.write("images/new place.jpg", b"not a picture")
+    t.release(1100)
+    for _ in range(2):
+        t.launch(1000, "invalid image", "chapter two", folder=client)
 
 
-with tempfile.TemporaryDirectory() as folder:
-    check(Path(folder))
+def play(story):
+    with tempfile.TemporaryDirectory() as folder:
+        t = bench(Path(folder))
+        story(t)
+        t.server.shutdown()
+        t.server.server_close()
+
+
+ONLY = {"full", "thin"} & set(sys.argv[3:])  # One of them alone, when a name is given.
+# The stories have their own keys, sites and homes, so they run side by side.
+with ThreadPoolExecutor() as pool:
+    for done in [pool.submit(play, story) for story in (full, thin) if not ONLY or story.__name__ in ONLY]:
+        done.result()
 print("OK updates")

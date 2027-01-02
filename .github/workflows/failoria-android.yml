@@ -25,11 +25,15 @@ on:
       version_code:
         description: 'Android versionCode (integer > 0, used for direct/play)'
         type: string
-        default: '28'
+        default: '31'
       version_name:
-        description: 'Version the player sees (e.g. 0.29.0, used for direct/play/content)'
+        description: 'Version the player sees (e.g. 0.30.0, used for direct/play/content)'
         type: string
-        default: '0.29.0'
+        default: '0.30.0'
+      light:
+        description: 'direct/debug: small application, the game itself comes from the site at the first start'
+        type: boolean
+        default: false
       publish_draft_release:
         description: 'Also attach artifact to a private Draft GitHub Release'
         type: boolean
@@ -43,7 +47,7 @@ env:
   CONTENT_URL: https://failoria.sbs/game-content
 
 concurrency:
-  group: failoria-android-${{ github.ref }}-${{ inputs.channel || 'debug' }}
+  group: failoria-android-${{ github.ref }}-${{ inputs.channel || 'debug' }}-${{ inputs.light }}
   cancel-in-progress: true
 
 permissions:
@@ -123,8 +127,10 @@ jobs:
     timeout-minutes: 45
     env:
       CHANNEL: ${{ inputs.channel || 'debug' }}
-      VERSION_CODE: ${{ inputs.version_code || '30' }}
-      VERSION_NAME: ${{ inputs.version_name || '0.29.0' }}
+      LIGHT: ${{ inputs.light && inputs.channel != 'play' && '1' || '' }}
+      STAGED: Valkyrie/build-android-failoria-${{ inputs.light && inputs.channel != 'play' && 'launcher' || 'packed' }}
+      VERSION_CODE: ${{ inputs.version_code || '31' }}
+      VERSION_NAME: ${{ inputs.version_name || '0.30.0' }}
       NDK_VERSION: '28.2.13676358'
       SDK_CMAKE_VERSION: '3.31.6'
     steps:
@@ -213,13 +219,19 @@ jobs:
         env:
           UPDATE_KEY: ${{ secrets.FAILORIA_UPDATE_KEY }}
         run: |
-          bash Valkyrie/android/update_key.sh
+          # Without the key a light application could never get its game.
+          bash Valkyrie/android/update_key.sh ${LIGHT:+required}
           python3 Valkyrie/tools/content.py describe Valkyrie/build-failoria --version "$VERSION_NAME"
           KEY="$RUNNER_TEMP/failoria-update.pem"
           if [ -f "$KEY" ]; then
             # Only the public half goes into the application.
             python3 Valkyrie/tools/content.py settings Valkyrie/build-failoria "$KEY" "$CONTENT_URL"
             rm -f "$KEY"
+          fi
+          if [ -n "$LIGHT" ]; then
+            python3 Valkyrie/tools/content.py thin Valkyrie/build-failoria "$RUNNER_TEMP/client"
+            curl -fsS -o /dev/null --max-time 20 "$CONTENT_URL/manifest.bin" ||
+              echo "::warning::The site has no game yet. Publish channel content first, or the light application will have nothing to download."
           fi
 
       - name: Cache Android OpenSSL and libcurl
@@ -243,8 +255,10 @@ jobs:
           key: gradle-android-${{ hashFiles('Valkyrie/android/stage.py', 'Valkyrie/android/release.gradle') }}
           restore-keys: gradle-android-
 
-      - name: Stage packed Failoria Android project
-        run: python3 Valkyrie/android/stage.py failoria --pack --cmake-version "${SDK_CMAKE_VERSION}"
+      - name: Stage Failoria Android project
+        run: |
+          if [ -n "$LIGHT" ]; then MEDIA=(--launcher "$RUNNER_TEMP/client"); else MEDIA=(--pack); fi
+          python3 Valkyrie/android/stage.py failoria "${MEDIA[@]}" --cmake-version "${SDK_CMAKE_VERSION}"
 
       - name: Build Android artifact (${{ inputs.channel || 'debug' }})
         env:
@@ -257,7 +271,7 @@ jobs:
           FAILORIA_APP_KEY_ALIAS: ${{ secrets.FAILORIA_APP_KEY_ALIAS }}
           FAILORIA_APP_KEY_PASSWORD: ${{ secrets.FAILORIA_APP_KEY_PASSWORD }}
         run: |
-          cd Valkyrie/build-android-failoria-packed
+          cd "$STAGED"
           chmod +x gradlew
           # A secret pasted or piped with a trailing line break is still the same password.
           for name in FAILORIA_{APP,UPLOAD}_{STORE_PASSWORD,KEY_ALIAS,KEY_PASSWORD}; do
@@ -282,16 +296,16 @@ jobs:
       - name: Verify 16 KiB alignment, signature, and package outputs
         run: |
           mkdir -p "$RUNNER_TEMP/dist"
-          BASE="Valkyrie/build-android-failoria-packed/app/build/outputs"
+          BASE="$STAGED/app/build/outputs"
           if [ "$CHANNEL" = "debug" ]; then
             SRC="$BASE/apk/debug/app-debug.apk"
-            OUT="$RUNNER_TEMP/dist/failoria-${VERSION_NAME}-debug.apk"
+            OUT="$RUNNER_TEMP/dist/failoria-${VERSION_NAME}${LIGHT:+-light}-debug.apk"
           elif [ "$CHANNEL" = "play" ]; then
             SRC="$BASE/bundle/release/app-release.aab"
             OUT="$RUNNER_TEMP/dist/failoria-${VERSION_NAME}-play.aab"
           else
             SRC="$BASE/apk/release/app-release.apk"
-            OUT="$RUNNER_TEMP/dist/failoria-${VERSION_NAME}-direct.apk"
+            OUT="$RUNNER_TEMP/dist/failoria-${VERSION_NAME}${LIGHT:+-light}-direct.apk"
           fi
           cp "$SRC" "$OUT"
           python3 Valkyrie/android/verify_release.py "$OUT" | tee "$RUNNER_TEMP/verify.txt"
@@ -314,7 +328,7 @@ jobs:
       - name: Upload Android build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: failoria-android-${{ inputs.channel || 'debug' }}-${{ inputs.version_name || '0.29.0' }}
+          name: failoria-android-${{ inputs.channel || 'debug' }}${{ env.LIGHT && '-light' || '' }}-${{ inputs.version_name || '0.30.0' }}
           retention-days: 30
           if-no-files-found: error
           path: ${{ runner.temp }}/dist/*

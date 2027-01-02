@@ -2,6 +2,7 @@
 #include "core.hpp"
 #include <atomic>
 #include <functional>
+#include <set>
 
 namespace valkyrie {
 enum class Prompt { none, install, update, application, accept };
@@ -12,6 +13,7 @@ struct Progress {
     std::atomic_bool installed{false};
     std::atomic_size_t received{0}, total{0};
     std::atomic_bool cancel{false};
+    std::set<string> fresh; // Paths the working version does not have. Written before the proof.
 };
 // The files the game is played from: those of the application, with a signed update over them.
 struct Content {

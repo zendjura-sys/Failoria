@@ -163,6 +163,8 @@ struct Application {
             } catch (const std::exception &e) {
                 SDL_Log("Version %s: %s", content.version.c_str(), e.what());
                 content.fails();
+                // A thin client has no game of its own to go on with.
+                if (files.json("updates.json").value("required", false)) throw;
             }
         }
 #endif
@@ -187,7 +189,8 @@ struct Application {
 #ifdef VALKYRIE_UPDATES
     // Plays the beginning of a new version out of sight. An error here never reaches the player.
     static void prove(const Files &candidate, Progress &progress) {
-        validateMedia(candidate, progress);
+        // The first download of a thin client has nothing to fall back to: one bad picture is better than no game.
+        if (progress.installed) validateMedia(candidate, progress);
         Application game(candidate, true);
         for (int i = 1; i <= 600 && game.world.status != "quit"; ++i) {
             check(!progress.cancel, "Cancelled");

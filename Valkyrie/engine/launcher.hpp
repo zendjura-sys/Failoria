@@ -5,7 +5,7 @@
 namespace valkyrie {
 // Everything that has been downloaded must open before it replaces what works.
 inline void validateMedia(const Files &candidate, Progress &progress) {
-    progress.verifying = candidate.overrides.size();
+    progress.verifying = progress.fresh.size();
     auto validate = [&](const string &name) {
         check(!progress.cancel, "Cancelled");
         if (name.ends_with(".webp")) {
@@ -35,8 +35,8 @@ inline void validateMedia(const Files &candidate, Progress &progress) {
         }
         ++progress.verified;
     };
-    for (const auto &entry : candidate.overrides)
-        validate(entry.first);
+    for (const auto &name : progress.fresh)
+        validate(name);
 }
 
 inline void paintUpdate(SDL_Renderer *r, Canvas &canvas, Font &font, const Progress &progress,
@@ -58,7 +58,10 @@ inline void paintUpdate(SDL_Renderer *r, Canvas &canvas, Font &font, const Progr
     const char *renew[] = {"Потрібен новий застосунок", "Нужно новое приложение", "A newer app is needed"};
     const char *why[] = {"Для нової глави. Збереження залишаться", "Для новой главы. Сохранения останутся", "For the new chapter. Saves stay"};
     const char *safe[] = {"збереження залишаться", "сохранения останутся", "saves stay"};
-    const char *hint[] = {"Перевірте мережу та місце на диску", "Проверьте сеть и место на диске", "Check connection and free space"};
+    const char *hint[] = {"Завантажене збережено. Перевірте мережу й місце", "Скачанное сохранено. Проверьте сеть и место", "Your download is kept. Check network and space"};
+    const char *wifi[] = {"один раз, краще через Wi-Fi", "один раз, лучше через Wi-Fi", "only once, better over Wi-Fi"};
+    const char *broke[] = {"Завантаження перервалося", "Загрузка прервалась", "Download interrupted"};
+    const char *lost[] = {"Перевірте мережу й спробуйте ще раз", "Проверьте сеть и попробуйте ещё раз", "Check your network and try again"};
     auto prompt = progress.prompt.load();
     const bool stale = prompt == Prompt::application;
     bool asking = prompt == Prompt::install || prompt == Prompt::update || stale;
@@ -67,7 +70,7 @@ inline void paintUpdate(SDL_Renderer *r, Canvas &canvas, Font &font, const Progr
     float fraction = total ? std::min(1.f, float(done) / total) : 0;
     auto mb = [](size_t bytes) {
         char s[32];
-        SDL_snprintf(s, sizeof(s), "%.2f", double(bytes) / 1048576);
+        SDL_snprintf(s, sizeof(s), bytes < (10 << 20) ? "%.1f" : "%.0f", double(bytes) / 1048576);
         return string(s);
     };
     string detail =
@@ -80,8 +83,8 @@ inline void paintUpdate(SDL_Renderer *r, Canvas &canvas, Font &font, const Progr
         detail = std::to_string(verified) + " / " + std::to_string(count);
     }
     if (failed || asking) {
-        label = failed ? problem[lang] : stale ? renew[lang] : "Failoria  " + progress.version;
-        detail = failed ? hint[lang] : stale ? why[lang] : mb(total) + " MB · " + safe[lang];
+        label = failed ? (total ? broke : problem)[lang] : stale ? renew[lang] : "Failoria  " + progress.version;
+        detail = failed ? (total ? hint : lost)[lang] : stale ? why[lang] : mb(total) + " MB · " + (prompt == Prompt::install ? wifi : safe)[lang];
     }
     const bool choice = failed || asking;
     const float back = choice ? 345.f : 170.f;

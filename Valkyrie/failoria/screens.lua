@@ -192,7 +192,7 @@ local library,dlcItems,episode,node,episodeBg={},{},nil,nil,nil
 local modsTab,modNotice='mods',''
 local dlActive,dlDone,dlTotal,dlItemsDone,dlItemsTotal,dlItem=false,0,0,0,0,''
 local cloud,lastCloudStatus={},''
-local GAME_VERSION,ENGINE_VERSION='0.29','1.0.0'
+local GAME_VERSION,ENGINE_VERSION='0.30','1.0.0'
 local syncedDlcCsv=nil
 local function disabledDlcCsv()
  local ids={}

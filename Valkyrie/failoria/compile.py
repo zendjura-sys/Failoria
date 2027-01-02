@@ -223,30 +223,34 @@ data['CREDITS']=[
   "OpenGameArt: Bobjt, TinyWorlds, rubberduck, Kenney.",
   "Записи зібрано в наборі FSD50K, E. Fonseca, X. Favory, J. Pons, F. Font, X. Serra. CC BY 4.0.¦Записи собраны в наборе FSD50K, E. Fonseca, X. Favory, J. Pons, F. Font, X. Serra. CC BY 4.0.¦The recordings come from the dataset FSD50K, E. Fonseca, X. Favory, J. Pons, F. Font, X. Serra. CC BY 4.0."]]
 # What came with this engine only; the older game does not have it.
-data['updates'].insert(0,['0.29',"Кінець другої дії¦Конец второго акта¦The end of Act Two",[
+data['updates'].insert(0,['0.30',"Легкий застосунок¦Лёгкое приложение¦A light application",[
+  "Застосунок став маленьким: гра завантажується один раз, під час першого запуску.¦Приложение стало маленьким: игра скачивается один раз, при первом запуске.¦The application is small now: the game comes once, at the first start.",
+  "Зв’язок зник? Завантаження продовжиться з того самого місця.¦Пропала связь? Загрузка продолжится с того же места.¦Lost the network? The download goes on from the same place.",
+  "Нові глави й картинки приходять швидше, і тільки те, чого ще немає.¦Новые главы и картинки приходят быстрее, и только то, чего ещё нет.¦New chapters and pictures arrive faster, and only what you don't have yet."]])
+data['updates'].insert(1,['0.29',"Кінець другої дії¦Конец второго акта¦The end of Act Two",[
   "Глави 13–15: Королева Григіта, некромант Роїс, власний дім, озеро й найзатишніша камера.¦Главы 13–15: Королева Григита, некромант Роис, собственный дом, озеро и самая уютная камера.¦Chapters 13–15: the Queen of Grigit, the necromancer Rois, a house of your own, a lake and the cosiest cell.",
   "Ви нарешті дізнаєтеся, хто підписав наказ про вантажівку.¦Вы наконец узнаете, кто подписал приказ о грузовике.¦You finally learn who signed the order for the truck.",
   "Нова кохана: Лінн, найманка з котячими вухами. Вечір на заході сонця можна провести з нею або з друзями.¦Новая любовная линия: Линн, наёмница с кошачьими ушами. Вечер на закате можно провести с ней или с друзьями.¦A new romance: Linn, a mercenary with cat ears. Spend the sunset with her or with your friends."]])
-data['updates'].insert(1,['0.28',"Дія друга: сім нових глав¦Второй акт: семь новых глав¦Act Two: seven new chapters",[
+data['updates'].insert(2,['0.28',"Дія друга: сім нових глав¦Второй акт: семь новых глав¦Act Two: seven new chapters",[
   "Глави 6–12: аукціон, фея за мільярд, храм із мечем, сховане село, Нортстар, ельфи та Буль-буль.¦Главы 6–12: аукцион, фея за миллиард, храм с мечом, скрытая деревня, Нортстар, эльфы и Буль-буль.¦Chapters 6–12: the auction, a fairy for a billion, the sword temple, a hidden village, Northstar, the elves and Glub-Glub.",
   "У міні-іграх іде час. Не встиг — програв, і далі історія йде інакше.¦В мини-играх идёт время. Не успел — проиграл, и дальше история идёт иначе.¦The small games run against the clock. Too late means you lose, and the story goes another way.",
   "Вороги замахуються й б’ють на очах. У кожного вікна Системи свій вигляд.¦Враги замахиваются и бьют на глазах. У каждого окна Системы свой вид.¦Foes wind up and strike before your eyes. Every System window has a look of its own."]])
-data['updates'].insert(2,['0.27',"Бал Героїв у картинах¦Бал Героев в картинах¦The Heroes' Ball, painted",[
+data['updates'].insert(3,['0.27',"Бал Героїв у картинах¦Бал Героев в картинах¦The Heroes' Ball, painted",[
   "Одинадцять великих картин: п’ять танців, п’ять освідчень і спільний танець загону.¦Одиннадцать больших картин: пять танцев, пять признаний и общий танец отряда.¦Eleven full paintings: five dances, five confessions and one dance for the whole party.",
   "Герой, Тору й Каеде приходять на бал у святковому вбранні.¦Герой, Тору и Каэдэ приходят на бал в праздничной одежде.¦The hero, Toru and Kaede come to the ball in festive clothes.",
   "П’ять нових місць: зброярня, пекарня, кондитерська, кафе гільдії та крамниця спорядження.¦Пять новых мест: оружейная, пекарня, кондитерская, кафе гильдии и лавка снаряжения.¦Five new places: an armoury, a bakery, a sweet shop, the guild café and a travel shop."]])
-data['updates'].insert(3,['0.26',"Побачення намальовані¦Свидания нарисованы¦The dates are painted",[
+data['updates'].insert(4,['0.26',"Побачення намальовані¦Свидания нарисованы¦The dates are painted",[
   "Десять великих картин: по дві з Мією, Маріанною, Урарою, Фламірою та Елією.¦Десять больших картин: по две с Мией, Марианной, Урарой, Фламирой и Элией.¦Ten full paintings: two each with Mia, Marianna, Urara, Flamira and Elia.",
   "На картинах відповіді стоять нижче й не закривають облич.¦На картинах ответы стоят ниже и не закрывают лица.¦Over the paintings the answers stand lower and leave the faces in view."]])
-data['updates'].insert(4,['0.25',"Гра заговорила звуками¦Игра заговорила звуками¦The game finds its voice",[
+data['updates'].insert(5,['0.25',"Гра заговорила звуками¦Игра заговорила звуками¦The game finds its voice",[
   "Понад тридцять живих звуків: вантажівка й удар, вовки, гобліни, дракон, ярмарок, багаття, нічні цвіркуни.¦Больше тридцати живых звуков: грузовик и удар, волки, гоблины, дракон, ярмарка, костёр, ночные сверчки.¦Over thirty real sounds: the truck and the crash, wolves, goblins, the dragon, the market, campfires and night crickets.",
   "Чотири нові мелодії: вальс для балу, тема побачень, бій із Королевою та весела погоня.¦Четыре новые мелодии: вальс для бала, тема свиданий, бой с Королевой и весёлая погоня.¦Four new tunes: a waltz for the ball, a theme for dates, the battle with the Queen and a merry chase.",
   "У боях вороги подають голос. Автори записів — у вікні «Про гру».¦В боях враги подают голос. Авторы записей — в окне «Об игре».¦Foes have voices in battle. The authors are listed under About."]])
-data['updates'].insert(5,['0.24',"Романтика й ранги навичок¦Романтика и ранги навыков¦Romance and skill ranks",[
+data['updates'].insert(6,['0.24',"Романтика й ранги навичок¦Романтика и ранги навыков¦Romance and skill ranks",[
   "Вільні дні, десять побачень і Бал Героїв: освідчення, танець і книга «Близькі» з ваших спогадів.¦Свободные дни, десять свиданий и Бал Героев: признание, танец и книга «Близкие» с вашими воспоминаниями.¦Free days, ten dates and the Heroes' Ball: a confession, a dance and a book of your memories.",
   "Навички мають десять рангів: від F до EX. Прості трапляються часто, найсильніші — рідко.¦У навыков десять рангов: от F до EX. Простые попадаются часто, сильнейшие — редко.¦Skills have ten ranks, from F to EX. Simple ones are common, the strongest are rare.",
   "Двадцять чотири нові навички, і кожна справді допомагає: у бою, у гаманці чи в дружбі.¦Двадцать четыре новых навыка, и каждый правда помогает: в бою, в кошельке или в дружбе.¦Twenty-four new skills, and each one truly helps: in battle, with money or with friends."]])
-data['updates'].insert(4,['0.23',"Гра в новому вигляді¦Игра в новом виде¦A new look for the game",[
+data['updates'].insert(5,['0.23',"Гра в новому вигляді¦Игра в новом виде¦A new look for the game",[
   "Усі екрани стали світлими й скляними: меню, розмови, бій, сумка, збереження. Літери й кнопки більші.¦Все экраны стали светлыми и стеклянными: меню, разговоры, бой, сумка, сохранения. Буквы и кнопки крупнее.¦Every screen is bright glass now: menu, talks, battle, bag and saves. Letters and buttons are larger.",
   "Окрема гучність для музики, природи й ефектів, швидкість і розмір тексту.¦Отдельная громкость для музыки, природы и эффектов, скорость и размер текста.¦Separate volume for music, ambience and effects, and text speed and size.",
   "Збереження показують місце, розділ і час. З’явилися нагороди.¦Сохранения показывают место, главу и время. Появились награды.¦Saves show the place, chapter and time. Awards are here.",
