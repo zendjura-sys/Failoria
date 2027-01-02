@@ -245,67 +245,67 @@ translate russian tower_inside_1c32c539:
     # "Посеред зали лежить яйце завбільшки з хату. Воно тепле. Воно хропе. У такт йому тихо хропе Розуке на руці Тору."
     "Посреди зала лежит яйцо величиной с дом. Оно тёплое. Оно храпит. В такт ему тихо храпит Розуке на руке Тору."
 
-# game/story_13_chapter10.rpy:194
+# game/story_13_chapter10.rpy:195
 translate russian tower_inside_9f647783:
 
     # kaede smile "Тихо-тихо. Малюк спить."
     kaede smile "Тихо-тихо. Малыш спит."
 
-# game/story_13_chapter10.rpy:195
+# game/story_13_chapter10.rpy:196
 translate russian tower_inside_44cfec17:
 
     # me shock "Якщо це малюк — я не хочу знайомитися з мамою."
     me shock "Если это малыш — я не хочу знакомиться с мамой."
 
-# game/story_13_chapter10.rpy:197
+# game/story_13_chapter10.rpy:200
 translate russian tower_inside_75d0f15e:
 
     # "На полицях — сувої, якими ельфи колись ховали ліс від війни. Алуша торкається одного кінчиками пальців, наче той може прокинутися."
     "На полках — свитки, которыми эльфы когда-то прятали лес от войны. Алуша касается одного кончиками пальцев, будто он может проснуться."
 
-# game/story_13_chapter10.rpy:201
+# game/story_13_chapter10.rpy:204
 translate russian tower_inside_2e59ed98:
 
     # alusha sad "Бабуся казала: «У Вежі лежить те, що нас береже». А я щороку приводила сюди молодших і брехала їм, що пам’ятаю, що саме."
     alusha sad "Бабушка говорила: «В Башне лежит то, что нас бережёт». А я каждый год приводила сюда младших и врала им, что помню, что именно."
 
-# game/story_13_chapter10.rpy:206
+# game/story_13_chapter10.rpy:209
 translate russian tower_inside_743bca3f:
 
     # alusha shy "Люди завжди так говорять? Просто… беруть і кажуть?"
     alusha shy "Люди всегда так говорят? Просто… берут и говорят?"
 
-# game/story_13_chapter10.rpy:209
+# game/story_13_chapter10.rpy:212
 translate russian tower_inside_4fab321f:
 
     # "«Якщо забули слова — не біда. Ліс пам’ятає тих, хто приходить щоранку». Алуша читає це тричі."
     "«Если забыли слова — не беда. Лес помнит тех, кто приходит каждое утро». Алуша читает это трижды."
 
-# game/story_13_chapter10.rpy:217
+# game/story_13_chapter10.rpy:220
 translate russian tower_inside_6f9d4e6a:
 
     # "Четвертий поверх. Ще одне коло, і воно теж світиться. Поруч годинник без стрілок. Під ним круглий почерк."
     "Четвёртый этаж. Ещё один круг, и он тоже светится. Рядом часы без стрелок. Под ними круглый почерк."
 
-# game/story_13_chapter10.rpy:218
+# game/story_13_chapter10.rpy:221
 translate russian tower_inside_55e7d225:
 
     # "«ЯЙЦЕ НЕ БУДИТИ. ДВЕРІ НЕ ЛАМАТИ. І… ВИБАЧТЕ ЗА ВАНТАЖІВКУ. — Д.»"
     "«ЯЙЦО НЕ БУДИТЬ. ДВЕРЬ НЕ ЛОМАТЬ. И… ПРОСТИТЕ ЗА ГРУЗОВИК. — Д.»"
 
-# game/story_13_chapter10.rpy:220
+# game/story_13_chapter10.rpy:223
 translate russian tower_inside_be1a27c2:
 
     # me confused "Про двері вона дізналася раніше за нас. Могла б і підказати."
     me confused "Про дверь она узнала раньше нас. Могла бы и подсказать."
 
-# game/story_13_chapter10.rpy:222
+# game/story_13_chapter10.rpy:225
 translate russian tower_inside_03ea9f96:
 
     # me thoughtful "Вона вибачається. Вперше. Отже, вона не просто підписує листівки."
     me thoughtful "Она извиняется. Впервые. Значит, она не просто подписывает открытки."
 
-# game/story_13_chapter10.rpy:228
+# game/story_13_chapter10.rpy:231
 translate russian tower_inside_6e7b565a:
 
     # alusha proud "Староста каже, сьогодні свято. Ви… прийдете? Це не запрошення. Це наказ варти."
@@ -381,19 +381,19 @@ translate russian strings:
     old "Зараз!"
     new "Сейчас!"
 
-    # game/story_13_chapter10.rpy:202
+    # game/story_13_chapter10.rpy:205
     old "Вона тримає сувій догори ногами й не помічає."
     new "Она держит свиток вверх ногами и не замечает."
 
-    # game/story_13_chapter10.rpy:204
+    # game/story_13_chapter10.rpy:207
     old "«Ти берегла двері, не знаючи навіщо. Це важче, ніж знаючи»"
     new "«Ты берегла дверь, не зная зачем. Это труднее, чем зная»"
 
-    # game/story_13_chapter10.rpy:208
+    # game/story_13_chapter10.rpy:211
     old "Перевернути сувій у її руках і прочитати перший рядок разом"
     new "Перевернуть свиток в её руках и прочесть первую строку вместе"
 
-    # game/story_13_chapter10.rpy:231
+    # game/story_13_chapter10.rpy:234
     old "Кінець розділу 10"
     new "Конец главы 10"
 

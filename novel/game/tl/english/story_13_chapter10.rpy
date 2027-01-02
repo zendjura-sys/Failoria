@@ -245,67 +245,67 @@ translate english tower_inside_1c32c539:
     # "Посеред зали лежить яйце завбільшки з хату. Воно тепле. Воно хропе. У такт йому тихо хропе Розуке на руці Тору."
     "In the middle of the hall lies an egg the size of a cottage. It is warm. It is snoring. On Toru's hand Rozuke quietly snores along."
 
-# game/story_13_chapter10.rpy:194
+# game/story_13_chapter10.rpy:195
 translate english tower_inside_9f647783:
 
     # kaede smile "Тихо-тихо. Малюк спить."
     kaede smile "Hush. The baby's sleeping."
 
-# game/story_13_chapter10.rpy:195
+# game/story_13_chapter10.rpy:196
 translate english tower_inside_44cfec17:
 
     # me shock "Якщо це малюк — я не хочу знайомитися з мамою."
     me shock "If that's the baby, I don't want to meet the mother."
 
-# game/story_13_chapter10.rpy:197
+# game/story_13_chapter10.rpy:200
 translate english tower_inside_75d0f15e:
 
     # "На полицях — сувої, якими ельфи колись ховали ліс від війни. Алуша торкається одного кінчиками пальців, наче той може прокинутися."
     "On the shelves are the scrolls the elves once used to hide the forest from war. Alusha touches one with her fingertips, as if it might wake."
 
-# game/story_13_chapter10.rpy:201
+# game/story_13_chapter10.rpy:204
 translate english tower_inside_2e59ed98:
 
     # alusha sad "Бабуся казала: «У Вежі лежить те, що нас береже». А я щороку приводила сюди молодших і брехала їм, що пам’ятаю, що саме."
     alusha sad "Grandmother used to say, “What protects us lies in the Tower.” Every year I brought the little ones here and lied that I remembered what it was."
 
-# game/story_13_chapter10.rpy:206
+# game/story_13_chapter10.rpy:209
 translate english tower_inside_743bca3f:
 
     # alusha shy "Люди завжди так говорять? Просто… беруть і кажуть?"
     alusha shy "Do humans always talk like that? Just… come out and say it?"
 
-# game/story_13_chapter10.rpy:209
+# game/story_13_chapter10.rpy:212
 translate english tower_inside_4fab321f:
 
     # "«Якщо забули слова — не біда. Ліс пам’ятає тих, хто приходить щоранку». Алуша читає це тричі."
     "“If you've forgotten the words, don't worry. The forest remembers those who come every morning.” Alusha reads it three times."
 
-# game/story_13_chapter10.rpy:217
+# game/story_13_chapter10.rpy:220
 translate english tower_inside_6f9d4e6a:
 
     # "Четвертий поверх. Ще одне коло, і воно теж світиться. Поруч годинник без стрілок. Під ним круглий почерк."
     "The fourth floor. Another circle, and this one glows too. Beside it, a clock without hands. Below it, round handwriting."
 
-# game/story_13_chapter10.rpy:218
+# game/story_13_chapter10.rpy:221
 translate english tower_inside_55e7d225:
 
     # "«ЯЙЦЕ НЕ БУДИТИ. ДВЕРІ НЕ ЛАМАТИ. І… ВИБАЧТЕ ЗА ВАНТАЖІВКУ. — Д.»"
     "“DO NOT WAKE THE EGG. DO NOT BREAK THE DOOR. AND… SORRY ABOUT THE TRUCK. — D.”"
 
-# game/story_13_chapter10.rpy:220
+# game/story_13_chapter10.rpy:223
 translate english tower_inside_be1a27c2:
 
     # me confused "Про двері вона дізналася раніше за нас. Могла б і підказати."
     me confused "She knew about the door before we did. She could have warned us."
 
-# game/story_13_chapter10.rpy:222
+# game/story_13_chapter10.rpy:225
 translate english tower_inside_03ea9f96:
 
     # me thoughtful "Вона вибачається. Вперше. Отже, вона не просто підписує листівки."
     me thoughtful "She's apologising. For the first time. So she doesn't just sign postcards."
 
-# game/story_13_chapter10.rpy:228
+# game/story_13_chapter10.rpy:231
 translate english tower_inside_6e7b565a:
 
     # alusha proud "Староста каже, сьогодні свято. Ви… прийдете? Це не запрошення. Це наказ варти."
@@ -381,19 +381,19 @@ translate english strings:
     old "Зараз!"
     new "Now!"
 
-    # game/story_13_chapter10.rpy:202
+    # game/story_13_chapter10.rpy:205
     old "Вона тримає сувій догори ногами й не помічає."
     new "She is holding the scroll upside down and hasn't noticed."
 
-    # game/story_13_chapter10.rpy:204
+    # game/story_13_chapter10.rpy:207
     old "«Ти берегла двері, не знаючи навіщо. Це важче, ніж знаючи»"
     new "“You guarded that door without knowing why. That's harder than knowing”"
 
-    # game/story_13_chapter10.rpy:208
+    # game/story_13_chapter10.rpy:211
     old "Перевернути сувій у її руках і прочитати перший рядок разом"
     new "Turn the scroll round in her hands and read the first line together"
 
-    # game/story_13_chapter10.rpy:231
+    # game/story_13_chapter10.rpy:234
     old "Кінець розділу 10"
     new "End of Chapter 10"
 

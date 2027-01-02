@@ -27,6 +27,7 @@ local check = coroutine.wrap(function()
   {'bio_golem', {'toru angry', 'kaede angry'}, 'again_bio'},
   {'general', {'toru rage', 'kaede angry'}, 'again_general'},
   {'alligator', {'toru calm', 'kaede angry'}, 'again_jaws'},
+  {'gargoyle', {'toru angry', 'kaede angry'}, 'again_gargoyle'},
   {'rois', {'toru angry', 'kaede angry'}, 'again_rois'},
  }
  for idx, spec in ipairs(battles) do

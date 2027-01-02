@@ -307,8 +307,8 @@ label bomber_hall:
             "Половину слів він каже демонською. Ти раптом розумієш, що розумієш."
             call awaken("language")
             bomber angry "…Стривай. Ти мене ДОПИТУЄШ?!"
-    show demon rage
-    bomber rage "Досить! Желе! Руки вгору! УСІ!"
+    show demon attack
+    bomber attack "Досить! Желе! Руки вгору! УСІ!"
     label .fight:
         scene bg demon_hall
         play music boss_theme fadein 0.6

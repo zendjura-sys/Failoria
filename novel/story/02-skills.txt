@@ -351,7 +351,7 @@ define TEAM_KEYS = {"mirel": "mia"}
 # Вороги розділів 2–5. pack — хто й скільки здоров’я; tall — зріст на екрані; один у зграї — бос. Чого немає в words, береться з BOSS і BRAWL.
 define STAND_FOE = {"rat": ("dog", "#d8b890"), "wolfrider": ("dog", "#b8d8a0"), "skeleton": ("goblin", "#bcd8ff"), "minotaur": ("demon", "#e0a070"), "demon_soldier": ("demon", "#d0a0ff"),
     "kraken": ("slime", "#8ff0e0"), "mushroom": ("goblin", "#e0a0ff"), "golem": ("mimic", "#d8f0ff"), "ant": ("dog", "#ff9a8a"), "ant_queen": ("dragon", "#ff8a9a"),
-    "bio_golem": ("golem", "#9fd0ff"), "demon_general": ("demon_soldier", "#c79aff"), "white_alligator": ("dragon", "#e8f4ff"), "rois": ("demon", "#b0e8a0"), "zombie": ("skeleton", "#b8d8b0")}
+    "bio_golem": ("golem", "#9fd0ff"), "demon_general": ("demon_soldier", "#c79aff"), "white_alligator": ("dragon", "#e8f4ff"), "rois": ("demon", "#b0e8a0"), "zombie": ("skeleton", "#b8d8b0"), "gargoyle": ("demon_soldier", "#d8c8a8")}
 define BRAWL = {
     "start": _("Вороги кружляють. Стеж за тим, хто готується.¦Враги кружат. Следи за тем, кто готовится.¦The enemies are circling. Watch the one getting ready."),
     "leap": _("Один замахується щосили: ухиляйся!¦Один замахивается изо всех сил: уклоняйся!¦One of them winds up with all its might: dodge!"),
@@ -433,6 +433,16 @@ define FOES = {
             "strike": _("Удар! З лози сиплеться пелюстя.¦Удар! С лозы сыплются лепестки.¦A hit! Petals fall from the vines.")},
         "growls": [_("«ВИТИРАЙТЕ НОГИ».¦«ВЫТИРАЙТЕ НОГИ».¦“WIPE YOUR FEET.”"), _("«ПИЛ ВИЯВЛЕНО. ПИЛ — ЦЕ ВИ».¦«ПЫЛЬ ОБНАРУЖЕНА. ПЫЛЬ — ЭТО ВЫ».¦“DUST DETECTED. YOU ARE THE DUST.”"), _("«НЕ ХОДІТЬ ПО МОКРОМУ».¦«НЕ ХОДИТЕ ПО МОКРОМУ».¦“CAUTION: WET FLOOR.”")],
         "grumbles": [_("Дух: «Він прибирає три тисячі років. А ти вчора не склав ковдру».¦Дух: «Он убирает три тысячи лет. А ты вчера не сложил одеяло».¦Spirit: “It's been cleaning for three thousand years. You didn't even fold your blanket.”"), _("Дух: «Мітлу! Бий по мітлі!»¦Дух: «Метлу! Бей по метле!»¦Spirit: “The broom! Go for the broom!”"), _("Дух: «Я з ним згоден. Ти справді запилився».¦Дух: «Я с ним согласен. Ты правда запылился».¦Spirit: “I agree with it. You really are dusty.”")]},
+    "gargoyle": {"pack": [("gargoyle", 240)], "tall": 600, "voice": "rubble",
+        "words": {
+            "start": _("Горгулья скрегоче крилами. Присіла — збивай навичкою або вбік!¦Горгулья скрежещет крыльями. Присела — сбивай навыком или в сторону!¦The gargoyle grinds its wings. When it crouches, interrupt with a skill or jump aside!"),
+            "leap": _("Присіла, тріщини спалахнули: зараз стрибне!¦Присела, трещины вспыхнули: сейчас прыгнет!¦It crouches and its cracks flare up: it's about to leap!"),
+            "bite": _("Горгулья точить кіготь об стіну. Бий!¦Горгулья точит коготь о стену. Бей!¦The gargoyle is sharpening a claw on the wall. Strike!"),
+            "crash": _("Повз! Крило застрягло в арці. Арці триста років, вона сильніша.¦Мимо! Крыло застряло в арке. Арке триста лет, она сильнее.¦It misses! A wing is stuck in the arch. The arch is three hundred years old and stronger."),
+            "broken": _("Стрибок збито! Горгулья сідає й удає статую.¦Прыжок сбит! Горгулья садится и притворяется статуей.¦Leap interrupted! The gargoyle sits down and pretends to be a statue."),
+            "strike": _("Удар! Відлітає камінець і ображено котиться в куток.¦Удар! Отлетает камешек и обиженно катится в угол.¦A hit! A pebble flies off and rolls into the corner, offended.")},
+        "growls": [_("«Стій! Хто йде? Пароль!»¦«Стой! Кто идёт? Пароль!»¦“Halt! Who goes there? Password!”"), _("«Триста років на посту! Без обіду!»¦«Триста лет на посту! Без обеда!»¦“Three hundred years on duty! Without lunch!”"), _("«По газону не ходити!»¦«По газону не ходить!»¦“Keep off the grass!”")],
+        "grumbles": [_("Дух: «Вона кам’яна. Бий, де тріщить».¦Дух: «Она каменная. Бей, где трещит».¦Spirit: “It's made of stone. Hit where it cracks.”"), _("Дух: «Пароль, мабуть, „пароль“».¦Дух: «Пароль, наверное, „пароль“».¦Spirit: “The password is probably ‘password’.”"), _("Дух: «Триста років без обіду. Я її розумію».¦Дух: «Триста лет без обеда. Я её понимаю».¦Spirit: “Three hundred years without lunch. I feel for it.”")]},
     "general": {"pack": [("demon_general", 400)], "tall": 620, "voice": "roar",
         "words": {
             "start": _("Генерал підіймає меч. Тінь росте — збивай навичкою або вбік!¦Генерал поднимает меч. Тень растёт — сбивай навыком или в сторону!¦The General raises his sword. The shadow grows: interrupt it or jump aside!"),
@@ -453,7 +463,7 @@ define FOES = {
             "strike": _("Удар! Луска дзвенить, як сервіз.¦Удар! Чешуя звенит, как сервиз.¦A hit! His scales ring like a tea set.")},
         "growls": [_("«Чотириста років! І жодного стоматолога!»¦«Четыреста лет! И ни одного стоматолога!»¦“Four hundred years! And not one dentist!”"), _("«Хто кусає залізо, той я!»¦«Кто кусает железо, тот я!»¦“Who bites iron? I do!”"), _("«Моя печера! Мої кролики! Тобто кристали!»¦«Моя пещера! Мои кролики! То есть кристаллы!»¦“My cave! My rabbits! I mean crystals!”")],
         "grumbles": [_("Дух: «З нього вийде довгий килим».¦Дух: «Из него выйдет длинный ковёр».¦Spirit: “He'd make a long carpet.”"), _("Дух: «Не клади руку до рота. Чуєш, Тору?»¦Дух: «Не клади руку в рот. Слышишь, Тору?»¦Spirit: “Don't put your hand in his mouth. Hear me, Toru?”"), _("Дух: «Ельфійка кричить за всіх. Економно».¦Дух: «Эльфийка кричит за всех. Экономно».¦Spirit: “The elf is screaming for all of us. Efficient.”")]},
-    "rois": {"pack": [("zombie", 45), ("rois", 130), ("zombie", 45)], "tall": 560, "voice": "bones",
+    "rois": {"pack": [("zombie", 45), ("rois_full", 130), ("zombie", 45)], "tall": 560, "voice": "bones",
         "words": {
             "start": _("Роїс підіймає зелений вогник. Ряди хитаються. Збивай закляття або вбік!¦Роис поднимает зелёный огонёк. Ряды качаются. Сбивай заклятие или в сторону!¦Rois raises his green flame. The rows sway. Interrupt the spell or jump aside!"),
             "leap": _("Зелений вогонь росте: зараз накриє!¦Зелёный огонь растёт: сейчас накроет!¦The green fire grows: it's about to hit!"),

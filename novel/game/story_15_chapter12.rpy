@@ -72,6 +72,45 @@ label baron_meeting:
             show orlos shock
             orlos shock "І все?! Я б на вашому місці попросив замок. Я завжди прошу замок. Ніколи не дають."
             $ bond("frau", 8)
+    jump stone_guard
+
+
+label stone_guard:
+    stop music fadeout 0.5
+    play sound rubble
+    with vpunch
+    "Статуя біля арки повертає голову. У руїнах багато статуй. Ця — єдина, хто дихає."
+    hide orlos
+    show gargoyle rage at beast(0.5, 0.95) with dissolve
+    play sound roar
+    "Кіготь у неї досі в чомусь червоному. Барон упізнає його першим і стає перед усіма. У капцях. Із ліхтарем."
+    scotchell shock "Це вона! Не підходьте, дітки! Я… я її ліхтарем!"
+    toru angry "Дідусю, за нас. Каеде, потримай барона. Він зараз піде в атаку."
+    label .stone:
+        scene bg old_corridor
+        play music boss_theme fadein 0.5
+        call battle("gargoyle", ["toru angry", "kaede angry"], "again_gargoyle")
+    stop music fadeout 1.0
+    play sound rubble
+    scene bg old_corridor
+    show gargoyle scared at beast(0.24, 0.9)
+    show toru calm at right
+    show orlos shock at center behind toru
+    with dissolve
+    if owns("language"):
+        "«НЕ БИЙТЕ. Я НА ПОСТУ. МЕНІ СКАЗАЛИ: СТІЙ, ДОКИ НЕ ЗМІНЯТЬ. НЕ ЗМІНИЛИ»."
+    else:
+        "Горгулья закривається лапами, а тоді тицяє кігтем у стерту табличку: «ПОСТ №1». Нижче — триста рисочок. По одній на рік."
+    show orlos thoughtful
+    "Капітан Орлос довго дивиться на рисочки. Потім робить те, чого ніхто не чекав: стає струнко."
+    orlos proud "Вартовий! Пост прийняв. Вільно."
+    show gargoyle calm
+    play sound name_glow
+    "Тріщини гаснуть одна по одній. Горгулья віддає честь крилом, сідає на своє місце й засинає. Здається, усміхнена."
+    toru sorrow "Триста років чекала одного слова."
+    hide gargoyle with dissolve
+    show scotchell sad at left
+    scotchell sad "А моя Анна чекає на краплі. Благаю, швидше!"
     show panta carry at floating(0.5, 0.34) with dissolve
     play sound wings
     play music chase_theme fadein 0.6
@@ -213,3 +252,12 @@ label palace_carriage:
     stop music fadeout 3.0
     call screen chapter_card(_("Кінець розділу 12"))
     jump chapter_thirteen
+
+
+label again_gargoyle:
+    scene bg hall with turn("flame")
+    show elia shock with dissolve
+    elia shock "Тебе перемогла прикраса для даху!"
+    elia proud "Присіла — збивай навичкою або вбік. Точить кіготь — бий! І не кажи їй «пароль», вона ображається. Перемотую!"
+    scene bg old_corridor with turn("portal")
+    return

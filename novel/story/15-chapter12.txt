@@ -70,6 +70,45 @@ label baron_meeting:
             show orlos shock
             orlos shock "І все?! Я б на вашому місці попросив замок. Я завжди прошу замок. Ніколи не дають.¦И всё?! Я бы на вашем месте попросил замок. Я всегда прошу замок. Никогда не дают.¦That's all?! In your place I'd ask for a castle. I always ask for a castle. They never give me one."
             $ bond("frau", 8)
+    jump stone_guard
+
+
+label stone_guard:
+    stop music fadeout 0.5
+    play sound rubble
+    with vpunch
+    "Статуя біля арки повертає голову. У руїнах багато статуй. Ця — єдина, хто дихає.¦Статуя у арки поворачивает голову. В руинах много статуй. Эта — единственная, кто дышит.¦The statue by the arch turns its head. There are many statues in these ruins. This is the only one breathing."
+    hide orlos
+    show gargoyle rage at beast(0.5, 0.95) with dissolve
+    play sound roar
+    "Кіготь у неї досі в чомусь червоному. Барон упізнає його першим і стає перед усіма. У капцях. Із ліхтарем.¦Коготь у неё до сих пор в чём-то красном. Барон узнаёт его первым и встаёт впереди всех. В тапках. С фонарём.¦One of its claws is still stained red. The baron recognises it first and steps in front of everyone. In slippers. With a lantern."
+    scotchell shock "Це вона! Не підходьте, дітки! Я… я її ліхтарем!¦Это она! Не подходите, детки! Я… я её фонарём!¦That's the one! Stay back, children! I… I'll use the lantern!"
+    toru angry "Дідусю, за нас. Каеде, потримай барона. Він зараз піде в атаку.¦Дедушка, за нас. Каэдэ, подержи барона. Он сейчас пойдёт в атаку.¦Behind us, grandpa. Kaede, hold on to the baron. He's about to charge."
+    label .stone:
+        scene bg old_corridor
+        play music boss_theme fadein 0.5
+        call battle("gargoyle", ["toru angry", "kaede angry"], "again_gargoyle")
+    stop music fadeout 1.0
+    play sound rubble
+    scene bg old_corridor
+    show gargoyle scared at beast(0.24, 0.9)
+    show toru calm at right
+    show orlos shock at center behind toru
+    with dissolve
+    if owns("language"):
+        "«НЕ БИЙТЕ. Я НА ПОСТУ. МЕНІ СКАЗАЛИ: СТІЙ, ДОКИ НЕ ЗМІНЯТЬ. НЕ ЗМІНИЛИ».¦«НЕ БЕЙТЕ. Я НА ПОСТУ. МНЕ СКАЗАЛИ: СТОЙ, ПОКА НЕ СМЕНЯТ. НЕ СМЕНИЛИ».¦“DON'T HIT ME. I AM ON DUTY. THEY SAID: STAND UNTIL RELIEVED. NOBODY CAME.”"
+    else:
+        "Горгулья закривається лапами, а тоді тицяє кігтем у стерту табличку: «ПОСТ №1». Нижче — триста рисочок. По одній на рік.¦Горгулья закрывается лапами, а потом тычет когтем в стёртую табличку: «ПОСТ №1». Ниже — триста чёрточек. По одной на год.¦The gargoyle covers itself with its paws, then pokes a claw at a worn plaque: “POST No. 1”. Below it are three hundred little marks. One for every year."
+    show orlos thoughtful
+    "Капітан Орлос довго дивиться на рисочки. Потім робить те, чого ніхто не чекав: стає струнко.¦Капитан Орлос долго смотрит на чёрточки. Потом делает то, чего никто не ждал: встаёт смирно.¦Captain Orlos looks at the marks for a long time. Then he does what nobody expects: he stands to attention."
+    orlos proud "Вартовий! Пост прийняв. Вільно.¦Часовой! Пост принял. Вольно.¦Sentry! I relieve you. At ease."
+    show gargoyle calm
+    play sound name_glow
+    "Тріщини гаснуть одна по одній. Горгулья віддає честь крилом, сідає на своє місце й засинає. Здається, усміхнена.¦Трещины гаснут одна за другой. Горгулья отдаёт честь крылом, садится на своё место и засыпает. Кажется, с улыбкой.¦One by one the cracks go dark. The gargoyle salutes with a wing, sits down in its place and falls asleep. It seems to be smiling."
+    toru sorrow "Триста років чекала одного слова.¦Триста лет ждала одного слова.¦Three hundred years, waiting for one word."
+    hide gargoyle with dissolve
+    show scotchell sad at left
+    scotchell sad "А моя Анна чекає на краплі. Благаю, швидше!¦А моя Анна ждёт капли. Умоляю, скорее!¦And my Anna is waiting for her drops. Please, hurry!"
     show panta carry at floating(0.5, 0.34) with dissolve
     play sound wings
     play music chase_theme fadein 0.6
@@ -211,3 +250,12 @@ label palace_carriage:
     stop music fadeout 3.0
     call screen chapter_card(_("Кінець розділу 12¦Конец главы 12¦End of Chapter 12"))
     jump chapter_thirteen
+
+
+label again_gargoyle:
+    scene bg hall with turn("flame")
+    show elia shock with dissolve
+    elia shock "Тебе перемогла прикраса для даху!¦Тебя победило украшение для крыши!¦You lost to a roof decoration!"
+    elia proud "Присіла — збивай навичкою або вбік. Точить кіготь — бий! І не кажи їй «пароль», вона ображається. Перемотую!¦Присела — сбивай навыком или в сторону. Точит коготь — бей! И не говори ей «пароль», она обижается. Перематываю!¦When it crouches, interrupt with a skill or sidestep. When it sharpens a claw, strike! And don't say “password”, it takes offence. Rewinding!"
+    scene bg old_corridor with turn("portal")
+    return

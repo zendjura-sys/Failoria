@@ -131,6 +131,7 @@ function portrait(name,mood)
  local path='pose/'..name..'/'..(mood or '')..'.webp'
  local alt=({angry='smug',confused='scared',calm='indifferent',windup='rage',attack='rage',cry='sad',tired='gloomy',shock='scared',determined='angry',sweet='joy',gloomy='sad',sorrow='sad',proud='smug',sad='sorrow',scared='shock'})[mood]
  if not images[path] and alt then path='pose/'..name..'/'..alt..'.webp' end
+ if not images[path] and mood=='angry' then path='pose/'..name..'/rage.webp' end
  -- Tears in a summer hat have no picture of their own: the face matters more than the clothes.
  if not images[path] and S.outfit=='summer' and index({'cry','sad','sorrow','shy'},mood) then
   path='pose/'..plain..'/'..mood..'.webp'
@@ -792,7 +793,7 @@ end
 local battleView
 do
 -- ---- battle ---------------------------------------------------------------
-local foeNames={rois='Роїс¦Роис¦Rois',zombie='Солдат Роїса¦Солдат Роиса¦Soldier of Rois',white_alligator='Білий алігатор¦Белый аллигатор¦White alligator',rat='Щур¦Крыса¦Rat',dog='Дикий пес¦Дикий пёс¦Wild dog',goblin='Гоблін¦Гоблин¦Goblin',ant='Мураха¦Муравей¦Ant',bio_golem='Голем-прибиральник¦Голем-уборщик¦Janitor golem',demon_general='Генерал демонів¦Генерал демонов¦Demon General',ant_queen='Королева мурах¦Королева муравьёв¦Ant Queen',
+local foeNames={rois='Роїс¦Роис¦Rois',rois_full='Роїс¦Роис¦Rois',gargoyle='Горгулья¦Горгулья¦Gargoyle',zombie='Солдат Роїса¦Солдат Роиса¦Soldier of Rois',white_alligator='Білий алігатор¦Белый аллигатор¦White alligator',rat='Щур¦Крыса¦Rat',dog='Дикий пес¦Дикий пёс¦Wild dog',goblin='Гоблін¦Гоблин¦Goblin',ant='Мураха¦Муравей¦Ant',bio_golem='Голем-прибиральник¦Голем-уборщик¦Janitor golem',demon_general='Генерал демонів¦Генерал демонов¦Demon General',ant_queen='Королева мурах¦Королева муравьёв¦Ant Queen',
  skeleton='Скелет¦Скелет¦Skeleton',golem='Голем¦Голем¦Golem',slime='Слиз¦Слизень¦Slime',mushroom='Гриб¦Гриб¦Mushroom',minotaur='Мінотавр¦Минотавр¦Minotaur',mimic='Мімік¦Мимик¦Mimic',
  kraken='Кракен¦Кракен¦Kraken',demon='Демон¦Демон¦Demon',demon_soldier='Солдат демонів¦Солдат демонов¦Demon soldier',wolfrider='Вершник на вовку¦Всадник на волке¦Wolf rider',
  dragon='Дракон¦Дракон¦Dragon',ceratops='Цератопс¦Цератопс¦Ceratops',bandit='Розбійник¦Разбойник¦Bandit'}
@@ -839,20 +840,22 @@ function battleView()
  local step=span/count
  local spec=D.FOES[b.key]
  local plates={}
- -- Draw distant ranks first. Names and bars go over all of them.
- for row=0,1 do
+ -- Draw distant ranks first, and whoever strikes in front of everyone. Names and bars go over all of them.
+ local striker=fx.strike and options.motion and ticks-fx.strike.at<windup+lunge+12 and fx.strike.foe
+ for row=0,2 do
   for i,f in ipairs(b.pack) do
    local gone
    if f[2]<=0 then for _,m in ipairs(fx.marks) do if m.foe==i and m.last and ticks-m.at<26 then gone=1-(ticks-m.at)/26 end end end
-   if (f[2]>0 or gone) and i%2==row then
+   local rank=i%2
+   if (f[2]>0 or gone) and (i==striker and 2 or rank)==row then
     local x=boss and 930 or left+(i-.5)*step
-    local y=boss and 572 or row==0 and 528 or 570
+    local y=boss and 572 or rank==0 and 528 or 570
     local other=not images[f[1]..'.webp'] and D.STAND_FOE[f[1]]
     local air=empty[other and other[1] or f[1]] or 0
-    local tall=math.min(boss and 400 or 300,(spec and spec.tall or 610)*.7)*(row==0 and not boss and .88 or 1)
+    local tall=math.min(boss and 400 or 300,(spec and spec.tall or 610)*.7)*(rank==0 and not boss and .88 or 1)
     local limit=boss and 640 or math.min(330,step*1.12)
     -- Wide pictures are limited by their width: the bar must still lie right above the head.
-    local aspect=({ant=1.266,ant_queen=1.792,ceratops=1.825,dog=1.333,dragon=1.778,kraken=1.776,rat=1.605,mushroom=1.3,bio_golem=1.168,white_alligator=1.778,wolfrider=1.277,skeleton=1.2,golem=1.168,mimic=.75,slime=.75,goblin=.75})[f[1]] or 1
+    local aspect=({ant=1.266,ant_queen=1.792,ceratops=1.825,dog=1.333,dragon=1.778,kraken=1.776,rat=1.605,mushroom=1.3,bio_golem=.746,demon_general=.759,gargoyle=.774,white_alligator=.769,rois_full=.694,zombie=.647,demon_soldier=1.013,minotaur=1.011,wolfrider=1.277,skeleton=1.2,golem=1.168,mimic=.75,slime=.75,goblin=.75})[f[1]] or 1
     local h=math.min(tall/(1-air),limit/aspect)
     local mood=b.open[i] and 'confused' or i~=b.attacker and 'indifferent' or b.intent=='leap' and 'rage' or 'angry'
     -- The blow in motion: back, then forward at the party, then home. A foe without these two poses uses its usual ones.

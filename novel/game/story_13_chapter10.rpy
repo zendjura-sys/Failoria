@@ -185,14 +185,17 @@ label tower_inside:
     stop ambience fadeout 1.5
     play music stone_theme fadein 2.0
     scene bg white_tower_inside with turn("portal")
+    show great_egg calm at beast(0.5, 0.9)
     show toru shock at right
-    show kaede shock at center behind toru
-    show frau shock at floating(0.22, 0.34)
+    show frau shock at floating(0.16, 0.34)
     with dissolve
     play sound purr
     "Посеред зали лежить яйце завбільшки з хату. Воно тепле. Воно хропе. У такт йому тихо хропе Розуке на руці Тору."
+    show kaede smile at left with dissolve
     kaede smile "Тихо-тихо. Малюк спить."
     me shock "Якщо це малюк — я не хочу знайомитися з мамою."
+    hide great_egg
+    show kaede thoughtful at center behind toru
     show frau thoughtful
     "На полицях — сувої, якими ельфи колись ховали ліс від війни. Алуша торкається одного кінчиками пальців, наче той може прокинутися."
     $ take("scroll")

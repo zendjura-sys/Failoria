@@ -1694,6 +1694,54 @@ translate english strings:
     new "Spirit: “I agree with it. You really are dusty.”"
 
     # game/story_02_skills.rpy:381
+    old "Горгулья скрегоче крилами. Присіла — збивай навичкою або вбік!"
+    new "The gargoyle grinds its wings. When it crouches, interrupt with a skill or jump aside!"
+
+    # game/story_02_skills.rpy:381
+    old "Присіла, тріщини спалахнули: зараз стрибне!"
+    new "It crouches and its cracks flare up: it's about to leap!"
+
+    # game/story_02_skills.rpy:381
+    old "Горгулья точить кіготь об стіну. Бий!"
+    new "The gargoyle is sharpening a claw on the wall. Strike!"
+
+    # game/story_02_skills.rpy:381
+    old "Повз! Крило застрягло в арці. Арці триста років, вона сильніша."
+    new "It misses! A wing is stuck in the arch. The arch is three hundred years old and stronger."
+
+    # game/story_02_skills.rpy:381
+    old "Стрибок збито! Горгулья сідає й удає статую."
+    new "Leap interrupted! The gargoyle sits down and pretends to be a statue."
+
+    # game/story_02_skills.rpy:381
+    old "Удар! Відлітає камінець і ображено котиться в куток."
+    new "A hit! A pebble flies off and rolls into the corner, offended."
+
+    # game/story_02_skills.rpy:381
+    old "«Стій! Хто йде? Пароль!»"
+    new "“Halt! Who goes there? Password!”"
+
+    # game/story_02_skills.rpy:381
+    old "«Триста років на посту! Без обіду!»"
+    new "“Three hundred years on duty! Without lunch!”"
+
+    # game/story_02_skills.rpy:381
+    old "«По газону не ходити!»"
+    new "“Keep off the grass!”"
+
+    # game/story_02_skills.rpy:381
+    old "Дух: «Вона кам’яна. Бий, де тріщить»."
+    new "Spirit: “It's made of stone. Hit where it cracks.”"
+
+    # game/story_02_skills.rpy:381
+    old "Дух: «Пароль, мабуть, „пароль“»."
+    new "Spirit: “The password is probably ‘password’.”"
+
+    # game/story_02_skills.rpy:381
+    old "Дух: «Триста років без обіду. Я її розумію»."
+    new "Spirit: “Three hundred years without lunch. I feel for it.”"
+
+    # game/story_02_skills.rpy:381
     old "Генерал підіймає меч. Тінь росте — збивай навичкою або вбік!"
     new "The General raises his sword. The shadow grows: interrupt it or jump aside!"
 
@@ -1837,15 +1885,15 @@ translate english strings:
     old "Дух: «Триста років, а манери як у скелета»."
     new "Spirit: “Three hundred years old, and the manners of a skeleton.”"
 
-    # game/story_02_skills.rpy:471
+    # game/story_02_skills.rpy:481
     old "Стежка роздвоюється. Ліворуч зламана гілка й пучок трав. Праворуч тихо."
     new "The path forks. A broken branch and a bunch of herbs to the left. Silence to the right."
 
-    # game/story_02_skills.rpy:471
+    # game/story_02_skills.rpy:481
     old "Струмок. Ліворуч сухе каміння. Праворуч мокрі сліди маленьких ніг."
     new "A stream. Dry stones to the left. Small wet footprints to the right."
 
-    # game/story_02_skills.rpy:471
+    # game/story_02_skills.rpy:481
     old "Галявина. Праворуч дзвякнуло відро, а ліворуч лежить надто охайна купка листя."
     new "A clearing. A bucket clanks on the right, and there's a suspiciously tidy pile of leaves on the left."
 

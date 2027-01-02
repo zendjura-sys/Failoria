@@ -486,10 +486,10 @@ translate russian bomber_hall_6c0edc57:
     bomber angry "…Погоди. Ты меня ДОПРАШИВАЕШЬ?!"
 
 # game/story_05_chapter3.rpy:311
-translate russian bomber_hall_38b078df:
+translate russian bomber_hall_77f8c999:
 
-    # bomber rage "Досить! Желе! Руки вгору! УСІ!"
-    bomber rage "Хватит! Желе! Руки вверх! ВСЕ!"
+    # bomber attack "Досить! Желе! Руки вгору! УСІ!"
+    bomber attack "Хватит! Желе! Руки вверх! ВСЕ!"
 
 # game/story_05_chapter3.rpy:322
 translate russian bomber_hall_fight_b9b7ddcf:

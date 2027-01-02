@@ -486,10 +486,10 @@ translate english bomber_hall_6c0edc57:
     bomber angry "…Wait. Are you INTERROGATING me?!"
 
 # game/story_05_chapter3.rpy:311
-translate english bomber_hall_38b078df:
+translate english bomber_hall_77f8c999:
 
-    # bomber rage "Досить! Желе! Руки вгору! УСІ!"
-    bomber rage "Enough! Jelly! Hands up! ALL of them!"
+    # bomber attack "Досить! Желе! Руки вгору! УСІ!"
+    bomber attack "Enough! Jelly! Hands up! ALL of them!"
 
 # game/story_05_chapter3.rpy:322
 translate english bomber_hall_fight_b9b7ddcf:

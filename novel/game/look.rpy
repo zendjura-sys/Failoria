@@ -98,7 +98,7 @@ define NEWCOMERS = {
     "alusha": ("rhea", "#ffe08a", 1.0), "elf_elder": ("archivist", "#cfe8c0", 1.0), "scotchell": ("roan", None, 1.0), "orlos": ("guard", "#a8d0a0", 1.0),
     "anna": ("healer", "#f4e2c0", 1.0), "white_alligator": ("dragon", "#e8f4ff", 0.9), "sharkling": ("panta", "#a8d8ff", 0.7),
     "queen": ("marianna", "#f0b8d8", 1.0), "hunkel": ("sein", "#ffd9a0", 1.0), "linn": ("rhea", "#ffc98a", 1.0), "poloa": ("guard", "#b8c8e0", 1.0), "rois": ("archivist", "#b0e8a0", 1.0),
-    "zombie": ("skeleton", "#b8d8b0", 1.0), "wagoner": ("merchant", "#c8b090", 1.0), "stranger": ("sylvie", "#a8e0e8", 1.0), "demon_captain": ("demon_soldier", "#c79aff", 1.0)}
+    "gargoyle": ("golem", "#d8c8a8", 1.0), "great_egg": ("slime", "#8fb8ff", 1.0), "zombie": ("skeleton", "#b8d8b0", 1.0), "wagoner": ("merchant", "#c8b090", 1.0), "stranger": ("sylvie", "#a8e0e8", 1.0), "demon_captain": ("demon_soldier", "#c79aff", 1.0)}
 define NEW_MOODS = ("smile", "calm", "joy", "laugh", "angry", "rage", "shock", "scared", "sad", "sorrow", "shy", "love", "proud", "thoughtful", "confused", "determined", "gloomy", "tired", "cry", "smug", "sorry", "indifferent", "soap", "sneeze", "sleep", "sweet", "carry")
 define PLACES = {
     "dungeon_upper": ("dungeon", "#ffd9b0"), "dungeon_camp": ("dungeon", "#ffc59a"), "dungeon_core": ("dungeon", "#b8ddff"), "crater": ("road", "#4a5a96"), "crater_day": ("gate", "#ffffff"), "atelier": ("pharmacy", "#ffd9d0"),
