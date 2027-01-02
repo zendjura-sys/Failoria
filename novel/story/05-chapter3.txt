@@ -245,7 +245,7 @@ label collapse:
         "Крикнути «Ліворуч!» і довіритися їй¦Крикнуть «Влево!» и довериться ей¦Shout “Left!” and trust her":
             play sound swing
             "Чорна блискавка. Урара вже за колоною, а в кожному уламку стирчить по голці. Вона дивиться на свої руки.¦Чёрная молния. Урара уже за колонной, а в каждом обломке торчит по игле. Она смотрит на свои руки.¦A black flash. Urara is already behind a column, and there's a needle in every falling stone. She looks at her hands."
-            urara smile "Встигла.¦Успела.¦On time."
+            urara relieved "Встигла.¦Успела.¦On time."
             $ bond("urara", 8)
             call awaken("sync")
 

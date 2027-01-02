@@ -75,7 +75,7 @@ label start:
     goddess joy "О! Ласкаво просимо до Чертога Переродження, благородна душе! Я — Елія, богиня доль і… кхм… стоп.¦О! Добро пожаловать в Чертог Перерождения, благородная душа! Я — Элия, богиня судеб и… кхм… стоп.¦Oh! Welcome to the Hall of Rebirth, noble soul! I am Elia, goddess of fates and… ahem… wait."
     show elia confused
     "Вона перевертає книгу правильним боком. Мружиться. Переводить погляд на тебе, і очі повільно ширшають.¦Она переворачивает книгу правильной стороной. Прищуривается. Переводит взгляд на тебя, и глаза медленно расширяются.¦She turns the book the right way up. Squints. Looks at you, and her eyes slowly widen."
-    elia confused "Чекай-но… А де твоя блідість? Де кашель? Де сліди невиліковної хвороби, що мала забрати тебе в розквіті сил?¦Погоди-ка… А где твоя бледность? Где кашель? Где следы неизлечимой болезни, которая должна была забрать тебя в расцвете сил?¦Hold on… Where's your pallor? Your cough? Any trace of the incurable illness that was to take you in your prime?"
+    elia skeptical "Чекай-но… А де твоя блідість? Де кашель? Де сліди невиліковної хвороби, що мала забрати тебе в розквіті сил?¦Погоди-ка… А где твоя бледность? Где кашель? Где следы неизлечимой болезни, которая должна была забрать тебя в расцвете сил?¦Hold on… Where's your pallor? Your cough? Any trace of the incurable illness that was to take you in your prime?"
     soul "Чого?! Яка ще хвороба? Мене дві хвилини тому вантажівка збила! Я просто йшов додому з крамниці з локшиною!¦Чего?! Какая ещё болезнь? Меня две минуты назад грузовик сбил! Я просто шёл домой из магазина с лапшой!¦What?! What illness? A truck hit me two minutes ago! I was just walking home from the shop with noodles!"
     elia scared "З… локшиною?! Ой. Ой-ой-ой…¦С… лапшой?! Ой. Ой-ой-ой…¦With… noodles?! Oh. Oh no, no, no…"
     play sound chime
@@ -138,7 +138,7 @@ label ask_name:
     call screen skill_select
     $ renpy.block_rollback()
     play sound name_glow
-    elia joy "Чудово, підпис є! Стрибай у портал, поки старші не помітили!¦Отлично, подпись есть! Прыгай в портал, пока старшие не заметили!¦Perfect, it's signed! Jump into the portal before the elders notice!"
+    elia relieved "Чудово, підпис є! Стрибай у портал, поки старші не помітили!¦Отлично, подпись есть! Прыгай в портал, пока старшие не заметили!¦Perfect, it's signed! Jump into the portal before the elders notice!"
     call quest_close(0)
     elia shock "І постарайся не зламати там місцевий сюжет… ой, пізно, ти вже летиш!¦И постарайся не сломать там местный сюжет… ой, поздно, ты уже летишь!¦And try not to break the local plot… oh, too late, you're already falling!"
     play sound splash

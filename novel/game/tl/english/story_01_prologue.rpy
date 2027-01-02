@@ -42,10 +42,10 @@ translate english start_fa259302:
     "She turns the book the right way up. Squints. Looks at you, and her eyes slowly widen."
 
 # game/story_01_prologue.rpy:80
-translate english start_05b1069e:
+translate english start_7cd226ed:
 
-    # elia confused "Чекай-но… А де твоя блідість? Де кашель? Де сліди невиліковної хвороби, що мала забрати тебе в розквіті сил?"
-    elia confused "Hold on… Where's your pallor? Your cough? Any trace of the incurable illness that was to take you in your prime?"
+    # elia skeptical "Чекай-но… А де твоя блідість? Де кашель? Де сліди невиліковної хвороби, що мала забрати тебе в розквіті сил?"
+    elia skeptical "Hold on… Where's your pallor? Your cough? Any trace of the incurable illness that was to take you in your prime?"
 
 # game/story_01_prologue.rpy:81
 translate english start_67ea2e3d:
@@ -252,10 +252,10 @@ translate english ask_name_9266ce58:
     elia love "[hero]! A lovely name, I'll never mix it up now! And now, the System Window! Choose wisely!"
 
 # game/story_01_prologue.rpy:143
-translate english ask_name_f6fe0249:
+translate english ask_name_e985e041:
 
-    # elia joy "Чудово, підпис є! Стрибай у портал, поки старші не помітили!"
-    elia joy "Perfect, it's signed! Jump into the portal before the elders notice!"
+    # elia relieved "Чудово, підпис є! Стрибай у портал, поки старші не помітили!"
+    elia relieved "Perfect, it's signed! Jump into the portal before the elders notice!"
 
 # game/story_01_prologue.rpy:145
 translate english ask_name_4a8c0f95:

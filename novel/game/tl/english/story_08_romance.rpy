@@ -156,10 +156,10 @@ translate english date_mia_two_23506551:
     mia smile "Oh dear. I'll have to take tomorrow's. What a shame."
 
 # game/story_08_romance.rpy:141
-translate english date_flamira_one_d8e6e512:
+translate english date_flamira_one_738e3e2d:
 
-    # flamira confused "Вони віддають блискуче за тістечко. Добровільно. Це хвороба?"
-    flamira confused "They give away shiny things for a pastry. Willingly. Is it a disease?"
+    # flamira skeptical "Вони віддають блискуче за тістечко. Добровільно. Це хвороба?"
+    flamira skeptical "They give away shiny things for a pastry. Willingly. Is it a disease?"
 
 # game/story_08_romance.rpy:142
 translate english date_flamira_one_16f853ac:
@@ -480,10 +480,10 @@ translate english date_marianna_two_694190b7:
     "Marianna has come to the festival with one suitcase and eleven lanterns. “The suitcase is for me,” she explains. “The lanterns are for the road.”"
 
 # game/story_08_romance.rpy:321
-translate english date_marianna_two_557b02a3:
+translate english date_marianna_two_14715855:
 
-    # marianna proud "Я ставила по одному на кожному темному повороті. Тепер від Ейнарка до столиці видно. Прадід би сказав «молодець». Він так казав двічі за життя."
-    marianna proud "I left one at every dark turn. Now the road is lit from Einark to the capital. Great-grandfather would have said “well done”. He said it twice in his life."
+    # marianna relieved "Я ставила по одному на кожному темному повороті. Тепер від Ейнарка до столиці видно. Прадід би сказав «молодець». Він так казав двічі за життя."
+    marianna relieved "I left one at every dark turn. Now the road is lit from Einark to the capital. Great-grandfather would have said “well done”. He said it twice in his life."
 
 # game/story_08_romance.rpy:322
 translate english date_marianna_two_00a8271c:

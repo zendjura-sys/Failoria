@@ -162,10 +162,10 @@ translate english lessons_a544ac92:
     marianna shy "I want to learn properly. Not “hold it prettily”. Properly."
 
 # game/story_06_chapter4.rpy:121
-translate english lessons_d483e977:
+translate english lessons_f0520a67:
 
-    # urara indifferent "Рівень шість. Меч легкий. Стійка — для портрета."
-    urara indifferent "Level six. A light sword. A stance made for portraits."
+    # urara skeptical "Рівень шість. Меч легкий. Стійка — для портрета."
+    urara skeptical "Level six. A light sword. A stance made for portraits."
 
 # game/story_06_chapter4.rpy:126
 translate english lessons_30dcebfa:

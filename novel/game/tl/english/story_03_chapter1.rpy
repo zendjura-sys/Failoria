@@ -972,10 +972,10 @@ translate english luntatta_c450e1dc:
     mia joy "All three?! I'm going to cry all over my forms!"
 
 # game/story_03_chapter1.rpy:526
-translate english luntatta_6ce5d3da:
+translate english luntatta_e7b9e4ba:
 
-    # mia smile "Мудро. Герої, які не сплять, потім сплять у мене на лавці."
-    mia smile "Wise. Heroes who don't sleep end up sleeping on my bench."
+    # mia relieved "Мудро. Герої, які не сплять, потім сплять у мене на лавці."
+    mia relieved "Wise. Heroes who don't sleep end up sleeping on my bench."
 
 # game/story_03_chapter1.rpy:536
 translate english errands_d46f921c:

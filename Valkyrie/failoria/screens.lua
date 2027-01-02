@@ -493,7 +493,7 @@ local function face(name,mood,x,y,d)
  plate(x-3,y-3,d+6,d+6,(d+6)/2,0xeef1ffff,white,6)
  local side=300
  if path:find('hero_ball',1,true) then at={278,0};side=400 -- The head is in one place on all of them.
- elseif path:find('hero_summer',1,true) then at={path:find('shock',1,true) and 225 or 265,0};side=400
+ elseif path:find('hero_summer',1,true) or path:find('hero_auction',1,true) then at={path:find('shock',1,true) and 225 or 265,0};side=400
  elseif name=='hero' then at=D.HERO_AT[mood or 'smile'] or {285,0};side=400 else at={at[1]-30,math.max(0,at[2]-30)} end
  A.draw{'image',path,x,y,d,d,fade(shape or white,veil),22,src={at[1],at[2],side,side},radius=d/2}
 end

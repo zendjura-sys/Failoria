@@ -116,7 +116,7 @@ label lessons:
     show toru calm at right
     with dissolve
     marianna shy "Я хочу навчитися по-справжньому. Не «красиво тримати». По-справжньому.¦Я хочу научиться по-настоящему. Не «красиво держать». По-настоящему.¦I want to learn properly. Not “hold it prettily”. Properly."
-    urara indifferent "Рівень шість. Меч легкий. Стійка — для портрета.¦Уровень шесть. Меч лёгкий. Стойка — для портрета.¦Level six. A light sword. A stance made for portraits."
+    urara skeptical "Рівень шість. Меч легкий. Стійка — для портрета.¦Уровень шесть. Меч лёгкий. Стойка — для портрета.¦Level six. A light sword. A stance made for portraits."
     menu:
         "Маріанна дивиться на тебе.¦Марианна смотрит на тебя.¦Marianna looks at you."
         "Показати, як падати й уставати¦Показать, как падать и вставать¦Show her how to fall and get up":

@@ -84,10 +84,10 @@ translate russian chapter_two_rats_8ab8f9ae:
     "Вечером Мия смотрит на ваш мешок. Мешок не проходит в дверь."
 
 # game/story_04_chapter2.rpy:72
-translate russian chapter_two_rats_10a8254f:
+translate russian chapter_two_rats_ecec603b:
 
-    # mia confused "Це… все з перших трьох поверхів? За пів дня? Утрьох?"
-    mia confused "Это… всё с первых трёх этажей? За полдня? Втроём?"
+    # mia skeptical "Це… все з перших трьох поверхів? За пів дня? Утрьох?"
+    mia skeptical "Это… всё с первых трёх этажей? За полдня? Втроём?"
 
 # game/story_04_chapter2.rpy:77
 translate russian chapter_two_rats_54ab0eb0:
@@ -624,10 +624,10 @@ translate russian again_elite_4f93d16a:
     elia scared "Это был МИНОТАВР. Рога у него вот такие! Зачем ты стоял ПРЯМО перед ними?!"
 
 # game/story_04_chapter2.rpy:369
-translate russian again_elite_54595939:
+translate russian again_elite_6cd439e9:
 
-    # elia sorry "Гаразд. Глибокий вдих. Перемотую. Пий зілля, я для кого їх смакувала вишнею?"
-    elia sorry "Ладно. Глубокий вдох. Перематываю. Пей зелья, я для кого их делала вишнёвыми?"
+    # elia relieved "Гаразд. Глибокий вдих. Перемотую. Пий зілля, я для кого їх смакувала вишнею?"
+    elia relieved "Ладно. Глубокий вдох. Перематываю. Пей зелья, я для кого их делала вишнёвыми?"
 
 # game/story_04_chapter2.rpy:382
 translate russian core_hall_81492744:
@@ -750,10 +750,10 @@ translate russian core_hall_touch_52bb4469:
     me confused "За кражу в особо глубоких размерах? Возможно. Предлагаю уйти. Быстро, красиво и вежливо."
 
 # game/story_04_chapter2.rpy:430
-translate russian core_hall_touch_110cc724:
+translate russian core_hall_touch_4f3db3de:
 
-    # flamira joy "Нарешті! Сідайте на спину. І тримайтеся за луску, а не за вуха."
-    flamira joy "Наконец-то! Садитесь на спину. И держитесь за чешую, а не за уши."
+    # flamira relieved "Нарешті! Сідайте на спину. І тримайтеся за луску, а не за вуха."
+    flamira relieved "Наконец-то! Садитесь на спину. И держитесь за чешую, а не за уши."
 
 # game/story_04_chapter2.rpy:432
 translate russian core_hall_touch_51fb3461:

@@ -156,10 +156,10 @@ translate russian date_mia_two_23506551:
     mia smile "Ой. Придётся ехать завтрашней. Какая досада."
 
 # game/story_08_romance.rpy:141
-translate russian date_flamira_one_d8e6e512:
+translate russian date_flamira_one_738e3e2d:
 
-    # flamira confused "Вони віддають блискуче за тістечко. Добровільно. Це хвороба?"
-    flamira confused "Они отдают блестящее за пирожное. Добровольно. Это болезнь?"
+    # flamira skeptical "Вони віддають блискуче за тістечко. Добровільно. Це хвороба?"
+    flamira skeptical "Они отдают блестящее за пирожное. Добровольно. Это болезнь?"
 
 # game/story_08_romance.rpy:142
 translate russian date_flamira_one_16f853ac:
@@ -480,10 +480,10 @@ translate russian date_marianna_two_694190b7:
     "Марианна приехала на праздник с одним чемоданом и одиннадцатью фонарями. «Чемодан для меня, — объясняет она. — Фонари для дороги»."
 
 # game/story_08_romance.rpy:321
-translate russian date_marianna_two_557b02a3:
+translate russian date_marianna_two_14715855:
 
-    # marianna proud "Я ставила по одному на кожному темному повороті. Тепер від Ейнарка до столиці видно. Прадід би сказав «молодець». Він так казав двічі за життя."
-    marianna proud "Я ставила по одному на каждом тёмном повороте. Теперь от Эйнарка до столицы светло. Прадед сказал бы «молодец». Он так говорил дважды за жизнь."
+    # marianna relieved "Я ставила по одному на кожному темному повороті. Тепер від Ейнарка до столиці видно. Прадід би сказав «молодець». Він так казав двічі за життя."
+    marianna relieved "Я ставила по одному на каждом тёмном повороте. Теперь от Эйнарка до столицы светло. Прадед сказал бы «молодец». Он так говорил дважды за жизнь."
 
 # game/story_08_romance.rpy:322
 translate russian date_marianna_two_00a8271c:

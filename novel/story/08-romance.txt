@@ -136,7 +136,7 @@ label date_flamira_one:
     play music feast_theme fadein 2.0
     play ambience market fadein 2.0
     show flamira confused with dissolve
-    flamira confused "Вони віддають блискуче за тістечко. Добровільно. Це хвороба?¦Они отдают блестящее за пирожное. Добровольно. Это болезнь?¦They give away shiny things for a pastry. Willingly. Is it a disease?"
+    flamira skeptical "Вони віддають блискуче за тістечко. Добровільно. Це хвороба?¦Они отдают блестящее за пирожное. Добровольно. Это болезнь?¦They give away shiny things for a pastry. Willingly. Is it a disease?"
     me smile "Це ярмарок. Дай монету, візьми радість.¦Это ярмарка. Дай монету, возьми радость.¦It's a fair. Give a coin, take some joy."
     "Фламіра довго дивиться на свою монету, прощається з нею пошепки й купує яблуко в карамелі. Яблуко теж блищить. Вона приголомшена: її обміняли на рівне.¦Фламира долго смотрит на свою монету, шёпотом прощается с ней и покупает яблоко в карамели. Яблоко тоже блестит. Она потрясена: обмен вышел равным.¦Flamira studies her coin, whispers goodbye to it and buys a candied apple. The apple shines too. She is stunned: it was a fair trade."
     show flamira joy
@@ -316,7 +316,7 @@ label date_marianna_two:
     play ambience night fadein 2.0
     show marianna joy with dissolve
     "Маріанна приїхала на свято з однією валізою й одинадцятьма ліхтарями. «Валіза для мене, — пояснює вона. — Ліхтарі для дороги».¦Марианна приехала на праздник с одним чемоданом и одиннадцатью фонарями. «Чемодан для меня, — объясняет она. — Фонари для дороги».¦Marianna has come to the festival with one suitcase and eleven lanterns. “The suitcase is for me,” she explains. “The lanterns are for the road.”"
-    marianna proud "Я ставила по одному на кожному темному повороті. Тепер від Ейнарка до столиці видно. Прадід би сказав «молодець». Він так казав двічі за життя.¦Я ставила по одному на каждом тёмном повороте. Теперь от Эйнарка до столицы светло. Прадед сказал бы «молодец». Он так говорил дважды за жизнь.¦I left one at every dark turn. Now the road is lit from Einark to the capital. Great-grandfather would have said “well done”. He said it twice in his life."
+    marianna relieved "Я ставила по одному на кожному темному повороті. Тепер від Ейнарка до столиці видно. Прадід би сказав «молодець». Він так казав двічі за життя.¦Я ставила по одному на каждом тёмном повороте. Теперь от Эйнарка до столицы светло. Прадед сказал бы «молодец». Он так говорил дважды за жизнь.¦I left one at every dark turn. Now the road is lit from Einark to the capital. Great-grandfather would have said “well done”. He said it twice in his life."
     me thoughtful "Ти ж їхала сама. Уночі. Не страшно було?¦Ты ведь ехала одна. Ночью. Не страшно было?¦You rode alone. At night. Weren't you afraid?"
     marianna shy "Страшно. Але я подумала: а раптом ти теж колись їхатимеш тут уночі? І якось стало ніколи боятися.¦Страшно. Но я подумала: а вдруг ты тоже когда-нибудь поедешь тут ночью? И бояться стало некогда.¦I was. But then I thought: what if you ride here at night one day? And there was no time left to be afraid."
     menu:

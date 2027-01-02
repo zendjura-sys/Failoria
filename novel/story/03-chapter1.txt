@@ -521,7 +521,7 @@ label luntatta:
             $ bond("mia")
             call errands
         "Спершу виспатися: завтра підземелля¦Сначала выспаться: завтра подземелье¦Get some sleep first: tomorrow it's the dungeon":
-            mia smile "Мудро. Герої, які не сплять, потім сплять у мене на лавці.¦Мудро. Герои, которые не спят, потом спят у меня на скамейке.¦Wise. Heroes who don't sleep end up sleeping on my bench."
+            mia relieved "Мудро. Герої, які не сплять, потім сплять у мене на лавці.¦Мудро. Герои, которые не спят, потом спят у меня на скамейке.¦Wise. Heroes who don't sleep end up sleeping on my bench."
     call quest_close(8)
     jump meanwhile
 

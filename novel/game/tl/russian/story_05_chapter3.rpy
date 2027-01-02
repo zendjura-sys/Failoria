@@ -378,10 +378,10 @@ translate russian collapse_de4215a2:
     "Чёрная молния. Урара уже за колонной, а в каждом обломке торчит по игле. Она смотрит на свои руки."
 
 # game/story_05_chapter3.rpy:250
-translate russian collapse_054aa741:
+translate russian collapse_ee8255b3:
 
-    # urara smile "Встигла."
-    urara smile "Успела."
+    # urara relieved "Встигла."
+    urara relieved "Успела."
 
 # game/story_05_chapter3.rpy:261
 translate russian collapse_043b287d:

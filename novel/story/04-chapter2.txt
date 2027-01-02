@@ -67,7 +67,7 @@ label chapter_two:
     show mirel smile at left behind toru
     with dissolve
     "Увечері Мія дивиться на ваш мішок. Мішок не проходить у двері.¦Вечером Мия смотрит на ваш мешок. Мешок не проходит в дверь.¦That evening Mia looks at your sack. The sack does not fit through the door."
-    mia confused "Це… все з перших трьох поверхів? За пів дня? Утрьох?¦Это… всё с первых трёх этажей? За полдня? Втроём?¦That's… all from the first three floors? In half a day? The three of you?"
+    mia skeptical "Це… все з перших трьох поверхів? За пів дня? Утрьох?¦Это… всё с первых трёх этажей? За полдня? Втроём?¦That's… all from the first three floors? In half a day? The three of you?"
     menu:
         "Тору дивиться на стелю. Каеде дивиться на Тору. Відповідати доведеться тобі.¦Тору смотрит в потолок. Каэдэ смотрит на Тору. Отвечать придётся тебе.¦Toru looks at the ceiling. Kaede looks at Toru. The answer is on you."
         "«Воно вже там лежало». Прикинутися новачками¦«Оно уже там лежало». Прикинуться новичками¦“It was already lying there.” Play the beginners":
@@ -364,7 +364,7 @@ label again_elite:
     scene bg hall with turn("flame")
     show elia scared with dissolve
     elia scared "Це був МІНОТАВР. Роги в нього ось такі! Навіщо ти стояв ПРОСТО перед ними?!¦Это был МИНОТАВР. Рога у него вот такие! Зачем ты стоял ПРЯМО перед ними?!¦That was a MINOTAUR. Its horns are THIS big! Why were you standing RIGHT in front of them?!"
-    elia sorry "Гаразд. Глибокий вдих. Перемотую. Пий зілля, я для кого їх смакувала вишнею?¦Ладно. Глубокий вдох. Перематываю. Пей зелья, я для кого их делала вишнёвыми?¦All right. Deep breath. Rewinding. Drink your potions, who do you think I made them cherry for?"
+    elia relieved "Гаразд. Глибокий вдих. Перемотую. Пий зілля, я для кого їх смакувала вишнею?¦Ладно. Глубокий вдох. Перематываю. Пей зелья, я для кого их делала вишнёвыми?¦All right. Deep breath. Rewinding. Drink your potions, who do you think I made them cherry for?"
     scene bg dungeon with turn("portal")
     return
 
@@ -425,7 +425,7 @@ label core_hall:
     kaede scared "Хазяїне, а нас за це посадять?¦Хозяин, а нас за это посадят?¦Master, will they put us in jail for this?"
     me confused "За крадіжку в особливо глибоких розмірах? Можливо. Пропоную піти. Швидко, красиво і ввічливо.¦За кражу в особо глубоких размерах? Возможно. Предлагаю уйти. Быстро, красиво и вежливо.¦For exceptionally deep theft? Possibly. I suggest we leave. Quickly, gracefully and politely."
     if owns("oath"):
-        flamira joy "Нарешті! Сідайте на спину. І тримайтеся за луску, а не за вуха.¦Наконец-то! Садитесь на спину. И держитесь за чешую, а не за уши.¦At last! Get on my back. And hold on to the scales, not the ears."
+        flamira relieved "Нарешті! Сідайте на спину. І тримайтеся за луску, а не за вуха.¦Наконец-то! Садитесь на спину. И держитесь за чешую, а не за уши.¦At last! Get on my back. And hold on to the scales, not the ears."
     else:
         "Тору бере вас обох під пахви й стрибає. Один раз. Цього вистачає.¦Тору берёт вас обоих под мышки и прыгает. Один раз. Этого хватает.¦Toru tucks you both under his arms and jumps. Once. Once is enough."
     play sound swing

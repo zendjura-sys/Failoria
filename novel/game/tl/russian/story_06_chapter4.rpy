@@ -162,10 +162,10 @@ translate russian lessons_a544ac92:
     marianna shy "Я хочу научиться по-настоящему. Не «красиво держать». По-настоящему."
 
 # game/story_06_chapter4.rpy:121
-translate russian lessons_d483e977:
+translate russian lessons_f0520a67:
 
-    # urara indifferent "Рівень шість. Меч легкий. Стійка — для портрета."
-    urara indifferent "Уровень шесть. Меч лёгкий. Стойка — для портрета."
+    # urara skeptical "Рівень шість. Меч легкий. Стійка — для портрета."
+    urara skeptical "Уровень шесть. Меч лёгкий. Стойка — для портрета."
 
 # game/story_06_chapter4.rpy:126
 translate russian lessons_30dcebfa:

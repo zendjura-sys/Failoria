@@ -378,10 +378,10 @@ translate english collapse_de4215a2:
     "A black flash. Urara is already behind a column, and there's a needle in every falling stone. She looks at her hands."
 
 # game/story_05_chapter3.rpy:250
-translate english collapse_054aa741:
+translate english collapse_ee8255b3:
 
-    # urara smile "Встигла."
-    urara smile "On time."
+    # urara relieved "Встигла."
+    urara relieved "On time."
 
 # game/story_05_chapter3.rpy:261
 translate english collapse_043b287d:

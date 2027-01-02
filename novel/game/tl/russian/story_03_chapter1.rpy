@@ -972,10 +972,10 @@ translate russian luntatta_c450e1dc:
     mia joy "Все три?! Я сейчас расплачусь прямо на бланки!"
 
 # game/story_03_chapter1.rpy:526
-translate russian luntatta_6ce5d3da:
+translate russian luntatta_e7b9e4ba:
 
-    # mia smile "Мудро. Герої, які не сплять, потім сплять у мене на лавці."
-    mia smile "Мудро. Герои, которые не спят, потом спят у меня на скамейке."
+    # mia relieved "Мудро. Герої, які не сплять, потім сплять у мене на лавці."
+    mia relieved "Мудро. Герои, которые не спят, потом спят у меня на скамейке."
 
 # game/story_03_chapter1.rpy:536
 translate russian errands_d46f921c:

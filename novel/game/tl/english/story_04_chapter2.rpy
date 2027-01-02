@@ -84,10 +84,10 @@ translate english chapter_two_rats_8ab8f9ae:
     "That evening Mia looks at your sack. The sack does not fit through the door."
 
 # game/story_04_chapter2.rpy:72
-translate english chapter_two_rats_10a8254f:
+translate english chapter_two_rats_ecec603b:
 
-    # mia confused "Це… все з перших трьох поверхів? За пів дня? Утрьох?"
-    mia confused "That's… all from the first three floors? In half a day? The three of you?"
+    # mia skeptical "Це… все з перших трьох поверхів? За пів дня? Утрьох?"
+    mia skeptical "That's… all from the first three floors? In half a day? The three of you?"
 
 # game/story_04_chapter2.rpy:77
 translate english chapter_two_rats_54ab0eb0:
@@ -624,10 +624,10 @@ translate english again_elite_4f93d16a:
     elia scared "That was a MINOTAUR. Its horns are THIS big! Why were you standing RIGHT in front of them?!"
 
 # game/story_04_chapter2.rpy:369
-translate english again_elite_54595939:
+translate english again_elite_6cd439e9:
 
-    # elia sorry "Гаразд. Глибокий вдих. Перемотую. Пий зілля, я для кого їх смакувала вишнею?"
-    elia sorry "All right. Deep breath. Rewinding. Drink your potions, who do you think I made them cherry for?"
+    # elia relieved "Гаразд. Глибокий вдих. Перемотую. Пий зілля, я для кого їх смакувала вишнею?"
+    elia relieved "All right. Deep breath. Rewinding. Drink your potions, who do you think I made them cherry for?"
 
 # game/story_04_chapter2.rpy:382
 translate english core_hall_81492744:
@@ -750,10 +750,10 @@ translate english core_hall_touch_52bb4469:
     me confused "For exceptionally deep theft? Possibly. I suggest we leave. Quickly, gracefully and politely."
 
 # game/story_04_chapter2.rpy:430
-translate english core_hall_touch_110cc724:
+translate english core_hall_touch_4f3db3de:
 
-    # flamira joy "Нарешті! Сідайте на спину. І тримайтеся за луску, а не за вуха."
-    flamira joy "At last! Get on my back. And hold on to the scales, not the ears."
+    # flamira relieved "Нарешті! Сідайте на спину. І тримайтеся за луску, а не за вуха."
+    flamira relieved "At last! Get on my back. And hold on to the scales, not the ears."
 
 # game/story_04_chapter2.rpy:432
 translate english core_hall_touch_51fb3461:
