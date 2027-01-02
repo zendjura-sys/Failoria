@@ -258,10 +258,10 @@ translate russian big_tail_a47e5633:
     tailor proud "Красное! Генеральское!"
 
 # game/story_04_chapter2.rpy:158
-translate russian big_tail_80d6912b:
+translate russian big_tail_bf6dee35:
 
-    # "Каеде ввічливо хитає головою. Хвіст хитає теж, але рішучіше."
-    "Каэдэ вежливо качает головой. Хвост тоже, но решительнее."
+    # "Каеде хитає головою. Хвіст хитає теж, але рішучіше."
+    "Каэдэ качает головой. Хвост тоже, но решительнее."
 
 # game/story_04_chapter2.rpy:162
 translate russian big_tail_abdc801f:
@@ -354,10 +354,10 @@ translate russian deeper_salt_7a4f1065:
     "Тору пробует ещё раз. И молча отдаёт тебе половник. Насовсем."
 
 # game/story_04_chapter2.rpy:238
-translate russian deeper_salt_c1b7847a:
+translate russian deeper_salt_e26b85f2:
 
-    # "Поки ти цілився, вода википіла. У казанку лежить сіль. Просто сіль. Трохи підсмажена."
-    "Пока ты целился, вода выкипела. В котелке лежит соль. Просто соль. Немного поджаренная."
+    # "Поки ти цілився, вода википіла. У казанку лежить підсмажена сіль."
+    "Пока ты целился, вода выкипела. В котелке лежит поджаренная соль."
 
 # game/story_04_chapter2.rpy:240
 translate russian deeper_salt_411facef:
@@ -396,10 +396,10 @@ translate russian deeper_salt_eb15f405:
     "Тору варит молча, будто готовится к казни. Суп выходит идеальный. Настолько идеальный, что немного светится."
 
 # game/story_04_chapter2.rpy:255
-translate russian deeper_salt_f93ef8d0:
+translate russian deeper_salt_a1e6af9d:
 
-    # toru smile "Я десять років готував для загону. Вони казали, що їжа береться сама."
-    toru smile "Я десять лет готовил для отряда. Они говорили, что еда берётся сама."
+    # toru smile "Я шість років готував для загону. Вони казали, що їжа береться сама."
+    toru smile "Я шесть лет готовил для отряда. Они говорили, что еда берётся сама."
 
 # game/story_04_chapter2.rpy:256
 translate russian deeper_salt_4cdbdb7b:
@@ -486,10 +486,10 @@ translate russian night_talk_a923c517:
     me thoughtful "А теперь ты сделал для них окно. Длиной в девятнадцать этажей."
 
 # game/story_04_chapter2.rpy:294
-translate russian night_talk_c43007ce:
+translate russian night_talk_f593d1e4:
 
-    # "Тору сміється. Уперше на повний голос. Десь угорі відвалюється ще шматок стелі."
-    "Тору смеётся. Впервые в полный голос. Где-то наверху отваливается ещё кусок потолка."
+    # "Тору сміється на повний голос. Десь угорі відвалюється ще шматок стелі."
+    "Тору смеётся в полный голос. Где-то наверху отваливается ещё кусок потолка."
 
 # game/story_04_chapter2.rpy:298
 translate russian night_talk_8ee33798:
@@ -666,10 +666,10 @@ translate russian core_hall_touch_b4a1e28b:
     core "ВРЕМЯ ВЫШЛО. ЗАСЧИТЫВАЮ ДВЕ С ПОЛОВИНОЙ ЛАДОНИ."
 
 # game/story_04_chapter2.rpy:400
-translate russian core_hall_touch_23f98f29:
+translate russian core_hall_touch_45eb0f20:
 
-    # kaede laugh "Хазяїне, ви — половинка! Нічого, ми вас доповнимо!"
-    kaede laugh "Хозяин, вы — половинка! Ничего, мы вас дополним!"
+    # kaede laugh "[hero], ти — половинка! Нічого, ми тебе доповнимо!"
+    kaede laugh "[hero], ты — половинка! Ничего, мы тебя дополним!"
 
 # game/story_04_chapter2.rpy:402
 translate russian core_hall_touch_1974ace4:
@@ -744,10 +744,10 @@ translate russian core_hall_touch_de771e49:
     kaede scared "Хозяин, а нас за это посадят?"
 
 # game/story_04_chapter2.rpy:428
-translate russian core_hall_touch_52bb4469:
+translate russian core_hall_touch_196c8e3c:
 
-    # me confused "За крадіжку в особливо глибоких розмірах? Можливо. Пропоную піти. Швидко, красиво і ввічливо."
-    me confused "За кражу в особо глубоких размерах? Возможно. Предлагаю уйти. Быстро, красиво и вежливо."
+    # me confused "За крадіжку в особливо глибоких розмірах? Можливо. Пропоную тихенько піти."
+    me confused "За кражу в особо глубоких размерах? Возможно. Предлагаю тихонько уйти."
 
 # game/story_04_chapter2.rpy:430
 translate russian core_hall_touch_4f3db3de:
@@ -810,10 +810,10 @@ translate russian who_ate_it_32a9b040:
     sein laugh "Где тут подземелье, которое до сих пор никто не одолел? Герой уже…"
 
 # game/story_04_chapter2.rpy:475
-translate russian who_ate_it_13e1f522:
+translate russian who_ate_it_dff1f901:
 
-    # "Герой дивиться вниз. Унизу діра. У дірі нічого. Довкола вже стоїть парканчик і продають пиріжки."
-    "Герой смотрит вниз. Внизу дыра. В дыре ничего. Вокруг уже стоит заборчик и продают пирожки."
+    # "Герой дивиться вниз, у порожню діру. Довкола вже стоїть парканчик і продають пиріжки."
+    "Герой смотрит вниз, в пустую дыру. Вокруг уже стоит заборчик и продают пирожки."
 
 # game/story_04_chapter2.rpy:476
 translate russian who_ate_it_9b685413:

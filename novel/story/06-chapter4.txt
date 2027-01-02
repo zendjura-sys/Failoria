@@ -79,7 +79,7 @@ label mushrooms:
             call awaken("tea")
             play sound splash
             show kaede joy
-            "П’ять горняток. Пара пахне м’ятою й трохи хмарами. Туман обходить вас, наче чемний сусід.¦Пять кружек. Пар пахнет мятой и немного облаками. Туман обходит вас, как вежливый сосед.¦Five mugs. The steam smells of mint and a little of clouds. The mist steps around you like a polite neighbour."
+            "П’ять горняток. Пара пахне м’ятою й трохи хмарами. Туман обходить вас стороною.¦Пять кружек. Пар пахнет мятой и немного облаками. Туман обходит вас стороной.¦Five mugs. The steam smells of mint and a little of clouds. The mist keeps its distance."
             marianna love "Чаювання посеред отруйної зали. Я напишу про це в щоденнику тричі.¦Чаепитие посреди ядовитого зала. Я напишу об этом в дневнике трижды.¦A tea party in a poisonous hall. I'll write about this in my diary three times."
             $ bond("marianna")
             $ bond("kaede")
@@ -94,7 +94,7 @@ label mushrooms:
     play sound swing
     show toru angry
     with hpunch
-    "Тору один раз змахує мечем у піхвах. Сто двадцять капелюшків злітають і чемно складаються на полиці.¦Тору один раз взмахивает мечом в ножнах. Сто двадцать шляпок взлетают и вежливо складываются на полке.¦Toru swings his sheathed sword once. A hundred and twenty caps fly off and stack themselves politely on a shelf."
+    "Тору один раз змахує мечем у піхвах. Сто двадцять капелюшків злітають і складаються на полиці рівними стосиками.¦Тору один раз взмахивает мечом в ножнах. Сто двадцать шляпок взлетают и складываются на полке ровными стопками.¦Toru swings his sheathed sword once. A hundred and twenty caps fly off and land on a shelf in neat stacks."
     window hide
     play sound snap
     call screen alien_note(_("СКАРБНИЧКА ДОСВІДУ ПОВНА¦КОПИЛКА ОПЫТА ПОЛНА¦EXPERIENCE JAR FULL"), [_("Нові класи: Лицар-Дракон, Майстер-Приборкувач, Наслідувач, Великий Злодій.¦Новые классы: Рыцарь-Дракон, Мастер-Укротитель, Подражатель, Великий Вор.¦New classes: Dragon Knight, Master Tamer, Mimic, Grand Thief."), _("Нова навичка: «Влада: Підземелля ×1».¦Новый навык: «Власть: Подземелье ×1».¦New skill: “Authority: Dungeon ×1”."), _("Місце зберігання: ваша кишеня.¦Место хранения: ваш карман.¦Stored in: your pocket.")])
@@ -121,14 +121,14 @@ label lessons:
         "Маріанна дивиться на тебе.¦Марианна смотрит на тебя.¦Marianna looks at you."
         "Показати, як падати й уставати¦Показать, как падать и вставать¦Show her how to fall and get up":
             play sound wood
-            "Ти показуєш. Тричі. Один раз навмисно. Маріанна падає четвертою — і встає швидше за тебе.¦Ты показываешь. Трижды. Один раз нарочно. Марианна падает четвёртой — и встаёт быстрее тебя.¦You demonstrate. Three times. Once on purpose. Marianna falls fourth and gets up faster than you do."
+            "Ти показуєш тричі, один раз навмисно. Маріанна падає четвертою — і встає швидше за тебе.¦Ты показываешь трижды, один раз нарочно. Марианна падает четвёртой — и встаёт быстрее тебя.¦You demonstrate three times, once on purpose. Marianna falls fourth and gets up faster than you do."
             show marianna laugh
             marianna laugh "Мене вчили не падати! Ніхто не казав, що це так весело!¦Меня учили не падать! Никто не говорил, что это так весело!¦I was taught never to fall! No one said it was this much fun!"
             $ bond("marianna", 12)
         "Попросити Урару показати справжню стійку¦Попросить Урару показать настоящую стойку¦Ask Urara to show the real stance":
             show urara proud
             "Урара знімає одну рукавичку. Поправляє лікоть, плече, підборіддя. Меч раптом стає на своє місце.¦Урара снимает одну перчатку. Поправляет локоть, плечо, подбородок. Меч вдруг встаёт на своё место.¦Urara takes off one glove. She adjusts an elbow, a shoulder, a chin. Suddenly the sword is where it belongs."
-            urara smile "Я чекала, поки мене попросять. Шість років.¦Я ждала, пока меня попросят. Шесть лет.¦I've been waiting to be asked. For six years."
+            urara smile "Я три роки чекала, поки мене попросять.¦Я три года ждала, пока меня попросят.¦I've been waiting three years to be asked."
             show marianna shock
             $ bond("urara", 10)
             $ bond("marianna")
@@ -155,7 +155,7 @@ label lessons:
     call awaken("double")
 
     play sound snap
-    "Меч Маріанни зачіпає колону. Колона чемно відсувається. За нею сходи й тепле золоте світло.¦Меч Марианны задевает колонну. Колонна вежливо отодвигается. За ней лестница и тёплый золотой свет.¦Marianna's sword nudges a column. The column politely slides aside. Behind it are stairs and a warm golden light."
+    "Меч Маріанни зачіпає колону. Колона зі скреготом відсувається. За нею сходи й тепле золоте світло.¦Меч Марианны задевает колонну. Колонна со скрежетом отодвигается. За ней лестница и тёплый золотой свет.¦Marianna's sword nudges a column. The column grinds aside. Behind it are stairs and a warm golden light."
     play music evening_theme fadein 1.5
     scene bg treasury with turn("portal")
     show marianna love at left

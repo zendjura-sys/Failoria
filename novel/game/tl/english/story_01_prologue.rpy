@@ -414,10 +414,10 @@ translate english fangs_2ee4143d:
     lisa rage "This is for your cheek! Spark!"
 
 # game/story_01_prologue.rpy:230
-translate english fangs_97c958d6:
+translate english fangs_8c91f6e7:
 
-    # "Щит «Я Не Винен!» чемно повертає іскру власниці. Криси капелюха димлять."
-    "The “It Wasn't Me!” Shield politely returns the spark to its owner. The brim of her hat is smoking."
+    # "Щит «Я Не Винен!» відбиває іскру просто в капелюх власниці. Криси димлять."
+    "The “It Wasn't Me!” Shield bounces the spark straight into its owner's hat. The brim is smoking."
 
 # game/story_01_prologue.rpy:231
 translate english fangs_15781a5a:
@@ -970,8 +970,8 @@ translate english strings:
     new "Goddess"
 
     # game/story_01_prologue.rpy:9
-    old "Елія · у думках"
-    new "Elia · in your head"
+    old "Елія, у думках"
+    new "Elia, in your head"
 
     # game/story_01_prologue.rpy:12
     old "Тору"
@@ -1194,8 +1194,8 @@ translate english strings:
     new "End of the prologue"
 
     # game/story_01_prologue.rpy:534
-    old "[hero] · рівень [level()] · монет: [thousands(coins)]"
-    new "[hero] · level [level()] · coins: [thousands(coins)]"
+    old "[hero], рівень [level()], монет: [thousands(coins)]"
+    new "[hero], level [level()], coins: [thousands(coins)]"
 
     # game/story_01_prologue.rpy:537
     old "Пробудилося в дорозі: [len(awakened)]"

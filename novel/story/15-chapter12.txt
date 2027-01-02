@@ -203,7 +203,7 @@ label blue_egg:
             $ bond("kaede", 12)
     show panta joy at floating(0.5, 0.22) with dissolve
     play sound purr
-    "[panta_name!t] обнюхує новенького. Розуке розплющує одне око на руці Тору. Акуленя каже «буль», і за хвилину сплять усі: пухнасте, димчасте, мокре, барон і капітан Орлос стоячи.¦[panta_name!t] обнюхивает новенького. Розуке открывает один глаз на руке Тору. Акулёнок говорит «буль», и через минуту спят все: пушистое, дымчатое, мокрое, барон и капитан Орлос стоя.¦[panta_name!t] sniffs the newcomer. On Toru's hand Rozuke opens one eye. The little shark says “glub”, and a minute later everyone is asleep: the fluffy one, the smoky one, the wet one, the Baron, and Captain Orlos standing up."
+    "[panta_name!t] обнюхує новенького. Розуке розплющує одне око на твоїй руці. Акуленя каже «буль», і за хвилину сплять усі. Барон у кріслі, капітан Орлос стоячи.¦[panta_name!t] обнюхивает новенького. Розуке открывает один глаз на твоей руке. Акулёнок говорит «буль», и через минуту спят все. Барон в кресле, капитан Орлос стоя.¦[panta_name!t] sniffs the newcomer. On your hand Rozuke opens one eye. The little shark says “glub”, and a minute later everyone is asleep. The Baron in his armchair, Captain Orlos standing up."
     hide panta
     hide sharkling
     if drops == "clean":
@@ -243,7 +243,7 @@ label palace_carriage:
     archivist thoughtful "Ви не там шукаєте, пані. Це не в «Помилках». Це в «Затверджено».¦Вы не там ищете, госпожа. Это не в «Ошибках». Это в «Утверждено».¦You are looking in the wrong place, my lady. It isn't under “Errors”. It's under “Approved”."
     show elia shock
     play sound page
-    "Тонка папка. Один аркуш. Наказ, печатка, дата. Унизу підпис, і він не круглий. Він квапливий, із кляксою у формі печива.¦Тонкая папка. Один лист. Приказ, печать, дата. Внизу подпись, и она не круглая. Она торопливая, с кляксой в форме печенья.¦A thin folder. One sheet. An order, a seal, a date. There is a signature at the bottom, and it isn't round. It is hurried, with a blot in the shape of a cookie."
+    "Тонка папка, а в ній один аркуш: наказ, печатка, дата. Підпис унизу не круглий. Він квапливий, із кляксою у формі печива.¦Тонкая папка, а в ней один лист: приказ, печать, дата. Подпись внизу не круглая. Она торопливая, с кляксой в форме печенья.¦A thin folder with a single sheet: an order, a seal, a date. The signature at the bottom isn't round. It is hurried, with a blot in the shape of a cookie."
     elia scared "Але це ж… Ні. Ні-ні-ні. Я б запам’ятала!¦Но это же… Нет. Нет-нет-нет. Я бы запомнила!¦But that's… No. No, no, no. I would have remembered!"
     "Папка зачиняється сама. На обкладинці з’являється круглий завиток: «ЩЕ НЕ ЧАС. СПЕРШУ ДРУГИЙ. — Д.»¦Папка закрывается сама. На обложке появляется круглый завиток: «ЕЩЁ НЕ ВРЕМЯ. СНАЧАЛА ВТОРОЙ. — Д.»¦The folder shuts by itself. A round curl appears on the cover: “NOT YET. THE SECOND ONE FIRST. — D.”"
     window hide

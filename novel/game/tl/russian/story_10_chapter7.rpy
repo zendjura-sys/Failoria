@@ -66,10 +66,10 @@ translate russian pocket_room_15beff84:
     me shock "Тору. У тебя в кармане — дом."
 
 # game/story_10_chapter7.rpy:68
-translate russian pocket_room_89be2ec9:
+translate russian pocket_room_9a7511ac:
 
-    # toru sorrow "Я п’ять років ночував на сумках. Своєї кімнати в мене ще не було."
-    toru sorrow "Я пять лет ночевал на сумках. Своей комнаты у меня ещё не было."
+    # toru sorrow "Я шість років ночував на сумках. Своєї кімнати в мене ще не було."
+    toru sorrow "Я шесть лет ночевал на сумках. Своей комнаты у меня ещё не было."
 
 # game/story_10_chapter7.rpy:73
 translate russian pocket_room_f11b4b6c:
@@ -156,10 +156,10 @@ translate russian kitchen_lesson_780028bb:
     toru laugh "Ладно. Ты режешь хлеб. Кто-то должен резать хлеб. Это очень важная должность."
 
 # game/story_10_chapter7.rpy:136
-translate russian grigit_road_bd6402a1:
+translate russian grigit_road_bb631631:
 
-    # "Григіт. Дерева тут вищі за ратушу, а мох м’якший за готельну постіль. Ви перевіряєте. Тричі."
-    "Григит. Деревья здесь выше ратуши, а мох мягче гостиничной постели. Вы проверяете. Трижды."
+    # "Григіт. Дерева тут вищі за ратушу, а мох м’якший за готельну постіль. Каеде вже тричі перевірила."
+    "Григит. Деревья здесь выше ратуши, а мох мягче гостиничной постели. Каэдэ уже трижды проверила."
 
 # game/story_10_chapter7.rpy:138
 translate russian grigit_road_c2e1e646:
@@ -216,10 +216,10 @@ translate russian grigit_road_51d845ab:
     toru confused "Эм. Добрый день. Чего вы хотите?"
 
 # game/story_10_chapter7.rpy:159
-translate russian grigit_road_bf3aa54f:
+translate russian grigit_road_9347fe92:
 
-    # "Меч дзвенить. Здається, за три тисячі років його спитали вперше."
-    "Меч звенит. Кажется, за три тысячи лет его спросили впервые."
+    # "Меч дзвенить. За три тисячі років його про це не питали."
+    "Меч звенит. За три тысячи лет его об этом не спрашивали."
 
 # game/story_10_chapter7.rpy:169
 translate russian grigit_road_pull_fca89520:
@@ -294,10 +294,10 @@ translate russian sein_day_38b2f9a1:
     secretary indifferent "Общая очередь слева. Доска поручений справа. Есть выгул собак."
 
 # game/story_10_chapter7.rpy:210
-translate russian sein_day_aabca07f:
+translate russian sein_day_c59c92b8:
 
-    # "За спиною Сейна гуде вся зала. Мурахи. Королева. Зірка Героя. Ім’я вимовляють правильно: «Тору Ейбан»."
-    "За спиной Сэйна гудит весь зал. Муравьи. Королева. Звезда Героя. Имя произносят правильно: «Тору Эйбан»."
+    # "За спиною Сейна вся зала говорить про мурах, Королеву й Зірку Героя. Ім’я вимовляють правильно: «Тору Ейбан»."
+    "За спиной Сэйна весь зал говорит о муравьях, Королеве и Звезде Героя. Имя произносят правильно: «Тору Эйбан»."
 
 # game/story_10_chapter7.rpy:218
 translate russian sein_day_c74d0fe1:

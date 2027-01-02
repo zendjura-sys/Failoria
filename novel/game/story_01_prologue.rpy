@@ -6,7 +6,7 @@
 
 define elia = Character(_("Елія"), image="elia", color="#ffe3a0")
 define goddess = Character(_("Богиня"), image="elia", color="#ffe3a0")
-define mind = Character(_("Елія · у думках"), color="#ffe3a0", what_italic=True, image="mind", namebox_xpos=gui.mind_xpos, what_xpos=gui.mind_xpos, what_xsize=gui.mind_width)
+define mind = Character(_("Елія, у думках"), color="#ffe3a0", what_italic=True, image="mind", namebox_xpos=gui.mind_xpos, what_xpos=gui.mind_xpos, what_xsize=gui.mind_width)
 define soul = Character(_("Герой"), color="#a9d9ff")
 define me = Character("[hero]", color="#a9d9ff", image="hero", namebox_xpos=gui.mind_xpos, what_xpos=gui.mind_xpos, what_xsize=gui.mind_width)
 define toru = Character(_("Тору"), image="toru", color="#f0a878")
@@ -227,7 +227,7 @@ label fangs:
         play sound name_glow
         with hpunch
         show lisa shock
-        "Щит «Я Не Винен!» чемно повертає іскру власниці. Криси капелюха димлять."
+        "Щит «Я Не Винен!» відбиває іскру просто в капелюх власниці. Криси димлять."
         me scared "Я не винен!"
 
     stop ambience fadeout 1.0
@@ -531,7 +531,7 @@ screen chapter_card(head):
             xfill True
             spacing 22
             text head style "sys_title" size 76 xalign 0.5
-            text _("[hero] · рівень [level()] · монет: [thousands(coins)]") style "sys_text" xalign 0.5
+            text _("[hero], рівень [level()], монет: [thousands(coins)]") style "sys_text" xalign 0.5
             use skill_rows(skills)
             if awakened:
                 text _("Пробудилося в дорозі: [len(awakened)]") style "sys_text" xalign 0.5
@@ -545,7 +545,7 @@ screen chapter_card(head):
                     for who, points, title in bonds():
                         vbox:
                             xsize 380
-                            text "[__(FRIENDS[who])] · [points]" style "sys_text" size 28 color "#ffe3a0" xalign 0.5
+                            text "[__(FRIENDS[who])], [points]" style "sys_text" size 28 color "#ffe3a0" xalign 0.5
                             text title style "sys_small" size 22 xalign 0.5
                     for n in range(-len(bonds()) % 3):
                         null

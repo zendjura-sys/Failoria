@@ -106,7 +106,7 @@ screen cloud_choice():
                     $ player_name = data["state"]["hero"]
                     $ task_number = data["quest"]
                     $ experience = data["state"]["xp"]
-                    text _("[player_name] · Завдання [task_number] · [experience] XP") style "title_minor"
+                    text _("[player_name], Завдання [task_number], [experience] XP") style "title_minor"
                 else:
                     text _("Несумісне збереження") style "title_minor"
             if safe_checkpoint(local) and local != remote:

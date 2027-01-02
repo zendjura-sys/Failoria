@@ -63,7 +63,7 @@ label pocket_room:
     "Величезна зала. Над головою зорі, хоча надворі полудень. Посередині тихо світиться старе знайоме Ядро.¦Огромный зал. Над головой звёзды, хотя снаружи полдень. Посередине тихо светится старое знакомое Ядро.¦A vast hall. There are stars overhead, though it is noon outside. In the middle an old friend, the Core, glows softly."
     core "«Добрий день. Тут нарешті є з ким поговорити».¦«Добрый день. Тут наконец есть с кем поговорить».¦“Good day. There is someone to talk to here at last.”"
     me shock "Тору. У тебе в кишені — будинок.¦Тору. У тебя в кармане — дом.¦Toru. You have a house in your pocket."
-    toru sorrow "Я п’ять років ночував на сумках. Своєї кімнати в мене ще не було.¦Я пять лет ночевал на сумках. Своей комнаты у меня ещё не было.¦I slept on the luggage for five years. I've never had a room of my own."
+    toru sorrow "Я шість років ночував на сумках. Своєї кімнати в мене ще не було.¦Я шесть лет ночевал на сумках. Своей комнаты у меня ещё не было.¦I slept on the luggage for six years. I've never had a room of my own."
     menu:
         "Порожньо й тихо. Що тут має з’явитися найперше?¦Пусто и тихо. Что здесь должно появиться первым?¦It is empty and quiet. What should come first?"
         "Довгий стіл. Такий, щоб вистачило місця тим, кого ще немає¦Длинный стол. Такой, чтобы хватило места тем, кого ещё нет¦A long table, with room for those who aren't here yet":
@@ -131,7 +131,7 @@ label grigit_road:
     if owns("oath"):
         show flamira joy at left behind kaede
     with dissolve
-    "Григіт. Дерева тут вищі за ратушу, а мох м’якший за готельну постіль. Ви перевіряєте. Тричі.¦Григит. Деревья здесь выше ратуши, а мох мягче гостиничной постели. Вы проверяете. Трижды.¦Grigit. The trees here are taller than a town hall, and the moss is softer than a bed at the inn. You check. Three times."
+    "Григіт. Дерева тут вищі за ратушу, а мох м’якший за готельну постіль. Каеде вже тричі перевірила.¦Григит. Деревья здесь выше ратуши, а мох мягче гостиничной постели. Каэдэ уже трижды проверила.¦Grigit. The trees here are taller than a town hall, and the moss is softer than a bed at the inn. Kaede has checked three times."
     if owns("oath"):
         flamira joy "Гарний ліс. Не палитиму. Навіть трішки. Ціную себе за це.¦Хороший лес. Жечь не буду. Даже чуть-чуть. Ценю себя за это.¦A nice forest. I won't burn it. Not even slightly. I respect myself for that."
     kaede thoughtful "Хазяїне, дерева перешіптуються. Кажуть: «Той самий, що носить».¦Хозяин, деревья перешёптываются. Говорят: «Тот самый, который носит».¦Master, the trees are whispering. They say, “It's the one who carries.”"
@@ -154,7 +154,7 @@ label grigit_road:
             $ bond("toru", 15)
         "«Спитай його, чого ВІН хоче»¦«Спроси его, чего ОН хочет»¦“Ask it what IT wants”":
             toru confused "Ем. Добрий день. Чого ви хочете?¦Эм. Добрый день. Чего вы хотите?¦Um. Good day. What would you like?"
-            "Меч дзвенить. Здається, за три тисячі років його спитали вперше.¦Меч звенит. Кажется, за три тысячи лет его спросили впервые.¦The sword rings. It seems nobody has asked in three thousand years."
+            "Меч дзвенить. За три тисячі років його про це не питали.¦Меч звенит. За три тысячи лет его об этом не спрашивали.¦The sword rings. Nobody has asked it that in three thousand years."
             $ bond("toru", 10)
             $ bond("kaede", 5)
     window hide
@@ -205,7 +205,7 @@ label sein_day:
     with dissolve
     sein smug "«Біле Ікло». Ви, звісно, чекали.¦«Белый Клык». Вы, конечно, ждали.¦“The White Fang.” You have, of course, been expecting me."
     secretary indifferent "Загальна черга ліворуч. Дошка доручень праворуч. Є вигул собак.¦Общая очередь слева. Доска поручений справа. Есть выгул собак.¦The general queue is on the left. The notice board is on the right. There's some dog walking."
-    "За спиною Сейна гуде вся зала. Мурахи. Королева. Зірка Героя. Ім’я вимовляють правильно: «Тору Ейбан».¦За спиной Сэйна гудит весь зал. Муравьи. Королева. Звезда Героя. Имя произносят правильно: «Тору Эйбан».¦Behind Sein the whole hall is buzzing. The ants. The Queen. The Hero's Star. They pronounce the name correctly: “Toru Eiban.”"
+    "За спиною Сейна вся зала говорить про мурах, Королеву й Зірку Героя. Ім’я вимовляють правильно: «Тору Ейбан».¦За спиной Сэйна весь зал говорит о муравьях, Королеве и Звезде Героя. Имя произносят правильно: «Тору Эйбан».¦Behind Sein the whole hall is talking about the ants, the Queen and the Hero's Star. They pronounce the name correctly: “Toru Eiban.”"
     show sein shock
     play sound horn
     scene bg balsea_temple with turn("clock")

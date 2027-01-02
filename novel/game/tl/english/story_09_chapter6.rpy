@@ -126,10 +126,10 @@ translate english star_auction_dec5b16f:
     noble_lady smug "A hundred million. She'll go on my mantelpiece. We'll pin the wings, of course, so they don't flutter."
 
 # game/story_09_chapter6.rpy:84
-translate english star_auction_f68a7951:
+translate english star_auction_26430325:
 
-    # "Фея замовкає. Уперше за вечір. Вона обіймає себе крилами."
-    "The fairy falls silent for the first time that evening. She wraps her wings around herself."
+    # "Фея замовкає й обіймає себе крилами."
+    "The fairy falls silent and wraps her wings around herself."
 
 # game/story_09_chapter6.rpy:85
 translate english star_auction_df6173df:
@@ -276,10 +276,10 @@ translate english cookie_truce_e26cf06e:
     "She flies to the window and hovers there. Then she comes back for a cookie. Then again. The third time she forgets why she was leaving."
 
 # game/story_09_chapter6.rpy:168
-translate english cookie_truce_7ca2056a:
+translate english cookie_truce_2e2aff0d:
 
-    # "Тиша. Хрум. Тиша. Хрум-хрум-хрум."
-    "Silence. Crunch. Silence. Crunch-crunch-crunch."
+    # "За спиною довго тихо. Потім — хрум. І ще раз: хрум-хрум-хрум."
+    "It is quiet behind you for a long time. Then: crunch. And again: crunch-crunch-crunch."
 
 # game/story_09_chapter6.rpy:169
 translate english cookie_truce_713fb2e7:
@@ -306,10 +306,10 @@ translate english cookie_truce_fa6ea734:
     mini joy "TA-DAH! The channel is wide now! I even fit through! [hero], your world is so LOUD! And what's this? Is this a COOKIE?!"
 
 # game/story_09_chapter6.rpy:187
-translate english cookie_truce_2110ddbc:
+translate english cookie_truce_c91d621b:
 
-    # "Богиня долі обіймає печиво обома руками. Воно більше за її голову. Вона відкушує. Завмирає."
-    "The goddess of fates hugs the cookie with both arms. It is bigger than her head. She takes a bite. She freezes."
+    # "Богиня долі обіймає печиво обома руками. Воно більше за її голову. Вона відкушує й завмирає."
+    "The goddess of fates hugs the cookie with both arms. It is bigger than her head. She takes a bite and freezes."
 
 # game/story_09_chapter6.rpy:189
 translate english cookie_truce_5dde2d33:

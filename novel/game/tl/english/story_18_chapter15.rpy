@@ -1,9 +1,9 @@
 
 # game/story_18_chapter15.rpy:30
-translate english chapter_fifteen_a0a4f87f:
+translate english chapter_fifteen_ff2f1a1a:
 
-    # "Кордон Грейфілда. Назустріч суне чорний віз без вікон. На козлах пан із товстою книгою. З воза долинає молитва. Дуже тиха й дуже ввічлива."
-    "The Greyfield border. A black, windowless wagon crawls towards you. On the box sits a gentleman with a thick ledger. From inside comes a prayer. Very quiet and very polite."
+    # "Кордон Грейфілда. Назустріч суне чорний віз без вікон. На козлах пан із товстою книгою. З воза долинає тиха молитва."
+    "The Greyfield border. A black, windowless wagon crawls towards you. On the box sits a gentleman with a thick ledger. From inside comes a quiet prayer."
 
 # game/story_18_chapter15.rpy:31
 translate english chapter_fifteen_49596174:
@@ -96,10 +96,10 @@ translate english soara_wakes_1cba7305:
     me shock "Toru! Are you sure he's a priest and not a berserker?!"
 
 # game/story_18_chapter15.rpy:83
-translate english soara_wakes_9ed959aa:
+translate english soara_wakes_a80be7f5:
 
-    # toru scared "Я сам уперше бачу!"
-    toru scared "It's the first time I've seen it myself!"
+    # toru scared "Я сам не знав!"
+    toru scared "I had no idea myself!"
 
 # game/story_18_chapter15.rpy:92
 translate english soara_wakes_pillow_e4889333:
@@ -108,10 +108,10 @@ translate english soara_wakes_pillow_e4889333:
     "Missed. Feathers settle on your nose. Soara picks up the next one."
 
 # game/story_18_chapter15.rpy:96
-translate english soara_wakes_pillow_7722e99f:
+translate english soara_wakes_pillow_dce457c7:
 
-    # "Ловиш. Останню. І, за всіма правилами, кидаєш назад. Соара завмирає з пір’ям у волоссі. І раптом сміється. Тихо, здивовано, наче вперше."
-    "You catch it. The last one. And, by the rules, throw it back. Soara freezes with feathers in his hair. And suddenly laughs. Quietly, surprised, as if for the first time."
+    # "Ловиш останню й, за всіма правилами, кидаєш назад. Соара завмирає з пір’ям у волоссі. І раптом сміється, тихо й здивовано."
+    "You catch the last one and, by the rules, throw it back. Soara freezes with feathers in his hair. And suddenly laughs, quietly, surprised."
 
 # game/story_18_chapter15.rpy:102
 translate english soara_wakes_pillow_b040c3b8:
@@ -264,10 +264,10 @@ translate english truck_order_4d7285a0:
     dolya thoughtful "The keys open a door. Behind the door is the one who gave Sein the Eye. I'll tell you about him after the third. She is holding the umbrella."
 
 # game/story_18_chapter15.rpy:177
-translate english truck_order_bedc0d94:
+translate english truck_order_d66d7ed3:
 
-    # "Годинник іде далі. На столі лишається чашка чаю. Вперше недопита. І крихти: половинку печива вона взяла з собою."
-    "The clock goes on. A cup of tea is left on the table, unfinished for the first time. And some crumbs: she took half a cookie with her."
+    # "Годинник іде далі. На столі лишається недопита чашка чаю й крихти: половинку печива вона взяла з собою."
+    "The clock goes on. A half-finished cup of tea is left on the table, and some crumbs: she took half a cookie with her."
 
 # game/story_18_chapter15.rpy:189
 translate english cosy_cell_91137afb:
@@ -294,10 +294,10 @@ translate english cosy_cell_e36cae7b:
     toru smile "Is there a bed? …We're very suspicious."
 
 # game/story_18_chapter15.rpy:204
-translate english cosy_cell_eb87d350:
+translate english cosy_cell_958fc279:
 
-    # "Камера. Тору торкається ґрат, і вони чемно згинаються. Він вибачається й розгинає назад. Ніхто не бачив. Крім усіх."
-    "The cell. Toru touches the bars and they politely bend. He apologises and bends them back. Nobody saw. Except everybody."
+    # "Камера. Тору торкається ґрат, і вони гнуться. Він вибачається й розгинає назад. Ніхто не бачив. Крім усіх."
+    "The cell. Toru touches the bars and they bend. He apologises and bends them back. Nobody saw. Except everybody."
 
 # game/story_18_chapter15.rpy:205
 translate english cosy_cell_cf15f292:
@@ -420,10 +420,10 @@ translate english lavan_fortress_bcbcff8a:
     "And on the hill across from the fortress a carriage stops. Three hold up its roof: a pillow, some smoke and a very calm fish."
 
 # game/story_18_chapter15.rpy:291
-translate english lavan_fortress_4c7d2daa:
+translate english lavan_fortress_2f074777:
 
-    # "Тору дістає з кишені медальйон. Двоє дітей. Одна парасолька. Дощ."
-    "Toru takes the locket out of his pocket. Two children. One umbrella. Rain."
+    # "Тору дістає з кишені медальйон. На ньому двоє дітей під дощем, з однією парасолькою."
+    "Toru takes the locket out of his pocket. On it, two children in the rain share one umbrella."
 
 # game/story_18_chapter15.rpy:292
 translate english lavan_fortress_69c8eeac:

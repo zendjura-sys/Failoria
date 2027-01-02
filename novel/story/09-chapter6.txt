@@ -79,7 +79,7 @@ label star_auction:
     hide auctioneer
     show noble_lady smug at right with dissolve
     noble_lady smug "Сто мільйонів. Поставлю її на камін. Крила, звісно, приколемо, щоб не тріпотіли.¦Сто миллионов. Поставлю её на камин. Крылья, конечно, приколем, чтобы не трепетали.¦A hundred million. She'll go on my mantelpiece. We'll pin the wings, of course, so they don't flutter."
-    "Фея замовкає. Уперше за вечір. Вона обіймає себе крилами.¦Фея замолкает. Впервые за вечер. Она обнимает себя крыльями.¦The fairy falls silent for the first time that evening. She wraps her wings around herself."
+    "Фея замовкає й обіймає себе крилами.¦Фея замолкает и обнимает себя крыльями.¦The fairy falls silent and wraps her wings around herself."
     me angry "Тору. Скільки в нас після мурах?¦Тору. Сколько у нас после муравьёв?¦Toru. How much do we have left from the ants?"
     toru calm "Не знаю. Багато. Мені байдуже.¦Не знаю. Много. Мне всё равно.¦I don't know. A lot. I don't care."
     play music chase_theme fadein 0.5
@@ -163,7 +163,7 @@ label cookie_truce:
         "Мовчки поставити коробку з печивом і відвернутися¦Молча поставить коробку с печеньем и отвернуться¦Put down the box of cookies without a word and turn away":
             $ frau_way = "cookie"
             play sound wood
-            "Тиша. Хрум. Тиша. Хрум-хрум-хрум.¦Тишина. Хрум. Тишина. Хрум-хрум-хрум.¦Silence. Crunch. Silence. Crunch-crunch-crunch."
+            "За спиною довго тихо. Потім — хрум. І ще раз: хрум-хрум-хрум.¦За спиной долго тихо. Потом — хрум. И ещё раз: хрум-хрум-хрум.¦It is quiet behind you for a long time. Then: crunch. And again: crunch-crunch-crunch."
             frau proud "Не думай, що підкупив мене! …Мигдальні є?¦Не думай, что подкупил меня! …Миндальные есть?¦Don't think you've bribed me! …Any almond ones?"
             $ bond("frau", 15)
     show panta joy at floating(0.56, 0.28) with dissolve
@@ -182,7 +182,7 @@ label cookie_truce:
     show elia_mini joy at floating(0.62, 0.34) with dissolve
     play music menu_theme fadein 1.5
     mini joy "ТА-ДАМ! Канал тепер широкий! Я навіть пролізла! [hero], у тебе такий ГУЧНИЙ світ! А це що? Це ПЕЧИВО?!¦ТА-ДАМ! Канал теперь широкий! Я даже пролезла! [hero], у тебя такой ГРОМКИЙ мир! А это что? Это ПЕЧЕНЬЕ?!¦TA-DAH! The channel is wide now! I even fit through! [hero], your world is so LOUD! And what's this? Is this a COOKIE?!"
-    "Богиня долі обіймає печиво обома руками. Воно більше за її голову. Вона відкушує. Завмирає.¦Богиня судеб обнимает печенье обеими руками. Оно больше её головы. Она откусывает. Замирает.¦The goddess of fates hugs the cookie with both arms. It is bigger than her head. She takes a bite. She freezes."
+    "Богиня долі обіймає печиво обома руками. Воно більше за її голову. Вона відкушує й завмирає.¦Богиня судеб обнимает печенье обеими руками. Оно больше её головы. Она откусывает и замирает.¦The goddess of fates hugs the cookie with both arms. It is bigger than her head. She takes a bite and freezes."
     show elia_mini cry
     mini cry "Воно… з корицею. Я сорок тисяч років дивилася, як їх їдять. Чому ніхто не написав, що воно ТАКЕ?¦Оно… с корицей. Я сорок тысяч лет смотрела, как их едят. Почему никто не написал, что оно ТАКОЕ?¦It… has cinnamon. I have watched people eat these for forty thousand years. Why did nobody write down that it's LIKE THIS?"
     $ bond("elia", 15)

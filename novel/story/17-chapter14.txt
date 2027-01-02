@@ -113,7 +113,7 @@ label lake_fire:
     if kitchen == "ban":
         "Риба на вогні. Навколо тебе хтось викопав рівчак, щоб ти не підійшов. У рівчаку плаває акуленя й пильнує.¦Рыба на огне. Вокруг тебя кто-то вырыл канавку, чтобы ты не подошёл. В канавке плавает акулёнок и сторожит.¦Fish over the fire. Someone has dug a moat around you so that you can't come near. The little shark swims in it, on guard."
     elif kitchen == "joke":
-        "Риба на вогні. Каеде рахує тобі вголос: «Сім хвилин, хазяїне, не сімдесят!» Усі рахують хором. Навіть Орлос.¦Рыба на огне. Каэдэ считает тебе вслух: «Семь минут, хозяин, не семьдесят!» Все считают хором. Даже Орлос.¦Fish over the fire. Kaede counts aloud for you: “Seven minutes, Master, not seventy!” Everyone counts in chorus. Even Orlos."
+        "Риба на вогні. Каеде рахує тобі вголос: «Сім хвилин, [hero], не сімдесят!» Усі рахують хором. Навіть Орлос.¦Рыба на огне. Каэдэ считает тебе вслух: «Семь минут, [hero], не семьдесят!» Все считают хором. Даже Орлос.¦Fish over the fire. Kaede counts aloud for you: “Seven minutes, [hero], not seventy!” Everyone counts in chorus. Even Orlos."
     else:
         "Риба на вогні. Скоринка тріщить. Орлос уперше за двадцять років знімає шолом за столом. У нього, виявляється, кучері.¦Рыба на огне. Корочка трещит. Орлос впервые за двадцать лет снимает шлем за столом. У него, оказывается, кудри.¦Fish over the fire. The skin crackles. For the first time in twenty years Orlos takes his helmet off at a meal. He has curls, it turns out."
     orlos smile "Нічого не робити… Складно. Але я, здається, починаю опановувати.¦Ничего не делать… Сложно. Но я, кажется, начинаю осваивать.¦Doing nothing… It's hard. But I believe I'm getting the hang of it."
@@ -159,12 +159,12 @@ label lake_sunset:
             show elia_mini cry
             mini cry "[hero]… Якщо виявиться, що я колись зробила щось дуже погане, ти… ще купиш мені печива?¦[hero]… Если окажется, что я когда-то сделала что-то очень плохое, ты… ещё купишь мне печенья?¦[hero]… If it turns out that I once did something very bad, will you… still buy me cookies?"
             me thoughtful "Два пакети. А що сталося?¦Два пакета. А что случилось?¦Two bags. Why, what happened?"
-            "Вона мовчить. Це вперше. Ти запам’ятовуєш.¦Она молчит. Это впервые. Ты запоминаешь.¦She says nothing. That's a first. You make a note of it."
+            "Вона мовчить і дивиться на воду. Ти запам’ятовуєш.¦Она молчит и смотрит на воду. Ты запоминаешь.¦She says nothing and looks at the water. You make a note of it."
             $ bond("elia", 15)
         "Каеде на містку: вона вчить хвіст не мокнути¦Каэдэ на мостике: она учит хвост не мокнуть¦Kaede on the jetty: she is teaching her tail not to get wet":
             $ sunset = "kaede"
             show kaede thoughtful at center with dissolve
-            kaede thoughtful "Хазяїне, раніше я щовечора думала: чи прокинуся завтра. А тепер думаю, що зварити. Це дуже гарна думка.¦Хозяин, раньше я каждый вечер думала: проснусь ли завтра. А теперь думаю, что сварить. Это очень хорошая мысль.¦Master, every evening I used to wonder if I'd wake up tomorrow. Now I wonder what to cook. It's a very nice thing to wonder."
+            kaede thoughtful "[hero], раніше я щовечора думала: чи прокинуся завтра. А тепер думаю, що зварити. Це дуже гарна думка.¦[hero], раньше я каждый вечер думала: проснусь ли завтра. А теперь думаю, что сварить. Это очень хорошая мысль.¦[hero], every evening I used to wonder if I'd wake up tomorrow. Now I wonder what to cook. It's a very nice thing to wonder."
             me smile "І що ж?¦И что же?¦And what is it?"
             show kaede joy
             kaede joy "Фіолетове! Але з кружечками! Полоа просив!¦Фиолетовое! Но с кружочками! Полоа просил!¦Purple! But with little circles! Poloa asked for it!"
@@ -194,7 +194,7 @@ label forgotten_glub:
     with dissolve
     play sound steps
     "З лісу вилітає гінець. Орлос читає донесення й одягає шолом. Кучері зникають. Капітан повертається.¦Из леса вылетает гонец. Орлос читает донесение и надевает шлем. Кудри исчезают. Капитан возвращается.¦A messenger bursts out of the forest. Orlos reads the dispatch and puts on his helmet. The curls vanish. The captain is back."
-    orlos determined "Сейн перейшов кордон Грейфілда. З ним лише дівчина в капелюсі. Третього, кажуть, він… лишив у заставу. За борги.¦Сейн перешёл границу Грейфилда. С ним только девушка в шляпе. Третьего, говорят, он… оставил в залог. За долги.¦Sein has crossed into Greyfield. Only the girl in the hat is with him. The third one, they say, he… left as a pledge. For his debts."
+    orlos determined "Сейн перейшов кордон Грейфілда. З ним лише дівчина в капелюсі. Третього, кажуть, він… лишив у заставу. За борги.¦Сэйн перешёл границу Грейфилда. С ним только девушка в шляпе. Третьего, говорят, он… оставил в залог. За долги.¦Sein has crossed into Greyfield. Only the girl in the hat is with him. The third one, they say, he… left as a pledge. For his debts."
     show toru rage
     toru rage "Соару?! Людину — в ЗАСТАВУ?!¦Соару?! Человека — в ЗАЛОГ?!¦Soara?! A PERSON — as a PLEDGE?!"
     me angry "Збираємося. Зараз.¦Собираемся. Сейчас.¦Pack up. Now."

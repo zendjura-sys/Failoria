@@ -341,7 +341,7 @@ screen mods():
                         vbox:
                             spacing 12
                             text mod_lang(mod.name) style "sys_head" substitute False
-                            text " · ".join(x for x in (mod.author, mod.version) if x) style "sys_small" substitute False
+                            text ", ".join(x for x in (mod.author, mod.version) if x) style "sys_small" substitute False
                             if mod.about:
                                 text modkit.clean(mod_lang(mod.about), 300) style "sys_small" substitute False
                             hbox:

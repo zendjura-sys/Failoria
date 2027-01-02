@@ -1150,8 +1150,8 @@ translate english strings:
     new "The Magnet hit the wrong target: the hound wags its tail and forgets to attack."
 
     # game/story_02_skills.rpy:281
-    old "Чашка чаю посеред бою. Пси чемно чекають."
-    new "A cup of tea mid-battle. The hounds wait politely."
+    old "Чашка чаю посеред бою. Пси посідали й чекають, чи пригостиш."
+    new "A cup of tea mid-battle. The hounds sit down and wait for a treat."
 
     # game/story_02_skills.rpy:281
     old "Вишнева! Здоров’я повертається."
@@ -1382,8 +1382,8 @@ translate english strings:
     new "The Magnet hit the wrong target: the enemy blushes and forgets to attack."
 
     # game/story_02_skills.rpy:357
-    old "Чашка чаю посеред бою. Вороги чемно чекають."
-    new "A cup of tea mid-battle. The enemies wait politely."
+    old "Чашка чаю посеред бою. Вороги розгублено чекають."
+    new "A cup of tea mid-battle. The enemies wait, confused."
 
     # game/story_02_skills.rpy:357
     old "Срібний дим закриває тебе. Розуке чхає ворогові в очі!"
@@ -1658,8 +1658,8 @@ translate english strings:
     new "The golem is looking for its dustpan. Strike while it's bending!"
 
     # game/story_02_skills.rpy:381
-    old "Мітла застрягла між колонами. Голем чемно смикає."
-    new "The broom is stuck between two pillars. The golem tugs politely."
+    old "Мітла застрягла між колонами. Голем смикає її туди-сюди."
+    new "The broom is stuck between two pillars. The golem tugs it back and forth."
 
     # game/story_02_skills.rpy:381
     old "Збито! «ПОМИЛКА ПРИБИРАННЯ. ПЕРЕЗАПУСК»."

@@ -287,7 +287,7 @@ define BATTLE = {
     "truck": _("БІ-БІП! Невидима вантажівка збиває пса замість тебе.¦БИ-БИП! Невидимый грузовик сбивает пса вместо тебя.¦HONK! An invisible truck hits the hound instead of you."),
     "luck": _("Пес спотикається об власний хвіст. Удача переписана!¦Пёс спотыкается о собственный хвост. Удача переписана!¦The hound trips over its own tail. Luck rewritten!"),
     "magnet": _("Магніт спрацював не на того: пес виляє хвостом і забув напасти.¦Магнит сработал не на того: пёс виляет хвостом и забыл напасть.¦The Magnet hit the wrong target: the hound wags its tail and forgets to attack."),
-    "tea": _("Чашка чаю посеред бою. Пси чемно чекають.¦Чашка чая посреди боя. Псы вежливо ждут.¦A cup of tea mid-battle. The hounds wait politely."),
+    "tea": _("Чашка чаю посеред бою. Пси посідали й чекають, чи пригостиш.¦Чашка чая посреди боя. Псы сели и ждут, не угостишь ли.¦A cup of tea mid-battle. The hounds sit down and wait for a treat."),
     "potion": _("Вишнева! Здоров’я повертається.¦Вишнёвое! Здоровье возвращается.¦Cherry! Your health returns."),
     "blade": _("Клинок Небесної Помилки спалахує!¦Клинок Небесной Ошибки вспыхивает!¦The Blade of Heaven's Error blazes!"),
     "dash": _("Ривок! Ти вже в нього за спиною.¦Рывок! Ты уже у него за спиной.¦Dash! You're already behind it."),
@@ -362,7 +362,7 @@ define BRAWL = {
     "truck": _("БІ-БІП! Невидима вантажівка збиває ворога замість тебе.¦БИ-БИП! Невидимый грузовик сбивает врага вместо тебя.¦HONK! An invisible truck hits the enemy instead of you."),
     "luck": _("Ворог перечіпається на рівному місці. Удача переписана!¦Враг спотыкается на ровном месте. Удача переписана!¦The enemy trips over nothing. Luck rewritten!"),
     "magnet": _("Магніт спрацював не на того: ворог зашарівся й забув напасти.¦Магнит сработал не на того: враг смутился и забыл напасть.¦The Magnet hit the wrong target: the enemy blushes and forgets to attack."),
-    "tea": _("Чашка чаю посеред бою. Вороги чемно чекають.¦Чашка чая посреди боя. Враги вежливо ждут.¦A cup of tea mid-battle. The enemies wait politely."),
+    "tea": _("Чашка чаю посеред бою. Вороги розгублено чекають.¦Чашка чая посреди боя. Враги растерянно ждут.¦A cup of tea mid-battle. The enemies wait, confused."),
     "rozuke": _("Срібний дим закриває тебе. Розуке чхає ворогові в очі!¦Серебряный дым закрывает тебя. Розуке чихает врагу в глаза!¦Silver smoke covers you. Rozuke sneezes in the enemy's eyes!"),
 }
 define BOSS = {
@@ -428,7 +428,7 @@ define FOES = {
             "start": _("Голем перехоплює мітлу. Око червоне — збий навичкою або стрибай убік!¦Голем перехватывает метлу. Глаз красный — сбей навыком или прыгай в сторону!¦The golem shifts its grip on the broom. Red eye: interrupt with a skill or jump aside!"),
             "leap": _("Око спалахує червоним: зараз підмете!¦Глаз вспыхивает красным: сейчас подметёт!¦The eye flares red: it's about to sweep!"),
             "bite": _("Голем шукає совок. Бий, доки нахилився!¦Голем ищет совок. Бей, пока наклонился!¦The golem is looking for its dustpan. Strike while it's bending!"),
-            "crash": _("Мітла застрягла між колонами. Голем чемно смикає.¦Метла застряла между колоннами. Голем вежливо дёргает.¦The broom is stuck between two pillars. The golem tugs politely."),
+            "crash": _("Мітла застрягла між колонами. Голем смикає її туди-сюди.¦Метла застряла между колоннами. Голем дёргает её туда-сюда.¦The broom is stuck between two pillars. The golem tugs it back and forth."),
             "broken": _("Збито! «ПОМИЛКА ПРИБИРАННЯ. ПЕРЕЗАПУСК».¦Сбито! «ОШИБКА УБОРКИ. ПЕРЕЗАПУСК».¦Interrupted! “CLEANING ERROR. RESTARTING.”"),
             "strike": _("Удар! З лози сиплеться пелюстя.¦Удар! С лозы сыплются лепестки.¦A hit! Petals fall from the vines.")},
         "growls": [_("«ВИТИРАЙТЕ НОГИ».¦«ВЫТИРАЙТЕ НОГИ».¦“WIPE YOUR FEET.”"), _("«ПИЛ ВИЯВЛЕНО. ПИЛ — ЦЕ ВИ».¦«ПЫЛЬ ОБНАРУЖЕНА. ПЫЛЬ — ЭТО ВЫ».¦“DUST DETECTED. YOU ARE THE DUST.”"), _("«НЕ ХОДІТЬ ПО МОКРОМУ».¦«НЕ ХОДИТЕ ПО МОКРОМУ».¦“CAUTION: WET FLOOR.”")],

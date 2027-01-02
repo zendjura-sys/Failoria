@@ -348,10 +348,10 @@ translate english pharmacy_ef49c70a:
     healer scared "Not a word to anyone! If the guards hear, they'll tear the town apart celebrating!"
 
 # game/story_03_chapter1.rpy:215
-translate english breakfast_1826b7e0:
+translate english breakfast_a9453e27:
 
-    # "Ранок. Уперше за багато днів у готелі не чути кашлю. Каеде сама спускається сходами, тримаючись за поручень."
-    "Morning. For the first time in days there's no coughing at the inn. Kaede comes down the stairs by herself, holding the rail."
+    # "Ранок. У готелі нарешті не чути кашлю. Каеде сама спускається сходами, тримаючись за поручень."
+    "Morning. At last there's no coughing at the inn. Kaede comes down the stairs by herself, holding the rail."
 
 # game/story_03_chapter1.rpy:221
 translate english breakfast_47f60ff5:
@@ -420,10 +420,10 @@ translate english breakfast_4e40e0c2:
     cook gloomy "Step away from the stove. Slowly. Keep your hands where I can see them."
 
 # game/story_03_chapter1.rpy:263
-translate english breakfast_0916bcd7:
+translate english breakfast_8518ae42:
 
-    # "За столами шепочуться: «До кухні його краще не підпускати». Ніхто не сміється. Каеде ввічливо відсуває від тебе сільничку."
-    "People whisper at the tables, “Better keep that one out of the kitchen.” Nobody laughs. Kaede politely moves the salt cellar away from you."
+    # "За столами шепочуться: «До кухні його краще не підпускати». Ніхто не сміється. Каеде нишком відсуває від тебе сільничку."
+    "People whisper at the tables, “Better keep that one out of the kitchen.” Nobody laughs. Kaede quietly moves the salt cellar away from you."
 
 # game/story_03_chapter1.rpy:264
 translate english breakfast_1cac347d:
@@ -762,10 +762,10 @@ translate english smithy_cbe1f2cd:
     flamira thoughtful "My grandfather breathed on that door for a week. It didn't even get warm."
 
 # game/story_03_chapter1.rpy:426
-translate english smithy_3b7b0f11:
+translate english smithy_10730f12:
 
-    # "Тору чемно стукає. По каменю пробігає хвиля світла, і стулки самі роз’їжджаються."
-    "Toru knocks politely. A wave of light runs across the stone, and the doors slide open by themselves."
+    # "Тору стукає. По каменю пробігає хвиля світла, і стулки самі роз’їжджаються."
+    "Toru knocks. A wave of light runs across the stone, and the doors slide open by themselves."
 
 # game/story_03_chapter1.rpy:427
 translate english smithy_0e464880:
@@ -1062,10 +1062,10 @@ translate english meanwhile_26023c8c:
     sein laugh "I'll slay the dragon, claim the Sacred Sword, and the whole country will be at my feet!"
 
 # game/story_03_chapter1.rpy:582
-translate english meanwhile_79f9a42d:
+translate english meanwhile_d2cbc714:
 
-    # guard "Пане Герою! Радість! Дракона більше немає! Кажуть, він… пішов снідати з якимось хлопцем. Ввічливо зачинив за собою гори."
-    guard "Sir Hero! Good news! The dragon is gone! They say it… went to breakfast with some fellow. Politely closed the mountains behind it."
+    # guard "Пане Герою! Радість! Дракона більше немає! Кажуть, він… пішов снідати з якимось хлопцем. Ще й гори за собою зачинив."
+    guard "Sir Hero! Good news! The dragon is gone! They say it… went to breakfast with some fellow. Even closed the mountains behind it."
 
 # game/story_03_chapter1.rpy:584
 translate english meanwhile_d0718f08:

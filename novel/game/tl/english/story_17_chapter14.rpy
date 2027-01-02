@@ -138,10 +138,10 @@ translate english lake_fire_317cbc30:
     "Fish over the fire. Someone has dug a moat around you so that you can't come near. The little shark swims in it, on guard."
 
 # game/story_17_chapter14.rpy:118
-translate english lake_fire_94c98712:
+translate english lake_fire_5d9495de:
 
-    # "Риба на вогні. Каеде рахує тобі вголос: «Сім хвилин, хазяїне, не сімдесят!» Усі рахують хором. Навіть Орлос."
-    "Fish over the fire. Kaede counts aloud for you: “Seven minutes, Master, not seventy!” Everyone counts in chorus. Even Orlos."
+    # "Риба на вогні. Каеде рахує тобі вголос: «Сім хвилин, [hero], не сімдесят!» Усі рахують хором. Навіть Орлос."
+    "Fish over the fire. Kaede counts aloud for you: “Seven minutes, [hero], not seventy!” Everyone counts in chorus. Even Orlos."
 
 # game/story_17_chapter14.rpy:120
 translate english lake_fire_e86457ae:
@@ -234,16 +234,16 @@ translate english lake_sunset_8bd1cf28:
     me thoughtful "Two bags. Why, what happened?"
 
 # game/story_17_chapter14.rpy:164
-translate english lake_sunset_4d9f63e0:
+translate english lake_sunset_e2dbaa14:
 
-    # "Вона мовчить. Це вперше. Ти запам’ятовуєш."
-    "She says nothing. That's a first. You make a note of it."
+    # "Вона мовчить і дивиться на воду. Ти запам’ятовуєш."
+    "She says nothing and looks at the water. You make a note of it."
 
 # game/story_17_chapter14.rpy:169
-translate english lake_sunset_1222598e:
+translate english lake_sunset_08dec057:
 
-    # kaede thoughtful "Хазяїне, раніше я щовечора думала: чи прокинуся завтра. А тепер думаю, що зварити. Це дуже гарна думка."
-    kaede thoughtful "Master, every evening I used to wonder if I'd wake up tomorrow. Now I wonder what to cook. It's a very nice thing to wonder."
+    # kaede thoughtful "[hero], раніше я щовечора думала: чи прокинуся завтра. А тепер думаю, що зварити. Це дуже гарна думка."
+    kaede thoughtful "[hero], every evening I used to wonder if I'd wake up tomorrow. Now I wonder what to cook. It's a very nice thing to wonder."
 
 # game/story_17_chapter14.rpy:170
 translate english lake_sunset_1c4b238e:

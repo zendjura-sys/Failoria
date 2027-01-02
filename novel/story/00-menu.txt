@@ -26,7 +26,7 @@
 Навички¦Навыки¦Skills
 Сумка¦Сумка¦Bag
 Завдання¦Задания¦Quests
-Рівень [level()] · Людина · Гість з іншого світу¦Уровень [level()] · Человек · Гость из другого мира¦Level [level()] · Human · Guest from another world
+Рівень [level()], Людина, Гість з іншого світу¦Уровень [level()], Человек, Гость из другого мира¦Level [level()], Human, Guest from another world
 Здоров’я [health] / 100¦Здоровье [health] / 100¦Health [health] / 100
 Здоров’я [health]¦Здоровье [health]¦Health [health]
 Досвід [xp % 60] / 60¦Опыт [xp % 60] / 60¦Experience [xp % 60] / 60
@@ -130,7 +130,7 @@ add додає лише число¦add прибавляет только чис
 На пристрої¦На устройстве¦On device
 У хмарі¦В облаке¦In the cloud
 Ще немає збереження¦Пока нет сохранения¦No save yet
-[player_name] · Завдання [task_number] · [experience] XP¦[player_name] · Задание [task_number] · [experience] XP¦[player_name] · Quest [task_number] · [experience] XP
+[player_name], Завдання [task_number], [experience] XP¦[player_name], Задание [task_number], [experience] XP¦[player_name], Quest [task_number], [experience] XP
 Несумісне збереження¦Несовместимое сохранение¦Incompatible save
 Записати в хмару¦Записать в облако¦Upload to cloud
 Продовжити з хмари¦Продолжить из облака¦Continue from cloud

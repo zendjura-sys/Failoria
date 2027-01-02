@@ -270,10 +270,10 @@ translate english blue_egg_e3c0c059:
     kaede grateful "Dream! Because when you look at it, you don't want anything else!"
 
 # game/story_15_chapter12.rpy:208
-translate english blue_egg_6c5dabd0:
+translate english blue_egg_fb1140d2:
 
-    # "[panta_name!t] обнюхує новенького. Розуке розплющує одне око на руці Тору. Акуленя каже «буль», і за хвилину сплять усі: пухнасте, димчасте, мокре, барон і капітан Орлос стоячи."
-    "[panta_name!t] sniffs the newcomer. On Toru's hand Rozuke opens one eye. The little shark says “glub”, and a minute later everyone is asleep: the fluffy one, the smoky one, the wet one, the Baron, and Captain Orlos standing up."
+    # "[panta_name!t] обнюхує новенького. Розуке розплющує одне око на твоїй руці. Акуленя каже «буль», і за хвилину сплять усі. Барон у кріслі, капітан Орлос стоячи."
+    "[panta_name!t] sniffs the newcomer. On your hand Rozuke opens one eye. The little shark says “glub”, and a minute later everyone is asleep. The Baron in his armchair, Captain Orlos standing up."
 
 # game/story_15_chapter12.rpy:213
 translate english blue_egg_cd5ba2c1:
@@ -330,10 +330,10 @@ translate english palace_carriage_880c84f2:
     archivist thoughtful "You are looking in the wrong place, my lady. It isn't under “Errors”. It's under “Approved”."
 
 # game/story_15_chapter12.rpy:248
-translate english palace_carriage_080179f1:
+translate english palace_carriage_4200efac:
 
-    # "Тонка папка. Один аркуш. Наказ, печатка, дата. Унизу підпис, і він не круглий. Він квапливий, із кляксою у формі печива."
-    "A thin folder. One sheet. An order, a seal, a date. There is a signature at the bottom, and it isn't round. It is hurried, with a blot in the shape of a cookie."
+    # "Тонка папка, а в ній один аркуш: наказ, печатка, дата. Підпис унизу не круглий. Він квапливий, із кляксою у формі печива."
+    "A thin folder with a single sheet: an order, a seal, a date. The signature at the bottom isn't round. It is hurried, with a blot in the shape of a cookie."
 
 # game/story_15_chapter12.rpy:249
 translate english palace_carriage_67d3d74b:

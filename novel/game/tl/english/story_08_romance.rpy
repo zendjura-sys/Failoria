@@ -84,10 +84,10 @@ translate english date_mia_one_a4ee2cd3:
     me smile "I will. With mistakes, so you have something to correct."
 
 # game/story_08_romance.rpy:102
-translate english date_mia_one_eb34e89b:
+translate english date_mia_one_38e0ab70:
 
-    # "Дзвонить дзвін. Обід скінчився сорок хвилин тому. Мія вперше за три роки цього не помітила."
-    "The bell rings. Lunch ended forty minutes ago. For the first time in three years, Mia didn't notice."
+    # "Дзвонить дзвін. Обід скінчився сорок хвилин тому, а Мія й не помітила."
+    "The bell rings. Lunch ended forty minutes ago, and Mia hadn't even noticed."
 
 # game/story_08_romance.rpy:112
 translate english date_mia_two_189d7d64:
@@ -246,16 +246,16 @@ translate english date_flamira_two_399fd267:
     flamira laugh "You held it backwards!"
 
 # game/story_08_romance.rpy:178
-translate english date_flamira_two_8f74a02a:
+translate english date_flamira_two_3f849264:
 
-    # "Вона міряє його мовчки. Виймає дзеркальце. Ховає дзеркальце. Знову виймає."
-    "She tries it on in silence. Takes out a mirror. Hides the mirror. Takes it out again."
+    # "Вона мовчки міряє його, дістає дзеркальце, ховає й дістає знову."
+    "She tries it on in silence, takes out a mirror, hides it and takes it out again."
 
 # game/story_08_romance.rpy:179
-translate english date_flamira_two_b9c2c9f4:
+translate english date_flamira_two_80100f6d:
 
-    # flamira love "Мені дарували дівчат, овець і погрози. Капелюх — уперше. Хтось думав про мої роги й не злякався."
-    flamira love "I've been given maidens, sheep and threats. Never a hat. Someone thought about my horns and wasn't afraid."
+    # flamira love "Мені дарували дівчат, овець і погрози. А щоб капелюх… Хтось думав про мої роги й не злякався."
+    flamira love "I've been given maidens, sheep and threats. But a hat… Someone thought about my horns and wasn't afraid."
 
 # game/story_08_romance.rpy:182
 translate english date_flamira_two_a4c967c8:
@@ -636,10 +636,10 @@ translate english date_urara_two_98e74479:
     "You turn your back to her and watch the crowd: a juggler, a granny, a suspicious pigeon. Behind you there is a quiet crunch."
 
 # game/story_08_romance.rpy:389
-translate english date_urara_two_d28f9e03:
+translate english date_urara_two_e92d859a:
 
-    # urara love "Полуниця. Вона була полунична. Я шість років думала, що вишнева… Обернися. Я усміхаюся, а свідків немає."
-    urara love "Strawberry. It was strawberry. For six years I thought it was cherry… Turn around. I am smiling and there are no witnesses."
+    # urara love "Полуниця. Вона була полунична. Я три роки думала, що вишнева… Обернися. Я усміхаюся, а свідків немає."
+    urara love "Strawberry. It was strawberry. For three years I thought it was cherry… Turn around. I am smiling and there are no witnesses."
 
 # game/story_08_romance.rpy:392
 translate english date_urara_two_2df4d74f:
@@ -666,10 +666,10 @@ translate english hero_feast_1e951ab4:
     "The kingdom celebrates for three days. The roads are open and mail coaches arrive one after another: everyone who knows you is gathering in the capital."
 
 # game/story_08_romance.rpy:438
-translate english day_tailor_fc4f848a:
+translate english day_tailor_4eb80a4f:
 
-    # "Парадний камзол тримається на Тору рівно один вдих. Ґудзики летять, як стріли. Кравчиня ховається під стіл не вперше."
-    "The dress coat lasts on Toru for exactly one breath. Buttons fly like arrows. The tailor hides under the table, and not for the first time."
+    # "Парадний камзол тримається на Тору рівно один вдих. Ґудзики летять, як стріли. Кравчиня вже знає, коли ховатися під стіл."
+    "The dress coat lasts on Toru for exactly one breath. Buttons fly like arrows. The tailor already knows when to dive under the table."
 
 # game/story_08_romance.rpy:439
 translate english day_tailor_e641dd92:
@@ -756,10 +756,10 @@ translate english love_mia_5250950b:
     mia smile "Addressee moved away… It's all right. I know how to keep letters. Come, there are pastries left unguarded."
 
 # game/story_08_romance.rpy:540
-translate english love_marianna_9709eada:
+translate english love_marianna_34a5b93f:
 
-    # "Маріанна не рахує кроків. Уперше в житті. Її сукня розлітається колом, і свічки нахиляються слідом, наче теж хочуть танцювати."
-    "Marianna does not count her steps. For the first time in her life. Her dress spins into a circle, and the candles lean after it as if they wanted to dance too."
+    # "Маріанна забула рахувати кроки. Її сукня розлітається колом, і свічки нахиляються слідом, наче теж хочуть танцювати."
+    "Marianna has forgotten to count her steps. Her dress spins into a circle, and the candles lean after it as if they wanted to dance too."
 
 # game/story_08_romance.rpy:545
 translate english love_marianna_5ec18716:
@@ -828,16 +828,16 @@ translate english love_urara_124ba7cf:
     "She breathes out. Then, very seriously, as one does all important things, she takes your face in her hands and kisses you."
 
 # game/story_08_romance.rpy:576
-translate english love_urara_6ab0f8cc:
+translate english love_urara_8b15b312:
 
-    # urara joy "Одинадцять… дванадцять… Я збилася з рахунку. Уперше."
-    urara joy "Eleven… twelve… I've lost count. For the first time."
+    # urara joy "Одинадцять… дванадцять… Я збилася з рахунку. Зі мною такого не буває."
+    urara joy "Eleven… twelve… I've lost count. That never happens to me."
 
 # game/story_08_romance.rpy:581
-translate english love_urara_2d114dce:
+translate english love_urara_67f90ea8:
 
-    # urara smile "Напарник. Це слово я теж шість років не вимовляла. Приймаю."
-    urara smile "Partner. I haven't said that word for six years either. I accept."
+    # urara smile "Напарник. Цього слова я теж три роки не вимовляла. Приймаю."
+    urara smile "Partner. I haven't said that word for three years either. I accept."
 
 # game/story_08_romance.rpy:587
 translate english love_flamira_62ef876b:
@@ -894,10 +894,10 @@ translate english love_elia_d28caad6:
     elia shy "I have one dance. Then they'll notice me. I learned the steps from a book, but the book was upside down."
 
 # game/story_08_romance.rpy:620
-translate english love_elia_9fee2f7a:
+translate english love_elia_6ab025f3:
 
-    # "Ви танцюєте задом наперед, і це найкращий танець на балу. Годинники на стелі вперше показують час: «зараз»."
-    "You dance backwards, and it is the best dance of the ball. For the first time the clocks on the ceiling show a time: “now”."
+    # "Ви танцюєте задом наперед, і це найкращий танець на балу. На годинниках без стрілок з’являється час: «зараз»."
+    "You dance backwards, and it is the best dance of the ball. The clocks without hands now show a time: “now”."
 
 # game/story_08_romance.rpy:621
 translate english love_elia_c889947e:

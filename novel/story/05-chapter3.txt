@@ -137,7 +137,7 @@ label mattress:
             show toru scared
             play sound wood
             with vpunch
-            "Тору обережно підстрибує. Ліжко проходить крізь підлогу. З кухні знизу чемно: «Обід уже летить?»¦Тору осторожно подпрыгивает. Кровать проходит сквозь пол. Из кухни снизу вежливо: «Обед уже летит?»¦Toru hops, very carefully. The bed goes through the floor. A polite voice from the kitchen below: “Is lunch flying already?”"
+            "Тору обережно підстрибує. Ліжко проходить крізь підлогу. Знизу, з кухні, питають: «Обід уже летить?»¦Тору осторожно подпрыгивает. Кровать проходит сквозь пол. Снизу, из кухни, спрашивают: «Обед уже летит?»¦Toru hops, very carefully. The bed goes through the floor. Someone in the kitchen below asks, “Is lunch flying already?”"
             $ pay(20000)
             toru sorrow "Я обережно. Я ДУЖЕ обережно.¦Я осторожно. Я ОЧЕНЬ осторожно.¦I was careful. I was VERY careful."
             $ bond("toru", 10)
@@ -287,7 +287,7 @@ label bomber_hall:
     show marianna angry at left behind demon with dissolve
     marianna skeptical "Він уже годину розповідає про себе! Рятуйте не мене, рятуйте мої вуха!¦Он уже час рассказывает о себе! Спасайте не меня, спасайте мои уши!¦He's been talking about himself for an hour! Never mind me, save my ears!"
     bomber smug "Тремтіть! Перед вами командир саперів Армії Короля Демонів! Рівень… СІМДЕСЯТ!¦Трепещите! Перед вами командир сапёров Армии Короля Демонов! Уровень… СЕМЬДЕСЯТ!¦Tremble! Before you stands the commander of sappers in the Demon King's Army! Level… SEVENTY!"
-    "Пауза. Він чекає. Тору ввічливо киває. Каеде тихенько плескає, щоб він не образився.¦Пауза. Он ждёт. Тору вежливо кивает. Каэдэ тихонько хлопает, чтобы он не обиделся.¦A pause. He waits. Toru nods politely. Kaede claps softly so he won't feel hurt."
+    "Він чекає на оплески. Тору киває. Каеде тихенько плескає, щоб він не образився.¦Он ждёт аплодисментов. Тору кивает. Каэдэ тихонько хлопает, чтобы он не обиделся.¦He waits for applause. Toru nods. Kaede claps softly so he won't feel hurt."
     bomber smug "Я довго йшов до цієї величі. Усе почалося в дитинстві, коли моя перша бомба…¦Я долго шёл к этому величию. Всё началось в детстве, когда моя первая бомба…¦My road to greatness was long. It all began in childhood, when my first bomb…"
     menu:
         "Промова на дванадцяти аркушах. Він гортає перший.¦Речь на двенадцати листах. Он листает первый.¦The speech runs to twelve pages. He's on the first."
@@ -329,7 +329,7 @@ label bomber_hall:
             call awaken("shield")
             play sound hit
             show demon sad
-            "Вибух чемно повертається до власника. Мундир у диму, роги в сажі, а промова — у конфеті.¦Взрыв вежливо возвращается к владельцу. Мундир в дыму, рога в саже, а речь — в конфетти.¦The explosion politely returns to its owner. The uniform is smoking, the horns are sooty and the speech is confetti."
+            "Вибух летить назад до власника. Мундир у диму, роги в сажі, а промова — у конфеті.¦Взрыв летит обратно к владельцу. Мундир в дыму, рога в саже, а речь — в конфетти.¦The explosion flies right back to its owner. The uniform is smoking, the horns are sooty and the speech is confetti."
             show marianna love
             marianna love "Ти став переді мною. Навіть не подумав.¦Ты встал передо мной. Даже не подумал.¦You stepped in front of me. You didn't even think."
             me shy "Думати я збирався одразу після.¦Думать я собирался сразу после.¦I was planning to think right after."
@@ -379,7 +379,7 @@ label bomber_hall:
             "Містян знімають мовчки. Один дякує. Другий питає, чи є інші герої.¦Горожан снимают молча. Один благодарит. Второй спрашивает, есть ли другие герои.¦The townsfolk are taken down in silence. One says thank you. Another asks if there are any other heroes."
     else:
         "Із ями вилітає гірлянда з вісімнадцяти містян, робить коло над ратушею й сідає з другого разу. Площа плескає ще гучніше.¦Из ямы вылетает гирлянда из восемнадцати горожан, делает круг над ратушей и садится со второго раза. Площадь хлопает ещё громче.¦A garland of eighteen townsfolk flies out of the pit, circles the town hall and lands on the second try. The square applauds even louder."
-    mind laugh "Я мільйон років на цій роботі й уперше бачу, щоб людей рятували ОПТОМ!¦Я миллион лет на этой работе и впервые вижу, чтобы людей спасали ОПТОМ!¦A million years in this job and I've never seen people rescued WHOLESALE!"
+    mind laugh "Я мільйон років на цій роботі, а такого, щоб людей рятували ОПТОМ, ще не бачила!¦Я миллион лет на этой работе, а такого, чтобы людей спасали ОПТОМ, ещё не видела!¦A million years in this job and I've never seen people rescued WHOLESALE!"
     jump feast
 
 
@@ -454,7 +454,7 @@ label evening_guests:
             show flamira joy with dissolve
             flamira joy "Я спіймала сорок два щупальця й один кренделик! Кренделик здався сам!¦Я поймала сорок два щупальца и один крендель! Крендель сдался сам!¦I caught forty-two tentacles and one pretzel! The pretzel surrendered!"
             show flamira thoughtful
-            flamira grateful "Ці люди махали мені. Не тікали. Махали. Я не знала, що робити, і теж помахала. Хвостом. Вибач за дах.¦Эти люди махали мне. Не убегали. Махали. Я не знала, что делать, и тоже помахала. Хвостом. Извини за крышу.¦Those people waved at me. They didn't run. They waved. I didn't know what to do, so I waved back. With my tail. Sorry about the roof."
+            flamira grateful "Ці люди не тікали. Вони махали мені! Я не знала, що робити, і теж помахала. Хвостом. Вибач за дах.¦Эти люди не убегали. Они махали мне! Я не знала, что делать, и тоже помахала. Хвостом. Извини за крышу.¦Those people didn't run. They waved at me! I didn't know what to do, so I waved back. With my tail. Sorry about the roof."
             $ bond("flamira", 12)
             if near("flamira"):
                 show flamira love

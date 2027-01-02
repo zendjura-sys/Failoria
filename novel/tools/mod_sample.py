@@ -6,16 +6,15 @@ python3 tools/mod_sample.py
 import io
 import json
 import pathlib
-import random
 import zipfile
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BIG = 2  # малюємо вдвічі більшим, щоб краї були гладкі
 
 CARD = {
-    "game": "wrong-system", "format": 1, "id": "lantern", "version": "1.0", "author": "GameCon",
+    "game": "wrong-system", "format": 1, "id": "lantern", "version": "1.0", "author": "GCDEV Studio",
     "name": "Ліхтар на причалі¦Фонарь на причале¦The Lantern on the Pier",
     "about": "Приклад мода: коротка історія на дві розв’язки. Розпакуй, подивися, зроби свою."
              "¦Пример мода: короткая история с двумя развязками. Распакуй, посмотри, сделай свою."
@@ -72,51 +71,19 @@ end
 """
 
 
-def blend(top, bottom, size):
-    strip = Image.new("RGB", (1, size[1]))
-    for y in range(size[1]):
-        k = y / size[1]
-        strip.putpixel((0, y), tuple(round(a + (b - a) * k) for a, b in zip(top, bottom)))
-    return strip.resize(size)
-
-
-def glow(picture, at, radius, color, power):
-    layer = Image.new("RGB", picture.size)
-    ImageDraw.Draw(layer).ellipse([at[0] - radius, at[1] - radius, at[0] + radius, at[1] + radius], fill=color)
-    layer = layer.filter(ImageFilter.GaussianBlur(radius * 0.6))
-    return Image.blend(picture, Image.composite(Image.new("RGB", picture.size, color), picture, layer.convert("L")), power)
-
-
 def pier(bright):
-    size = (1280 * BIG, 720 * BIG)
-    sky = blend((34, 30, 92) if bright else (12, 14, 44), (236, 150, 120) if bright else (52, 62, 118), (size[0], 440 * BIG))
-    picture = Image.new("RGB", size)
-    picture.paste(sky, (0, 0))
-    picture.paste(blend((66, 84, 142) if bright else (24, 34, 78), (16, 20, 52), (size[0], 280 * BIG)), (0, 440 * BIG))
-    draw, dice = ImageDraw.Draw(picture), random.Random(7)
-    for _ in range(140):
-        x, y, r = dice.randrange(size[0]), dice.randrange(330 * BIG), dice.choice((1, 2, 2, 3))
-        draw.ellipse([x, y, x + r, y + r], fill=(236, 234, 255))
-    for _ in range(120):
-        y = dice.randrange(452, 716) * BIG
-        x, wide = dice.randrange(size[0]), dice.randrange(30, 150) * BIG * (y / size[1])
-        draw.line([x, y, x + wide, y], fill=(120, 140, 200) if bright else (56, 72, 130), width=2 * BIG)
-    # Причал і ліхтар.
-    for n in range(9):
-        y = (520 + n * 24) * BIG
-        side = (90 + n * 34) * BIG
-        draw.rectangle([size[0] // 2 - side, y, size[0] // 2 + side, y + 20 * BIG], fill=(92 - n * 3, 66 - n * 2, 62))
-    post = 860 * BIG
-    draw.rectangle([post, 190 * BIG, post + 16 * BIG, 600 * BIG], fill=(38, 34, 54))
-    draw.polygon([(post - 40 * BIG, 190 * BIG), (post + 56 * BIG, 190 * BIG), (post + 8 * BIG, 140 * BIG)], fill=(38, 34, 54))
-    draw.rounded_rectangle([post - 26 * BIG, 190 * BIG, post + 42 * BIG, 270 * BIG], 8 * BIG, fill=(255, 224, 150), outline=(38, 34, 54), width=6 * BIG)
-    picture = glow(picture, (post + 8 * BIG, 230 * BIG), (300 if bright else 120) * BIG, (255, 214, 130), 0.85 if bright else 0.5)
+    """The lake of chapter 14 without the picnic: at night for the start, at dawn for the good ending."""
+    lake = Image.open(ROOT / ("game/images/bg lake_sunset.jpg" if bright else "game/images/bg lake_day.jpg")).convert("RGB")
+    picture = lake.crop((640, 40, 1920, 760))
     if bright:
-        draw, x, y = ImageDraw.Draw(picture), 270 * BIG, 438 * BIG
-        draw.polygon([(x - 70 * BIG, y - 8 * BIG), (x + 70 * BIG, y - 8 * BIG), (x + 46 * BIG, y + 22 * BIG), (x - 46 * BIG, y + 22 * BIG)], fill=(44, 34, 60))
-        draw.polygon([(x - 4 * BIG, y - 110 * BIG), (x - 4 * BIG, y - 16 * BIG), (x + 58 * BIG, y - 16 * BIG)], fill=(250, 238, 222))
-        draw.polygon([(x - 12 * BIG, y - 92 * BIG), (x - 12 * BIG, y - 16 * BIG), (x - 52 * BIG, y - 16 * BIG)], fill=(236, 214, 204))
-    return picture.resize((1280, 720), Image.LANCZOS)
+        return picture
+    grey = ImageOps.colorize(ImageOps.grayscale(picture), (3, 5, 20), (128, 146, 214), (26, 36, 88))
+    picture = Image.blend(picture.point(lambda v: v * 0.3), grey, 0.8)
+    light = Image.new("L", picture.size)
+    ImageDraw.Draw(light).ellipse([950, 120, 1250, 420], fill=255)
+    light = light.filter(ImageFilter.GaussianBlur(60))
+    warm = ImageChops.multiply(lake.crop((640, 40, 1920, 760)), Image.new("RGB", picture.size, (255, 196, 110)))
+    return Image.composite(warm, picture, light)
 
 
 def lumi(mood):

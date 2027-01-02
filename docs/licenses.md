@@ -12,7 +12,7 @@
 | `novel/game/images/item/` — acid, bomb, spores | обробка `novel/tools/cutout.py icon`, для acid — `sign` | надав власник проєкту | для цієї гри, окрему ліцензію не вказано |
 | `novel/game/images/item/` — amulet, antidote, candy, card, cloak, contract, egg, elixir, fan, letter, mask_ring, meat, medal | `items.zip`, обробка `novel/tools/cutout.py icon` | надав власник проєкту | для цієї гри, окрему ліцензію не вказано |
 | `novel/game/images/item/` — seal, shampoo, whitegold | `items2.zip`, обробка `novel/tools/cutout.py icon` | надав власник проєкту | для цієї гри, окрему ліцензію не вказано |
-| `novel/mods/lantern.zip` | `novel/tools/mod_sample.py`, малює код | проєкт | своє |
+| `novel/mods/lantern.zip` | `novel/tools/mod_sample.py`, малює код; місце — озеро з глави 14 (`bg lake_*.jpg`) | проєкт | своє |
 | `novel/archive/bereh/images` | ШІ за запитами `novel/archive/bereh/art`, 28.12.2026 | власник проєкту | своє, створено ШІ |
 | імена й події прологу новели | чужа видана книга, див. `novel.md` | — | **лише для проби; перед випуском замінити або взяти дозвіл** |
 | `novel/game/audio`: bell, chime, name_glow, surf | `novel/tools/sound.py`, синтез | проєкт | своє |

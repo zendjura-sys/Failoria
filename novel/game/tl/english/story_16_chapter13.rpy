@@ -162,16 +162,16 @@ translate english rois_pass_0cd59d86:
     me determined "Then there are about to be resignations. Lots of them."
 
 # game/story_16_chapter13.rpy:146
-translate english rois_pass_graves_5a55ea17:
+translate english rois_pass_graves_161d124b:
 
-    # "Його найтемніше прокляття вдаряє у твій щит, каже «перепрошую» й повертається до господаря. Роїс сидить у пилюці. Полк стоїть. І вперше за довгий час дихає вільно."
-    "His darkest curse hits your shield, says “excuse me” and goes back to its owner. Rois sits in the dust. The regiment stands. And breathes freely for the first time in ages."
+    # "Його найтемніше прокляття вдаряє у твій щит і летить назад до господаря. Роїс сидить у пилюці. Полк стоїть. Без його голосу солдатам дихається вільніше."
+    "His darkest curse hits your shield and flies back to its owner. Rois sits in the dust. The regiment stands. Without his voice the soldiers breathe easier."
 
 # game/story_16_chapter13.rpy:148
-translate english rois_pass_graves_dbc50768:
+translate english rois_pass_graves_04620cea:
 
-    # "Тору ловить його найтемніше прокляття двома пальцями й чемно повертає. Роїс сидить у пилюці. Полк стоїть. І вперше за довгий час дихає вільно."
-    "Toru catches his darkest curse with two fingers and politely hands it back. Rois sits in the dust. The regiment stands. And breathes freely for the first time in ages."
+    # "Тору ловить його найтемніше прокляття двома пальцями й кидає назад. Роїс сидить у пилюці. Полк стоїть. Без його голосу солдатам дихається вільніше."
+    "Toru catches his darkest curse with two fingers and throws it back. Rois sits in the dust. The regiment stands. Without his voice the soldiers breathe easier."
 
 # game/story_16_chapter13.rpy:150
 translate english rois_pass_graves_a213585c:
@@ -192,10 +192,10 @@ translate english rois_pass_graves_cdc613b7:
     me shock "What keys? …Toru, why is he looking at Rozuke?"
 
 # game/story_16_chapter13.rpy:155
-translate english rois_pass_graves_08665fe4:
+translate english rois_pass_graves_cf6a353b:
 
-    # "Але Роїс уже розсипається зеленими іскрами. На камені лишається його печатка. На ній око. Рожеве. Ви таке вже бачили."
-    "But Rois is already scattering into green sparks. His seal stays on the stone. There is an eye on it. A pink one. You have seen it before."
+    # "Але Роїс уже розсипається зеленими іскрами. На камені лишається його печатка з рожевим оком. Ви таке вже бачили."
+    "But Rois is already scattering into green sparks. His seal stays on the stone, with a pink eye on it. You have seen one like it before."
 
 # game/story_16_chapter13.rpy:156
 translate english rois_pass_graves_00696e0c:
@@ -318,10 +318,10 @@ translate english mansion_key_719d7392:
     toru confused "And which room is… for the one who carries the bags?"
 
 # game/story_16_chapter13.rpy:230
-translate english mansion_key_ff83e7cf:
+translate english mansion_key_875e268d:
 
-    # "Він заходить. Торкається дверей. Зачиняє. Відчиняє. Зачиняє. За дверима довго тихо, а потім хтось дуже голосно шморгає."
-    "He goes in. Touches the door. Closes it. Opens it. Closes it. For a long while there is silence, and then someone sniffs very loudly."
+    # "Він заходить і кілька разів відчиняє й зачиняє двері. Потім за ними довго тихо, і хтось дуже голосно шморгає."
+    "He goes in and opens and closes the door a few times. Then there is a long silence behind it, and someone sniffs very loudly."
 
 # game/story_16_chapter13.rpy:234
 translate english mansion_key_17381d0f:

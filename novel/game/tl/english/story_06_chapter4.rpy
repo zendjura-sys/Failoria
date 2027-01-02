@@ -102,10 +102,10 @@ translate english mushrooms_3478923e:
     kaede scared "It's poison! In Grandma's book these were on the page titled “DON'T”."
 
 # game/story_06_chapter4.rpy:84
-translate english mushrooms_5d874abe:
+translate english mushrooms_e9b9f310:
 
-    # "П’ять горняток. Пара пахне м’ятою й трохи хмарами. Туман обходить вас, наче чемний сусід."
-    "Five mugs. The steam smells of mint and a little of clouds. The mist steps around you like a polite neighbour."
+    # "П’ять горняток. Пара пахне м’ятою й трохи хмарами. Туман обходить вас стороною."
+    "Five mugs. The steam smells of mint and a little of clouds. The mist keeps its distance."
 
 # game/story_06_chapter4.rpy:85
 translate english mushrooms_63ceb2f2:
@@ -132,10 +132,10 @@ translate english mushrooms_9ed6937f:
     me skeptical "Poison? After hospital food? Don't make me laugh."
 
 # game/story_06_chapter4.rpy:99
-translate english mushrooms_504bdc1f:
+translate english mushrooms_9640b18f:
 
-    # "Тору один раз змахує мечем у піхвах. Сто двадцять капелюшків злітають і чемно складаються на полиці."
-    "Toru swings his sheathed sword once. A hundred and twenty caps fly off and stack themselves politely on a shelf."
+    # "Тору один раз змахує мечем у піхвах. Сто двадцять капелюшків злітають і складаються на полиці рівними стосиками."
+    "Toru swings his sheathed sword once. A hundred and twenty caps fly off and land on a shelf in neat stacks."
 
 # game/story_06_chapter4.rpy:104
 translate english mushrooms_abcb9109:
@@ -168,10 +168,10 @@ translate english lessons_f0520a67:
     urara skeptical "Level six. A light sword. A stance made for portraits."
 
 # game/story_06_chapter4.rpy:126
-translate english lessons_30dcebfa:
+translate english lessons_f5a57fbe:
 
-    # "Ти показуєш. Тричі. Один раз навмисно. Маріанна падає четвертою — і встає швидше за тебе."
-    "You demonstrate. Three times. Once on purpose. Marianna falls fourth and gets up faster than you do."
+    # "Ти показуєш тричі, один раз навмисно. Маріанна падає четвертою — і встає швидше за тебе."
+    "You demonstrate three times, once on purpose. Marianna falls fourth and gets up faster than you do."
 
 # game/story_06_chapter4.rpy:128
 translate english lessons_d830f908:
@@ -186,10 +186,10 @@ translate english lessons_d47495b0:
     "Urara takes off one glove. She adjusts an elbow, a shoulder, a chin. Suddenly the sword is where it belongs."
 
 # game/story_06_chapter4.rpy:133
-translate english lessons_354141df:
+translate english lessons_7f524c8f:
 
-    # urara smile "Я чекала, поки мене попросять. Шість років."
-    urara smile "I've been waiting to be asked. For six years."
+    # urara smile "Я три роки чекала, поки мене попросять."
+    urara smile "I've been waiting three years to be asked."
 
 # game/story_06_chapter4.rpy:140
 translate english lessons_c239fadb:
@@ -222,10 +222,10 @@ translate english lessons_golems_e857614a:
     urara tired "I'll tell the count she's had a growth spurt."
 
 # game/story_06_chapter4.rpy:160
-translate english lessons_golems_8282850a:
+translate english lessons_golems_33b248c4:
 
-    # "Меч Маріанни зачіпає колону. Колона чемно відсувається. За нею сходи й тепле золоте світло."
-    "Marianna's sword nudges a column. The column politely slides aside. Behind it are stairs and a warm golden light."
+    # "Меч Маріанни зачіпає колону. Колона зі скреготом відсувається. За нею сходи й тепле золоте світло."
+    "Marianna's sword nudges a column. The column grinds aside. Behind it are stairs and a warm golden light."
 
 # game/story_06_chapter4.rpy:167
 translate english lessons_golems_8995f8a8:

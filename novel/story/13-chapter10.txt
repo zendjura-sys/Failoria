@@ -66,7 +66,7 @@ label skill_box:
     with hpunch
     show toru shock
     window hide
-    call screen alien_note(_("СКАРБНИЧКА НАВИЧОК: РОЗБИТО¦КОПИЛКА НАВЫКОВ: РАЗБИТА¦SKILL PIGGY BANK: SMASHED"), [_("Накопичено за п’ять років носіння сумок.¦Накоплено за пять лет ношения сумок.¦Saved up over five years of carrying bags."), _("Отримано: «Око дракона», «Гладь улюбленця — він сильнішає».¦Получено: «Глаз дракона», «Гладь питомца — он сильнее».¦Received: “Dragon's Eye”, “Pet the Pet, It Gets Stronger”."), _("Отримано: «Ключ від усього». На вигляд дротинка.¦Получено: «Ключ от всего». На вид проволочка.¦Received: “Key to Everything”. Looks like a bit of wire.")])
+    call screen alien_note(_("СКАРБНИЧКА НАВИЧОК: РОЗБИТО¦КОПИЛКА НАВЫКОВ: РАЗБИТА¦SKILL PIGGY BANK: SMASHED"), [_("Накопичено за шість років носіння сумок.¦Накоплено за шесть лет ношения сумок.¦Saved up over six years of carrying bags."), _("Отримано: «Око дракона», «Гладь улюбленця — він сильнішає».¦Получено: «Глаз дракона», «Гладь питомца — он сильнее».¦Received: “Dragon's Eye”, “Pet the Pet, It Gets Stronger”."), _("Отримано: «Ключ від усього». На вигляд дротинка.¦Получено: «Ключ от всего». На вид проволочка.¦Received: “Key to Everything”. Looks like a bit of wire.")])
     $ take("key_any")
     toru confused "«Від усього». А від чого саме?¦«От всего». А от чего именно?¦“To everything.” To what exactly?"
     show panta joy at floating(0.26, 0.26) with dissolve
@@ -138,7 +138,7 @@ label elf_bet:
     show toru calm at right
     with dissolve
     elf_elder proud "Гості хочуть оглянути Вежу? Прошу. Двері там. Вони зачинені триста поколінь. Якщо відчините — дивіться скільки завгодно.¦Гости хотят осмотреть Башню? Прошу. Дверь там. Она закрыта триста поколений. Если откроете — смотрите сколько угодно.¦Our guests wish to see the Tower? Please do. The door is over there. It has been locked for three hundred generations. Open it, and look all you like."
-    "Ельфи чемно хихикають. Хтось виносить стільці. Схоже, ламання дверей тут — головна розвага на свята.¦Эльфы вежливо хихикают. Кто-то выносит стулья. Похоже, взлом двери здесь — главное развлечение по праздникам.¦The elves giggle politely. Someone brings out chairs. Attempting the door appears to be the local holiday entertainment."
+    "Ельфи хихикають у рукави. Хтось виносить стільці. Схоже, ламання дверей тут — головна розвага на свята.¦Эльфы хихикают в рукава. Кто-то выносит стулья. Похоже, взлом двери здесь — главное развлечение по праздникам.¦The elves giggle into their sleeves. Someone brings out chairs. Attempting the door appears to be the local holiday entertainment."
     me smile "Тору?¦Тору?¦Toru?"
     toru thoughtful "Дротинка?¦Проволочка?¦The wire?"
     me proud "Дротинка.¦Проволочка.¦The wire."
@@ -188,7 +188,7 @@ label tower_inside:
     show frau shock at floating(0.16, 0.34)
     with dissolve
     play sound purr
-    "Посеред зали лежить яйце завбільшки з хату. Воно тепле. Воно хропе. У такт йому тихо хропе Розуке на руці Тору.¦Посреди зала лежит яйцо величиной с дом. Оно тёплое. Оно храпит. В такт ему тихо храпит Розуке на руке Тору.¦In the middle of the hall lies an egg the size of a cottage. It is warm. It is snoring. On Toru's hand Rozuke quietly snores along."
+    "Посеред зали лежить яйце завбільшки з хату. Воно тепле й хропе. У такт йому тихо хропе Розуке на твоїй руці.¦Посреди зала лежит яйцо величиной с дом. Оно тёплое и храпит. В такт ему тихо храпит Розуке на твоей руке.¦In the middle of the hall lies an egg the size of a cottage. It is warm, and it is snoring. On your hand Rozuke quietly snores along."
     show kaede smile at left with dissolve
     kaede smile "Тихо-тихо. Малюк спить.¦Тихо-тихо. Малыш спит.¦Hush. The baby's sleeping."
     me shock "Якщо це малюк — я не хочу знайомитися з мамою.¦Если это малыш — я не хочу знакомиться с мамой.¦If that's the baby, I don't want to meet the mother."
@@ -220,7 +220,7 @@ label tower_inside:
     if tower_way == "stuck":
         me confused "Про двері вона дізналася раніше за нас. Могла б і підказати.¦Про дверь она узнала раньше нас. Могла бы и подсказать.¦She knew about the door before we did. She could have warned us."
     else:
-        me thoughtful "Вона вибачається. Вперше. Отже, вона не просто підписує листівки.¦Она извиняется. Впервые. Значит, она не просто подписывает открытки.¦She's apologising. For the first time. So she doesn't just sign postcards."
+        me thoughtful "Вона вибачається. Отже, вона не просто підписує листівки.¦Она извиняется. Значит, она не просто подписывает открытки.¦She's apologising. So she doesn't just sign postcards."
     if not owns("detector"):
         call awaken("detector")
     else:

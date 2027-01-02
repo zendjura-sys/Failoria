@@ -48,10 +48,10 @@ translate english chapter_eleven_94b600aa:
     "The door is propped up with a chair. On the chair sits the night watch. Behind it, another. Behind that, ninety-eight more: a broken door is guarded far better than a whole one."
 
 # game/story_14_chapter11.rpy:41
-translate english chapter_eleven_6b234c00:
+translate english chapter_eleven_2071cc23:
 
-    # "Двері зачинено. Сейн дістає відмичку й чує, як за спиною хтось ввічливо кашляє. Сто разів. Із сотні боків."
-    "The door is locked. Sein takes out a lockpick and hears someone cough politely behind him. A hundred times. From a hundred directions."
+    # "Двері зачинено. Сейн дістає відмичку й чує, як за спиною хтось кашляє. А потім ще дев’яносто дев’ять."
+    "The door is locked. Sein takes out a lockpick and hears someone cough behind him. And then ninety-nine more."
 
 # game/story_14_chapter11.rpy:45
 translate english chapter_eleven_aa60d0e7:
@@ -84,10 +84,10 @@ translate english chapter_eleven_5392c27f:
     "Slowly Lisa turns her head. She has heard those words before. It was raining that day. And someone was carrying a sack."
 
 # game/story_14_chapter11.rpy:73
-translate english elf_feast_65047321:
+translate english elf_feast_62e92958:
 
-    # "Тим самим вечором, трохи раніше. Ліхтарі на гілках, довгі столи, сто ельфів. Усі дивляться на вас і чемно вдають, що не дивляться."
-    "The same evening, a little earlier. Lanterns in the branches, long tables, a hundred elves. They are all watching you and politely pretending not to."
+    # "Тим самим вечором, трохи раніше. Ліхтарі на гілках, довгі столи, сто ельфів. Усі дивляться на вас і вдають, що не дивляться."
+    "The same evening, a little earlier. Lanterns in the branches, long tables, a hundred elves. They are all watching you and pretending not to."
 
 # game/story_14_chapter11.rpy:76
 translate english elf_feast_9708a4f3:
@@ -180,10 +180,10 @@ translate english alusha_evening_e711a696:
     alusha shy "That's… a forbidden technique. It's in the regulations. I'll add it tomorrow."
 
 # game/story_14_chapter11.rpy:130
-translate english alusha_evening_f56ee2c3:
+translate english alusha_evening_d8a8c74e:
 
-    # "Вона не вірить. Потім вірить. За хвилину варта лісу вперше за сорок ночей спить сидячи, спершись на стовбур."
-    "She doesn't believe you. Then she does. A minute later the forest guard is asleep sitting up against the trunk, for the first time in forty nights."
+    # "Вона довго не погоджується. А за хвилину після згоди варта лісу спить сидячи, спершись на стовбур."
+    "It takes a while to persuade her. A minute after she agrees, the forest guard is asleep sitting up against the trunk."
 
 # game/story_14_chapter11.rpy:135
 translate english alusha_evening_e7bef1f5:
@@ -228,10 +228,10 @@ translate english crystal_cave_a89ad55d:
     alusha shock "TORU!!!"
 
 # game/story_14_chapter11.rpy:168
-translate english crystal_cave_e6aab04a:
+translate english crystal_cave_b31bc377:
 
-    # "Тиша. Крап. Крап. Білий стискає сильніше. Щось хрусь. Це зуб."
-    "Silence. Drip. Drip. The White One bites harder. Something goes crack. It is a tooth."
+    # "Капає вода. Білий стискає сильніше, і щось голосно хрускає. Це зуб."
+    "Water drips. The White One bites harder, and something cracks loudly. It is a tooth."
 
 # game/story_14_chapter11.rpy:170
 translate english crystal_cave_50794352:
@@ -408,7 +408,7 @@ translate english strings:
     new "Kaede's ears are flat. Her tail is trying to hide behind Toru. It doesn't fit."
 
     # game/story_14_chapter11.rpy:222
-    old "«Системний огляд каже: там порожньо. Мабуть, зламався»"
+    old "«Системний Огляд каже: там порожньо. Мабуть, зламався»"
     new "“My scan says there's nothing there. Must be broken”"
 
     # game/story_14_chapter11.rpy:226

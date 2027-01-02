@@ -66,10 +66,10 @@ translate english pocket_room_15beff84:
     me shock "Toru. You have a house in your pocket."
 
 # game/story_10_chapter7.rpy:68
-translate english pocket_room_89be2ec9:
+translate english pocket_room_9a7511ac:
 
-    # toru sorrow "Я п’ять років ночував на сумках. Своєї кімнати в мене ще не було."
-    toru sorrow "I slept on the luggage for five years. I've never had a room of my own."
+    # toru sorrow "Я шість років ночував на сумках. Своєї кімнати в мене ще не було."
+    toru sorrow "I slept on the luggage for six years. I've never had a room of my own."
 
 # game/story_10_chapter7.rpy:73
 translate english pocket_room_f11b4b6c:
@@ -156,10 +156,10 @@ translate english kitchen_lesson_780028bb:
     toru laugh "All right. You slice the bread. Somebody has to slice the bread. It's a very important post."
 
 # game/story_10_chapter7.rpy:136
-translate english grigit_road_bd6402a1:
+translate english grigit_road_bb631631:
 
-    # "Григіт. Дерева тут вищі за ратушу, а мох м’якший за готельну постіль. Ви перевіряєте. Тричі."
-    "Grigit. The trees here are taller than a town hall, and the moss is softer than a bed at the inn. You check. Three times."
+    # "Григіт. Дерева тут вищі за ратушу, а мох м’якший за готельну постіль. Каеде вже тричі перевірила."
+    "Grigit. The trees here are taller than a town hall, and the moss is softer than a bed at the inn. Kaede has checked three times."
 
 # game/story_10_chapter7.rpy:138
 translate english grigit_road_c2e1e646:
@@ -216,10 +216,10 @@ translate english grigit_road_51d845ab:
     toru confused "Um. Good day. What would you like?"
 
 # game/story_10_chapter7.rpy:159
-translate english grigit_road_bf3aa54f:
+translate english grigit_road_9347fe92:
 
-    # "Меч дзвенить. Здається, за три тисячі років його спитали вперше."
-    "The sword rings. It seems nobody has asked in three thousand years."
+    # "Меч дзвенить. За три тисячі років його про це не питали."
+    "The sword rings. Nobody has asked it that in three thousand years."
 
 # game/story_10_chapter7.rpy:169
 translate english grigit_road_pull_fca89520:
@@ -294,10 +294,10 @@ translate english sein_day_38b2f9a1:
     secretary indifferent "The general queue is on the left. The notice board is on the right. There's some dog walking."
 
 # game/story_10_chapter7.rpy:210
-translate english sein_day_aabca07f:
+translate english sein_day_c59c92b8:
 
-    # "За спиною Сейна гуде вся зала. Мурахи. Королева. Зірка Героя. Ім’я вимовляють правильно: «Тору Ейбан»."
-    "Behind Sein the whole hall is buzzing. The ants. The Queen. The Hero's Star. They pronounce the name correctly: “Toru Eiban.”"
+    # "За спиною Сейна вся зала говорить про мурах, Королеву й Зірку Героя. Ім’я вимовляють правильно: «Тору Ейбан»."
+    "Behind Sein the whole hall is talking about the ants, the Queen and the Hero's Star. They pronounce the name correctly: “Toru Eiban.”"
 
 # game/story_10_chapter7.rpy:218
 translate english sein_day_c74d0fe1:

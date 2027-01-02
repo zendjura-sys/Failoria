@@ -90,8 +90,8 @@ translate english strings:
     new "Quests"
 
     # game/system.rpy:902
-    old "Рівень [level()] · Людина · Гість з іншого світу"
-    new "Level [level()] · Human · Guest from another world"
+    old "Рівень [level()], Людина, Гість з іншого світу"
+    new "Level [level()], Human, Guest from another world"
 
     # game/system.rpy:903
     old "Здоров’я [health] / 100"

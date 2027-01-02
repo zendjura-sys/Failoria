@@ -210,10 +210,10 @@ translate english mattress_87e64ff7:
     "Kaede jumps. Her tail opens like a parachute and she drifts down very slowly. Sebas silently awards her a nine."
 
 # game/story_05_chapter3.rpy:142
-translate english mattress_83ad1726:
+translate english mattress_5bacea91:
 
-    # "Тору обережно підстрибує. Ліжко проходить крізь підлогу. З кухні знизу чемно: «Обід уже летить?»"
-    "Toru hops, very carefully. The bed goes through the floor. A polite voice from the kitchen below: “Is lunch flying already?”"
+    # "Тору обережно підстрибує. Ліжко проходить крізь підлогу. Знизу, з кухні, питають: «Обід уже летить?»"
+    "Toru hops, very carefully. The bed goes through the floor. Someone in the kitchen below asks, “Is lunch flying already?”"
 
 # game/story_05_chapter3.rpy:144
 translate english mattress_57f47117:
@@ -438,10 +438,10 @@ translate english bomber_hall_c9a1b560:
     bomber smug "Tremble! Before you stands the commander of sappers in the Demon King's Army! Level… SEVENTY!"
 
 # game/story_05_chapter3.rpy:292
-translate english bomber_hall_8edf3244:
+translate english bomber_hall_04f5393e:
 
-    # "Пауза. Він чекає. Тору ввічливо киває. Каеде тихенько плескає, щоб він не образився."
-    "A pause. He waits. Toru nods politely. Kaede claps softly so he won't feel hurt."
+    # "Він чекає на оплески. Тору киває. Каеде тихенько плескає, щоб він не образився."
+    "He waits for applause. Toru nods. Kaede claps softly so he won't feel hurt."
 
 # game/story_05_chapter3.rpy:293
 translate english bomber_hall_926eb317:
@@ -510,10 +510,10 @@ translate english bomber_hall_fight_bb7e269b:
     "The blast flies straight at you… and suddenly changes its mind."
 
 # game/story_05_chapter3.rpy:334
-translate english bomber_hall_fight_8159e16f:
+translate english bomber_hall_fight_c1886b98:
 
-    # "Вибух чемно повертається до власника. Мундир у диму, роги в сажі, а промова — у конфеті."
-    "The explosion politely returns to its owner. The uniform is smoking, the horns are sooty and the speech is confetti."
+    # "Вибух летить назад до власника. Мундир у диму, роги в сажі, а промова — у конфеті."
+    "The explosion flies right back to its owner. The uniform is smoking, the horns are sooty and the speech is confetti."
 
 # game/story_05_chapter3.rpy:336
 translate english bomber_hall_fight_beeb165b:
@@ -612,9 +612,9 @@ translate english bomber_hall_fight_6b9b6c41:
     "A garland of eighteen townsfolk flies out of the pit, circles the town hall and lands on the second try. The square applauds even louder."
 
 # game/story_05_chapter3.rpy:384
-translate english bomber_hall_fight_2fc001db:
+translate english bomber_hall_fight_202cdb54:
 
-    # mind laugh "Я мільйон років на цій роботі й уперше бачу, щоб людей рятували ОПТОМ!"
+    # mind laugh "Я мільйон років на цій роботі, а такого, щоб людей рятували ОПТОМ, ще не бачила!"
     mind laugh "A million years in this job and I've never seen people rescued WHOLESALE!"
 
 # game/story_05_chapter3.rpy:391
@@ -726,10 +726,10 @@ translate english evening_guests_99be1925:
     flamira joy "I caught forty-two tentacles and one pretzel! The pretzel surrendered!"
 
 # game/story_05_chapter3.rpy:459
-translate english evening_guests_8b3ca86f:
+translate english evening_guests_350185b3:
 
-    # flamira grateful "Ці люди махали мені. Не тікали. Махали. Я не знала, що робити, і теж помахала. Хвостом. Вибач за дах."
-    flamira grateful "Those people waved at me. They didn't run. They waved. I didn't know what to do, so I waved back. With my tail. Sorry about the roof."
+    # flamira grateful "Ці люди не тікали. Вони махали мені! Я не знала, що робити, і теж помахала. Хвостом. Вибач за дах."
+    flamira grateful "Those people didn't run. They waved at me! I didn't know what to do, so I waved back. With my tail. Sorry about the roof."
 
 # game/story_05_chapter3.rpy:463
 translate english evening_guests_ee0bc239:

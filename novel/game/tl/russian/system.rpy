@@ -90,8 +90,8 @@ translate russian strings:
     new "Задания"
 
     # game/system.rpy:902
-    old "Рівень [level()] · Людина · Гість з іншого світу"
-    new "Уровень [level()] · Человек · Гость из другого мира"
+    old "Рівень [level()], Людина, Гість з іншого світу"
+    new "Уровень [level()], Человек, Гость из другого мира"
 
     # game/system.rpy:903
     old "Здоров’я [health] / 100"

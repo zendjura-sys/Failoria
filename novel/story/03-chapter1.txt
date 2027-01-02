@@ -210,7 +210,7 @@ label breakfast:
     play ambience crowd fadein 2.0
     scene bg tavern inside with turn("page")
     call quest_open(6)
-    "Ранок. Уперше за багато днів у готелі не чути кашлю. Каеде сама спускається сходами, тримаючись за поручень.¦Утро. Впервые за много дней в гостинице не слышно кашля. Каэдэ сама спускается по лестнице, держась за перила.¦Morning. For the first time in days there's no coughing at the inn. Kaede comes down the stairs by herself, holding the rail."
+    "Ранок. У готелі нарешті не чути кашлю. Каеде сама спускається сходами, тримаючись за поручень.¦Утро. В гостинице наконец не слышно кашля. Каэдэ сама спускается по лестнице, держась за перила.¦Morning. At last there's no coughing at the inn. Kaede comes down the stairs by herself, holding the rail."
     show toru smile at right
     show kaede smile at center
     if owns("oath"):
@@ -258,7 +258,7 @@ label breakfast:
                     $ kitchen = "ban"
                     show toru confused
                     cook gloomy "Відійди від плити. Повільно. Руки так, щоб я бачив.¦Отойди от плиты. Медленно. Руки так, чтобы я видел.¦Step away from the stove. Slowly. Keep your hands where I can see them."
-                    "За столами шепочуться: «До кухні його краще не підпускати». Ніхто не сміється. Каеде ввічливо відсуває від тебе сільничку.¦За столами шепчутся: «К кухне его лучше не подпускать». Никто не смеётся. Каэдэ вежливо отодвигает от тебя солонку.¦People whisper at the tables, “Better keep that one out of the kitchen.” Nobody laughs. Kaede politely moves the salt cellar away from you."
+                    "За столами шепочуться: «До кухні його краще не підпускати». Ніхто не сміється. Каеде нишком відсуває від тебе сільничку.¦За столами шепчутся: «К кухне его лучше не подпускать». Никто не смеётся. Каэдэ потихоньку отодвигает от тебя солонку.¦People whisper at the tables, “Better keep that one out of the kitchen.” Nobody laughs. Kaede quietly moves the salt cellar away from you."
                 "Решту м’яса рятує кухар. Виходить справді смачно. Тільки тебе до плити вже не кличуть.¦Остальное мясо спасает повар. Получается правда вкусно. Только тебя к плите уже не зовут.¦The cook saves the rest of the meat. It turns out delicious. But nobody calls you back to the stove."
             else:
                 me proud "Трохи підгоріло. На моїй батьківщині це зветься «з димком» і коштує вдвічі дорожче.¦Немного подгорело. На моей родине это называется «с дымком» и стоит вдвое дороже.¦Slightly burnt. Where I come from it's called “smoky” and costs twice as much."
@@ -421,7 +421,7 @@ label smithy:
     if owns("oath"):
         flamira thoughtful "Мій дід дихав на ці двері тиждень. Навіть не нагрілися.¦Мой дед дышал на эти двери неделю. Даже не нагрелись.¦My grandfather breathed on that door for a week. It didn't even get warm."
     play sound knock
-    "Тору чемно стукає. По каменю пробігає хвиля світла, і стулки самі роз’їжджаються.¦Тору вежливо стучит. По камню пробегает волна света, и створки сами разъезжаются.¦Toru knocks politely. A wave of light runs across the stone, and the doors slide open by themselves."
+    "Тору стукає. По каменю пробігає хвиля світла, і стулки самі роз’їжджаються.¦Тору стучит. По камню пробегает волна света, и створки сами разъезжаются.¦Toru knocks. A wave of light runs across the stone, and the doors slide open by themselves."
     toru shock "Я… просто постукав.¦Я… просто постучал.¦I… just knocked."
 
     play sound name_glow
@@ -577,7 +577,7 @@ label meanwhile:
     show guard scared at left behind sein
     with dissolve
     if owns("oath"):
-        guard "Пане Герою! Радість! Дракона більше немає! Кажуть, він… пішов снідати з якимось хлопцем. Ввічливо зачинив за собою гори.¦Господин Герой! Радость! Дракона больше нет! Говорят, он… ушёл завтракать с каким-то парнем. Вежливо закрыл за собой горы.¦Sir Hero! Good news! The dragon is gone! They say it… went to breakfast with some fellow. Politely closed the mountains behind it."
+        guard "Пане Герою! Радість! Дракона більше немає! Кажуть, він… пішов снідати з якимось хлопцем. Ще й гори за собою зачинив.¦Господин Герой! Радость! Дракона больше нет! Говорят, он… ушёл завтракать с каким-то парнем. Ещё и горы за собой закрыл.¦Sir Hero! Good news! The dragon is gone! They say it… went to breakfast with some fellow. Even closed the mountains behind it."
     else:
         guard "Пане Герою! Радість! Дракона вже здолали! Кажуть, удвох і за пів хвилини!¦Господин Герой! Радость! Дракона уже одолели! Говорят, вдвоём и за полминуты!¦Sir Hero! Good news! The dragon has been beaten! They say two people did it in half a minute!"
     play sound glass

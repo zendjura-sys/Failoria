@@ -120,10 +120,10 @@ translate english fairy_village_14567570:
     fairy_elder smile "Bow, children. That lad has a dragon's eyes. And on the other one's shoulder…"
 
 # game/story_11_chapter8.rpy:101
-translate english fairy_village_662c82f2:
+translate english fairy_village_db3c6430:
 
-    # "Двісті фей завмирають. Міні-Елія розправляє плечі. Німб сяє. Вона чекала на це шість розділів."
-    "Two hundred fairies freeze. Mini-Elia squares her shoulders. Her halo shines. She has waited six chapters for this."
+    # "Двісті фей завмирають. Міні-Елія розправляє плечі. Німб сяє. Нарешті її помітили всі."
+    "Two hundred fairies freeze. Mini-Elia squares her shoulders. Her halo shines. At last everyone has noticed her."
 
 # game/story_11_chapter8.rpy:102
 translate english fairy_village_48583461:
@@ -216,10 +216,10 @@ translate english fairy_feast_598b1df8:
     frau laugh "Higher! Even higher! No, people really are terribly heavy!"
 
 # game/story_11_chapter8.rpy:174
-translate english fairy_feast_2bb0eeb9:
+translate english fairy_feast_7b9ddad3:
 
-    # "На третьому колі вас підхоплює дванадцятеро фей. Ти летиш. Недовго. Але летиш."
-    "On the third round twelve fairies pick you up. You fly. Not for long. But you fly."
+    # "На третьому колі вас підхоплює дванадцятеро фей, і ти летиш. Недовго, зате по-справжньому."
+    "On the third round twelve fairies pick you up, and you fly. Not for long, but you really do."
 
 # game/story_11_chapter8.rpy:178
 translate english fairy_feast_e20fb795:

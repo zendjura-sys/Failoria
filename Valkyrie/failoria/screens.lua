@@ -224,11 +224,7 @@ local function progressText()
  local pct=dlTotal>0 and math.min(100,math.floor(dlDone*100/dlTotal)) or 0
  local label=tr('Завантаження','Загрузка','Downloading')
  if dlItem and dlItem~='' then label=label..': '..dlItem end
- local count=dlItemsTotal>0 and (' · '..math.min(dlItemsDone+1,dlItemsTotal)..'/'..dlItemsTotal) or ''
- if dlTotal>0 then
-  return label..' · '..pct..'% ('..formatBytes(dlDone)..' / '..formatBytes(dlTotal)..count..')'
- end
- return label..count
+ return dlTotal>0 and label..', '..pct..'%' or label
 end
 local function drawProgressBar(x,y,w,h)
  bar(x,y,w,h,dlTotal>0 and dlDone/dlTotal or 0,blue)
@@ -353,13 +349,13 @@ local function readPortal()
     overlay='cloud_conflict'
    elseif st=='resolved_server' then
     refreshSlots()
-    alert(tr('Завантажено з хмари (резервну копію збережено)','Загружено из облака (резервная копия сохранена)','Loaded from cloud (backup saved)'))
+    alert(tr('Узято збереження з хмари. Друге лишилося копією.','Взято сохранение из облака. Второе осталось копией.','The cloud save is in use. The other one is kept as a copy.'))
    elseif st=='resolved_client' then
-    alert(tr('Залишено локальну версію (резервну копію збережено)','Оставлена локальная версия (резервная копия сохранена)','Kept local copy (backup saved)'))
+    alert(tr('Узято збереження з цього пристрою. Друге лишилося копією.','Взято сохранение с этого устройства. Второе осталось копией.','The save from this device is in use. The other one is kept as a copy.'))
    elseif st=='created' or st=='updated' or st=='unchanged' then
-    alert(tr('Синхронізовано з хмарою · v'..tostring(cloud.revision or 1),'Синхронизировано с облаком · v'..tostring(cloud.revision or 1),'Synced with cloud · v'..tostring(cloud.revision or 1)))
+    alert(tr('Збережено в хмарі.','Сохранено в облаке.','Saved to the cloud.'))
    elseif st=='offline' then
-    alert(tr('Немає зв’язку. Локальне збереження в безпеці.','Нет связи. Локальное сохранение в безопасности.','Offline. Local save is safe.'))
+    alert(tr('Немає зв’язку. Гру збережено на пристрої.','Нет связи. Игра сохранена на устройстве.','No connection. The game is saved on this device.'))
    end
   end
  end
@@ -448,13 +444,11 @@ local function systemFrame(tone,x,y,w,h,tag,accent)
    local run=(ticks*1.6)%(h+160)-80
    if run>10 and run<h-34 then shade(x+12,y+run,w-24,22,fade(edge,0),fade(edge,.16)) end
   end
- else
-  for _,c in ipairs{{x+22,y+22},{x+w-22,y+22},{x+22,y+h-22},{x+w-22,y+h-22}} do icon('star',c[1]-8,c[2]-8,16,edge) end
  end
  if tag then
   local tw=wide(tag,17,'bold')+64
   plate(x+w/2-tw/2,y-20,tw,40,tone=='guild' and 6 or 20,dark and 0x0b1030ff or edge,edge,10)
-  icon(tone=='eye' and 'eye' or tone=='guild' and 'quest' or tone=='heaven' and 'star' or tone=='toru' and 'quick' or 'target',x+w/2-tw/2+14,y-9,18,dark and edge or white)
+  icon(tone=='eye' and 'eye' or tone=='guild' and 'quest' or tone=='heaven' and 'petal' or tone=='toru' and 'quick' or 'target',x+w/2-tw/2+14,y-9,18,dark and edge or white)
   txt(tag,x+w/2-tw/2+36,y-20,tw-46,40,17,dark and t[4] or white,'bold')
  end
  return t[4],t[5],dark
@@ -515,7 +509,7 @@ function chapterAt(pc,stack)
  end
  return known and P[known]
 end
-local function chapterTitle(op) return op and lang(op[2])..'  ·  '..lang(op[3]) or 'Failoria' end
+local function chapterTitle(op) return op and lang(op[2])..'. '..lang(op[3]) or 'Failoria' end
 local stands={} -- Where everybody stands now: they step aside softly.
 local lit={} -- Who speaks has the true colours, everybody else is darker.
 local function light(k,speaks)
@@ -623,14 +617,13 @@ local function lobby()
   local y=258+(i-1)*66
   local enabled=i~=1 or resume
   local active=enabled and selected==row[1]
-  local x=active and 146 or 138
+  local x=active and 122 or 104
   local c=active and white or enabled and 0xfff4cfff or 0xfff4cf70
-  if active then draw('image','gui/icon/glow.svg',84,y+1,64,64,0xffe9a8d0) end
-  icon('star',active and 101 or 104,y+(active and 18 or 21),active and 30 or 24,c)
+  if active then plate(100,y+12,5,42,2.5,0xffe9a8ff) end
   caps(row[2],x,y,66,36,c)
   if enabled then hot(row[1],70,y,440,66) end
  end
- txt('v'..GAME_VERSION..'  ·  GCDEV Studio',38,677,420,30,18,0xffffffd8,'textLeft')
+ txt(tr('Версія ','Версия ','Version ')..GAME_VERSION,38,677,420,30,18,0xffffffd8,'textLeft')
  button('langnext',({'UA','RU','EN'})[options.lang],1168,28,72,50,false,nil,22,'nightpill')
  -- The card of the player stays dark: it stands out on the bright picture.
  local x,y=788,498
@@ -640,7 +633,7 @@ local function lobby()
  local status,tone=onlineState()
  local sw=wide(status,18)+44
  txt(accountName and accountName~='' and accountName or playerName(options.profiles[options.active]),x+118,y+18,460-118-sw-34,42,28,white,'titleLeft')
- txt(save and lang(save.chapter[2])..'  ·  '..tr('рівень ','уровень ','level ')..save.level or tr('Пригода ще попереду','Приключение ещё впереди','The adventure awaits'),x+118,y+60,320,30,20,muted,'textLeft')
+ txt(save and lang(save.chapter[2])..', '..tr('рівень ','уровень ','level ')..save.level or tr('Пригода ще попереду','Приключение ещё впереди','The adventure awaits'),x+118,y+60,320,30,20,muted,'textLeft')
  plate(x+460-sw-20,y+20,sw,36,18,fade(tone,.2),fade(tone,.75))
  plate(x+460-sw-4,y+33,10,10,5,tone)
  txt(status,x+460-sw+14,y+20,sw-30,36,18,tone,'textLeft')
@@ -661,7 +654,7 @@ local function header()
  shade(-10,-10,1300,128,0x10164ab4,0x10164a00)
  local op=S.current and chapterAt(S.current,S.stack)
  if op then
-  local t=lang(op[2])..'  //  '..lang(op[3])
+  local t=lang(op[2])..'. '..lang(op[3])
   txt(t,41,24,760,46,25,0x10164ab0,'textLeft');txt(t,40,22,760,46,25,white,'textLeft')
  end
  local x=1186
@@ -740,8 +733,7 @@ local function badge(rank,x,y,h)
  return w
 end
 local function divider(x,y,w,c)
- box(x,y,w/2-26,1.5,c);box(x+w/2+26,y,w/2-26,1.5,c)
- icon('star',x+w/2-9,y-8,18,c)
+ box(x,y,w,1.5,c)
 end
 local function chapterView(o,elapsed)
  local tone=({flame=0xffb48cff,clock=0xffe9b8ff,portal=0xa9dcffff,page=0xf8dfb4ff})[o[5]]
@@ -772,7 +764,7 @@ local function summary(o)
  local y=(720-h)/2
  systemFrame('heaven',150,y,980,h)
  txt(text(o[2]),190,y+16,900,66,42,navy,'title')
- txt(S.hero..'   ·   '..tr('рівень ','уровень ','level ')..(1+S.xp//60)..'   ·   '..tr('монет: ','монет: ','coins: ')..format(S.coins),190,y+78,900,38,24,soft)
+ txt(S.hero..', '..tr('рівень ','уровень ','level ')..(1+S.xp//60)..', '..tr('монет: ','монет: ','coins: ')..format(S.coins),190,y+78,900,38,24,soft)
  divider(190,y+130,900,0x434b7470)
  local n=math.ceil(#all/rows)
  for i,k in ipairs(all) do img('images/skill/'..k..'.webp',640-math.min(n,#all)*62/2+(i-1)%n*62,y+150+((i-1)//n)*64,56,56) end
@@ -1003,7 +995,7 @@ local function bag()
  window(70,34,1140,652)
  txt(tr('Сумка','Сумка','Bag'),110,50,240,58,35,navy,'boldLeft')
  local x=1172
- for _,v in ipairs{{'coin',format(S.coins)},{'heart',S.health..' / 100'},{'star',tr('Рівень ','Уровень ','Level ')..(S.xp//60+1)},{'user',S.hero~='' and S.hero or tr('Герой','Герой','Hero')}} do
+ for _,v in ipairs{{'coin',format(S.coins)},{'heart',S.health..' / 100'},{'shield',tr('Рівень ','Уровень ','Level ')..(S.xp//60+1)},{'user',S.hero~='' and S.hero or tr('Герой','Герой','Hero')}} do
   local w=wide(v[2],21)+62
   x=x-w
   plate(x,56,w,46,23,0xffffffa0,0xffffffd0)
@@ -1088,9 +1080,9 @@ local function settings()
   row(tr('Розмір','Размер','Size'),r,422,22);segment({{'size1','А'},{'size2','А+'},{'size3','А++'}},r+196,392,286,60,'size'..options.textSize)
   row(tr('Мова','Язык','Language'),r,504,22);segment({{'lang1','Укр'},{'lang2','Рус'},{'lang3','Eng'}},r+196,474,286,60,'lang'..options.lang)
  elseif settingsTab=='screen' then
-  for i,r in ipairs{{'motion',tr('Анімація','Анимация','Animation'),tr('Плавні переходи, подих героїв, рух фону','Плавные переходы, дыхание героев, движение фона','Smooth changes, breathing heroes, moving scenes')},
-   {'evening',tr('Вечірнє світло','Вечерний свет','Evening light'),tr('Теплий відтінок на відкритих місцях','Тёплый оттенок на открытых местах','A warm tint outdoors')},
-   {'motes',tr('Вогники й пелюстки','Огоньки и лепестки','Lights and petals'),tr('Вимкни, якщо вони заважають','Выключи, если они мешают','Turn off if they distract you')}} do
+  for i,r in ipairs{{'motion',tr('Анімація','Анимация','Animation'),tr('Вимкни, якщо гра гальмує','Выключи, если игра тормозит','Turn off if the game is slow')},
+   {'evening',tr('Вечірнє світло','Вечерний свет','Evening light'),tr('Увечері вулиці тепліші','Вечером улицы теплее','Streets look warmer in the evening')},
+   {'motes',tr('Вогники й пелюстки','Огоньки и лепестки','Lights and petals'),tr('Летять над сценою','Летают над сценой','They drift over the scene')}} do
    local y=150+(i-1)*116
    plate(110,y,1060,98,20,0xffffff80,0xffffffc8)
    txt(r[2],140,y+12,780,40,25,navy,'boldLeft');txt(r[3],140,y+50,780,34,20,soft,'textLeft')
@@ -1100,7 +1092,7 @@ local function settings()
   local p=options.profiles[options.active]
   face('hero','joy',116,160,120)
   txt(accountName and accountName~='' and accountName or playerName(p),266,164,600,54,34,navy,'boldLeft')
-  txt((onlineState())..'   ·   ID: '..p.id,266,216,700,38,22,soft,'textLeft')
+  txt('ID '..p.id..', '..onlineState(),266,216,700,38,22,soft,'textLeft')
   button('accounts',tr('Гравці на цьому пристрої','Игроки на этом устройстве','Players on this device'),110,320,520,66,false,'user')
   button('rename',tr('Змінити ім’я','Изменить имя','Rename'),650,320,520,66,false,'pen')
   button('awards',tr('Нагороди','Награды','Awards'),110,404,520,66,false,'cup')
@@ -1110,7 +1102,7 @@ local function settings()
  else
   img('gui/title/failoria.png',110,146,330,110)
   txt(tr('Версія ','Версия ','Version ')..GAME_VERSION,480,150,680,40,26,navy,'boldLeft')
-  txt('GCDEV Studio  ·  Valkyrie Game Engine',480,192,680,36,22,soft,'textLeft')
+  txt('GCDEV Studio, Valkyrie Game Engine',480,192,680,36,22,soft,'textLeft')
   for i,v in ipairs{{'updates',tr('Що нового','Что нового','What’s new'),'news'},{'help',tr('Як грати','Как играть','How to play'),'help'},{'credits',tr('Автори звуків і музики','Авторы звуков и музыки','Sound and music authors'),'sound'},{'catalog',tr('Сайт гри','Сайт игры','Website'),'globe'}} do
    button(v[1],v[2],110,262+(i-1)*76,1060,64,false,v[3],24)
   end
@@ -1166,7 +1158,7 @@ local function saves()
    plate(x,y,346,230,20,selected==id and white or 0xffffff88,selected==id and blue or 0xffffffd0,6)
    if s then
     placePicture(s.place,x+10,y+10,326,128)
-    txt(s.hero..'  ·  '..tr('рівень ','уровень ','level ')..s.level,x+18,y+142,310,30,21,navy,'boldLeft')
+    txt(s.hero..', '..tr('рівень ','уровень ','level ')..s.level,x+18,y+142,310,30,21,navy,'boldLeft')
     txt(chapterTitle(s.chapter),x+18,y+171,310,26,18,soft,'textLeft')
     txt(s.saved~='' and s.saved or tr('Раніше','Ранее','Earlier'),x+18,y+198,310,24,17,soft,'textLeft')
    elseif s==false then
@@ -1186,7 +1178,7 @@ local function saves()
  button('close',tr('Готово','Готово','Done'),962,610,210,58,true,nil,23)
 end
 local awardList={
- {'skills','star','Шість дарів¦Шесть даров¦Six gifts','Обрати навички в Системи¦Выбрать навыки у Системы¦Choose skills from the System',function() return #S.skills>0 end},
+ {'skills','check','Шість дарів¦Шесть даров¦Six gifts','Обрати навички в Системи¦Выбрать навыки у Системы¦Choose skills from the System',function() return #S.skills>0 end},
  {'sword','sword','Озброєний¦Вооружён¦Armed','Узяти меч у руки¦Взять меч в руки¦Equip the sword',function() return S.worn.sword end},
  {'awake','quick','Пробудження¦Пробуждение¦Awakening','Пробудити п’ять навичок¦Пробудить пять навыков¦Awaken five skills',function() return #S.awakened>=5 end},
  {'level','shield','Бувалий¦Бывалый¦Seasoned','Досягти 10 рівня¦Достичь 10 уровня¦Reach level 10',function() return S.xp//60+1>=10 end},
@@ -1225,7 +1217,7 @@ local function addons()
  window(70,36,1140,648)
  local tabbed=#library>0 or #dlcItems>0 or phase~='' or dlActive
  txt(tr('Моди та доповнення','Моды и дополнения','Mods and add-ons'),110,56,440,54,30,navy,'boldLeft')
- if tabbed then segment({{'modsTab:mods',tr('Моди','Моды','Mods')..' · '..#library},{'modsTab:dlc','DLC · '..#dlcItems}},600,54,470,58,'modsTab:'..modsTab) end
+ if tabbed then segment({{'modsTab:mods',tr('Моди','Моды','Mods')..(#library>0 and ' '..#library or '')},{'modsTab:dlc',tr('Доповнення','Дополнения','Add-ons')..(#dlcItems>0 and ' '..#dlcItems or '')}},600,54,470,58,'modsTab:'..modsTab) end
  cross(1130,56)
  local y=132
  if dlActive then drawProgressBar(110,y,1060,34);y=y+46 end
@@ -1234,7 +1226,7 @@ local function addons()
  if #list==0 then
   A.draw{'image','images/bg pier.jpg',110,y,620,349,fade(white,veil),22,radius=20}
   txt(isDlc and tr('Доповнень ще немає. Вони з’являться тут, щойно ти їх отримаєш на сайті.','Дополнений пока нет. Они появятся здесь, как только ты получишь их на сайте.','No add-ons yet. They appear here as soon as you get them on the website.')
-   or tr('Тут живуть історії інших авторів. Спробуй приклад або знайди нові в каталозі.','Здесь живут истории других авторов. Попробуй пример или найди новые в каталоге.','Stories by other authors live here. Try the sample or find more in the catalog.'),764,y+10,406,330,25,navy,'textLeft')
+   or tr('Модів ще немає. Установи приклад або вибери щось у каталозі.','Модов пока нет. Установи пример или выбери что-нибудь в каталоге.','No mods yet. Install the sample or pick something in the catalog.'),764,y+10,406,330,25,navy,'textLeft')
  else
   page=math.max(1,math.min(page,math.ceil(#list/3)))
   for i=1,3 do
@@ -1248,7 +1240,7 @@ local function addons()
     else
      local ev=evaluateMod(m)
      off=ev.disabled;key='toggleMod:'..m.id
-     note='v'..tostring(m.version)..(ev.blocked and '  ·  '..tr('не підходить','не подходит','blocked') or '')
+     note=tr('версія ','версия ','version ')..tostring(m.version)..(ev.blocked and ', '..tr('не підходить','не подходит','blocked') or '')
      hot('story'..n,110,top,930,74)
     end
     plate(110,top,1060,74,18,off and 0xffffff55 or 0xffffffa0,0xffffffc8)
@@ -1282,8 +1274,8 @@ local function players()
  end
  button('rename',tr('Змінити ім’я','Изменить имя','Rename'),308,top+h-208,664,62,false,'pen')
  if phase=='guest' or phase=='browser' or phase=='signing' then button('gate',tr('Увійти в акаунт','Войти в аккаунт','Sign in'),308,top+h-106,664,64,false,nil,24,'main')
- elseif phase~='' then button('disconnect',(accountName or '')..'  ·  '..tr('Вийти','Выйти','Sign out'),308,top+h-106,664,64,false,'exit',22)
- else txt(tr('Гра без мережі: усе зберігається на пристрої.','Игра без сети: всё хранится на устройстве.','Offline mode: everything stays on this device.'),308,top+h-98,664,56,20,soft) end
+ elseif phase~='' then button('disconnect',tr('Вийти з акаунта','Выйти из аккаунта','Sign out'),308,top+h-106,664,64,false,'exit',22)
+ else txt(tr('Збереження лишаються на цьому пристрої.','Сохранения остаются на этом устройстве.','Saves stay on this device.'),308,top+h-98,664,56,20,soft) end
 end
 local function conflictWindow()
  window(110,50,1060,620,tr('Дві версії збереження','Две версии сохранения','Two versions of your save'))
@@ -1296,7 +1288,7 @@ local function conflictWindow()
   icon(c[3],x+28,230,36,blue);txt(c[1],x+78,224,380,48,26,navy,'boldLeft')
   txt(tostring(m.chapter or 'Failoria'),x+28,286,424,66,23,navy,'textLeft')
   bar(x+28,362,424,18,math.min(1,(tonumber(m.progress_pct) or 0)/100),blue)
-  txt(tr('Пройдено ','Пройдено ','Progress ')..tostring(m.progress_pct or 0)..'%  ·  '..tr('версія ','версия ','version ')..tostring(m[c[4]] or 0),x+28,388,424,34,20,soft,'textLeft')
+  txt(tr('Пройдено ','Пройдено ','Progress ')..tostring(m.progress_pct or 0)..'%',x+28,388,424,34,20,soft,'textLeft')
   txt(when(m.client_saved_at),x+28,424,424,32,20,soft,'textLeft')
   if m.device_name and m.device_name~='' then txt(tostring(m.device_name),x+28,458,424,32,20,soft,'textLeft') end
  end
@@ -1473,7 +1465,7 @@ local function popup()
   window(150,50,980,620,lang(entry[2]),true)
   txt(tr('Версія ','Версия ','Version ')..entry[1],190,112,700,36,22,blue,'boldLeft')
   local y=170
-  for _,t in ipairs(entry[3]) do icon('star',192,y+3,22,blue);y=y+para(lang(t),232,y,850,24,navy)+20 end
+  for _,t in ipairs(entry[3]) do plate(198,y+11,9,9,4.5,blue);y=y+para(lang(t),232,y,850,24,navy)+20 end
   pageButtons(#D.updates,640,596)
  else
   window(150,70,980,580,tr('Як грати','Как играть','How to play'),true)
@@ -1508,11 +1500,11 @@ local function systemWindow(o,k)
   if S.roll and S.got and S.roll[1]~=S.got then
    local lost=D.SKILLS[S.roll[1]]
    rows[2]={'quick',tr('«%s» (%s) спалахнула й згасла: шанс був %d%%. Наступне диво матиме +%d%%.','«%s» (%s) вспыхнул и погас: шанс был %d%%. У следующего чуда будет +%d%%.','“%s” (%s) flashed and faded: the chance was %d%%. The next wonder gets +%d%%.'):format(lang(lost[2]),ranks[lost[1]][2],S.roll[2],S.spark)}
-  elseif S.roll and S.got and S.roll[2]<100 then rows[2]={'star',tr('Удача! Шанс був %d%%.','Удача! Шанс был %d%%.','Lucky! The chance was %d%%.'):format(S.roll[2])} end
+  elseif S.roll and S.got and S.roll[2]<100 then rows[2]={'petal',tr('Удача! Шанс був %d%%.','Удача! Шанс был %d%%.','Lucky! The chance was %d%%.'):format(S.roll[2])} end
  elseif k=='quest_close' then
   local q=D.QUESTS[o[2]+1]
   head=lang(q[1]);pic={}
-  if S.reward[1]>0 then rows[1]={'star','+'..S.reward[1]..' XP'} end
+  if S.reward[1]>0 then rows[1]={'quick','+'..S.reward[1]..' XP'} end
   if S.reward[2]>0 then rows[#rows+1]={'coin','+'..format(S.reward[2])} end
   for _,p in ipairs(q[3]) do pic[#pic+1]=itemPicture(p[1]) end
  elseif k=='alien_note' then head=text(o[2]);for i=3,last do rows[#rows+1]={tone=='eye' and 'close' or 'mark',text(o[i])} end
@@ -1569,7 +1561,7 @@ local function systemWindow(o,k)
    if k=='inspect' then
     plate(x+36,at,w-72,h,12,low,rim)
     face(r[1],({sein='smug',lisa='proud',nei='joy',soara='proud'})[r[1]],x+50,at+12,68)
-    txt(r[2]..'  ·  '..r[4],x+138,at+10,500,36,24,ink,'boldLeft')
+    txt(r[2],x+138,at+10,300,36,24,ink,'boldLeft');txt(r[4],x+154+wide(r[2],24,'bold'),at+10,300,36,20,quiet,'textLeft')
     txt(r[5],x+138,at+46,w-200,34,20,quiet,'textLeft')
     txt(tr('рівень ','уровень ','level ')..r[3],x+w-226,at+10,170,36,21,quiet,'bold')
    elseif type(r)=='table' and r[1]=='pair' then
@@ -1609,7 +1601,7 @@ local function countdown(x,y)
 end
 local function catching(words,pic,word)
  melt(tones.own[6])
- local ink=systemFrame('own',150,120,980,440,tr('МИТЬ','МИГ','MOMENT'),0xffc24aff)
+ local ink=systemFrame('own',150,120,980,440,nil,0xffc24aff)
  txt(words,260,150,760,112,28,ink)
  plate(290,322,700,24,12,0xffffff30,0xffffff50)
  plate(640-S.width*700,296,S.width*1400,76,18,0xffc24ac0,0xfff0c0ff)

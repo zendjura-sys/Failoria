@@ -156,10 +156,10 @@ translate english purple_soup_3045e879:
     "Kaede holds out a spoon with both hands. Her tail is still. So, it seems, is the forest."
 
 # game/story_07_chapter5.rpy:127
-translate english purple_soup_fad688af:
+translate english purple_soup_c5a46ca4:
 
-    # "Ти ковтаєш. Чекаєш смерті. Смерть не приходить. Приходить добавка."
-    "You swallow. You wait for death. Death doesn't come. A second helping does."
+    # "Ти ковтаєш і чекаєш смерті. Замість неї приходить добавка."
+    "You swallow and wait for death. A second helping comes instead."
 
 # game/story_07_chapter5.rpy:128
 translate english purple_soup_dcd4808b:
@@ -174,10 +174,10 @@ translate english purple_soup_1a9fc8b6:
     kaede grateful "Because purple is pretty! …Thank you for going first. Just now you were exactly like a big brother."
 
 # game/story_07_chapter5.rpy:138
-translate english purple_soup_de53e533:
+translate english purple_soup_cd3fdf8a:
 
-    # "Тору їсть. Заплющує око. Друге. Розплющує обидва."
-    "Toru eats. He shuts one eye. Then the other. Then opens both."
+    # "Тору куштує, заплющується й довго мовчить."
+    "Toru takes a spoonful, shuts his eyes and says nothing for a long while."
 
 # game/story_07_chapter5.rpy:139
 translate english purple_soup_4014747c:
@@ -246,10 +246,10 @@ translate english purple_soup_stop_42bb95c2:
     "You never did honk. Somewhere deep inside a horn falls silent, hurt."
 
 # game/story_07_chapter5.rpy:182
-translate english purple_soup_stop_2a64f3b0:
+translate english purple_soup_stop_9d8c71c6:
 
-    # "Ящір гальмує всіма чотирма. Сідає. Нюхає миску. Їсть суп. Виляє хвостом і зносить сосну."
-    "The lizard brakes with all four feet. It sits down. Sniffs the bowl. Eats the soup. Wags its tail and knocks down a pine."
+    # "Ящір гальмує всіма чотирма й нюхає миску. З’їдає суп, виляє хвостом і зносить сосну."
+    "The lizard brakes with all four feet and sniffs the bowl. It eats the soup, wags its tail and knocks down a pine."
 
 # game/story_07_chapter5.rpy:184
 translate english purple_soup_stop_5024a2ba:
@@ -414,10 +414,10 @@ translate english capital_evening_7c67eb1b:
     flamira joy "Hold the scales! Not the ears! THE SCALES!"
 
 # game/story_07_chapter5.rpy:292
-translate english capital_evening_d7241b99:
+translate english capital_evening_dcd8f18b:
 
-    # "Унизу ліхтарі — наче скарб, який ніхто не ховає. Фламіра вперше не рахує."
-    "The lanterns below look like a hoard no one hides. For the first time, Flamira isn't counting."
+    # "Унизу ліхтарі — наче скарб, який ніхто не ховає. Фламіра навіть не намагається їх рахувати."
+    "The lanterns below look like a hoard no one hides. Flamira doesn't even try to count them."
 
 # game/story_07_chapter5.rpy:296
 translate english capital_evening_38baed02:
@@ -624,10 +624,10 @@ translate english throne_room_c5b7e4f2:
     toru sorrow "No. I mean… thank you. But I was thrown out. I'm the one who carries the bags."
 
 # game/story_07_chapter5.rpy:426
-translate english throne_room_1f7fc228:
+translate english throne_room_bfbe0912:
 
-    # "Тору нічого не каже. Але вперше стоїть рівно. Стеля виявляється нижчою, ніж він думав."
-    "Toru says nothing. But for the first time he stands up straight. The ceiling turns out to be lower than he thought."
+    # "Тору нічого не каже, тільки розправляє плечі. Стеля виявляється нижчою, ніж він думав."
+    "Toru says nothing, he only straightens his shoulders. The ceiling turns out to be lower than he thought."
 
 # game/story_07_chapter5.rpy:430
 translate english throne_room_b563c1a6:

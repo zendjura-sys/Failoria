@@ -97,7 +97,7 @@ label date_mia_one:
     me smile "Напишу. З помилками, щоб було що виправляти.¦Напишу. С ошибками, чтобы было что исправлять.¦I will. With mistakes, so you have something to correct."
     show mirel laugh
     play sound bell
-    "Дзвонить дзвін. Обід скінчився сорок хвилин тому. Мія вперше за три роки цього не помітила.¦Звонит колокол. Обед кончился сорок минут назад. Мия впервые за три года этого не заметила.¦The bell rings. Lunch ended forty minutes ago. For the first time in three years, Mia didn't notice."
+    "Дзвонить дзвін. Обід скінчився сорок хвилин тому, а Мія й не помітила.¦Звонит колокол. Обед кончился сорок минут назад, а Мия и не заметила.¦The bell rings. Lunch ended forty minutes ago, and Mia hadn't even noticed."
     $ date_mia = "one"
     return
 
@@ -173,8 +173,8 @@ label date_flamira_two:
         "Сонце сідає. На скелі стає холодно, і Фламіра підсуває хвіст ближче до твоїх ніг.¦Солнце садится. На скале холодает, и Фламира придвигает хвост поближе к твоим ногам.¦The sun is setting. It grows cold, and Flamira moves her tail closer to your feet."
         "Подарувати їй солом’яний капелюх із дірками для рогів¦Подарить ей соломенную шляпу с дырками для рогов¦Give her a straw hat with holes for the horns":
             show flamira shock
-            "Вона міряє його мовчки. Виймає дзеркальце. Ховає дзеркальце. Знову виймає.¦Она примеряет его молча. Достаёт зеркальце. Прячет зеркальце. Снова достаёт.¦She tries it on in silence. Takes out a mirror. Hides the mirror. Takes it out again."
-            flamira love "Мені дарували дівчат, овець і погрози. Капелюх — уперше. Хтось думав про мої роги й не злякався.¦Мне дарили девиц, овец и угрозы. Шляпу — впервые. Кто-то думал о моих рогах и не испугался.¦I've been given maidens, sheep and threats. Never a hat. Someone thought about my horns and wasn't afraid."
+            "Вона мовчки міряє його, дістає дзеркальце, ховає й дістає знову.¦Она молча примеряет её, достаёт зеркальце, прячет и достаёт снова.¦She tries it on in silence, takes out a mirror, hides it and takes it out again."
+            flamira love "Мені дарували дівчат, овець і погрози. А щоб капелюх… Хтось думав про мої роги й не злякався.¦Мне дарили девиц, овец и угрозы. А чтобы шляпу… Кто-то думал о моих рогах и не испугался.¦I've been given maidens, sheep and threats. But a hat… Someone thought about my horns and wasn't afraid."
             $ bond("flamira", 15)
         "«Хочеш, складемо тут багаття? Одне на двох»¦«Хочешь, сложим тут костёр? Один на двоих»¦“Shall we build a fire here? One for the two of us”":
             flamira determined "Відійди, аматоре.¦Отойди, любитель.¦Step aside, amateur."
@@ -384,7 +384,7 @@ label date_urara_two:
         "«Їж. Сьогодні вартую я»¦«Ешь. Сегодня караулю я»¦“Eat. Today I keep watch”":
             show urara shock
             "Ти стаєш спиною до неї й пильнуєш натовп: жонглера, бабусю, підозрілого голуба. За спиною тихо хрустить.¦Ты встаёшь к ней спиной и следишь за толпой: жонглёр, бабушка, подозрительный голубь. За спиной тихо хрустит.¦You turn your back to her and watch the crowd: a juggler, a granny, a suspicious pigeon. Behind you there is a quiet crunch."
-            urara love "Полуниця. Вона була полунична. Я шість років думала, що вишнева… Обернися. Я усміхаюся, а свідків немає.¦Клубника. Она была клубничная. Я шесть лет думала, что вишнёвая… Обернись. Я улыбаюсь, а свидетелей нет.¦Strawberry. It was strawberry. For six years I thought it was cherry… Turn around. I am smiling and there are no witnesses."
+            urara love "Полуниця. Вона була полунична. Я три роки думала, що вишнева… Обернися. Я усміхаюся, а свідків немає.¦Клубника. Она была клубничная. Я три года думала, что вишнёвая… Обернись. Я улыбаюсь, а свидетелей нет.¦Strawberry. It was strawberry. For three years I thought it was cherry… Turn around. I am smiling and there are no witnesses."
             $ bond("urara", 15)
         "Розкусити навпіл: «Тоді ризикуємо разом»¦Разделить пополам: «Тогда рискуем вместе»¦Split it in two: “Then we take the risk together”":
             "Ви їсте по половинці з обличчями людей, які знешкоджують бомбу. Бомба виявляється полуничною.¦Вы едите по половинке с лицами людей, которые обезвреживают бомбу. Бомба оказывается клубничной.¦You each eat half with the faces of people defusing a bomb. The bomb turns out to be strawberry."
@@ -433,7 +433,7 @@ label day_tailor:
     show toru shock at right
     show kaede laugh at center behind toru
     with dissolve
-    "Парадний камзол тримається на Тору рівно один вдих. Ґудзики летять, як стріли. Кравчиня ховається під стіл не вперше.¦Парадный камзол держится на Тору ровно один вдох. Пуговицы летят, как стрелы. Портниха прячется под стол не впервые.¦The dress coat lasts on Toru for exactly one breath. Buttons fly like arrows. The tailor hides under the table, and not for the first time."
+    "Парадний камзол тримається на Тору рівно один вдих. Ґудзики летять, як стріли. Кравчиня вже знає, коли ховатися під стіл.¦Парадный камзол держится на Тору ровно один вдох. Пуговицы летят, как стрелы. Портниха уже знает, когда прятаться под стол.¦The dress coat lasts on Toru for exactly one breath. Buttons fly like arrows. The tailor already knows when to dive under the table."
     toru sorrow "Зашийте якось. Я просто не дихатиму до ранку.¦Зашейте как-нибудь. Я просто не буду дышать до утра.¦Sew it up somehow. I'll just not breathe until morning."
     $ bond("toru", 8)
     $ bond("kaede", 8)
@@ -535,7 +535,7 @@ label love_mia:
 label love_marianna:
     scene bg cg_dance_marianna with turn("page")
     show marianna love with dissolve
-    "Маріанна не рахує кроків. Уперше в житті. Її сукня розлітається колом, і свічки нахиляються слідом, наче теж хочуть танцювати.¦Марианна не считает шагов. Впервые в жизни. Её платье разлетается кругом, и свечи клонятся следом, будто тоже хотят танцевать.¦Marianna does not count her steps. For the first time in her life. Her dress spins into a circle, and the candles lean after it as if they wanted to dance too."
+    "Маріанна забула рахувати кроки. Її сукня розлітається колом, і свічки нахиляються слідом, наче теж хочуть танцювати.¦Марианна забыла считать шаги. Её платье разлетается кругом, и свечи клонятся следом, будто тоже хотят танцевать.¦Marianna has forgotten to count her steps. Her dress spins into a circle, and the candles lean after it as if they wanted to dance too."
     scene bg capital_gate_night with turn("page")
     play music love_theme fadein 2.0
     play ambience night fadein 2.0
@@ -571,12 +571,12 @@ label love_urara:
             play music love_theme fadein 2.0
             show urara love
             "Вона видихає. Потім дуже серйозно, як роблять усе важливе, бере твоє обличчя в долоні й цілує.¦Она выдыхает. Потом очень серьёзно, как делают всё важное, берёт твоё лицо в ладони и целует.¦She breathes out. Then, very seriously, as one does all important things, she takes your face in her hands and kisses you."
-            urara joy "Одинадцять… дванадцять… Я збилася з рахунку. Уперше.¦Одиннадцать… двенадцать… Я сбилась со счёта. Впервые.¦Eleven… twelve… I've lost count. For the first time."
+            urara joy "Одинадцять… дванадцять… Я збилася з рахунку. Зі мною такого не буває.¦Одиннадцать… двенадцать… Я сбилась со счёта. Со мной такого не бывает.¦Eleven… twelve… I've lost count. That never happens to me."
             $ heart_urara = True
             $ sweetheart = "urara"
             $ bond("urara", 35)
         "«Залишся моїм найкращим напарником»¦«Останься моим лучшим напарником»¦“Stay my best partner”":
-            urara smile "Напарник. Це слово я теж шість років не вимовляла. Приймаю.¦Напарник. Это слово я тоже шесть лет не произносила. Принимаю.¦Partner. I haven't said that word for six years either. I accept."
+            urara smile "Напарник. Цього слова я теж три роки не вимовляла. Приймаю.¦Напарник. Это слово я тоже три года не произносила. Принимаю.¦Partner. I haven't said that word for three years either. I accept."
     return
 
 label love_flamira:
@@ -615,7 +615,7 @@ label love_elia:
     elia shy "У мене один танець. Потім мене помітять. Я вивчила кроки за книжкою, але книжка була догори дриґом.¦У меня один танец. Потом меня заметят. Я выучила шаги по книжке, но книжка была вверх ногами.¦I have one dance. Then they'll notice me. I learned the steps from a book, but the book was upside down."
     scene bg cg_dance_elia with Dissolve(0.8)
     show elia joy
-    "Ви танцюєте задом наперед, і це найкращий танець на балу. Годинники на стелі вперше показують час: «зараз».¦Вы танцуете задом наперёд, и это лучший танец на балу. Часы на потолке впервые показывают время: «сейчас».¦You dance backwards, and it is the best dance of the ball. For the first time the clocks on the ceiling show a time: “now”."
+    "Ви танцюєте задом наперед, і це найкращий танець на балу. На годинниках без стрілок з’являється час: «зараз».¦Вы танцуете задом наперёд, и это лучший танец на балу. На часах без стрелок появляется время: «сейчас».¦You dance backwards, and it is the best dance of the ball. The clocks without hands now show a time: “now”."
     elia love "Я переплутала адресу, хворобу й вантажівку. Але щоразу, як перечитую твій рядок, думаю: це єдина помилка, якої я не хочу виправляти.¦Я перепутала адрес, болезнь и грузовик. Но каждый раз, перечитывая твою строку, думаю: это единственная ошибка, которую я не хочу исправлять.¦I mixed up the address, the illness and the truck. But each time I reread your line I think: this is the only mistake I don't want to correct."
     menu:
         "Німб сповз на одне вухо. Вона не поправляє.¦Нимб сполз на одно ухо. Она не поправляет.¦Her halo has slipped over one ear. She does not fix it."

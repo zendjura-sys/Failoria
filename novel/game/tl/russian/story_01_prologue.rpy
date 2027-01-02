@@ -414,10 +414,10 @@ translate russian fangs_2ee4143d:
     lisa rage "Вот тебе за наглость! Искра!"
 
 # game/story_01_prologue.rpy:230
-translate russian fangs_97c958d6:
+translate russian fangs_8c91f6e7:
 
-    # "Щит «Я Не Винен!» чемно повертає іскру власниці. Криси капелюха димлять."
-    "Щит «Я Не Виноват!» вежливо возвращает искру владелице. Поля шляпы дымятся."
+    # "Щит «Я Не Винен!» відбиває іскру просто в капелюх власниці. Криси димлять."
+    "Щит «Я Не Виноват!» отбивает искру прямо в шляпу владелицы. Поля дымятся."
 
 # game/story_01_prologue.rpy:231
 translate russian fangs_15781a5a:
@@ -970,8 +970,8 @@ translate russian strings:
     new "Богиня"
 
     # game/story_01_prologue.rpy:9
-    old "Елія · у думках"
-    new "Элия · в мыслях"
+    old "Елія, у думках"
+    new "Элия, в мыслях"
 
     # game/story_01_prologue.rpy:12
     old "Тору"
@@ -1194,8 +1194,8 @@ translate russian strings:
     new "Конец пролога"
 
     # game/story_01_prologue.rpy:534
-    old "[hero] · рівень [level()] · монет: [thousands(coins)]"
-    new "[hero] · уровень [level()] · монет: [thousands(coins)]"
+    old "[hero], рівень [level()], монет: [thousands(coins)]"
+    new "[hero], уровень [level()], монет: [thousands(coins)]"
 
     # game/story_01_prologue.rpy:537
     old "Пробудилося в дорозі: [len(awakened)]"

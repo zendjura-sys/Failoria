@@ -168,10 +168,10 @@ translate english elf_bet_747aed6f:
     elf_elder proud "Our guests wish to see the Tower? Please do. The door is over there. It has been locked for three hundred generations. Open it, and look all you like."
 
 # game/story_13_chapter10.rpy:143
-translate english elf_bet_07c83738:
+translate english elf_bet_a59aa9f1:
 
-    # "Ельфи чемно хихикають. Хтось виносить стільці. Схоже, ламання дверей тут — головна розвага на свята."
-    "The elves giggle politely. Someone brings out chairs. Attempting the door appears to be the local holiday entertainment."
+    # "Ельфи хихикають у рукави. Хтось виносить стільці. Схоже, ламання дверей тут — головна розвага на свята."
+    "The elves giggle into their sleeves. Someone brings out chairs. Attempting the door appears to be the local holiday entertainment."
 
 # game/story_13_chapter10.rpy:144
 translate english elf_bet_2e04a5e3:
@@ -240,10 +240,10 @@ translate english elf_bet_lock_0b0b9d22:
     alusha angry "Congratulations. I've just been given the night watch. For life."
 
 # game/story_13_chapter10.rpy:193
-translate english tower_inside_1c32c539:
+translate english tower_inside_7e7a160b:
 
-    # "Посеред зали лежить яйце завбільшки з хату. Воно тепле. Воно хропе. У такт йому тихо хропе Розуке на руці Тору."
-    "In the middle of the hall lies an egg the size of a cottage. It is warm. It is snoring. On Toru's hand Rozuke quietly snores along."
+    # "Посеред зали лежить яйце завбільшки з хату. Воно тепле й хропе. У такт йому тихо хропе Розуке на твоїй руці."
+    "In the middle of the hall lies an egg the size of a cottage. It is warm, and it is snoring. On your hand Rozuke quietly snores along."
 
 # game/story_13_chapter10.rpy:195
 translate english tower_inside_9f647783:
@@ -300,10 +300,10 @@ translate english tower_inside_be1a27c2:
     me confused "She knew about the door before we did. She could have warned us."
 
 # game/story_13_chapter10.rpy:225
-translate english tower_inside_03ea9f96:
+translate english tower_inside_7a509b6f:
 
-    # me thoughtful "Вона вибачається. Вперше. Отже, вона не просто підписує листівки."
-    me thoughtful "She's apologising. For the first time. So she doesn't just sign postcards."
+    # me thoughtful "Вона вибачається. Отже, вона не просто підписує листівки."
+    me thoughtful "She's apologising. So she doesn't just sign postcards."
 
 # game/story_13_chapter10.rpy:231
 translate english tower_inside_6e7b565a:
@@ -350,8 +350,8 @@ translate english strings:
     new "SKILL PIGGY BANK: SMASHED"
 
     # game/story_13_chapter10.rpy:71
-    old "Накопичено за п’ять років носіння сумок."
-    new "Saved up over five years of carrying bags."
+    old "Накопичено за шість років носіння сумок."
+    new "Saved up over six years of carrying bags."
 
     # game/story_13_chapter10.rpy:71
     old "Отримано: «Око дракона», «Гладь улюбленця — він сильнішає»."

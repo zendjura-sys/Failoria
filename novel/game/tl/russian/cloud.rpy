@@ -70,8 +70,8 @@ translate russian strings:
     new "Пока нет сохранения"
 
     # game/cloud.rpy:109
-    old "[player_name] · Завдання [task_number] · [experience] XP"
-    new "[player_name] · Задание [task_number] · [experience] XP"
+    old "[player_name], Завдання [task_number], [experience] XP"
+    new "[player_name], Задание [task_number], [experience] XP"
 
     # game/cloud.rpy:111
     old "Несумісне збереження"

@@ -258,10 +258,10 @@ translate english big_tail_a47e5633:
     tailor proud "Red! Fit for a general!"
 
 # game/story_04_chapter2.rpy:158
-translate english big_tail_80d6912b:
+translate english big_tail_bf6dee35:
 
-    # "Каеде ввічливо хитає головою. Хвіст хитає теж, але рішучіше."
-    "Kaede politely shakes her head. Her tail does the same, more firmly."
+    # "Каеде хитає головою. Хвіст хитає теж, але рішучіше."
+    "Kaede shakes her head. Her tail does the same, more firmly."
 
 # game/story_04_chapter2.rpy:162
 translate english big_tail_abdc801f:
@@ -354,10 +354,10 @@ translate english deeper_salt_7a4f1065:
     "Toru has another taste. And without a word he hands you the ladle. For keeps."
 
 # game/story_04_chapter2.rpy:238
-translate english deeper_salt_c1b7847a:
+translate english deeper_salt_e26b85f2:
 
-    # "Поки ти цілився, вода википіла. У казанку лежить сіль. Просто сіль. Трохи підсмажена."
-    "While you were taking aim, the water boiled away. There is salt in the pot. Only salt. Lightly fried."
+    # "Поки ти цілився, вода википіла. У казанку лежить підсмажена сіль."
+    "While you were taking aim, the water boiled away. There is fried salt in the pot."
 
 # game/story_04_chapter2.rpy:240
 translate english deeper_salt_411facef:
@@ -396,10 +396,10 @@ translate english deeper_salt_eb15f405:
     "Toru cooks in silence, like a man facing execution. The soup is perfect. So perfect that it glows a little."
 
 # game/story_04_chapter2.rpy:255
-translate english deeper_salt_f93ef8d0:
+translate english deeper_salt_a1e6af9d:
 
-    # toru smile "Я десять років готував для загону. Вони казали, що їжа береться сама."
-    toru smile "I cooked for my old party for ten years. They thought food just happened."
+    # toru smile "Я шість років готував для загону. Вони казали, що їжа береться сама."
+    toru smile "I cooked for my old party for six years. They thought food just happened."
 
 # game/story_04_chapter2.rpy:256
 translate english deeper_salt_4cdbdb7b:
@@ -486,10 +486,10 @@ translate english night_talk_a923c517:
     me thoughtful "And now you've made them a window. Nineteen floors long."
 
 # game/story_04_chapter2.rpy:294
-translate english night_talk_c43007ce:
+translate english night_talk_f593d1e4:
 
-    # "Тору сміється. Уперше на повний голос. Десь угорі відвалюється ще шматок стелі."
-    "Toru laughs. Out loud, for the first time. Somewhere above another piece of ceiling falls off."
+    # "Тору сміється на повний голос. Десь угорі відвалюється ще шматок стелі."
+    "Toru laughs out loud. Somewhere above another piece of ceiling falls off."
 
 # game/story_04_chapter2.rpy:298
 translate english night_talk_8ee33798:
@@ -666,10 +666,10 @@ translate english core_hall_touch_b4a1e28b:
     core "TIME IS UP. COUNTING IT AS TWO AND A HALF PALMS."
 
 # game/story_04_chapter2.rpy:400
-translate english core_hall_touch_23f98f29:
+translate english core_hall_touch_45eb0f20:
 
-    # kaede laugh "Хазяїне, ви — половинка! Нічого, ми вас доповнимо!"
-    kaede laugh "Master, you're the half! Don't worry, we'll make up the rest!"
+    # kaede laugh "[hero], ти — половинка! Нічого, ми тебе доповнимо!"
+    kaede laugh "[hero], you're the half! Don't worry, we'll make up the rest!"
 
 # game/story_04_chapter2.rpy:402
 translate english core_hall_touch_1974ace4:
@@ -744,10 +744,10 @@ translate english core_hall_touch_de771e49:
     kaede scared "Master, will they put us in jail for this?"
 
 # game/story_04_chapter2.rpy:428
-translate english core_hall_touch_52bb4469:
+translate english core_hall_touch_196c8e3c:
 
-    # me confused "За крадіжку в особливо глибоких розмірах? Можливо. Пропоную піти. Швидко, красиво і ввічливо."
-    me confused "For exceptionally deep theft? Possibly. I suggest we leave. Quickly, gracefully and politely."
+    # me confused "За крадіжку в особливо глибоких розмірах? Можливо. Пропоную тихенько піти."
+    me confused "For exceptionally deep theft? Possibly. I suggest we quietly leave."
 
 # game/story_04_chapter2.rpy:430
 translate english core_hall_touch_4f3db3de:
@@ -810,10 +810,10 @@ translate english who_ate_it_32a9b040:
     sein laugh "Where is the dungeon that no one has conquered? The Hero has…"
 
 # game/story_04_chapter2.rpy:475
-translate english who_ate_it_13e1f522:
+translate english who_ate_it_dff1f901:
 
-    # "Герой дивиться вниз. Унизу діра. У дірі нічого. Довкола вже стоїть парканчик і продають пиріжки."
-    "The Hero looks down. There's a hole. There's nothing in the hole. Around it there is already a little fence, and someone is selling pies."
+    # "Герой дивиться вниз, у порожню діру. Довкола вже стоїть парканчик і продають пиріжки."
+    "The Hero looks down into an empty hole. Around it there is already a little fence, and someone is selling pies."
 
 # game/story_04_chapter2.rpy:476
 translate english who_ate_it_9b685413:

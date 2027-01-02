@@ -116,7 +116,7 @@ local function saw(text) if not shown[text] then shown[text]=frame;order[#order+
 options.lang=2
 A.draw=function(layer)
  local t=layer[2]
- if t=='Загрузка' or t=='Проверка аккаунта' or t=='Проверка модов и DLC' or t=='Стой, путник! Покажи пропуск.' or t=='С возвращением, Марко!' or t=='РОДОЛЖИТЬ' then saw(t) end
+ if t=='Загрузка' or t=='Проверка аккаунта' or t=='Проверка дополнений' or t=='Стой, путник! Покажи пропуск.' or t=='С возвращением, Марко!' or t=='РОДОЛЖИТЬ' then saw(t) end
  drawLayer(layer)
 end
 A.portal=function() return now,name,false,'','' end
@@ -131,7 +131,7 @@ function update(dt)
  elseif frame==251 then A.event=event end
  tick(dt)
  local expected=({guest={'Загрузка','Стой, путник! Покажи пропуск.','РОДОЛЖИТЬ'},
-  known={'Загрузка','Проверка аккаунта','С возвращением, Марко!','Проверка модов и DLC','РОДОЛЖИТЬ'},
+  known={'Загрузка','Проверка аккаунта','С возвращением, Марко!','Проверка дополнений','РОДОЛЖИТЬ'},
   ['local']={'Загрузка','РОДОЛЖИТЬ'}})[CASE]
  if frame==600 then
   assert(#order==#expected,table.concat(order,' > '))

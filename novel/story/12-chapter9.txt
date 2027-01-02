@@ -95,7 +95,7 @@ label northstar:
             $ bond("frau", 8)
         "Стати перед Неї: «Твоя хвилина скінчилася. Далі наша»¦Встать перед Неи: «Твоя минута закончилась. Дальше наша»¦Step in front of Nei: “Your minute is over. Ours begins”":
             show nei scared
-            "Неї дивиться на твою спину. Потім на спину Тору поруч. І опускає сокиру. Вперше за десять хвилин.¦Неи смотрит на твою спину. Потом на спину Тору рядом. И опускает топор. Впервые за десять минут.¦Nei looks at your back. Then at Toru's back beside it. And he lowers his axe, for the first time in ten minutes."
+            "Неї дивиться на твою спину. Потім на спину Тору поруч. І нарешті опускає сокиру.¦Неи смотрит на твою спину. Потом на спину Тору рядом. И наконец опускает топор.¦Nei looks at your back. Then at Toru's back beside it. And at last he lowers his axe."
             $ bond("toru", 10)
     label .general:
         scene bg northstar_fire
@@ -144,7 +144,7 @@ label northstar_inn:
     call screen alien_note(_("ОКО ЗВАБЛЕННЯ: ПІДКЛЮЧЕНО¦ГЛАЗ ОБОЛЬЩЕНИЯ: ПОДКЛЮЧЕНО¦EYE OF ALLURE: CONNECTED"), [_("Ціль: Неї. Тривалість: шість років.¦Цель: Неи. Длительность: шесть лет.¦Target: Nei. Duration: six years."), _("Стерто: «дякую», «вибач», імена друзів.¦Стёрто: «спасибо», «прости», имена друзей.¦Erased: “thank you”, “sorry”, the names of friends."), _("Вимкнути може лише той, кого ціль забула.¦Отключить может только тот, кого цель забыла.¦Can only be switched off by someone the target has forgotten.")], "eye")
     me thoughtful "Тору. Він забув тебе. Отже, це можеш зробити лише ти.¦Тору. Он забыл тебя. Значит, это можешь сделать только ты.¦Toru. He forgot you. So you're the only one who can do this."
     show toru sorrow
-    "Тору довго мовчить. Тоді бере чайник. Наливає в чашку Неї. Дві ложки меду. Не розмішує.¦Тору долго молчит. Потом берёт чайник. Наливает в чашку Неи. Две ложки мёда. Не размешивает.¦Toru is silent for a long time. Then he picks up the teapot. He fills Nei's cup. Two spoons of honey. He doesn't stir it."
+    "Тору довго мовчить. Тоді наливає в чашку Неї чаю й кладе дві ложки меду. Не розмішує.¦Тору долго молчит. Потом наливает в чашку Неи чай и кладёт две ложки мёда. Не размешивает.¦Toru is silent for a long time. Then he fills Nei's cup with tea and adds two spoons of honey. He doesn't stir it."
     toru calm "Ти завжди пив так. Казав: «Найсмачніше — на дні, до нього треба дожити».¦Ты всегда пил так. Говорил: «Самое вкусное — на дне, до него надо дожить».¦You always had it like this. You used to say, “The best part is at the bottom. You have to live long enough to get there.”"
     play sound glass
     with Fade(0.1, 0.3, 0.9, color="#ffd0e8")
@@ -163,7 +163,7 @@ label nei_road:
     show nei gloomy at left
     show toru calm at right
     with dissolve
-    "Ранок. Неї стоїть біля дверей. Речей немає. Сокиру він залишив на лаві.¦Утро. Неи стоит у двери. Вещей нет. Топор он оставил на лавке.¦Morning. Nei is standing by the door. He has nothing with him. He has left his axe on the bench."
+    "Ранок. Неї стоїть біля дверей без речей. Сокиру він залишив на лаві.¦Утро. Неи стоит у двери без вещей. Топор он оставил на лавке.¦Morning. Nei is standing by the door with nothing in his hands. He has left his axe on the bench."
     nei gloomy "Піду додому. У село. Нікому там не заважатиму. Не шукайте мене, гаразд?¦Пойду домой. В деревню. Никому там не буду мешать. Не ищите меня, ладно?¦I'm going home. To my village. I won't be in anyone's way there. Don't come looking for me, all right?"
     "Він каже це надто спокійно. Тору дивиться на сокиру. Потім на тебе. Ви обоє розумієте: самого його відпускати не можна.¦Он говорит это слишком спокойно. Тору смотрит на топор. Потом на тебя. Вы оба понимаете: одного его отпускать нельзя.¦He says it far too calmly. Toru looks at the axe. Then at you. You both understand: he must not be left alone."
     menu:
@@ -191,7 +191,7 @@ label nei_road:
     if nei_word == "name":
         "За дверима вже стоять дев’ятеро дітей. Вони принесли йому шапку. Вона мала. Він її не знімає.¦За дверью уже стоят девять детей. Они принесли ему шапку. Она мала. Он её не снимает.¦Nine children are already waiting outside. They have brought him a hat. It is too small. He doesn't take it off."
     else:
-        "Того ж дня сокира вперше рубає не щити, а балки. Виходить криво. Але дах тримається.¦В тот же день топор впервые рубит не щиты, а балки. Выходит криво. Но крыша держится.¦That same day the axe cuts beams instead of shields for the first time. They come out crooked. But the roof holds."
+        "Того ж дня сокира рубає балки, а не щити. Виходить криво. Але дах тримається.¦В тот же день топор рубит балки, а не щиты. Выходит криво. Но крыша держится.¦That same day the axe cuts beams, not shields. They come out crooked. But the roof holds."
     play sound coins
     $ take("locket")
     nei thoughtful "Ось. Це Лізин медальйон. Вона веліла його викинути, коли… коли ще була собою. Я не зміг. Віддай, як знайдеш її.¦Вот. Это медальон Лизы. Она велела его выбросить, когда… когда ещё была собой. Я не смог. Отдай, когда найдёшь её.¦Here. This is Lisa's locket. She told me to throw it away when… when she was still herself. I couldn't. Give it back when you find her."

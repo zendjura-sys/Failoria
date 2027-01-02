@@ -141,17 +141,17 @@ label rois_pass:
     show toru calm at right
     with dissolve
     if owns("shield"):
-        "Його найтемніше прокляття вдаряє у твій щит, каже «перепрошую» й повертається до господаря. Роїс сидить у пилюці. Полк стоїть. І вперше за довгий час дихає вільно.¦Его самое тёмное проклятие ударяет в твой щит, говорит «извините» и возвращается к хозяину. Роис сидит в пыли. Полк стоит. И впервые за долгое время дышит свободно.¦His darkest curse hits your shield, says “excuse me” and goes back to its owner. Rois sits in the dust. The regiment stands. And breathes freely for the first time in ages."
+        "Його найтемніше прокляття вдаряє у твій щит і летить назад до господаря. Роїс сидить у пилюці. Полк стоїть. Без його голосу солдатам дихається вільніше.¦Его самое тёмное проклятие ударяет в твой щит и летит обратно к хозяину. Роис сидит в пыли. Полк стоит. Без его голоса солдатам дышится свободнее.¦His darkest curse hits your shield and flies back to its owner. Rois sits in the dust. The regiment stands. Without his voice the soldiers breathe easier."
     else:
-        "Тору ловить його найтемніше прокляття двома пальцями й чемно повертає. Роїс сидить у пилюці. Полк стоїть. І вперше за довгий час дихає вільно.¦Тору ловит его самое тёмное проклятие двумя пальцами и вежливо возвращает. Роис сидит в пыли. Полк стоит. И впервые за долгое время дышит свободно.¦Toru catches his darkest curse with two fingers and politely hands it back. Rois sits in the dust. The regiment stands. And breathes freely for the first time in ages."
+        "Тору ловить його найтемніше прокляття двома пальцями й кидає назад. Роїс сидить у пилюці. Полк стоїть. Без його голосу солдатам дихається вільніше.¦Тору ловит его самое тёмное проклятие двумя пальцами и бросает обратно. Роис сидит в пыли. Полк стоит. Без его голоса солдатам дышится свободнее.¦Toru catches his darkest curse with two fingers and throws it back. Rois sits in the dust. The regiment stands. Without his voice the soldiers breathe easier."
     play sound bell
     "Каеде кланяється рядам. Один за одним солдати віддають честь і тихо стають світлом. Останній лишає на камені ґудзик. На пам’ять.¦Каэдэ кланяется рядам. Один за другим солдаты отдают честь и тихо становятся светом. Последний оставляет на камне пуговицу. На память.¦Kaede bows to the rows. One after another the soldiers salute and quietly turn to light. The last one leaves a button on a stone. To be remembered by."
     rois sorrow "Три століття кар’єри… Шостий мене звільнить. Він казав: «Ключі самі прийдуть». Не казав, що вони б’ються!¦Три века карьеры… Шестой меня уволит. Он говорил: «Ключи сами придут». Не говорил, что они дерутся!¦Three centuries of career… The Sixth will fire me. He said, “The keys will come on their own.” He never said they hit!"
     me shock "Які ще ключі? …Тору, чому він дивиться на Розуке?¦Какие ещё ключи? …Тору, почему он смотрит на Розуке?¦What keys? …Toru, why is he looking at Rozuke?"
     hide rois
     play sound snap
-    "Але Роїс уже розсипається зеленими іскрами. На камені лишається його печатка. На ній око. Рожеве. Ви таке вже бачили.¦Но Роис уже рассыпается зелёными искрами. На камне остаётся его печать. На ней глаз. Розовый. Вы такой уже видели.¦But Rois is already scattering into green sparks. His seal stays on the stone. There is an eye on it. A pink one. You have seen it before."
-    toru thoughtful "Око Сейна… робили демони? Тоді він сам не знає, кому служить.¦Глаз Сейна… сделали демоны? Тогда он сам не знает, кому служит.¦Sein's Eye… was made by the demons? Then he doesn't even know who he serves."
+    "Але Роїс уже розсипається зеленими іскрами. На камені лишається його печатка з рожевим оком. Ви таке вже бачили.¦Но Роис уже рассыпается зелёными искрами. На камне остаётся его печать с розовым глазом. Вы такой уже видели.¦But Rois is already scattering into green sparks. His seal stays on the stone, with a pink eye on it. You have seen one like it before."
+    toru thoughtful "Око Сейна… робили демони? Тоді він сам не знає, кому служить.¦Глаз Сэйна… сделали демоны? Тогда он сам не знает, кому служит.¦Sein's Eye… was made by the demons? Then he doesn't even know who he serves."
     jump linn_promise
 
 
@@ -225,7 +225,7 @@ label mansion_key:
         "Він питає серйозно. Він ніколи не мав кімнати з дверима.¦Он спрашивает серьёзно. У него никогда не было комнаты с дверью.¦He is asking seriously. He has never had a room with a door."
         "«Найбільша. Із вікном на кухню»¦«Самая большая. С окном на кухню»¦“The biggest one. With a window to the kitchen”":
             show toru sorrow
-            "Він заходить. Торкається дверей. Зачиняє. Відчиняє. Зачиняє. За дверима довго тихо, а потім хтось дуже голосно шморгає.¦Он входит. Трогает дверь. Закрывает. Открывает. Закрывает. За дверью долго тихо, а потом кто-то очень громко шмыгает.¦He goes in. Touches the door. Closes it. Opens it. Closes it. For a long while there is silence, and then someone sniffs very loudly."
+            "Він заходить і кілька разів відчиняє й зачиняє двері. Потім за ними довго тихо, і хтось дуже голосно шморгає.¦Он входит и несколько раз открывает и закрывает дверь. Потом за ней долго тихо, и кто-то очень громко шмыгает.¦He goes in and opens and closes the door a few times. Then there is a long silence behind it, and someone sniffs very loudly."
             $ bond("toru", 15)
         "«Тут немає такого. Тут є Тору. Обирай першим»¦«Тут нет такого. Тут есть Тору. Выбирай первым»¦“There's no such person here. There's Toru. You choose first”":
             show toru smile

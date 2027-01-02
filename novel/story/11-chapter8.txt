@@ -96,7 +96,7 @@ label fairy_village:
     play sound chime
     fairy_elder smile "Вклоніться, діти. У цього хлопця очі дракона. А в того на плечі…¦Поклонитесь, дети. У этого парня глаза дракона. А у того на плече…¦Bow, children. That lad has a dragon's eyes. And on the other one's shoulder…"
     show elia_mini joy at floating(0.48, 0.22) with dissolve
-    "Двісті фей завмирають. Міні-Елія розправляє плечі. Німб сяє. Вона чекала на це шість розділів.¦Двести фей замирают. Мини-Элия расправляет плечи. Нимб сияет. Она ждала этого шесть глав.¦Two hundred fairies freeze. Mini-Elia squares her shoulders. Her halo shines. She has waited six chapters for this."
+    "Двісті фей завмирають. Міні-Елія розправляє плечі. Німб сяє. Нарешті її помітили всі.¦Двести фей замирают. Мини-Элия расправляет плечи. Нимб сияет. Наконец-то её заметили все.¦Two hundred fairies freeze. Mini-Elia squares her shoulders. Her halo shines. At last everyone has noticed her."
     fairy_elder laugh "…Крихти. Богине, у вас крихти на щоці.¦…Крошки. Богиня, у вас крошки на щеке.¦…Crumbs. Goddess, you have crumbs on your cheek."
     show elia_mini shy
     play sound rubble
@@ -169,7 +169,7 @@ label fairy_feast:
             play sound wings
             show frau laugh
             frau laugh "Вище! Ще вище! Ні, люди справді дуже важкі!¦Выше! Ещё выше! Нет, люди правда очень тяжёлые!¦Higher! Even higher! No, people really are terribly heavy!"
-            "На третьому колі вас підхоплює дванадцятеро фей. Ти летиш. Недовго. Але летиш.¦На третьем круге вас подхватывают двенадцать фей. Ты летишь. Недолго. Но летишь.¦On the third round twelve fairies pick you up. You fly. Not for long. But you fly."
+            "На третьому колі вас підхоплює дванадцятеро фей, і ти летиш. Недовго, зате по-справжньому.¦На третьем круге вас подхватывают двенадцать фей, и ты летишь. Недолго, зато на самом деле.¦On the third round twelve fairies pick you up, and you fly. Not for long, but you really do."
             $ bond("frau", 15)
         "Запросити Папау: хай хоч раз утратить рахунок¦Пригласить Папау: пусть хоть раз собьётся со счёта¦Invite Papau: let him lose count for once":
             show papau shock at floating(0.46, 0.3) with dissolve

@@ -258,7 +258,8 @@ data['updates'].insert(7,['0.23',"Гра в новому вигляді¦Игр�
 data['updates'].insert(0,['0.31',"Друга дія намальована¦Второй акт нарисован¦Act Two, painted",[
   "Шістнадцять нових місць: село фей, ельфи на деревах, Біла вежа, лісове озеро, вогняна Лавана.¦Шестнадцать новых мест: деревня фей, эльфы на деревьях, Белая башня, лесное озеро, огненная Лавана.¦Sixteen new places: the fairy village, the elves in the trees, the White Tower, the forest lake, fiery Lavan.",
   "У героїв другої дії свої обличчя й одяг: королева, Лінн, Алуша, Роїс, маски для аукціону, сукні для балу.¦У героев второго акта свои лица и одежда: королева, Линн, Алуша, Роис, маски для аукциона, платья для бала.¦Everyone in Act Two has a face and clothes of their own: the Queen, Linn, Alusha, Rois, masks for the auction, gowns for the ball.",
-  "Усі вороги замахуються перед ударом. Новий бій: горгулья, яку триста років забували змінити на посту.¦Все враги замахиваются перед ударом. Новый бой: горгулья, которую триста лет забывали сменить на посту.¦Every foe winds up before the strike. A new battle: a gargoyle nobody has relieved for three hundred years."]])
+  "Усі вороги замахуються перед ударом. Новий бій: горгулья, яку триста років забували змінити на посту.¦Все враги замахиваются перед ударом. Новый бой: горгулья, которую триста лет забывали сменить на посту.¦Every foe winds up before the strike. A new battle: a gargoyle nobody has relieved for three hundred years.",
+  "Вичитано текст, меню й вікна стали простішими.¦Текст вычитан, меню и окна стали проще.¦The text is proofread, the menu and windows are simpler."]])
 for op,*args in script:
     if op in ('call','jump') and args[0] not in labels:
         raise ValueError(args)
@@ -424,6 +425,14 @@ bundle['renamed'][token(['throne_room', 'chapter', ['Дія друга', 'Бог
 # The same for chapter 12, the last page of 0.28.
 went_on = next(pc for pc, op in enumerate(script, 1) if op[0]=='chapter' and op[1].startswith('Розділ 13'))
 bundle['renamed'][token(['palace_carriage', 'chapter', ['Розділ 13', 'Королева плаче першою', 'bg grigit_palace', 'page', 'Далі буде']])] = bundle['anchors'][went_on]
+# Lines polished after 0.30: old identity, new identity (a later edit of the same line adds a row).
+known = set(bundle['anchors'].values())
+rows = [row.split() for row in (here/'reworded.tsv').read_text().splitlines()]
+latest = dict(rows)
+for old, new in rows:
+    while new not in known:
+        new = latest[new]
+    bundle['renamed'][old] = new
 with (out/'game.lua').open('w',encoding='utf8') as f:
     for k,v in bundle.items():
         f.write('local '+k+'='+lua(v)+'\n')

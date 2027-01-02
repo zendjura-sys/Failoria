@@ -899,7 +899,7 @@ screen sys_menu(tab="state", lesson=False):
                         spacing 18
                         xsize 660
                         text (hero or _("Герой")) style "sys_title"
-                        text _("Рівень [level()] · Людина · Гість з іншого світу") style "sys_text"
+                        text _("Рівень [level()], Людина, Гість з іншого світу") style "sys_text"
                         text _("Здоров’я [health] / 100") style "sys_text"
                         use sys_bar(health, MAX_HEALTH, "#ff6b81", 640, 18)
                         text _("Досвід [xp % 60] / 60") style "sys_text"

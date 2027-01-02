@@ -36,7 +36,7 @@ label chapter_eleven:
     if tower_way == "stuck":
         "Двері приперто стільцем. На стільці сидить нічна варта. За нею друга. За другою — ще дев’яносто вісім: зламані двері бережуть старанніше за цілі.¦Дверь подпёрта стулом. На стуле сидит ночная стража. За ней вторая. За второй — ещё девяносто восемь: сломанную дверь берегут старательнее целой.¦The door is propped up with a chair. On the chair sits the night watch. Behind it, another. Behind that, ninety-eight more: a broken door is guarded far better than a whole one."
     else:
-        "Двері зачинено. Сейн дістає відмичку й чує, як за спиною хтось ввічливо кашляє. Сто разів. Із сотні боків.¦Дверь закрыта. Сэйн достаёт отмычку и слышит, как за спиной кто-то вежливо кашляет. Сто раз. Со ста сторон.¦The door is locked. Sein takes out a lockpick and hears someone cough politely behind him. A hundred times. From a hundred directions."
+        "Двері зачинено. Сейн дістає відмичку й чує, як за спиною хтось кашляє. А потім ще дев’яносто дев’ять.¦Дверь закрыта. Сэйн достаёт отмычку и слышит, как за спиной кто-то кашляет. А потом ещё девяносто девять.¦The door is locked. Sein takes out a lockpick and hears someone cough behind him. And then ninety-nine more."
     hide sein
     show alusha angry at center with dissolve
     hide sein
@@ -68,7 +68,7 @@ label elf_feast:
     show kaede joy at center behind toru
     show frau joy at floating(0.22, 0.32)
     with dissolve
-    "Тим самим вечором, трохи раніше. Ліхтарі на гілках, довгі столи, сто ельфів. Усі дивляться на вас і чемно вдають, що не дивляться.¦Тем же вечером, чуть раньше. Фонари на ветках, длинные столы, сто эльфов. Все смотрят на вас и вежливо делают вид, что не смотрят.¦The same evening, a little earlier. Lanterns in the branches, long tables, a hundred elves. They are all watching you and politely pretending not to."
+    "Тим самим вечором, трохи раніше. Ліхтарі на гілках, довгі столи, сто ельфів. Усі дивляться на вас і вдають, що не дивляться.¦Тем же вечером, чуть раньше. Фонари на ветках, длинные столы, сто эльфов. Все смотрят на вас и делают вид, что не смотрят.¦The same evening, a little earlier. Lanterns in the branches, long tables, a hundred elves. They are all watching you and pretending not to."
     hide frau
     show alusha proud at left with dissolve
     alusha proud "Картопляні мочі в листі сріблянки. Їх готує варта. Чужим не довіряємо. …Але ти можеш перевернути. Одну.¦Картофельные моти в листьях сребрянки. Их готовит стража. Чужим не доверяем. …Но ты можешь перевернуть. Одну.¦Potato mochi in silverleaf. The guard cooks them. We don't trust strangers with it. …But you may turn one over. One."
@@ -125,7 +125,7 @@ label alusha_evening:
             $ bond("alusha", 20)
         "Сісти поруч і просто слухати ліс: «Відпочинь. Я пильную»¦Сесть рядом и просто слушать лес: «Отдохни. Я посторожу»¦Sit beside her and just listen to the forest: “Take a rest. I'll keep watch”":
             show alusha smile
-            "Вона не вірить. Потім вірить. За хвилину варта лісу вперше за сорок ночей спить сидячи, спершись на стовбур.¦Она не верит. Потом верит. Через минуту стража леса впервые за сорок ночей спит сидя, прислонившись к стволу.¦She doesn't believe you. Then she does. A minute later the forest guard is asleep sitting up against the trunk, for the first time in forty nights."
+            "Вона довго не погоджується. А за хвилину після згоди варта лісу спить сидячи, спершись на стовбур.¦Она долго не соглашается. А через минуту после согласия стража леса спит сидя, прислонившись к стволу.¦It takes a while to persuade her. A minute after she agrees, the forest guard is asleep sitting up against the trunk."
             $ bond("alusha", 15)
     if near("alusha", 46):
         play music love_theme fadein 2.0
@@ -163,7 +163,7 @@ label crystal_cave:
     play sound roar
     "Із води виривається щось біле й довге, як вулиця. Паща. Дуже багато зубів. Вони змикаються на руці Тору.¦Из воды вырывается что-то белое и длинное, как улица. Пасть. Очень много зубов. Они смыкаются на руке Тору.¦Something white and as long as a street bursts out of the water. A mouth. A great many teeth. They close on Toru's arm."
     alusha shock "ТОРУ!!!¦ТОРУ!!!¦TORU!!!"
-    "Тиша. Крап. Крап. Білий стискає сильніше. Щось хрусь. Це зуб.¦Тишина. Кап. Кап. Белый сжимает сильнее. Что-то хрусь. Это зуб.¦Silence. Drip. Drip. The White One bites harder. Something goes crack. It is a tooth."
+    "Капає вода. Білий стискає сильніше, і щось голосно хрускає. Це зуб.¦Капает вода. Белый сжимает сильнее, и что-то громко хрустит. Это зуб.¦Water drips. The White One bites harder, and something cracks loudly. It is a tooth."
     if armored:
         toru calm "Обладунок каже, лоскотно. …Добрий день. Ви, мабуть, господар?¦Доспех говорит, щекотно. …Добрый день. Вы, наверное, хозяин?¦The armour says it tickles. …Good day. You must be the owner?"
     else:
@@ -217,7 +217,7 @@ label kaede_scroll:
     call screen alien_note(_("СИСТЕМНИЙ ОГЛЯД: НЕ СУВІЙ¦СИСТЕМНЫЙ ОСМОТР: НЕ СВИТОК¦SYSTEM SCAN: NOT A SCROLL"), [_("Сувій «Хвіст пахне ромашкою».¦Свиток «Хвост пахнет ромашкой».¦Scroll: “Tail Smells of Camomile”."), _("Куплено в Паттангу за власні заощадження.¦Куплено в Паттанге на свои сбережения.¦Bought in Pattang with her own savings."), _("Порада: зроби вигляд, що не бачив.¦Совет: сделай вид, что не видел.¦Advice: pretend you didn't see it.")], "own")
     menu:
         "Вуха в Каеде притиснуті. Хвіст намагається сховатися за Тору. Він не вміщується.¦Уши у Каэдэ прижаты. Хвост пытается спрятаться за Тору. Он не помещается.¦Kaede's ears are flat. Her tail is trying to hide behind Toru. It doesn't fit."
-        "«Системний огляд каже: там порожньо. Мабуть, зламався»¦«Системный осмотр говорит: там пусто. Наверное, сломался»¦“My scan says there's nothing there. Must be broken”":
+        "«Системний Огляд каже: там порожньо. Мабуть, зламався»¦«Системный Осмотр говорит: там пусто. Наверное, сломался»¦“My scan says there's nothing there. Must be broken”":
             show kaede grateful
             kaede grateful "Так! Зламався! …Дякую.¦Да! Сломался! …Спасибо.¦Yes! Broken! …Thank you."
             $ bond("kaede", 12)

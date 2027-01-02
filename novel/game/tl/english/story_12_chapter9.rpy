@@ -114,10 +114,10 @@ translate english northstar_aed2394a:
     "Frost runs up the General's sleeve. He looks with surprise at the icicle on his own nose."
 
 # game/story_12_chapter9.rpy:100
-translate english northstar_d60e0878:
+translate english northstar_1e503f0f:
 
-    # "Неї дивиться на твою спину. Потім на спину Тору поруч. І опускає сокиру. Вперше за десять хвилин."
-    "Nei looks at your back. Then at Toru's back beside it. And he lowers his axe, for the first time in ten minutes."
+    # "Неї дивиться на твою спину. Потім на спину Тору поруч. І нарешті опускає сокиру."
+    "Nei looks at your back. Then at Toru's back beside it. And at last he lowers his axe."
 
 # game/story_12_chapter9.rpy:113
 translate english northstar_general_f6021f57:
@@ -162,10 +162,10 @@ translate english northstar_inn_2ccbd1e5:
     me thoughtful "Toru. He forgot you. So you're the only one who can do this."
 
 # game/story_12_chapter9.rpy:149
-translate english northstar_inn_c989c295:
+translate english northstar_inn_3caabdc7:
 
-    # "Тору довго мовчить. Тоді бере чайник. Наливає в чашку Неї. Дві ложки меду. Не розмішує."
-    "Toru is silent for a long time. Then he picks up the teapot. He fills Nei's cup. Two spoons of honey. He doesn't stir it."
+    # "Тору довго мовчить. Тоді наливає в чашку Неї чаю й кладе дві ложки меду. Не розмішує."
+    "Toru is silent for a long time. Then he fills Nei's cup with tea and adds two spoons of honey. He doesn't stir it."
 
 # game/story_12_chapter9.rpy:150
 translate english northstar_inn_84b33b39:
@@ -198,10 +198,10 @@ translate english northstar_inn_2c06cff4:
     "He doesn't say “it's all right”. Because it wasn't. He simply sits down next to him."
 
 # game/story_12_chapter9.rpy:168
-translate english nei_road_78a162f0:
+translate english nei_road_b1ac747f:
 
-    # "Ранок. Неї стоїть біля дверей. Речей немає. Сокиру він залишив на лаві."
-    "Morning. Nei is standing by the door. He has nothing with him. He has left his axe on the bench."
+    # "Ранок. Неї стоїть біля дверей без речей. Сокиру він залишив на лаві."
+    "Morning. Nei is standing by the door with nothing in his hands. He has left his axe on the bench."
 
 # game/story_12_chapter9.rpy:169
 translate english nei_road_a62ed4b5:
@@ -270,10 +270,10 @@ translate english nei_road_a0bd847d:
     "Nine children are already waiting outside. They have brought him a hat. It is too small. He doesn't take it off."
 
 # game/story_12_chapter9.rpy:196
-translate english nei_road_47427182:
+translate english nei_road_c27499ae:
 
-    # "Того ж дня сокира вперше рубає не щити, а балки. Виходить криво. Але дах тримається."
-    "That same day the axe cuts beams instead of shields for the first time. They come out crooked. But the roof holds."
+    # "Того ж дня сокира рубає балки, а не щити. Виходить криво. Але дах тримається."
+    "That same day the axe cuts beams, not shields. They come out crooked. But the roof holds."
 
 # game/story_12_chapter9.rpy:199
 translate english nei_road_192a205d:

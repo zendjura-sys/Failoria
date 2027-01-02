@@ -122,7 +122,7 @@ label purple_soup:
         "Вона вперше готує для інших.¦Она впервые готовит для других.¦She has never cooked for anyone before."
         "Скуштувати першим, не кліпнувши¦Попробовать первым, не моргнув¦Be the first to taste it, without blinking":
             play sound splash
-            "Ти ковтаєш. Чекаєш смерті. Смерть не приходить. Приходить добавка.¦Ты глотаешь. Ждёшь смерти. Смерть не приходит. Приходит добавка.¦You swallow. You wait for death. Death doesn't come. A second helping does."
+            "Ти ковтаєш і чекаєш смерті. Замість неї приходить добавка.¦Ты глотаешь и ждёшь смерти. Вместо неё приходит добавка.¦You swallow and wait for death. A second helping comes instead."
             me shock "Каеде… це СМАЧНО. Це неймовірно смачно! Чому воно фіолетове?!¦Каэдэ… это ВКУСНО. Это невероятно вкусно! Почему он фиолетовый?!¦Kaede… it's GOOD. It's unbelievably good! Why is it purple?!"
             show kaede grateful
             kaede grateful "Бо фіолетове — гарне! …Дякую, що перший. Ти зараз був зовсім як старший брат.¦Потому что фиолетовый — красивый! …Спасибо, что первый. Ты сейчас был совсем как старший брат.¦Because purple is pretty! …Thank you for going first. Just now you were exactly like a big brother."
@@ -133,7 +133,7 @@ label purple_soup:
                 call awaken("chef")
         "Підсунути ложку Тору: триста рівнів витримають¦Подсунуть ложку Тору: триста уровней выдержат¦Slide the spoon to Toru: three hundred levels can take it":
             show toru scared
-            "Тору їсть. Заплющує око. Друге. Розплющує обидва.¦Тору ест. Закрывает глаз. Второй. Открывает оба.¦Toru eats. He shuts one eye. Then the other. Then opens both."
+            "Тору куштує, заплющується й довго мовчить.¦Тору пробует, зажмуривается и долго молчит.¦Toru takes a spoonful, shuts his eyes and says nothing for a long while."
             toru shock "Це краще за мій. У мене п’ятдесятий рівень кулінарії. Це КРАЩЕ.¦Это лучше моего. У меня пятидесятый уровень кулинарии. Это ЛУЧШЕ.¦It's better than mine. I have level fifty cooking. This is BETTER."
             show kaede laugh
             "Каеде підстрибує так, що суп отримують усі дерева довкола. Дерева не проти.¦Каэдэ подпрыгивает так, что суп получают все деревья вокруг. Деревья не против.¦Kaede jumps so high that all the trees around get soup. The trees don't mind."
@@ -177,7 +177,7 @@ label purple_soup:
         "Так і не посигналив. Десь глибоко всередині ображено замовкає клаксон.¦Так и не посигналил. Где-то глубоко внутри обиженно замолкает клаксон.¦You never did honk. Somewhere deep inside a horn falls silent, hurt."
     show ceratops confused
     with dissolve
-    "Ящір гальмує всіма чотирма. Сідає. Нюхає миску. Їсть суп. Виляє хвостом і зносить сосну.¦Ящер тормозит всеми четырьмя. Садится. Нюхает миску. Ест суп. Виляет хвостом и сносит сосну.¦The lizard brakes with all four feet. It sits down. Sniffs the bowl. Eats the soup. Wags its tail and knocks down a pine."
+    "Ящір гальмує всіма чотирма й нюхає миску. З’їдає суп, виляє хвостом і зносить сосну.¦Ящер тормозит всеми четырьмя и нюхает миску. Съедает суп, виляет хвостом и сносит сосну.¦The lizard brakes with all four feet and sniffs the bowl. It eats the soup, wags its tail and knocks down a pine."
     show jonathan shock at right with dissolve
     jonathan shock "Ви… спинили Марточку? Мискою?!¦Вы… остановили Марточку? Миской?!¦You… stopped little Martha? With a bowl?!"
     kaede joy "Їй сподобалося! Хазяїне, їй сподобалося!¦Ей понравилось! Хозяин, ей понравилось!¦She liked it! Master, she liked it!"
@@ -287,7 +287,7 @@ label capital_evening:
             show flamira joy with dissolve
             play sound swing
             flamira joy "Тримайся за луску! Не за вуха! ЗА ЛУСКУ!¦Держись за чешую! Не за уши! ЗА ЧЕШУЮ!¦Hold the scales! Not the ears! THE SCALES!"
-            "Унизу ліхтарі — наче скарб, який ніхто не ховає. Фламіра вперше не рахує.¦Внизу фонари — как сокровище, которое никто не прячет. Фламира впервые не считает.¦The lanterns below look like a hoard no one hides. For the first time, Flamira isn't counting."
+            "Унизу ліхтарі — наче скарб, який ніхто не ховає. Фламіра навіть не намагається їх рахувати.¦Внизу фонари — как сокровище, которое никто не прячет. Фламира даже не пытается их считать.¦The lanterns below look like a hoard no one hides. Flamira doesn't even try to count them."
             $ bond("flamira", 15)
             if near("flamira", 71):
                 show flamira love
@@ -421,7 +421,7 @@ label throne_room:
         "Уся зала дивиться на Тору.¦Весь зал смотрит на Тору.¦The whole hall is looking at Toru."
         "«Герой і є той, хто несе. Просто ніхто не помічав»¦«Герой и есть тот, кто несёт. Просто никто не замечал»¦“A hero is the one who carries. It's just that nobody noticed”":
             show toru love
-            "Тору нічого не каже. Але вперше стоїть рівно. Стеля виявляється нижчою, ніж він думав.¦Тору ничего не говорит. Но впервые стоит прямо. Потолок оказывается ниже, чем он думал.¦Toru says nothing. But for the first time he stands up straight. The ceiling turns out to be lower than he thought."
+            "Тору нічого не каже, тільки розправляє плечі. Стеля виявляється нижчою, ніж він думав.¦Тору ничего не говорит, только расправляет плечи. Потолок оказывается ниже, чем он думал.¦Toru says nothing, he only straightens his shoulders. The ceiling turns out to be lower than he thought."
             $ bond("toru", 15)
         "«Тоді оголошую сумку скарбом королівства»¦«Тогда объявляю сумку сокровищем королевства»¦“Then I declare the bag a national treasure”":
             show king laugh
