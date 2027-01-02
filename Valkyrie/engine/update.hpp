@@ -8,6 +8,7 @@ namespace valkyrie {
 enum class Prompt { none, install, update, application, accept };
 struct Progress {
     string version; // Written before publishing the prompt, read only while pending.
+    string reason;  // Why it did not work. Written by the worker, read once it has finished.
     std::atomic<Prompt> prompt{Prompt::none};
     std::atomic_size_t verified{0}, verifying{0};
     std::atomic_bool installed{false};

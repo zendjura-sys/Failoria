@@ -1,5 +1,6 @@
 #include "portal.hpp"
 #include "inline_media.hpp"
+#include "roots.hpp"
 #include <ctime>
 #include <iostream>
 using namespace valkyrie;
@@ -10,6 +11,14 @@ int main(int argc, char **argv) {
     PlayerPortal p;
     p.home=argv[1];
     fs::create_directories(p.home);
+    // Certificates of a phone: any file names, plain words around, the first folder that has some.
+    fs::create_directories(p.home/"roots");
+    const string one="-----BEGIN CERTIFICATE-----\nAAAA\n-----END CERTIFICATE-----",two="-----BEGIN CERTIFICATE-----\nBBBB\n-----END CERTIFICATE-----";
+    std::ofstream(p.home/"roots"/"5ed36f99.0")<<one<<"\nCertificate:\n  Data: words";
+    std::ofstream(p.home/"roots"/"old.1")<<"words\n"<<two;
+    const auto roots=readRoots({p.home/"nowhere",p.home/"roots"});
+    check(roots.size()==one.size()+two.size()+2 && roots.find(one)!=string::npos && roots.find(two)!=string::npos,"phone certificates");
+    check(readRoots({p.home/"nowhere"}).empty(),"no certificates");
     PackSlice slice;
     const string hash(64,'a');
     check(!slice.parse("@../file:0:2") && !slice.parse("@"+hash+":0:524289") &&

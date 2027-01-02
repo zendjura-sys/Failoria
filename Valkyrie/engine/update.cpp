@@ -1,5 +1,6 @@
 #include "update.hpp"
 #include "packages.hpp"
+#include "roots.hpp"
 #include <curl/curl.h>
 #include <openssl/evp.h>
 #include <exception>
@@ -156,7 +157,7 @@ int interrupted(void *p, curl_off_t, curl_off_t, curl_off_t, curl_off_t) {
     return static_cast<Progress *>(p)->cancel ? 1 : 0;
 }
 // One handle for the whole update: the next file goes through the same connection.
-string fetch(CURL *h, const string &url, size_t limit, Progress &progress, const string &ca,
+string fetch(CURL *h, const string &url, size_t limit, Progress &progress, const string &given,
              std::ofstream *output = nullptr, bool patient = false) {
     check(!progress.cancel && url.starts_with("https://") && url.find('\0') == string::npos,
           "HTTPS required");
@@ -167,18 +168,11 @@ string fetch(CURL *h, const string &url, size_t limit, Progress &progress, const
         check(curl_easy_setopt(h, k, v) == CURLE_OK, "HTTPS configuration");
     };
     option(CURLOPT_URL, url.c_str());
+    const string &ca = trusted(given);
     curl_blob cert{const_cast<char *>(ca.data()), ca.size(), CURL_BLOB_NOCOPY};
     if (!ca.empty()) {
         option(CURLOPT_CAINFO_BLOB, &cert);
     }
-#ifdef __ANDROID__
-    else {
-        const char *capath = fs::is_directory("/apex/com.android.conscrypt/cacerts")
-                                 ? "/apex/com.android.conscrypt/cacerts"
-                                 : "/system/etc/security/cacerts";
-        option(CURLOPT_CAPATH, capath);
-    }
-#endif
     option(CURLOPT_NOSIGNAL, 1L);
     option(CURLOPT_CONNECTTIMEOUT_MS, output || patient ? 15000L : 3000L);
     option(CURLOPT_TIMEOUT_MS, output ? 3600000L : patient ? 60000L : 5000L);
@@ -456,10 +450,12 @@ Content updateContent(const Files &base, const fs::path &cache, const Json &sett
                 progress.installed = true;
             }
         } catch (const std::exception &e) {
+            progress.reason = e.what();
             SDL_Log("Keeping installed content: %s", e.what());
         }
         SDL_Log("Content revision %lld", static_cast<long long>(revision));
     } catch (const std::exception &e) {
+        progress.reason = e.what();
         SDL_Log("Content update unavailable: %s", e.what());
     }
     return current;

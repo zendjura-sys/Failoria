@@ -44,6 +44,24 @@ inline std::pair<SDL_FRect, SDL_FRect> updateButtons() {
     return {{741, 567, 262, 69}, {1010, 567, 193, 69}};
 }
 
+// A phone is wider than 16:9. The picture covers the whole screen and the controls keep to its middle.
+struct Screen {
+    int w = 1280, h = 720;
+    float left() const { return (w - 1280) / 2.f; }
+    float top() const { return float(h - 720); } // The controls stand at the bottom.
+    void fit(SDL_Renderer *r) {
+        int width = 0, height = 0;
+        if (!SDL_GetRenderOutputSize(r, &width, &height) || width < 1 || height < 1) return;
+        w = std::max(1280, int(std::lround(720.0 * width / height)));
+        h = std::max(720, int(std::lround(1280.0 * height / width)));
+        SDL_SetRenderLogicalPresentation(r, w, h, SDL_LOGICAL_PRESENTATION_LETTERBOX);
+    }
+    SDL_FRect cover() const {
+        const float k = std::max(w / 1280.f, h / 720.f);
+        return {(w - 1280 * k) / 2, (h - 720 * k) / 2, 1280 * k, 720 * k};
+    }
+};
+
 // How fast the download goes, measured twice a second and smoothed.
 struct Speed {
     Uint64 at = 0;
@@ -61,7 +79,7 @@ struct Speed {
     }
 };
 
-inline void paintUpdate(SDL_Renderer *r, Canvas &canvas, Font &font, const Progress &progress, const Speed &speed,
+inline void paintUpdate(SDL_Renderer *r, Canvas &canvas, Font &font, const Screen &screen, const Progress &progress, const Speed &speed,
                         int lang, bool thin, const string &app, bool failed = false, float light = 1, bool quiet = false) {
     const SDL_Color white{255, 255, 255, 255}, cream{255, 241, 195, 255}, gold{255, 214, 122, 255};
     const size_t total = progress.total, done = progress.received;
@@ -80,6 +98,10 @@ inline void paintUpdate(SDL_Renderer *r, Canvas &canvas, Font &font, const Progr
     const char *newer[] = {"Вийшла нова версія", "Вышла новая версия", "A new version is out"};
     const char *renew[] = {"Потрібен новий застосунок", "Нужно новое приложение", "A newer app is needed"};
     const char *problem[] = {"Немає зв’язку", "Нет связи", "No connection"};
+    const char *full[] = {"Мало місця", "Мало места", "Not enough space"};
+    const char *clear[] = {"Звільни місце на телефоні й спробуй ще раз.", "Освободи место на телефоне и попробуй ещё раз.", "Free some space on the device and try again."};
+    const char *closed[] = {"Сайт гри не відповідає", "Сайт игры не отвечает", "The game site is silent"};
+    const char *soon[] = {"З мережею все гаразд, спробуй трохи пізніше.", "С сетью всё в порядке, попробуй чуть позже.", "Your network is fine, try again a little later."};
     const char *broke[] = {"Завантаження перервалося", "Загрузка прервалась", "Download interrupted"};
     const char *why[] = {"Він потрібен для нових глав. Збереження залишаться.", "Оно нужно для новых глав. Сохранения останутся.", "It is needed for the new chapters. Your saves stay."};
     const char *safe[] = {"Збереження залишаться.", "Сохранения останутся.", "Your saves stay."};
@@ -99,7 +121,9 @@ inline void paintUpdate(SDL_Renderer *r, Canvas &canvas, Font &font, const Progr
     };
     const size_t proof = progress.verifying, proved = progress.verified;
     const float fraction = proof ? std::min(1.f, float(proved) / proof) : total ? std::min(1.f, float(done) / total) : 0;
-    const char *label = failed ? (total ? broke : problem)[lang] : stale ? renew[lang] : prompt == Prompt::install ? first[lang]
+    const string reason = failed ? progress.reason : "";
+    const bool cramped = reason.starts_with("Insufficient space"), refused = reason.starts_with("Content server");
+    const char *label = failed ? (cramped ? full : total ? broke : refused ? closed : problem)[lang] : stale ? renew[lang] : prompt == Prompt::install ? first[lang]
                         : asking ? newer[lang] : !total ? checking[lang] : proof || done >= total ? proving[lang] : loading[lang];
 
     std::vector<Layer> layers;
@@ -111,9 +135,6 @@ inline void paintUpdate(SDL_Renderer *r, Canvas &canvas, Font &font, const Progr
         layers.push_back({type, words, {edge - wide, middle - 30, wide + 20, 60}, color, size});
         return edge - wide;
     };
-    layers.push_back({"image", "images/cover.jpg", {0, 0, 1280, 720}, white, 20}); // Hides the marks of the splash.
-    art("shade", {0, 506, 1280, 214});
-    art("corner", {940, 0, 340, 124});
     layers.push_back({"image", "gui/title/failoria.png", {42, 18, 380, 127}, white, 20});
     // The application and its pack of resources have versions of their own.
     // The worker writes the version before the size, so it may be read once the size is known.
@@ -128,6 +149,8 @@ inline void paintUpdate(SDL_Renderer *r, Canvas &canvas, Font &font, const Progr
             right("boldLeft", version, 1252, line, 16, white);
             line += 23;
         }
+
+    const size_t above = layers.size(); // Up to here the layers keep to the top of a tall screen.
 
     // What is going on, how much of it is done and the buttons.
     art("down", {81, 579, 36, 36});
@@ -155,9 +178,11 @@ inline void paintUpdate(SDL_Renderer *r, Canvas &canvas, Font &font, const Progr
         layers.push_back({"textLeft", words, {x, 660, 420, 50}, white, 23});
     };
     if (choice) {
-        string more = failed ? (total ? hint : lost)[lang] : stale ? why[lang]
+        string more = failed ? (cramped ? clear : total ? hint : refused ? soon : lost)[lang] : stale ? why[lang]
                       : mb(double(total)) + " " + megabyte[lang] + ". " + (prompt == Prompt::install ? wifi : safe)[lang];
         layers.push_back({"textLeft", more, {90, 660, 1100, 50}, white, 23});
+        // The exact words of the failure: on a photo of the screen they tell what to repair.
+        if (!reason.empty()) right("boldLeft", reason.substr(0, 60), 1188, 685, 13, {255, 255, 255, 130});
     } else if (proof) {
         fact("file", {90, 668.7f, 32, 32}, 133, std::to_string(proved) + " / " + std::to_string(proof));
     } else if (total) {
@@ -174,14 +199,30 @@ inline void paintUpdate(SDL_Renderer *r, Canvas &canvas, Font &font, const Progr
         }
     }
     // The splash picture with one line of text; the rest rises over it when there is something to decide or download.
-    std::vector<Layer> picture = {{"image", "images/cover.jpg", {0, 0, 1280, 720}, white, 20},
-                                  {"box", "", {0, 0, 1280, 720}, {0, 0, 0, 143}, 20},
+    const auto whole = screen.cover();
+    std::vector<Layer> picture = {{"image", "images/cover.jpg|blur", whole, {100, 100, 100, 255}, 20},
+                                  {"box", "", {0, 0, 1280, 720}, {0, 0, 0, 255}, 20},
+                                  {"image", "images/cover.jpg", {0, 0, 1280, 720}, {255, 255, 255, 112}, 20},
                                   {"image", "gui/title/failoria.png", {274, 126, 732, 245}, white, 20},
                                   {"image", "gui/title/valkyrie.png", {411, 395, 193, 193}, white, 20},
                                   {"image", "gui/title/gcdev.png", {653, 371, 241, 241}, white, 20}};
-    if (quiet)
+    for (size_t i = 1; i < picture.size(); ++i) picture[i].box.x += screen.left(), picture[i].box.y += screen.top() / 2;
+    if (quiet) {
         layers = {{"menuText", label, {121, 573, 1040, 160}, {16, 11, 34, 204}, 42},
                   {"menuText", label, {120, 570, 1040, 160}, {255, 251, 246, 255}, 42}};
+        for (auto &layer : layers) layer.box.x += screen.left(), layer.box.y += screen.top() / 2;
+    } else {
+        for (size_t i = 0; i < layers.size(); ++i) {
+            // The name keeps to the left edge and the versions to the right one, clear of round corners.
+            const float aside = i >= above ? 1.f : i == 0 ? .35f : 1.8f;
+            layers[i].box.x += screen.left() * aside, layers[i].box.y += i < above ? 0 : screen.top();
+        }
+        const float wide = float(screen.w), low = 506 + screen.top();
+        // The cover hides the marks of the splash and fills the screen from edge to edge.
+        layers.insert(layers.begin(), {{"image", "images/cover.jpg", {whole.x, 0, whole.w, whole.h}, white, 20}, // The faces are at the top.
+                                       {"image", "gui/icon/load_shade.svg", {0, low, wide, screen.h - low}, white, 20},
+                                       {"image", "gui/icon/load_corner.svg", {wide - 340, 0, 340, 124}, white, 20}});
+    }
     for (auto &layer : layers) {
         layer.color.a = Uint8(layer.color.a * light);
         picture.push_back(layer);
@@ -215,7 +256,8 @@ inline bool launchUpdates(SDL_Renderer *r, const Files &files, const Json &confi
                 SDL_Log("Language: %s", e.what());
             }
         }
-        SDL_SetRenderLogicalPresentation(r, 1280, 720, SDL_LOGICAL_PRESENTATION_LETTERBOX);
+        Screen screen;
+        screen.fit(r);
         SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
         Canvas canvas(r, files, config);
         Font font(r, files.read(config.at("font"), 8 << 20));
@@ -251,7 +293,7 @@ inline bool launchUpdates(SDL_Renderer *r, const Files &files, const Json &confi
                     if (ev.type == SDL_EVENT_MOUSE_BUTTON_DOWN && ev.button.button == SDL_BUTTON_LEFT) {
                         SDL_ConvertEventToRenderCoordinates(r, &ev);
                         const auto [go, back] = updateButtons();
-                        const SDL_FPoint finger{ev.button.x, ev.button.y};
+                        const SDL_FPoint finger{ev.button.x - screen.left(), ev.button.y - screen.top()};
                         accept = choice && SDL_PointInRectFloat(&finger, &go);
                         cancel = SDL_PointInRectFloat(&finger, &back);
                     }
@@ -284,7 +326,8 @@ inline bool launchUpdates(SDL_Renderer *r, const Files &files, const Json &confi
                     turned = SDL_GetTicks();
                 }
                 if (progress.total) speed.see(progress.received);
-                paintUpdate(r, canvas, font, progress, speed, lang, thin, settings.value("app", ""), failed,
+                screen.fit(r);
+                paintUpdate(r, canvas, font, screen, progress, speed, lang, thin, settings.value("app", ""), failed,
                             std::min(1.f, float(SDL_GetTicks() - turned) / 400), quiet);
                 if (failed) {
                     SDL_Delay(16);

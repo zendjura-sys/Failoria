@@ -1,4 +1,5 @@
 #include "packages.hpp"
+#include "roots.hpp"
 #include <set>
 #include "inline_media.hpp"
 #include <webp/decode.h>
@@ -70,16 +71,9 @@ Json post(string url,string token,string payload,string ca,Transfer *transfer=nu
     set(CURLOPT_CONNECTTIMEOUT_MS,3000L);
     set(CURLOPT_WRITEFUNCTION,transfer ? Transfer::write : receiveBody);
     set(CURLOPT_WRITEDATA,transfer ? static_cast<void *>(transfer) : static_cast<void *>(&data));
+    ca=trusted(ca);
     curl_blob cert{ca.data(),ca.size(),CURL_BLOB_NOCOPY};
     if (!ca.empty()) set(CURLOPT_CAINFO_BLOB,&cert);
-#ifdef __ANDROID__
-    else {
-        const char *capath = fs::is_directory("/apex/com.android.conscrypt/cacerts")
-                                 ? "/apex/com.android.conscrypt/cacerts"
-                                 : "/system/etc/security/cacerts";
-        set(CURLOPT_CAPATH, capath);
-    }
-#endif
     long status=0;
     check(curl_easy_perform(req.get())==CURLE_OK &&
         curl_easy_getinfo(req.get(),CURLINFO_RESPONSE_CODE,&status)==CURLE_OK,"Network");

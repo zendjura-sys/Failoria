@@ -25,11 +25,11 @@ on:
       version_code:
         description: 'Android versionCode (integer > 0, used for direct/play)'
         type: string
-        default: '34'
+        default: '35'
       version_name:
-        description: 'Version the player sees (e.g. 0.31.0, used for direct/play/content)'
+        description: 'Version the player sees (e.g. 0.31.1, used for direct/play/content)'
         type: string
-        default: '0.31.0'
+        default: '0.31.1'
       light:
         description: 'direct/debug: small application, the game itself comes from the site at the first start'
         type: boolean
@@ -129,8 +129,8 @@ jobs:
       CHANNEL: ${{ inputs.channel || 'debug' }}
       LIGHT: ${{ inputs.light && inputs.channel != 'play' && '1' || '' }}
       STAGED: Valkyrie/build-android-failoria-${{ inputs.light && inputs.channel != 'play' && 'launcher' || 'packed' }}
-      VERSION_CODE: ${{ inputs.version_code || '34' }}
-      VERSION_NAME: ${{ inputs.version_name || '0.31.0' }}
+      VERSION_CODE: ${{ inputs.version_code || '35' }}
+      VERSION_NAME: ${{ inputs.version_name || '0.31.1' }}
       NDK_VERSION: '28.2.13676358'
       SDK_CMAKE_VERSION: '3.31.6'
     steps:
@@ -328,7 +328,7 @@ jobs:
       - name: Upload Android build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: failoria-android-${{ inputs.channel || 'debug' }}${{ env.LIGHT && '-light' || '' }}-${{ inputs.version_name || '0.31.0' }}
+          name: failoria-android-${{ inputs.channel || 'debug' }}${{ env.LIGHT && '-light' || '' }}-${{ inputs.version_name || '0.31.1' }}
           retention-days: 30
           if-no-files-found: error
           path: ${{ runner.temp }}/dist/*

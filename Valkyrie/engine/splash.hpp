@@ -1,11 +1,13 @@
 #pragma once
 #include "render.hpp"
+#include "canvas.hpp"
 
 namespace valkyrie {
 class Splash {
     SDL_Renderer *renderer;
     Texture logo;
     std::vector<Texture> branding;
+    Texture sides{nullptr, SDL_DestroyTexture};
     static float smooth(float value) {
         float t = std::clamp(value, 0.f, 1.f);
         return t * t * (3 - 2 * t);
@@ -29,6 +31,14 @@ class Splash {
                 Image asset(*poster,path);
                 branding.push_back(makeTexture(r,asset.w,asset.h,asset.pixels.get()));
             }
+            // The sides of a screen wider than 16:9, the same as in the game.
+            auto soft = decodePicture("images/cover.jpg", poster->read("images/cover.jpg", 16 << 20), false, .5f);
+            filterPicture(*soft, "blur");
+            sides.reset(SDL_CreateTextureFromSurface(r, soft->surface.get()));
+            check(bool(sides), SDL_GetError());
+            SDL_SetTextureBlendMode(sides.get(), SDL_BLENDMODE_BLEND);
+            SDL_SetTextureScaleMode(sides.get(), SDL_SCALEMODE_LINEAR);
+            SDL_SetTextureColorMod(sides.get(), 100, 100, 100);
         }
     }
     void draw(float seconds) {
@@ -46,6 +56,12 @@ class Splash {
                 SDL_SetTextureAlphaMod(texture, Uint8(255 * seen * light));
                 SDL_RenderTexture(renderer, texture, nullptr, &rect);
             };
+            const float k = std::max(width / 1280.f, height / 720.f);
+            const SDL_FRect whole{(width - 1280 * k) / 2, (height - 720 * k) / 2, 1280 * k, 720 * k};
+            SDL_SetTextureAlphaMod(sides.get(), Uint8(255 * smooth(seconds / .7f)));
+            SDL_RenderTexture(renderer, sides.get(), nullptr, &whole);
+            const SDL_FRect middle{(width - 1280 * scale) / 2, (height - 720 * scale) / 2, 1280 * scale, 720 * scale};
+            SDL_RenderFillRect(renderer, &middle);
             draw(branding[0].get(), {0, 0, 1280, 720}, 0, .44f);
             draw(branding[1].get(), {274, 126, 732, 245}, .4f);
             draw(logo.get(), {411, 395, 193, 193}, 1.1f);
