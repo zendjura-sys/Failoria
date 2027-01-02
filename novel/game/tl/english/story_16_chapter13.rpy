@@ -156,10 +156,10 @@ translate english rois_pass_93529286:
     kaede sorrow "Master… they're tired. I can hear it. They want so much to go home."
 
 # game/story_16_chapter13.rpy:133
-translate english rois_pass_5aa1cc12:
+translate english rois_pass_0cd59d86:
 
-    # me angry "Тоді зараз будуть звільнення. Масові."
-    me angry "Then there are about to be resignations. Lots of them."
+    # me determined "Тоді зараз будуть звільнення. Масові."
+    me determined "Then there are about to be resignations. Lots of them."
 
 # game/story_16_chapter13.rpy:146
 translate english rois_pass_graves_5a55ea17:
@@ -264,10 +264,10 @@ translate english mansion_key_fb9bb259:
     "Three days later. The Queen is having tea on the throne. Tea is her one hour of peace a week."
 
 # game/story_16_chapter13.rpy:207
-translate english mansion_key_6aa346ce:
+translate english mansion_key_9b31e466:
 
-    # me smile "Ми впоралися."
-    me smile "We're done."
+    # me relieved "Ми впоралися."
+    me relieved "We're done."
 
 # game/story_16_chapter13.rpy:208
 translate english mansion_key_21e21db5:

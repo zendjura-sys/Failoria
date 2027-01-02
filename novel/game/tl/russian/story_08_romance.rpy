@@ -18,10 +18,10 @@ translate russian date_mia_one_e5042a73:
     "Гильдия закрыта на обед. Мия высыпает на стол целую гору писем. Некоторые старше вас обоих."
 
 # game/story_08_romance.rpy:80
-translate russian date_mia_one_f8867707:
+translate russian date_mia_one_0cf57c8b:
 
-    # mia thoughtful "Їх ніхто не забрав. За правилами — у піч. А я третій рік кажу начальству, що піч зламана."
-    mia thoughtful "Их никто не забрал. По правилам — в печь. А я третий год говорю начальству, что печь сломана."
+    # mia determined "Їх ніхто не забрав. За правилами — у піч. А я третій рік кажу начальству, що піч зламана."
+    mia determined "Их никто не забрал. По правилам — в печь. А я третий год говорю начальству, что печь сломана."
 
 # game/story_08_romance.rpy:81
 translate russian date_mia_one_b020b9da:
@@ -258,10 +258,10 @@ translate russian date_flamira_two_b9c2c9f4:
     flamira love "Мне дарили девиц, овец и угрозы. Шляпу — впервые. Кто-то думал о моих рогах и не испугался."
 
 # game/story_08_romance.rpy:182
-translate russian date_flamira_two_d7203294:
+translate russian date_flamira_two_a4c967c8:
 
-    # flamira smug "Відійди, аматоре."
-    flamira smug "Отойди, любитель."
+    # flamira determined "Відійди, аматоре."
+    flamira determined "Отойди, любитель."
 
 # game/story_08_romance.rpy:184
 translate russian date_flamira_two_c844144e:
@@ -450,10 +450,10 @@ translate russian date_marianna_one_50574fbc:
     "Она читает. Ещё раз. Складывает карту так, чтобы этот уголок был сверху."
 
 # game/story_08_romance.rpy:303
-translate russian date_marianna_one_a0b2a5fc:
+translate russian date_marianna_one_22ce80c9:
 
-    # marianna love "Тато показував мені, куди ходити не можна. А ти — куди можна. Я й не знала, що це різні мапи."
-    marianna love "Папа показывал мне, куда ходить нельзя. А ты — куда можно. Я и не знала, что это разные карты."
+    # marianna grateful "Тато показував мені, куди ходити не можна. А ти — куди можна. Я й не знала, що це різні мапи."
+    marianna grateful "Папа показывал мне, куда ходить нельзя. А ты — куда можно. Я и не знала, что это разные карты."
 
 # game/story_08_romance.rpy:306
 translate russian date_marianna_one_6f97a1b7:

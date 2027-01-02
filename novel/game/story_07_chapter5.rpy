@@ -230,7 +230,7 @@ label capital:
     jonathan angry "Тепер серйозно. Три дні шляху звідси — гніздо Мурах Смерті. Армія пробувала тричі. Дороги закриті, села порожні."
     jonathan scared "І ще. Вони риють не навмання. Вони копають до ЧОГОСЬ. Рівно під столицю."
     show toru angry
-    toru calm "Села порожні. Цього досить. Ми йдемо."
+    toru determined "Села порожні. Цього досить. Ми йдемо."
     call quest_close(23)
     call capital_evening
     jump ants
@@ -366,7 +366,7 @@ label ants:
         "Вона клацає щось довге й дуже ображене. Здається, про ваші чоботи."
     me proud "Тору?"
     toru calm "Поруч."
-    kaede angry "І я!"
+    kaede determined "І я!"
     label .queen:
         scene bg ant_nest
         play music queen_theme fadein 0.5

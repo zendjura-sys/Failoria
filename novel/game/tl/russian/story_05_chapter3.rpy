@@ -54,10 +54,10 @@ translate russian chapter_three_48d58625:
     bandit angry "Кошельки, драгоценности и бутерброды! Именно в таком порядке!"
 
 # game/story_05_chapter3.rpy:56
-translate russian chapter_three_7f4ed8e5:
+translate russian chapter_three_61fa032d:
 
-    # me angry "Бутерброди пакувала Мія. Оце ти даремно."
-    me angry "Бутерброды собирала Мия. Вот это ты зря."
+    # me determined "Бутерброди пакувала Мія. Оце ти даремно."
+    me determined "Бутерброды собирала Мия. Вот это ты зря."
 
 # game/story_05_chapter3.rpy:61
 translate russian chapter_three_0d72fa0e:
@@ -324,10 +324,10 @@ translate russian collapse_d4bda9b8:
     urara scared "Я… опоздала. На полсекунды. Я никогда не опаздываю."
 
 # game/story_05_chapter3.rpy:217
-translate russian collapse_88899bc7:
+translate russian collapse_4e810152:
 
-    # me angry "Тоді надолужимо. Каеде, вітер униз. Урара, показуй, куди тягне слиз."
-    me angry "Тогда наверстаем. Каэдэ, ветер вниз. Урара, показывай, куда тянет слизь."
+    # me determined "Тоді надолужимо. Каеде, вітер униз. Урара, показуй, куди тягне слиз."
+    me determined "Тогда наверстаем. Каэдэ, ветер вниз. Урара, показывай, куда тянет слизь."
 
 # game/story_05_chapter3.rpy:227
 translate russian collapse_5a4fc4e2:
@@ -360,10 +360,10 @@ translate russian collapse_3b5decdd:
     "Ты встаёшь над ней. Камни не долетают: над тобой уже стоит Тору. Вы даже не договаривались."
 
 # game/story_05_chapter3.rpy:242
-translate russian collapse_51044df0:
+translate russian collapse_bc8eaaff:
 
-    # urara shy "Ви… могли не встигнути."
-    urara shy "Вы… могли не успеть."
+    # urara grateful "Ви… могли не встигнути."
+    urara grateful "Вы… могли не успеть."
 
 # game/story_05_chapter3.rpy:243
 translate russian collapse_f5b48dcc:
@@ -426,10 +426,10 @@ translate russian bomber_hall_a2a136ae:
     "Чёрные флаги. Бочки. На стенах планы с надписью «ГЕНИАЛЬНО». За спиной офицера булькает гора синего желе. Из неё выглядывают горожане и очень сердитая Марианна."
 
 # game/story_05_chapter3.rpy:290
-translate russian bomber_hall_87bab46b:
+translate russian bomber_hall_cb885499:
 
-    # marianna angry "Він уже годину розповідає про себе! Рятуйте не мене, рятуйте мої вуха!"
-    marianna angry "Он уже час рассказывает о себе! Спасайте не меня, спасайте мои уши!"
+    # marianna skeptical "Він уже годину розповідає про себе! Рятуйте не мене, рятуйте мої вуха!"
+    marianna skeptical "Он уже час рассказывает о себе! Спасайте не меня, спасайте мои уши!"
 
 # game/story_05_chapter3.rpy:291
 translate russian bomber_hall_c9a1b560:
@@ -462,10 +462,10 @@ translate russian bomber_hall_9955a732:
     "Удар! Двенадцать листов разлетаются по залу. Подрывник ловит свою речь, а не меч."
 
 # game/story_05_chapter3.rpy:304
-translate russian bomber_hall_f981c0b8:
+translate russian bomber_hall_18eb8dc8:
 
-    # me thoughtful "А ваш начальник це цінує? Мабуть, у відпустку вас не пускає?"
-    me thoughtful "А ваш начальник это ценит? Наверное, в отпуск вас не пускает?"
+    # me skeptical "А ваш начальник це цінує? Мабуть, у відпустку вас не пускає?"
+    me skeptical "А ваш начальник это ценит? Наверное, в отпуск вас не пускает?"
 
 # game/story_05_chapter3.rpy:306
 translate russian bomber_hall_b210dd02:
@@ -594,10 +594,10 @@ translate russian bomber_hall_fight_a6192390:
     "Площадь хохочет, и висящие тоже. Снимают их до вечера. С песнями."
 
 # game/story_05_chapter3.rpy:380
-translate russian bomber_hall_fight_d66c5d6c:
+translate russian bomber_hall_fight_e7cba7f7:
 
-    # urara indifferent "Драбину. Три штуки. І відведіть героя подалі від мотузок."
-    urara indifferent "Лестницу. Три штуки. И отведите героя подальше от верёвок."
+    # urara determined "Драбину. Три штуки. І відведіть героя подалі від мотузок."
+    urara determined "Лестницу. Три штуки. И отведите героя подальше от верёвок."
 
 # game/story_05_chapter3.rpy:381
 translate russian bomber_hall_fight_4d5c49a7:
@@ -624,10 +624,10 @@ translate russian again_kraken_9cc03e78:
     elia sorry "Тебя уложило ЖЕЛЕ. Я напишу в журнале «героически поскользнулся», хорошо?"
 
 # game/story_05_chapter3.rpy:392
-translate russian again_kraken_eb7f8167:
+translate russian again_kraken_cc00d7f4:
 
-    # elia angry "Коли воно піднімає ВСІ щупальця — збивай навичкою або стрибай убік! Перемотую!"
-    elia angry "Когда оно поднимает ВСЕ щупальца — сбивай навыком или прыгай в сторону! Перематываю!"
+    # elia determined "Коли воно піднімає ВСІ щупальця — збивай навичкою або стрибай убік! Перемотую!"
+    elia determined "Когда оно поднимает ВСЕ щупальца — сбивай навыком или прыгай в сторону! Перематываю!"
 
 # game/story_05_chapter3.rpy:405
 translate russian feast_01581337:
@@ -726,10 +726,10 @@ translate russian evening_guests_99be1925:
     flamira joy "Я поймала сорок два щупальца и один крендель! Крендель сдался сам!"
 
 # game/story_05_chapter3.rpy:459
-translate russian evening_guests_35ba3b1f:
+translate russian evening_guests_8b3ca86f:
 
-    # flamira thoughtful "Ці люди махали мені. Не тікали. Махали. Я не знала, що робити, і теж помахала. Хвостом. Вибач за дах."
-    flamira thoughtful "Эти люди махали мне. Не убегали. Махали. Я не знала, что делать, и тоже помахала. Хвостом. Извини за крышу."
+    # flamira grateful "Ці люди махали мені. Не тікали. Махали. Я не знала, що робити, і теж помахала. Хвостом. Вибач за дах."
+    flamira grateful "Эти люди махали мне. Не убегали. Махали. Я не знала, что делать, и тоже помахала. Хвостом. Извини за крышу."
 
 # game/story_05_chapter3.rpy:463
 translate russian evening_guests_ee0bc239:

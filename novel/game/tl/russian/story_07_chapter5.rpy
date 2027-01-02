@@ -336,10 +336,10 @@ translate russian capital_67458573:
     jonathan scared "И ещё. Они роют не наугад. Они копают к ЧЕМУ-ТО. Ровно под столицу."
 
 # game/story_07_chapter5.rpy:233
-translate russian capital_a88b152b:
+translate russian capital_5a2a732e:
 
-    # toru calm "Села порожні. Цього досить. Ми йдемо."
-    toru calm "Деревни пусты. Этого достаточно. Мы идём."
+    # toru determined "Села порожні. Цього досить. Ми йдемо."
+    toru determined "Деревни пусты. Этого достаточно. Мы идём."
 
 # game/story_07_chapter5.rpy:244
 translate russian capital_evening_3ace3e51:
@@ -540,10 +540,10 @@ translate russian ants_a1cfdcca:
     toru calm "Рядом."
 
 # game/story_07_chapter5.rpy:369
-translate russian ants_f4105d05:
+translate russian ants_febf5b0d:
 
-    # kaede angry "І я!"
-    kaede angry "И я!"
+    # kaede determined "І я!"
+    kaede determined "И я!"
 
 # game/story_07_chapter5.rpy:381
 translate russian ants_queen_1803268b:

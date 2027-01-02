@@ -129,7 +129,7 @@ function portrait(name,mood)
  elseif name=='soara' and at>=labels.soara_wakes and has('free') then name='soara_free'
  elseif (name=='kaede' and S.travel) or (name=='marianna' and S.trousers) then name=name..'_travel' end
  local path='pose/'..name..'/'..(mood or '')..'.webp'
- local alt=({angry='smug',confused='scared',calm='indifferent',windup='rage',attack='rage',cry='sad',tired='gloomy',shock='scared',determined='angry',sweet='joy',gloomy='sad',sorrow='sad',proud='smug',sad='sorrow',scared='shock'})[mood]
+ local alt=({angry='smug',confused='scared',calm='indifferent',windup='rage',attack='rage',cry='sad',tired='gloomy',shock='scared',determined='angry',grateful='joy',relieved='joy',skeptical='thoughtful',sweet='joy',gloomy='sad',sorrow='sad',proud='smug',sad='sorrow',scared='shock'})[mood]
  if not images[path] and alt then path='pose/'..name..'/'..alt..'.webp' end
  if not images[path] and mood=='angry' then path='pose/'..name..'/rage.webp' end
  -- Tears in a summer hat have no picture of their own: the face matters more than the clothes.
@@ -922,7 +922,7 @@ function battleView()
  if hurt then box(0,0,1280,720,0xe0304a00+math.floor(70*hurt)) end
  -- The hero, the words of the turn and the moves.
  glass(30,20,316,68,24,'strong')
- face('hero',S.health<35 and 'scared' or 'angry',42,28,52)
+ face('hero',S.health<35 and 'scared' or 'determined',42,28,52)
  txt(S.hero~='' and S.hero or tr('Герой','Герой','Hero'),108,24,140,32,21,navy,'boldLeft')
  txt(fx.health..' / 100',232,24,96,32,18,soft)
  bar(108,58,220,16,fx.health/100,fx.health<35 and 0xf0566fff or 0x45c98bff)

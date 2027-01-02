@@ -36,10 +36,10 @@ translate english chapter_eight_766ff905:
     "Goblins riding wolves. Frau has already knocked down two with pine cones. The other ten have taken it personally."
 
 # game/story_11_chapter8.rpy:40
-translate english chapter_eight_26da22ee:
+translate english chapter_eight_162ecec3:
 
-    # me angry "Вона зробила свою частину. Тепер наша!"
-    me angry "She's done her part. Now for ours!"
+    # me determined "Вона зробила свою частину. Тепер наша!"
+    me determined "She's done her part. Now for ours!"
 
 # game/story_11_chapter8.rpy:51
 translate english chapter_eight_riders_2589dcd6:

@@ -37,7 +37,7 @@ label chapter_eight:
     play music chase_theme fadein 0.5
     show wolfrider rage at beast(0.24, 0.6) with moveinleft
     "Гобліни верхи на вовках. Двох Фрау вже збила шишками. Решта десять образилися за тих двох."
-    me angry "Вона зробила свою частину. Тепер наша!"
+    me determined "Вона зробила свою частину. Тепер наша!"
     label .riders:
         scene bg grigit_forest
         play music battle_theme fadein 0.5

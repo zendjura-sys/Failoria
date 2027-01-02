@@ -54,10 +54,10 @@ translate english chapter_three_48d58625:
     bandit angry "Purses, jewels and sandwiches! In that exact order!"
 
 # game/story_05_chapter3.rpy:56
-translate english chapter_three_7f4ed8e5:
+translate english chapter_three_61fa032d:
 
-    # me angry "Бутерброди пакувала Мія. Оце ти даремно."
-    me angry "Mia packed those sandwiches. Big mistake."
+    # me determined "Бутерброди пакувала Мія. Оце ти даремно."
+    me determined "Mia packed those sandwiches. Big mistake."
 
 # game/story_05_chapter3.rpy:61
 translate english chapter_three_0d72fa0e:
@@ -324,10 +324,10 @@ translate english collapse_d4bda9b8:
     urara scared "I was… late. By half a second. I am never late."
 
 # game/story_05_chapter3.rpy:217
-translate english collapse_88899bc7:
+translate english collapse_4e810152:
 
-    # me angry "Тоді надолужимо. Каеде, вітер униз. Урара, показуй, куди тягне слиз."
-    me angry "Then we'll make it up. Kaede, wind downwards. Urara, show us where the slime leads."
+    # me determined "Тоді надолужимо. Каеде, вітер униз. Урара, показуй, куди тягне слиз."
+    me determined "Then we'll make it up. Kaede, wind downwards. Urara, show us where the slime leads."
 
 # game/story_05_chapter3.rpy:227
 translate english collapse_5a4fc4e2:
@@ -360,10 +360,10 @@ translate english collapse_3b5decdd:
     "You stand over her. The stones never land: Toru is already standing over you. You hadn't even planned it."
 
 # game/story_05_chapter3.rpy:242
-translate english collapse_51044df0:
+translate english collapse_bc8eaaff:
 
-    # urara shy "Ви… могли не встигнути."
-    urara shy "You… might not have made it."
+    # urara grateful "Ви… могли не встигнути."
+    urara grateful "You… might not have made it."
 
 # game/story_05_chapter3.rpy:243
 translate english collapse_f5b48dcc:
@@ -426,10 +426,10 @@ translate english bomber_hall_a2a136ae:
     "Black banners. Barrels. Plans on the walls marked “GENIUS”. Behind the officer burbles a mountain of blue jelly. Townsfolk peek out of it, along with a very cross Marianna."
 
 # game/story_05_chapter3.rpy:290
-translate english bomber_hall_87bab46b:
+translate english bomber_hall_cb885499:
 
-    # marianna angry "Він уже годину розповідає про себе! Рятуйте не мене, рятуйте мої вуха!"
-    marianna angry "He's been talking about himself for an hour! Never mind me, save my ears!"
+    # marianna skeptical "Він уже годину розповідає про себе! Рятуйте не мене, рятуйте мої вуха!"
+    marianna skeptical "He's been talking about himself for an hour! Never mind me, save my ears!"
 
 # game/story_05_chapter3.rpy:291
 translate english bomber_hall_c9a1b560:
@@ -462,10 +462,10 @@ translate english bomber_hall_9955a732:
     "A strike! Twelve pages scatter across the hall. The bomber grabs for his speech, not his sword."
 
 # game/story_05_chapter3.rpy:304
-translate english bomber_hall_f981c0b8:
+translate english bomber_hall_18eb8dc8:
 
-    # me thoughtful "А ваш начальник це цінує? Мабуть, у відпустку вас не пускає?"
-    me thoughtful "Does your boss appreciate all this? I bet he won't let you take a holiday."
+    # me skeptical "А ваш начальник це цінує? Мабуть, у відпустку вас не пускає?"
+    me skeptical "Does your boss appreciate all this? I bet he won't let you take a holiday."
 
 # game/story_05_chapter3.rpy:306
 translate english bomber_hall_b210dd02:
@@ -594,10 +594,10 @@ translate english bomber_hall_fight_a6192390:
     "The whole square roars with laughter, and so do the ones hanging. It takes until evening to get them down. With songs."
 
 # game/story_05_chapter3.rpy:380
-translate english bomber_hall_fight_d66c5d6c:
+translate english bomber_hall_fight_e7cba7f7:
 
-    # urara indifferent "Драбину. Три штуки. І відведіть героя подалі від мотузок."
-    urara indifferent "A ladder. Three of them. And keep the hero away from ropes."
+    # urara determined "Драбину. Три штуки. І відведіть героя подалі від мотузок."
+    urara determined "A ladder. Three of them. And keep the hero away from ropes."
 
 # game/story_05_chapter3.rpy:381
 translate english bomber_hall_fight_4d5c49a7:
@@ -624,10 +624,10 @@ translate english again_kraken_9cc03e78:
     elia sorry "You were beaten by JELLY. I'll log it as “slipped heroically”, all right?"
 
 # game/story_05_chapter3.rpy:392
-translate english again_kraken_eb7f8167:
+translate english again_kraken_cc00d7f4:
 
-    # elia angry "Коли воно піднімає ВСІ щупальця — збивай навичкою або стрибай убік! Перемотую!"
-    elia angry "When it raises ALL the tentacles, break it with a skill or jump aside! Rewinding!"
+    # elia determined "Коли воно піднімає ВСІ щупальця — збивай навичкою або стрибай убік! Перемотую!"
+    elia determined "When it raises ALL the tentacles, break it with a skill or jump aside! Rewinding!"
 
 # game/story_05_chapter3.rpy:405
 translate english feast_01581337:
@@ -726,10 +726,10 @@ translate english evening_guests_99be1925:
     flamira joy "I caught forty-two tentacles and one pretzel! The pretzel surrendered!"
 
 # game/story_05_chapter3.rpy:459
-translate english evening_guests_35ba3b1f:
+translate english evening_guests_8b3ca86f:
 
-    # flamira thoughtful "Ці люди махали мені. Не тікали. Махали. Я не знала, що робити, і теж помахала. Хвостом. Вибач за дах."
-    flamira thoughtful "Those people waved at me. They didn't run. They waved. I didn't know what to do, so I waved back. With my tail. Sorry about the roof."
+    # flamira grateful "Ці люди махали мені. Не тікали. Махали. Я не знала, що робити, і теж помахала. Хвостом. Вибач за дах."
+    flamira grateful "Those people waved at me. They didn't run. They waved. I didn't know what to do, so I waved back. With my tail. Sorry about the roof."
 
 # game/story_05_chapter3.rpy:463
 translate english evening_guests_ee0bc239:

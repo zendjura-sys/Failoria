@@ -12,10 +12,10 @@ translate english chapter_six_156454f9:
     sein smug "Others get medals for ants. Ants! I'll bring the king something better. The plan is simple: I walk in front and shine."
 
 # game/story_09_chapter6.rpy:32
-translate english chapter_six_195f0c70:
+translate english chapter_six_59265cfc:
 
-    # nei thoughtful "А якщо їх багато?"
-    nei thoughtful "And if there are many of them?"
+    # nei skeptical "А якщо їх багато?"
+    nei skeptical "And if there are many of them?"
 
 # game/story_09_chapter6.rpy:33
 translate english chapter_six_9d3b9346:
@@ -330,10 +330,10 @@ translate english cookie_truce_7b5f85a6:
     toru confused "What goddess? Where?"
 
 # game/story_09_chapter6.rpy:197
-translate english cookie_truce_f36cdefe:
+translate english cookie_truce_c7b24363:
 
-    # kaede confused "Фрау, там порожньо. Тільки крихти падають угору."
-    kaede confused "Frau, there's nothing there. Just crumbs falling upwards."
+    # kaede skeptical "Фрау, там порожньо. Тільки крихти падають угору."
+    kaede skeptical "Frau, there's nothing there. Just crumbs falling upwards."
 
 # game/story_09_chapter6.rpy:202
 translate english cookie_truce_517c72f8:

@@ -253,7 +253,7 @@ label deeper:
             show toru thoughtful
             "Тору варить мовчки, наче готується до страти. Суп виходить ідеальний. Настільки ідеальний, що трохи світиться."
             toru smile "Я десять років готував для загону. Вони казали, що їжа береться сама."
-            me smile "Вона не береться сама. Дякую, що варив."
+            me grateful "Вона не береться сама. Дякую, що варив."
             $ bond("toru", 10)
     show kaede thoughtful
     kaede thoughtful "Хазяїне, вогнище згасає. Можна маленький вогник? Манюсінький?"
@@ -336,7 +336,7 @@ label darkness:
             hide spirit with dissolve
         "Попросити Каеде запалити кулю світла":
             show kaede joy
-            kaede proud "Я вчора прочитала, як це робиться! Одну сторінку!"
+            kaede determined "Я вчора прочитала, як це робиться! Одну сторінку!"
             play sound chime
             with Fade(0.1, 0.1, 0.5, color="#fff8e0")
             "Над віялом злітає біла куля. У її світлі видно пастку, скриню й кажана, який закрив очі крилом."
@@ -348,7 +348,7 @@ label darkness:
     show toru angry
     play sound bones
     "Двадцять дев’ятий поверх. Скелети в іржавих обладунках. За ними здіймаються роги. Дуже високо здіймаються."
-    toru angry "Я беру лівий коридор, там їх сорок. Цих трьох залишаю тобі."
+    toru determined "Я беру лівий коридор, там їх сорок. Цих трьох залишаю тобі."
     me shock "Чекай, а домовлятися?.."
     label .elite:
         hide toru
@@ -356,7 +356,7 @@ label darkness:
         play music battle_theme fadein 0.6
         call battle("elite", [], "again_elite")
     show toru smile at right with dissolve
-    toru smile "У мене все. О, ти теж? Добре впорався. Тобто… чудово."
+    toru relieved "У мене все. О, ти теж? Добре впорався. Тобто… чудово."
     $ bond("toru")
     call awaken("flurry")
     jump core_hall
@@ -383,7 +383,7 @@ label core_hall:
     if owns("detector"):
         "Детектор мовчить. Потім пише: «Пасток немає. Мені тут страшно»…"
     core "ВІТАЮ ПЕРЕМОЖЦІВ. ДОТОРКНІТЬСЯ РАЗОМ. ТРИ ДОЛОНІ."
-    kaede thoughtful "На рахунок «три»! Чи після «три»?"
+    kaede skeptical "На рахунок «три»! Чи після «три»?"
     window hide
     $ tries = 0
     label .touch:
@@ -399,7 +399,7 @@ label core_hall:
             show kaede laugh
             kaede laugh "Хазяїне, ви — половинка! Нічого, ми вас доповнимо!"
         else:
-            kaede thoughtful "Наступного разу рахую я. Уголос. І тримаю вас за рукав."
+            kaede determined "Наступного разу рахую я. Уголос. І тримаю вас за рукав."
     play sound name_glow
     with Fade(0.1, 0.4, 0.8, color="#d8f0ff")
     core "ПІДЗЕМЕЛЛЯ ПРОЙДЕНО. НАГОРОДА: ТРИ ПЕРСНІ. ОСОБЛИВА НАГОРОДА: УСЕ ПІДЗЕМЕЛЛЯ."

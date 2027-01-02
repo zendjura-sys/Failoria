@@ -128,7 +128,7 @@ label rois_pass:
     "Перевал. Сірий туман, і в ньому хтось вишикувався рівними рядами. Дуже рівними. Дуже тихими. Перед ними — сивий пан із зеленим вогником замість ліхтаря.¦Перевал. Серый туман, и в нём кто-то выстроился ровными рядами. Очень ровными. Очень тихими. Перед ними — седой господин с зелёным огоньком вместо фонаря.¦The pass. Grey mist, and someone standing in it in neat rows. Very neat. Very quiet. In front of them, a grey-haired gentleman with a green flame for a lantern."
     rois smug "Ласкаво прошу до мого полку. Платні немає. Відпусток немає. Зате ніхто ще не звільнявся.¦Добро пожаловать в мой полк. Жалованья нет. Отпусков нет. Зато никто ещё не увольнялся.¦Welcome to my regiment. No pay. No leave. But then, nobody has ever resigned."
     kaede sorrow "Хазяїне… вони втомлені. Я чую. Вони дуже хочуть додому.¦Хозяин… они устали. Я слышу. Они очень хотят домой.¦Master… they're tired. I can hear it. They want so much to go home."
-    me angry "Тоді зараз будуть звільнення. Масові.¦Тогда сейчас будут увольнения. Массовые.¦Then there are about to be resignations. Lots of them."
+    me determined "Тоді зараз будуть звільнення. Масові.¦Тогда сейчас будут увольнения. Массовые.¦Then there are about to be resignations. Lots of them."
     label .graves:
         scene bg grey_pass
         window hide
@@ -202,7 +202,7 @@ label mansion_key:
     show toru calm at right
     with dissolve
     "Три дні по тому. Королева п’є чай на троні. Чай — її єдина година спокою на тиждень.¦Три дня спустя. Королева пьёт чай на троне. Чай — её единственный час покоя в неделю.¦Three days later. The Queen is having tea on the throne. Tea is her one hour of peace a week."
-    me smile "Ми впоралися.¦Мы справились.¦We're done."
+    me relieved "Ми впоралися.¦Мы справились.¦We're done."
     grigit_queen calm "З підготовкою? Чудово. За місяць я надішлю вам…¦С подготовкой? Чудесно. Через месяц я пришлю вам…¦With the preparations? Splendid. In a month I shall send you…"
     linn proud "З генералом, ня.¦С генералом, ня.¦With the general, nya."
     play sound glass

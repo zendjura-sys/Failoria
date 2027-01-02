@@ -63,7 +63,7 @@ label chapter_one:
             call awaken("dragon")
         "Стати пліч-о-пліч із Тору й прикрити його бік¦Встать плечом к плечу с Тору и прикрыть его фланг¦Stand shoulder to shoulder with Toru and cover his flank":
             $ flank = True
-            toru smile "Давно в мене не було нікого збоку. Дякую.¦Давно у меня никого не было сбоку. Спасибо.¦It's been a while since anyone stood beside me. Thanks."
+            toru grateful "Давно в мене не було нікого збоку. Дякую.¦Давно у меня никого не было сбоку. Спасибо.¦It's been a while since anyone stood beside me. Thanks."
             $ bond("toru")
 
     mind angry "Втягує повітря — збивай навичкою або відволікай ухилом! А коли закашляється, бийте вдвох!¦Втягивает воздух — сбивай навыком или отвлекай уклоном! А когда закашляется, бейте вдвоём!¦When it draws a breath, break it with a skill or distract it with a dodge! When it coughs, strike together!"
@@ -134,7 +134,7 @@ label last_blow:
                 jump second_hand
             show dragon indifferent
             "Дракон торкається носом твоєї долоні, повільно видихає… і заплющує очі. На цей раз назавжди.¦Дракон касается носом твоей ладони, медленно выдыхает… и закрывает глаза. На этот раз навсегда.¦The dragon touches your palm with its nose, breathes out slowly… and closes its eyes. This time for good."
-            me sad "Він… пробачив нам?¦Он… простил нас?¦Did it… forgive us?"
+            me relieved "Він… пробачив нам?¦Он… простил нас?¦Did it… forgive us?"
             mind sorrow "Мабуть, так. Іскра лишилася в тебе на долоні.¦Наверное, да. Искра осталась у тебя на ладони.¦I think so. The spark is still on your palm."
             $ dragon_spark = True
     hide dragon with dissolve
@@ -142,7 +142,7 @@ label last_blow:
     menu:
         "Дракон великий. Дуже великий.¦Дракон большой. Очень большой.¦The dragon is big. Very big."
         "«Серце — аптекарці, решту забираємо всю!»¦«Сердце — аптекарше, остальное забираем целиком!»¦“The heart goes to the apothecary, and we take all the rest!”":
-            toru confused "Усю? Він десять метрів завдовжки.¦Целиком? Он десять метров длиной.¦All of it? It's ten metres long."
+            toru skeptical "Усю? Він десять метрів завдовжки.¦Целиком? Он десять метров длиной.¦All of it? It's ten metres long."
             "Ти береш дракона за хвіст і тягнеш. Сумка зітхає… і раптом ковтає все.¦Ты берёшь дракона за хвост и тянешь. Сумка вздыхает… и вдруг глотает всё.¦You grab the dragon by the tail and pull. The bag sighs… and suddenly swallows it all."
             call awaken("storage")
         "«Досить серця й кількох шматків на вечерю»¦«Хватит сердца и пары кусков на ужин»¦“The heart and a few cuts for dinner will do”":
@@ -217,7 +217,7 @@ label breakfast:
         show flamira joy at left behind kaede
     with dissolve
     kaede joy "Доброго ранку! Я… я зголодніла. По-справжньому!¦Доброе утро! Я… я проголодалась. По-настоящему!¦Good morning! I'm… I'm hungry. Really hungry!"
-    toru joy "Чуєш, [hero]? Вона зголодніла!¦Слышишь, [hero]? Она проголодалась!¦Hear that, [hero]? She's hungry!"
+    toru relieved "Чуєш, [hero]? Вона зголодніла!¦Слышишь, [hero]? Она проголодалась!¦Hear that, [hero]? She's hungry!"
     if owns("oath"):
         flamira smug "Я дещо впіймала дорогою. Віверна. Не дивіться так, вона мені не рідня. Це курка із зависокою самооцінкою.¦Я кое-что поймала по дороге. Виверна. Не смотрите так, она мне не родня. Это курица с завышенной самооценкой.¦I caught something on the way. A wyvern. Don't look at me like that, we're not related. It's a chicken with too much self-esteem."
         hide flamira
@@ -517,7 +517,7 @@ label luntatta:
     menu:
         "Мія киває на дошку: три дрібні доручення вже місяць ніхто не бере.¦Мия кивает на доску: три мелких поручения уже месяц никто не берёт.¦Mia nods at the board: nobody has taken three small errands for a month."
         "Узяти всі три¦Взять все три¦Take all three":
-            mia joy "Усі три?! Я зараз розплачуся просто на бланки!¦Все три?! Я сейчас расплачусь прямо на бланки!¦All three?! I'm going to cry all over my forms!"
+            mia grateful "Усі три?! Я зараз розплачуся просто на бланки!¦Все три?! Я сейчас расплачусь прямо на бланки!¦All three?! I'm going to cry all over my forms!"
             $ bond("mia")
             call errands
         "Спершу виспатися: завтра підземелля¦Сначала выспаться: завтра подземелье¦Get some sleep first: tomorrow it's the dungeon":

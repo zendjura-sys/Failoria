@@ -42,10 +42,10 @@ translate english chapter_four_9b28928e:
     urara smile "I've lost ten coins to the count. I said you wouldn't notice until tomorrow."
 
 # game/story_06_chapter4.rpy:39
-translate english chapter_four_9c07687f:
+translate english chapter_four_6db2402e:
 
-    # me smile "Дякую. Якщо всередині щось вибухає, скажіть зараз."
-    me smile "Thank you. If anything in there explodes, tell me now."
+    # me grateful "Дякую. Якщо всередині щось вибухає, скажіть зараз."
+    me grateful "Thank you. If anything in there explodes, tell me now."
 
 # game/story_06_chapter4.rpy:41
 translate english chapter_four_5c1c5109:
@@ -126,10 +126,10 @@ translate english mushrooms_4f4afdde:
     toru confused "Smells like Grandma's chest of drawers."
 
 # game/story_06_chapter4.rpy:94
-translate english mushrooms_1f342f48:
+translate english mushrooms_9ed6937f:
 
-    # me proud "Отрута? Після лікарняної їдальні? Не смішіть."
-    me proud "Poison? After hospital food? Don't make me laugh."
+    # me skeptical "Отрута? Після лікарняної їдальні? Не смішіть."
+    me skeptical "Poison? After hospital food? Don't make me laugh."
 
 # game/story_06_chapter4.rpy:99
 translate english mushrooms_504bdc1f:

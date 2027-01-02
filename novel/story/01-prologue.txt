@@ -117,7 +117,7 @@ label start:
         "«Гаразд. Відчиняй своє сховище»¦«Ладно. Открывай своё хранилище»¦“Fine. Open that vault”":
             soul "Дороги назад немає, тож беремо по максимуму. Відчиняй, поки я не передумав.¦Раз обратно дороги нет, будем брать по максимуму. Открывай, пока я не передумал.¦There's no way back, so I'm taking all I can get. Open it before I change my mind."
         "«Наполовину. Другу половину відпрацюєш»¦«Наполовину. Вторую половину отработаешь»¦“Halfway. You'll work off the rest”":
-            elia joy "Відпрацюю! Буду голосом у твоїй голові! Безкоштовно! Цілодобово!¦Отработаю! Буду голосом у тебя в голове! Бесплатно! Круглосуточно!¦I will! I'll be the voice in your head! Free of charge! Day and night!"
+            elia grateful "Відпрацюю! Буду голосом у твоїй голові! Безкоштовно! Цілодобово!¦Отработаю! Буду голосом у тебя в голове! Бесплатно! Круглосуточно!¦I will! I'll be the voice in your head! Free of charge! Day and night!"
             soul "…Я вже шкодую.¦…Я уже жалею.¦…I regret this already."
 
     show elia joy
@@ -193,7 +193,7 @@ label fangs:
     hide nei
     show soara proud at left
     with dissolve
-    soara smug "Згоден. Без нього ми лише сильніші. О, гляньте, якийсь волоцюга в сіні порпається.¦Согласен. Без него мы только сильнее. О, смотрите, какой-то бродяга в сене копошится.¦Agreed. We're stronger without him. Oh look, some tramp is rolling in the hay."
+    soara skeptical "Згоден. Без нього ми лише сильніші. О, гляньте, якийсь волоцюга в сіні порпається.¦Согласен. Без него мы только сильнее. О, смотрите, какой-то бродяга в сене копошится.¦Agreed. We're stronger without him. Oh look, some tramp is rolling in the hay."
     lisa indifferent "Фу. Гей, хлопче, з дороги! Перед тобою майбутній Герой Сейн і великі «Білі ікла»!¦Фу. Эй, парень, отойди с дороги! Перед тобой будущий Герой Сэйн и великие «Белые клыки»!¦Ugh. Hey, boy, out of the way! Before you stand the future Hero Sein and the great White Fangs!"
     mind shy "Ану ввімкни Системний Огляд. Просто цікаво.¦Ну-ка включи Системный Осмотр. Просто интересно.¦Go on, use System Inspection. Just out of curiosity."
     window hide
@@ -406,7 +406,7 @@ label livio:
     me laugh "Саму сцену пропустив, але з Лізою та Сейном познайомився. Рідкісні зануди. Випадково обдав їх пилом за допомогою трьох демонічних псів.¦Саму сцену пропустил, но с Лизой и Сэйном познакомился. Редкостные зануды. Случайно обдал их пылью с помощью трёх демонических псов.¦I missed the scene itself, but I met Lisa and Sein. Dreadful bores. I accidentally covered them in dust with the help of three demon hounds."
     "На губах Тору з’являється щира, жива усмішка. Каеде прикриває рота долонькою й тихо хихоче.¦На губах Тору появляется искренняя, живая улыбка. Каэдэ прикрывает рот ладошкой и тихо хихикает.¦A real, living smile appears on Toru's lips. Kaede covers her mouth and giggles quietly."
     toru laugh "Серйозно? Обдав Лізу пилом? Ха… За таке я точно винен тобі обід.¦Серьёзно? Обдал Лизу пылью? Ха… За такое я точно должен угостить тебя обедом.¦Seriously? You covered Lisa in dust? Ha… I definitely owe you lunch for that."
-    kaede joy "Господар нарешті усміхнувся по-справжньому…¦Хозяин наконец-то улыбнулся по-настоящему…¦Master finally smiled for real…"
+    kaede relieved "Господар нарешті усміхнувся по-справжньому…¦Хозяин наконец-то улыбнулся по-настоящему…¦Master finally smiled for real…"
 
     play music danger fadein 0.5
     play sound roar
@@ -424,7 +424,7 @@ label livio:
             "Коліна тремтять, але стоять. Дракон першим відводить погляд.¦Колени дрожат, но стоят. Дракон первым отводит взгляд.¦Your knees shake, but they hold. The dragon looks away first."
             call awaken("dragon")
         "Сховатися за того, хто сам дракон¦Спрятаться за того, кто сам дракон¦Hide behind someone who is a dragon himself":
-            toru indifferent "…Ти серйозно?¦…Ты серьёзно?¦…Seriously?"
+            toru skeptical "…Ти серйозно?¦…Ты серьёзно?¦…Seriously?"
             me proud "Це називається тактика.¦Это называется тактика.¦It's called tactics."
         "Простягти дракону руку. Шанс приручити: [chance] зі 100¦Протянуть дракону руку. Шанс приручить: [chance] из 100¦Hold out your hand to the dragon. Chance to tame: [chance] in 100":
             call tame_dragon

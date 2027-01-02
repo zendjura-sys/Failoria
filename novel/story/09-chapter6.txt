@@ -27,7 +27,7 @@ label chapter_six:
     with dissolve
     "Тим часом. Ліс за столицею. Сейн знайшов підземелля, про яке ніхто не знав. Табличку «Не заходь» він теж знайшов.¦Тем временем. Лес за столицей. Сэйн нашёл подземелье, о котором никто не знал. Табличку «Не входи» он тоже нашёл.¦Meanwhile, in the forest beyond the capital. Sein has found a dungeon nobody knew about. He has also found the sign saying “Keep out”."
     sein smug "Іншим дають медалі за мурах. Мурах! Я принесу королю дещо краще. План простий: я йду попереду й сяю.¦Другим дают медали за муравьёв. Муравьёв! Я принесу королю кое-что получше. План простой: я иду впереди и сияю.¦Others get medals for ants. Ants! I'll bring the king something better. The plan is simple: I walk in front and shine."
-    nei thoughtful "А якщо їх багато?¦А если их много?¦And if there are many of them?"
+    nei skeptical "А якщо їх багато?¦А если их много?¦And if there are many of them?"
     sein smug "Тоді сяятиму сильніше.¦Тогда буду сиять сильнее.¦Then I shall shine harder."
     play sound roar
     with vpunch
@@ -192,7 +192,7 @@ label cookie_truce:
     show kaede confused at left
     with dissolve
     toru confused "Яка богиня? Де?¦Какая богиня? Где?¦What goddess? Where?"
-    kaede confused "Фрау, там порожньо. Тільки крихти падають угору.¦Фрау, там пусто. Только крошки падают вверх.¦Frau, there's nothing there. Just crumbs falling upwards."
+    kaede skeptical "Фрау, там порожньо. Тільки крихти падають угору.¦Фрау, там пусто. Только крошки падают вверх.¦Frau, there's nothing there. Just crumbs falling upwards."
     menu:
         "Феї бачать богів. Люди — ні. Усі дивляться на тебе.¦Феи видят богов. Люди — нет. Все смотрят на тебя.¦Fairies can see gods. People can't. Everyone is looking at you."
         "Розповісти правду: «Це Елія. Вона мене сюди й відправила»¦Рассказать правду: «Это Элия. Она меня сюда и отправила»¦Tell the truth: “This is Elia. She's the one who sent me here”":

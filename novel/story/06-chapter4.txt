@@ -34,7 +34,7 @@ label chapter_four:
             urara smile "Я програла графові десять монет. Я казала, що ви помітите аж завтра.¦Я проиграла графу десять монет. Я говорила, что вы заметите только завтра.¦I've lost ten coins to the count. I said you wouldn't notice until tomorrow."
             $ bond("urara")
         "Просто подякувати. Підступ знайдеться сам¦Просто поблагодарить. Подвох найдётся сам¦Just say thank you. The catch will find you anyway":
-            me smile "Дякую. Якщо всередині щось вибухає, скажіть зараз.¦Спасибо. Если внутри что-то взрывается, скажите сейчас.¦Thank you. If anything in there explodes, tell me now."
+            me grateful "Дякую. Якщо всередині щось вибухає, скажіть зараз.¦Спасибо. Если внутри что-то взрывается, скажите сейчас.¦Thank you. If anything in there explodes, tell me now."
             show roan joy
             roan joy "Лише політика. Вона вибухає пізніше.¦Только политика. Она взрывается позже.¦Only politics. That explodes later."
             $ coins += 500
@@ -89,7 +89,7 @@ label mushrooms:
             "Ви заходите пліч-о-пліч. Вдих. Гриби чекають. Видих.¦Вы входите плечом к плечу. Вдох. Грибы ждут. Выдох.¦You walk in side by side. Breathe in. The mushrooms wait. Breathe out."
             toru confused "Пахне бабусиним комодом.¦Пахнет бабушкиным комодом.¦Smells like Grandma's chest of drawers."
             call awaken("dragon")
-            me proud "Отрута? Після лікарняної їдальні? Не смішіть.¦Яд? После больничной столовой? Не смешите.¦Poison? After hospital food? Don't make me laugh."
+            me skeptical "Отрута? Після лікарняної їдальні? Не смішіть.¦Яд? После больничной столовой? Не смешите.¦Poison? After hospital food? Don't make me laugh."
             $ bond("toru", 10)
     play sound swing
     show toru angry

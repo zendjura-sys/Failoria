@@ -51,7 +51,7 @@ label chapter_three:
     with dissolve
     "За поворотом біла карета без коней. Довкола десяток розбійників. Отаман вимахує кривим мечем.¦За поворотом белая карета без коней. Вокруг десяток разбойников. Главарь размахивает кривым мечом.¦Around the bend stands a white carriage without horses. A dozen bandits surround it. The chief waves a crooked sword."
     bandit angry "Гаманці, коштовності й бутерброди! Саме в такому порядку!¦Кошельки, драгоценности и бутерброды! Именно в таком порядке!¦Purses, jewels and sandwiches! In that exact order!"
-    me angry "Бутерброди пакувала Мія. Оце ти даремно.¦Бутерброды собирала Мия. Вот это ты зря.¦Mia packed those sandwiches. Big mistake."
+    me determined "Бутерброди пакувала Мія. Оце ти даремно.¦Бутерброды собирала Мия. Вот это ты зря.¦Mia packed those sandwiches. Big mistake."
     play sound swing
     with hpunch
     show toru angry
@@ -212,7 +212,7 @@ label collapse:
     show urara rage
     "Дванадцять голок летять у темряву. Щупальце відпускає вивіску. Але не Маріанну.¦Двенадцать игл летят в темноту. Щупальце отпускает вывеску. Но не Марианну.¦Twelve needles fly into the dark. The tentacle drops the sign. But not Marianna."
     urara scared "Я… запізнилася. На пів секунди. Я ніколи не запізнююся.¦Я… опоздала. На полсекунды. Я никогда не опаздываю.¦I was… late. By half a second. I am never late."
-    me angry "Тоді надолужимо. Каеде, вітер униз. Урара, показуй, куди тягне слиз.¦Тогда наверстаем. Каэдэ, ветер вниз. Урара, показывай, куда тянет слизь.¦Then we'll make it up. Kaede, wind downwards. Urara, show us where the slime leads."
+    me determined "Тоді надолужимо. Каеде, вітер униз. Урара, показуй, куди тягне слиз.¦Тогда наверстаем. Каэдэ, ветер вниз. Урара, показывай, куда тянет слизь.¦Then we'll make it up. Kaede, wind downwards. Urara, show us where the slime leads."
     call quest_open(15)
 
     stop ambience fadeout 1.0
@@ -237,7 +237,7 @@ label collapse:
             with hpunch
             show toru rage
             "Ти стаєш над нею. Каміння не долітає: над тобою вже стоїть Тору. Ви навіть не домовлялися.¦Ты встаёшь над ней. Камни не долетают: над тобой уже стоит Тору. Вы даже не договаривались.¦You stand over her. The stones never land: Toru is already standing over you. You hadn't even planned it."
-            urara shy "Ви… могли не встигнути.¦Вы… могли не успеть.¦You… might not have made it."
+            urara grateful "Ви… могли не встигнути.¦Вы… могли не успеть.¦You… might not have made it."
             me smile "Міг. Але ти б тоді не дізналася, що встигати можна й гуртом.¦Мог. Но ты бы тогда не узнала, что успевать можно и вместе.¦Might not. But then you'd never learn that being on time is a team effort."
             $ bond("urara", 12)
             $ bond("toru")
@@ -285,7 +285,7 @@ label bomber_hall:
     with dissolve
     "Чорні прапори. Бочки. На стінах плани з написом «ГЕНІАЛЬНО». За спиною офіцера булькає гора синього желе. З неї визирають містяни й дуже сердита Маріанна.¦Чёрные флаги. Бочки. На стенах планы с надписью «ГЕНИАЛЬНО». За спиной офицера булькает гора синего желе. Из неё выглядывают горожане и очень сердитая Марианна.¦Black banners. Barrels. Plans on the walls marked “GENIUS”. Behind the officer burbles a mountain of blue jelly. Townsfolk peek out of it, along with a very cross Marianna."
     show marianna angry at left behind demon with dissolve
-    marianna angry "Він уже годину розповідає про себе! Рятуйте не мене, рятуйте мої вуха!¦Он уже час рассказывает о себе! Спасайте не меня, спасайте мои уши!¦He's been talking about himself for an hour! Never mind me, save my ears!"
+    marianna skeptical "Він уже годину розповідає про себе! Рятуйте не мене, рятуйте мої вуха!¦Он уже час рассказывает о себе! Спасайте не меня, спасайте мои уши!¦He's been talking about himself for an hour! Never mind me, save my ears!"
     bomber smug "Тремтіть! Перед вами командир саперів Армії Короля Демонів! Рівень… СІМДЕСЯТ!¦Трепещите! Перед вами командир сапёров Армии Короля Демонов! Уровень… СЕМЬДЕСЯТ!¦Tremble! Before you stands the commander of sappers in the Demon King's Army! Level… SEVENTY!"
     "Пауза. Він чекає. Тору ввічливо киває. Каеде тихенько плескає, щоб він не образився.¦Пауза. Он ждёт. Тору вежливо кивает. Каэдэ тихонько хлопает, чтобы он не обиделся.¦A pause. He waits. Toru nods politely. Kaede claps softly so he won't feel hurt."
     bomber smug "Я довго йшов до цієї величі. Усе почалося в дитинстві, коли моя перша бомба…¦Я долго шёл к этому величию. Всё началось в детстве, когда моя первая бомба…¦My road to greatness was long. It all began in childhood, when my first bomb…"
@@ -299,7 +299,7 @@ label bomber_hall:
             "Удар! Дванадцять аркушів розлітаються по залі. Підривник ловить свою промову, а не меч.¦Удар! Двенадцать листов разлетаются по залу. Подрывник ловит свою речь, а не меч.¦A strike! Twelve pages scatter across the hall. The bomber grabs for his speech, not his sword."
             call awaken("blade")
         "Послухати й тихенько розпитати, хто його начальник¦Послушать и тихонько расспросить, кто его начальник¦Listen, and quietly ask who his boss is":
-            me thoughtful "А ваш начальник це цінує? Мабуть, у відпустку вас не пускає?¦А ваш начальник это ценит? Наверное, в отпуск вас не пускает?¦Does your boss appreciate all this? I bet he won't let you take a holiday."
+            me skeptical "А ваш начальник це цінує? Мабуть, у відпустку вас не пускає?¦А ваш начальник это ценит? Наверное, в отпуск вас не пускает?¦Does your boss appreciate all this? I bet he won't let you take a holiday."
             show demon sad
             bomber sad "Жодного разу. «Копай, — каже, — шукай другий ключ». А хто похвалить? Шостий Генерал навіть імені мого не пам’ятає.¦Ни разу. «Копай, — говорит, — ищи второй ключ». А кто похвалит? Шестой Генерал даже имени моего не помнит.¦Not once. “Dig,” he says, “find the second key.” And who praises me? The Sixth General doesn't even remember my name."
             "Половину слів він каже демонською. Ти раптом розумієш, що розумієш.¦Половину слов он говорит на демоническом. Ты вдруг понимаешь, что понимаешь.¦Half the words are in Demonic. You suddenly realise that you understand them."
@@ -375,7 +375,7 @@ label bomber_hall:
             marianna laugh "Їм звідти ВСЕ ВИДНО! Дивіться, пекар махає!¦Им оттуда ВСЁ ВИДНО! Смотрите, пекарь машет!¦They can see EVERYTHING from up there! Look, the baker's waving!"
             "Площа регоче, і висячі теж. Знімають їх до вечора. Із піснями.¦Площадь хохочет, и висящие тоже. Снимают их до вечера. С песнями.¦The whole square roars with laughter, and so do the ones hanging. It takes until evening to get them down. With songs."
         else:
-            urara indifferent "Драбину. Три штуки. І відведіть героя подалі від мотузок.¦Лестницу. Три штуки. И отведите героя подальше от верёвок.¦A ladder. Three of them. And keep the hero away from ropes."
+            urara determined "Драбину. Три штуки. І відведіть героя подалі від мотузок.¦Лестницу. Три штуки. И отведите героя подальше от верёвок.¦A ladder. Three of them. And keep the hero away from ropes."
             "Містян знімають мовчки. Один дякує. Другий питає, чи є інші герої.¦Горожан снимают молча. Один благодарит. Второй спрашивает, есть ли другие герои.¦The townsfolk are taken down in silence. One says thank you. Another asks if there are any other heroes."
     else:
         "Із ями вилітає гірлянда з вісімнадцяти містян, робить коло над ратушею й сідає з другого разу. Площа плескає ще гучніше.¦Из ямы вылетает гирлянда из восемнадцати горожан, делает круг над ратушей и садится со второго раза. Площадь хлопает ещё громче.¦A garland of eighteen townsfolk flies out of the pit, circles the town hall and lands on the second try. The square applauds even louder."
@@ -387,7 +387,7 @@ label again_kraken:
     scene bg hall with turn("flame")
     show elia sorry with dissolve
     elia sorry "Тебе поклало ЖЕЛЕ. Я напишу в журналі «героїчно послизнувся», добре?¦Тебя уложило ЖЕЛЕ. Я напишу в журнале «героически поскользнулся», хорошо?¦You were beaten by JELLY. I'll log it as “slipped heroically”, all right?"
-    elia angry "Коли воно піднімає ВСІ щупальця — збивай навичкою або стрибай убік! Перемотую!¦Когда оно поднимает ВСЕ щупальца — сбивай навыком или прыгай в сторону! Перематываю!¦When it raises ALL the tentacles, break it with a skill or jump aside! Rewinding!"
+    elia determined "Коли воно піднімає ВСІ щупальця — збивай навичкою або стрибай убік! Перемотую!¦Когда оно поднимает ВСЕ щупальца — сбивай навыком или прыгай в сторону! Перематываю!¦When it raises ALL the tentacles, break it with a skill or jump aside! Rewinding!"
     scene bg demon_hall with turn("portal")
     return
 
@@ -454,7 +454,7 @@ label evening_guests:
             show flamira joy with dissolve
             flamira joy "Я спіймала сорок два щупальця й один кренделик! Кренделик здався сам!¦Я поймала сорок два щупальца и один крендель! Крендель сдался сам!¦I caught forty-two tentacles and one pretzel! The pretzel surrendered!"
             show flamira thoughtful
-            flamira thoughtful "Ці люди махали мені. Не тікали. Махали. Я не знала, що робити, і теж помахала. Хвостом. Вибач за дах.¦Эти люди махали мне. Не убегали. Махали. Я не знала, что делать, и тоже помахала. Хвостом. Извини за крышу.¦Those people waved at me. They didn't run. They waved. I didn't know what to do, so I waved back. With my tail. Sorry about the roof."
+            flamira grateful "Ці люди махали мені. Не тікали. Махали. Я не знала, що робити, і теж помахала. Хвостом. Вибач за дах.¦Эти люди махали мне. Не убегали. Махали. Я не знала, что делать, и тоже помахала. Хвостом. Извини за крышу.¦Those people waved at me. They didn't run. They waved. I didn't know what to do, so I waved back. With my tail. Sorry about the roof."
             $ bond("flamira", 12)
             if near("flamira"):
                 show flamira love

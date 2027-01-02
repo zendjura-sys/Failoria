@@ -210,10 +210,10 @@ translate russian start_4897ce20:
     soul "Раз обратно дороги нет, будем брать по максимуму. Открывай, пока я не передумал."
 
 # game/story_01_prologue.rpy:122
-translate russian start_f46f5ede:
+translate russian start_9b2cd982:
 
-    # elia joy "Відпрацюю! Буду голосом у твоїй голові! Безкоштовно! Цілодобово!"
-    elia joy "Отработаю! Буду голосом у тебя в голове! Бесплатно! Круглосуточно!"
+    # elia grateful "Відпрацюю! Буду голосом у твоїй голові! Безкоштовно! Цілодобово!"
+    elia grateful "Отработаю! Буду голосом у тебя в голове! Бесплатно! Круглосуточно!"
 
 # game/story_01_prologue.rpy:123
 translate russian start_479bd348:
@@ -336,10 +336,10 @@ translate russian fangs_ca709754:
     nei laugh "Да ладно, Сэйн, ты и так слишком мягкий. Он сам виноват, что застрял на месте."
 
 # game/story_01_prologue.rpy:198
-translate russian fangs_d30cc85c:
+translate russian fangs_0075d360:
 
-    # soara smug "Згоден. Без нього ми лише сильніші. О, гляньте, якийсь волоцюга в сіні порпається."
-    soara smug "Согласен. Без него мы только сильнее. О, смотрите, какой-то бродяга в сене копошится."
+    # soara skeptical "Згоден. Без нього ми лише сильніші. О, гляньте, якийсь волоцюга в сіні порпається."
+    soara skeptical "Согласен. Без него мы только сильнее. О, смотрите, какой-то бродяга в сене копошится."
 
 # game/story_01_prologue.rpy:199
 translate russian fangs_5ca3df96:
@@ -810,10 +810,10 @@ translate russian livio_0716e13d:
     toru laugh "Серьёзно? Обдал Лизу пылью? Ха… За такое я точно должен угостить тебя обедом."
 
 # game/story_01_prologue.rpy:411
-translate russian livio_e01d3158:
+translate russian livio_f364e191:
 
-    # kaede joy "Господар нарешті усміхнувся по-справжньому…"
-    kaede joy "Хозяин наконец-то улыбнулся по-настоящему…"
+    # kaede relieved "Господар нарешті усміхнувся по-справжньому…"
+    kaede relieved "Хозяин наконец-то улыбнулся по-настоящему…"
 
 # game/story_01_prologue.rpy:419
 translate russian livio_cdec68dd:
@@ -828,10 +828,10 @@ translate russian livio_07664c21:
     "Колени дрожат, но стоят. Дракон первым отводит взгляд."
 
 # game/story_01_prologue.rpy:429
-translate russian livio_ec563934:
+translate russian livio_d351fd97:
 
-    # toru indifferent "…Ти серйозно?"
-    toru indifferent "…Ты серьёзно?"
+    # toru skeptical "…Ти серйозно?"
+    toru skeptical "…Ты серьёзно?"
 
 # game/story_01_prologue.rpy:430
 translate russian livio_1bee943f:

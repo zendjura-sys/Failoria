@@ -156,10 +156,10 @@ translate russian rois_pass_93529286:
     kaede sorrow "Хозяин… они устали. Я слышу. Они очень хотят домой."
 
 # game/story_16_chapter13.rpy:133
-translate russian rois_pass_5aa1cc12:
+translate russian rois_pass_0cd59d86:
 
-    # me angry "Тоді зараз будуть звільнення. Масові."
-    me angry "Тогда сейчас будут увольнения. Массовые."
+    # me determined "Тоді зараз будуть звільнення. Масові."
+    me determined "Тогда сейчас будут увольнения. Массовые."
 
 # game/story_16_chapter13.rpy:146
 translate russian rois_pass_graves_5a55ea17:
@@ -264,10 +264,10 @@ translate russian mansion_key_fb9bb259:
     "Три дня спустя. Королева пьёт чай на троне. Чай — её единственный час покоя в неделю."
 
 # game/story_16_chapter13.rpy:207
-translate russian mansion_key_6aa346ce:
+translate russian mansion_key_9b31e466:
 
-    # me smile "Ми впоралися."
-    me smile "Мы справились."
+    # me relieved "Ми впоралися."
+    me relieved "Мы справились."
 
 # game/story_16_chapter13.rpy:208
 translate russian mansion_key_21e21db5:

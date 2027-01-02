@@ -84,10 +84,10 @@ translate russian chapter_one_ae095e35:
     "Дракон обиженно закрывает пасть. Он явно не привык, чтобы смеялись."
 
 # game/story_03_chapter1.rpy:68
-translate russian chapter_one_49cd0d07:
+translate russian chapter_one_7a585a86:
 
-    # toru smile "Давно в мене не було нікого збоку. Дякую."
-    toru smile "Давно у меня никого не было сбоку. Спасибо."
+    # toru grateful "Давно в мене не було нікого збоку. Дякую."
+    toru grateful "Давно у меня никого не было сбоку. Спасибо."
 
 # game/story_03_chapter1.rpy:71
 translate russian chapter_one_4483a49c:
@@ -186,10 +186,10 @@ translate russian last_blow_8446a933:
     "Дракон касается носом твоей ладони, медленно выдыхает… и закрывает глаза. На этот раз навсегда."
 
 # game/story_03_chapter1.rpy:139
-translate russian last_blow_79992a31:
+translate russian last_blow_e766a039:
 
-    # me sad "Він… пробачив нам?"
-    me sad "Он… простил нас?"
+    # me relieved "Він… пробачив нам?"
+    me relieved "Он… простил нас?"
 
 # game/story_03_chapter1.rpy:140
 translate russian last_blow_51d59144:
@@ -204,10 +204,10 @@ translate russian last_blow_070acb4a:
     "Тору склоняет голову, а затем берётся за дело. Сердце дракона горячее и светится, как фонарь."
 
 # game/story_03_chapter1.rpy:147
-translate russian last_blow_14b3fc53:
+translate russian last_blow_81881052:
 
-    # toru confused "Усю? Він десять метрів завдовжки."
-    toru confused "Целиком? Он десять метров длиной."
+    # toru skeptical "Усю? Він десять метрів завдовжки."
+    toru skeptical "Целиком? Он десять метров длиной."
 
 # game/story_03_chapter1.rpy:148
 translate russian last_blow_151cb1a6:
@@ -360,10 +360,10 @@ translate russian breakfast_47f60ff5:
     kaede joy "Доброе утро! Я… я проголодалась. По-настоящему!"
 
 # game/story_03_chapter1.rpy:222
-translate russian breakfast_2d9b32b5:
+translate russian breakfast_250a1b5c:
 
-    # toru joy "Чуєш, [hero]? Вона зголодніла!"
-    toru joy "Слышишь, [hero]? Она проголодалась!"
+    # toru relieved "Чуєш, [hero]? Вона зголодніла!"
+    toru relieved "Слышишь, [hero]? Она проголодалась!"
 
 # game/story_03_chapter1.rpy:224
 translate russian breakfast_602dc6cf:
@@ -966,10 +966,10 @@ translate russian luntatta_e22d946f:
     mia smile "Готово: отряд, ранг D. Кстати, в городе только что открылось неисследованное подземелье. Монстры злющие, но я бы поставила на вас."
 
 # game/story_03_chapter1.rpy:522
-translate russian luntatta_c450e1dc:
+translate russian luntatta_4544f4f1:
 
-    # mia joy "Усі три?! Я зараз розплачуся просто на бланки!"
-    mia joy "Все три?! Я сейчас расплачусь прямо на бланки!"
+    # mia grateful "Усі три?! Я зараз розплачуся просто на бланки!"
+    mia grateful "Все три?! Я сейчас расплачусь прямо на бланки!"
 
 # game/story_03_chapter1.rpy:526
 translate russian luntatta_e7b9e4ba:

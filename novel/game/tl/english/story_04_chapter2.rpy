@@ -402,10 +402,10 @@ translate english deeper_salt_f93ef8d0:
     toru smile "I cooked for my old party for ten years. They thought food just happened."
 
 # game/story_04_chapter2.rpy:256
-translate english deeper_salt_695454e6:
+translate english deeper_salt_4cdbdb7b:
 
-    # me smile "Вона не береться сама. Дякую, що варив."
-    me smile "It doesn't just happen. Thank you for cooking."
+    # me grateful "Вона не береться сама. Дякую, що варив."
+    me grateful "It doesn't just happen. Thank you for cooking."
 
 # game/story_04_chapter2.rpy:259
 translate english deeper_salt_9228f702:
@@ -576,10 +576,10 @@ translate english darkness_fb298aae:
     "You take a red potion from the chest. The spirit demands ten per cent."
 
 # game/story_04_chapter2.rpy:339
-translate english darkness_b058cd2b:
+translate english darkness_66168a13:
 
-    # kaede proud "Я вчора прочитала, як це робиться! Одну сторінку!"
-    kaede proud "I read how to do it yesterday! One whole page!"
+    # kaede determined "Я вчора прочитала, як це робиться! Одну сторінку!"
+    kaede determined "I read how to do it yesterday! One whole page!"
 
 # game/story_04_chapter2.rpy:342
 translate english darkness_7adf2c3a:
@@ -600,10 +600,10 @@ translate english darkness_4d102e63:
     "Floor twenty-nine. Skeletons in rusty armour. Behind them, a pair of horns rises. And keeps rising."
 
 # game/story_04_chapter2.rpy:351
-translate english darkness_d225405d:
+translate english darkness_5053aeea:
 
-    # toru angry "Я беру лівий коридор, там їх сорок. Цих трьох залишаю тобі."
-    toru angry "I'll take the left corridor, there are forty of them. These three are yours."
+    # toru determined "Я беру лівий коридор, там їх сорок. Цих трьох залишаю тобі."
+    toru determined "I'll take the left corridor, there are forty of them. These three are yours."
 
 # game/story_04_chapter2.rpy:352
 translate english darkness_6cf7a255:
@@ -612,10 +612,10 @@ translate english darkness_6cf7a255:
     me shock "Wait, shouldn't we discuss…"
 
 # game/story_04_chapter2.rpy:359
-translate english darkness_elite_d1cddb44:
+translate english darkness_elite_4ee9a84f:
 
-    # toru smile "У мене все. О, ти теж? Добре впорався. Тобто… чудово."
-    toru smile "All done here. Oh, you too? Good work. I mean… great work."
+    # toru relieved "У мене все. О, ти теж? Добре впорався. Тобто… чудово."
+    toru relieved "All done here. Oh, you too? Good work. I mean… great work."
 
 # game/story_04_chapter2.rpy:368
 translate english again_elite_4f93d16a:
@@ -648,10 +648,10 @@ translate english core_hall_5f9c6b80:
     core "WELCOME, VICTORS. TOUCH TOGETHER. THREE HANDS."
 
 # game/story_04_chapter2.rpy:386
-translate english core_hall_2c7b3875:
+translate english core_hall_0263ac66:
 
-    # kaede thoughtful "На рахунок «три»! Чи після «три»?"
-    kaede thoughtful "On “three”! Or after “three”?"
+    # kaede skeptical "На рахунок «три»! Чи після «три»?"
+    kaede skeptical "On “three”! Or after “three”?"
 
 # game/story_04_chapter2.rpy:394
 translate english core_hall_touch_e0885804:
@@ -672,10 +672,10 @@ translate english core_hall_touch_23f98f29:
     kaede laugh "Master, you're the half! Don't worry, we'll make up the rest!"
 
 # game/story_04_chapter2.rpy:402
-translate english core_hall_touch_859f6142:
+translate english core_hall_touch_1974ace4:
 
-    # kaede thoughtful "Наступного разу рахую я. Уголос. І тримаю вас за рукав."
-    kaede thoughtful "Next time I do the counting. Out loud. And I hold your sleeve."
+    # kaede determined "Наступного разу рахую я. Уголос. І тримаю вас за рукав."
+    kaede determined "Next time I do the counting. Out loud. And I hold your sleeve."
 
 # game/story_04_chapter2.rpy:405
 translate english core_hall_touch_b3781eea:

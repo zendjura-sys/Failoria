@@ -36,10 +36,10 @@ translate russian chapter_eight_766ff905:
     "Гоблины верхом на волках. Двоих Фрау уже сбила шишками. Остальные десять обиделись за тех двоих."
 
 # game/story_11_chapter8.rpy:40
-translate russian chapter_eight_26da22ee:
+translate russian chapter_eight_162ecec3:
 
-    # me angry "Вона зробила свою частину. Тепер наша!"
-    me angry "Она сделала свою часть. Теперь наша!"
+    # me determined "Вона зробила свою частину. Тепер наша!"
+    me determined "Она сделала свою часть. Теперь наша!"
 
 # game/story_11_chapter8.rpy:51
 translate russian chapter_eight_riders_2589dcd6:

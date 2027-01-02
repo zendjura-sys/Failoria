@@ -12,10 +12,10 @@ translate russian chapter_six_156454f9:
     sein smug "Другим дают медали за муравьёв. Муравьёв! Я принесу королю кое-что получше. План простой: я иду впереди и сияю."
 
 # game/story_09_chapter6.rpy:32
-translate russian chapter_six_195f0c70:
+translate russian chapter_six_59265cfc:
 
-    # nei thoughtful "А якщо їх багато?"
-    nei thoughtful "А если их много?"
+    # nei skeptical "А якщо їх багато?"
+    nei skeptical "А если их много?"
 
 # game/story_09_chapter6.rpy:33
 translate russian chapter_six_9d3b9346:
@@ -330,10 +330,10 @@ translate russian cookie_truce_7b5f85a6:
     toru confused "Какая богиня? Где?"
 
 # game/story_09_chapter6.rpy:197
-translate russian cookie_truce_f36cdefe:
+translate russian cookie_truce_c7b24363:
 
-    # kaede confused "Фрау, там порожньо. Тільки крихти падають угору."
-    kaede confused "Фрау, там пусто. Только крошки падают вверх."
+    # kaede skeptical "Фрау, там порожньо. Тільки крихти падають угору."
+    kaede skeptical "Фрау, там пусто. Только крошки падают вверх."
 
 # game/story_09_chapter6.rpy:202
 translate russian cookie_truce_517c72f8:

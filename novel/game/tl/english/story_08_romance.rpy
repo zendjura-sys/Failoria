@@ -18,10 +18,10 @@ translate english date_mia_one_e5042a73:
     "The guild is closed for lunch. Mia pours a whole mountain of letters onto the desk. Some are older than both of you."
 
 # game/story_08_romance.rpy:80
-translate english date_mia_one_f8867707:
+translate english date_mia_one_0cf57c8b:
 
-    # mia thoughtful "Їх ніхто не забрав. За правилами — у піч. А я третій рік кажу начальству, що піч зламана."
-    mia thoughtful "Nobody came for them. The rules say: burn them. For three years I've been telling my boss the stove is broken."
+    # mia determined "Їх ніхто не забрав. За правилами — у піч. А я третій рік кажу начальству, що піч зламана."
+    mia determined "Nobody came for them. The rules say: burn them. For three years I've been telling my boss the stove is broken."
 
 # game/story_08_romance.rpy:81
 translate english date_mia_one_b020b9da:
@@ -258,10 +258,10 @@ translate english date_flamira_two_b9c2c9f4:
     flamira love "I've been given maidens, sheep and threats. Never a hat. Someone thought about my horns and wasn't afraid."
 
 # game/story_08_romance.rpy:182
-translate english date_flamira_two_d7203294:
+translate english date_flamira_two_a4c967c8:
 
-    # flamira smug "Відійди, аматоре."
-    flamira smug "Step aside, amateur."
+    # flamira determined "Відійди, аматоре."
+    flamira determined "Step aside, amateur."
 
 # game/story_08_romance.rpy:184
 translate english date_flamira_two_c844144e:
@@ -450,10 +450,10 @@ translate english date_marianna_one_50574fbc:
     "She reads it. Twice. Then folds the map so that this corner is on top."
 
 # game/story_08_romance.rpy:303
-translate english date_marianna_one_a0b2a5fc:
+translate english date_marianna_one_22ce80c9:
 
-    # marianna love "Тато показував мені, куди ходити не можна. А ти — куди можна. Я й не знала, що це різні мапи."
-    marianna love "Papa showed me where I must not go. You show me where I can. I never knew those were different maps."
+    # marianna grateful "Тато показував мені, куди ходити не можна. А ти — куди можна. Я й не знала, що це різні мапи."
+    marianna grateful "Papa showed me where I must not go. You show me where I can. I never knew those were different maps."
 
 # game/story_08_romance.rpy:306
 translate english date_marianna_one_6f97a1b7:

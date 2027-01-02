@@ -228,7 +228,7 @@ label capital:
     jonathan angry "Тепер серйозно. Три дні шляху звідси — гніздо Мурах Смерті. Армія пробувала тричі. Дороги закриті, села порожні.¦Теперь серьёзно. Три дня пути отсюда — гнездо Муравьёв Смерти. Армия пробовала трижды. Дороги закрыты, деревни пусты.¦Now, seriously. Three days from here is a nest of Death Ants. The army has tried three times. The roads are closed, the villages empty."
     jonathan scared "І ще. Вони риють не навмання. Вони копають до ЧОГОСЬ. Рівно під столицю.¦И ещё. Они роют не наугад. Они копают к ЧЕМУ-ТО. Ровно под столицу.¦One more thing. They don't dig at random. They're digging towards SOMETHING. Straight for the capital."
     show toru angry
-    toru calm "Села порожні. Цього досить. Ми йдемо.¦Деревни пусты. Этого достаточно. Мы идём.¦The villages are empty. That's enough. We're going."
+    toru determined "Села порожні. Цього досить. Ми йдемо.¦Деревни пусты. Этого достаточно. Мы идём.¦The villages are empty. That's enough. We're going."
     call quest_close(23)
     call capital_evening
     jump ants
@@ -364,7 +364,7 @@ label ants:
         "Вона клацає щось довге й дуже ображене. Здається, про ваші чоботи.¦Она щёлкает что-то длинное и очень обиженное. Кажется, о ваших сапогах.¦She clicks something long and deeply offended. It seems to be about your boots."
     me proud "Тору?¦Тору?¦Toru?"
     toru calm "Поруч.¦Рядом.¦Right here."
-    kaede angry "І я!¦И я!¦Me too!"
+    kaede determined "І я!¦И я!¦Me too!"
     label .queen:
         scene bg ant_nest
         play music queen_theme fadein 0.5

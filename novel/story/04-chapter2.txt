@@ -251,7 +251,7 @@ label deeper:
             show toru thoughtful
             "Тору варить мовчки, наче готується до страти. Суп виходить ідеальний. Настільки ідеальний, що трохи світиться.¦Тору варит молча, будто готовится к казни. Суп выходит идеальный. Настолько идеальный, что немного светится.¦Toru cooks in silence, like a man facing execution. The soup is perfect. So perfect that it glows a little."
             toru smile "Я десять років готував для загону. Вони казали, що їжа береться сама.¦Я десять лет готовил для отряда. Они говорили, что еда берётся сама.¦I cooked for my old party for ten years. They thought food just happened."
-            me smile "Вона не береться сама. Дякую, що варив.¦Она не берётся сама. Спасибо, что готовил.¦It doesn't just happen. Thank you for cooking."
+            me grateful "Вона не береться сама. Дякую, що варив.¦Она не берётся сама. Спасибо, что готовил.¦It doesn't just happen. Thank you for cooking."
             $ bond("toru", 10)
     show kaede thoughtful
     kaede thoughtful "Хазяїне, вогнище згасає. Можна маленький вогник? Манюсінький?¦Хозяин, костёр гаснет. Можно маленький огонёк? Крошечный?¦Master, the fire is dying. Could you make a little flame? A teeny one?"
@@ -334,7 +334,7 @@ label darkness:
             hide spirit with dissolve
         "Попросити Каеде запалити кулю світла¦Попросить Каэдэ зажечь шар света¦Ask Kaede to light a ball of light":
             show kaede joy
-            kaede proud "Я вчора прочитала, як це робиться! Одну сторінку!¦Я вчера прочитала, как это делается! Одну страницу!¦I read how to do it yesterday! One whole page!"
+            kaede determined "Я вчора прочитала, як це робиться! Одну сторінку!¦Я вчера прочитала, как это делается! Одну страницу!¦I read how to do it yesterday! One whole page!"
             play sound chime
             with Fade(0.1, 0.1, 0.5, color="#fff8e0")
             "Над віялом злітає біла куля. У її світлі видно пастку, скриню й кажана, який закрив очі крилом.¦Над веером взлетает белый шар. В его свете видны ловушка, сундук и летучая мышь, закрывшая глаза крылом.¦A white ball rises above the fan. Its light shows a trap, a chest and a bat covering its eyes with a wing."
@@ -346,7 +346,7 @@ label darkness:
     show toru angry
     play sound bones
     "Двадцять дев’ятий поверх. Скелети в іржавих обладунках. За ними здіймаються роги. Дуже високо здіймаються.¦Двадцать девятый этаж. Скелеты в ржавых доспехах. За ними поднимаются рога. Очень высоко поднимаются.¦Floor twenty-nine. Skeletons in rusty armour. Behind them, a pair of horns rises. And keeps rising."
-    toru angry "Я беру лівий коридор, там їх сорок. Цих трьох залишаю тобі.¦Я беру левый коридор, там их сорок. Этих троих оставляю тебе.¦I'll take the left corridor, there are forty of them. These three are yours."
+    toru determined "Я беру лівий коридор, там їх сорок. Цих трьох залишаю тобі.¦Я беру левый коридор, там их сорок. Этих троих оставляю тебе.¦I'll take the left corridor, there are forty of them. These three are yours."
     me shock "Чекай, а домовлятися?..¦Стой, а договориться?..¦Wait, shouldn't we discuss…"
     label .elite:
         hide toru
@@ -354,7 +354,7 @@ label darkness:
         play music battle_theme fadein 0.6
         call battle("elite", [], "again_elite")
     show toru smile at right with dissolve
-    toru smile "У мене все. О, ти теж? Добре впорався. Тобто… чудово.¦У меня всё. О, ты тоже? Хорошая работа. То есть… отличная.¦All done here. Oh, you too? Good work. I mean… great work."
+    toru relieved "У мене все. О, ти теж? Добре впорався. Тобто… чудово.¦У меня всё. О, ты тоже? Хорошая работа. То есть… отличная.¦All done here. Oh, you too? Good work. I mean… great work."
     $ bond("toru")
     call awaken("flurry")
     jump core_hall
@@ -381,7 +381,7 @@ label core_hall:
     if owns("detector"):
         "Детектор мовчить. Потім пише: «Пасток немає. Мені тут страшно»…¦Детектор молчит. Потом пишет: «Ловушек нет. Мне тут страшно»…¦The Detector is silent. Then it writes: “No traps. This place scares me”…"
     core "ВІТАЮ ПЕРЕМОЖЦІВ. ДОТОРКНІТЬСЯ РАЗОМ. ТРИ ДОЛОНІ.¦ПРИВЕТСТВУЮ ПОБЕДИТЕЛЕЙ. КОСНИТЕСЬ ВМЕСТЕ. ТРИ ЛАДОНИ.¦WELCOME, VICTORS. TOUCH TOGETHER. THREE HANDS."
-    kaede thoughtful "На рахунок «три»! Чи після «три»?¦На счёт «три»! Или после «трёх»?¦On “three”! Or after “three”?"
+    kaede skeptical "На рахунок «три»! Чи після «три»?¦На счёт «три»! Или после «трёх»?¦On “three”! Or after “three”?"
     window hide
     $ tries = 0
     label .touch:
@@ -397,7 +397,7 @@ label core_hall:
             show kaede laugh
             kaede laugh "Хазяїне, ви — половинка! Нічого, ми вас доповнимо!¦Хозяин, вы — половинка! Ничего, мы вас дополним!¦Master, you're the half! Don't worry, we'll make up the rest!"
         else:
-            kaede thoughtful "Наступного разу рахую я. Уголос. І тримаю вас за рукав.¦В следующий раз считаю я. Вслух. И держу вас за рукав.¦Next time I do the counting. Out loud. And I hold your sleeve."
+            kaede determined "Наступного разу рахую я. Уголос. І тримаю вас за рукав.¦В следующий раз считаю я. Вслух. И держу вас за рукав.¦Next time I do the counting. Out loud. And I hold your sleeve."
     play sound name_glow
     with Fade(0.1, 0.4, 0.8, color="#d8f0ff")
     core "ПІДЗЕМЕЛЛЯ ПРОЙДЕНО. НАГОРОДА: ТРИ ПЕРСНІ. ОСОБЛИВА НАГОРОДА: УСЕ ПІДЗЕМЕЛЛЯ.¦ПОДЗЕМЕЛЬЕ ПРОЙДЕНО. НАГРАДА: ТРИ КОЛЬЦА. ОСОБАЯ НАГРАДА: ВСЁ ПОДЗЕМЕЛЬЕ.¦DUNGEON CLEARED. REWARD: THREE RINGS. SPECIAL REWARD: THE ENTIRE DUNGEON."

@@ -210,10 +210,10 @@ translate english start_4897ce20:
     soul "There's no way back, so I'm taking all I can get. Open it before I change my mind."
 
 # game/story_01_prologue.rpy:122
-translate english start_f46f5ede:
+translate english start_9b2cd982:
 
-    # elia joy "Відпрацюю! Буду голосом у твоїй голові! Безкоштовно! Цілодобово!"
-    elia joy "I will! I'll be the voice in your head! Free of charge! Day and night!"
+    # elia grateful "Відпрацюю! Буду голосом у твоїй голові! Безкоштовно! Цілодобово!"
+    elia grateful "I will! I'll be the voice in your head! Free of charge! Day and night!"
 
 # game/story_01_prologue.rpy:123
 translate english start_479bd348:
@@ -336,10 +336,10 @@ translate english fangs_ca709754:
     nei laugh "Come on, Sein, you're too soft as it is. It's his own fault he got stuck."
 
 # game/story_01_prologue.rpy:198
-translate english fangs_d30cc85c:
+translate english fangs_0075d360:
 
-    # soara smug "Згоден. Без нього ми лише сильніші. О, гляньте, якийсь волоцюга в сіні порпається."
-    soara smug "Agreed. We're stronger without him. Oh look, some tramp is rolling in the hay."
+    # soara skeptical "Згоден. Без нього ми лише сильніші. О, гляньте, якийсь волоцюга в сіні порпається."
+    soara skeptical "Agreed. We're stronger without him. Oh look, some tramp is rolling in the hay."
 
 # game/story_01_prologue.rpy:199
 translate english fangs_5ca3df96:
@@ -810,10 +810,10 @@ translate english livio_0716e13d:
     toru laugh "Seriously? You covered Lisa in dust? Ha… I definitely owe you lunch for that."
 
 # game/story_01_prologue.rpy:411
-translate english livio_e01d3158:
+translate english livio_f364e191:
 
-    # kaede joy "Господар нарешті усміхнувся по-справжньому…"
-    kaede joy "Master finally smiled for real…"
+    # kaede relieved "Господар нарешті усміхнувся по-справжньому…"
+    kaede relieved "Master finally smiled for real…"
 
 # game/story_01_prologue.rpy:419
 translate english livio_cdec68dd:
@@ -828,10 +828,10 @@ translate english livio_07664c21:
     "Your knees shake, but they hold. The dragon looks away first."
 
 # game/story_01_prologue.rpy:429
-translate english livio_ec563934:
+translate english livio_d351fd97:
 
-    # toru indifferent "…Ти серйозно?"
-    toru indifferent "…Seriously?"
+    # toru skeptical "…Ти серйозно?"
+    toru skeptical "…Seriously?"
 
 # game/story_01_prologue.rpy:430
 translate english livio_1bee943f:

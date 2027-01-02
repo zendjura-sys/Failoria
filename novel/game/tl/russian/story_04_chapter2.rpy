@@ -402,10 +402,10 @@ translate russian deeper_salt_f93ef8d0:
     toru smile "Я десять лет готовил для отряда. Они говорили, что еда берётся сама."
 
 # game/story_04_chapter2.rpy:256
-translate russian deeper_salt_695454e6:
+translate russian deeper_salt_4cdbdb7b:
 
-    # me smile "Вона не береться сама. Дякую, що варив."
-    me smile "Она не берётся сама. Спасибо, что готовил."
+    # me grateful "Вона не береться сама. Дякую, що варив."
+    me grateful "Она не берётся сама. Спасибо, что готовил."
 
 # game/story_04_chapter2.rpy:259
 translate russian deeper_salt_9228f702:
@@ -576,10 +576,10 @@ translate russian darkness_fb298aae:
     "Из сундука ты достаёшь красное зелье. Дух требует десять процентов."
 
 # game/story_04_chapter2.rpy:339
-translate russian darkness_b058cd2b:
+translate russian darkness_66168a13:
 
-    # kaede proud "Я вчора прочитала, як це робиться! Одну сторінку!"
-    kaede proud "Я вчера прочитала, как это делается! Одну страницу!"
+    # kaede determined "Я вчора прочитала, як це робиться! Одну сторінку!"
+    kaede determined "Я вчера прочитала, как это делается! Одну страницу!"
 
 # game/story_04_chapter2.rpy:342
 translate russian darkness_7adf2c3a:
@@ -600,10 +600,10 @@ translate russian darkness_4d102e63:
     "Двадцать девятый этаж. Скелеты в ржавых доспехах. За ними поднимаются рога. Очень высоко поднимаются."
 
 # game/story_04_chapter2.rpy:351
-translate russian darkness_d225405d:
+translate russian darkness_5053aeea:
 
-    # toru angry "Я беру лівий коридор, там їх сорок. Цих трьох залишаю тобі."
-    toru angry "Я беру левый коридор, там их сорок. Этих троих оставляю тебе."
+    # toru determined "Я беру лівий коридор, там їх сорок. Цих трьох залишаю тобі."
+    toru determined "Я беру левый коридор, там их сорок. Этих троих оставляю тебе."
 
 # game/story_04_chapter2.rpy:352
 translate russian darkness_6cf7a255:
@@ -612,10 +612,10 @@ translate russian darkness_6cf7a255:
     me shock "Стой, а договориться?.."
 
 # game/story_04_chapter2.rpy:359
-translate russian darkness_elite_d1cddb44:
+translate russian darkness_elite_4ee9a84f:
 
-    # toru smile "У мене все. О, ти теж? Добре впорався. Тобто… чудово."
-    toru smile "У меня всё. О, ты тоже? Хорошая работа. То есть… отличная."
+    # toru relieved "У мене все. О, ти теж? Добре впорався. Тобто… чудово."
+    toru relieved "У меня всё. О, ты тоже? Хорошая работа. То есть… отличная."
 
 # game/story_04_chapter2.rpy:368
 translate russian again_elite_4f93d16a:
@@ -648,10 +648,10 @@ translate russian core_hall_5f9c6b80:
     core "ПРИВЕТСТВУЮ ПОБЕДИТЕЛЕЙ. КОСНИТЕСЬ ВМЕСТЕ. ТРИ ЛАДОНИ."
 
 # game/story_04_chapter2.rpy:386
-translate russian core_hall_2c7b3875:
+translate russian core_hall_0263ac66:
 
-    # kaede thoughtful "На рахунок «три»! Чи після «три»?"
-    kaede thoughtful "На счёт «три»! Или после «трёх»?"
+    # kaede skeptical "На рахунок «три»! Чи після «три»?"
+    kaede skeptical "На счёт «три»! Или после «трёх»?"
 
 # game/story_04_chapter2.rpy:394
 translate russian core_hall_touch_e0885804:
@@ -672,10 +672,10 @@ translate russian core_hall_touch_23f98f29:
     kaede laugh "Хозяин, вы — половинка! Ничего, мы вас дополним!"
 
 # game/story_04_chapter2.rpy:402
-translate russian core_hall_touch_859f6142:
+translate russian core_hall_touch_1974ace4:
 
-    # kaede thoughtful "Наступного разу рахую я. Уголос. І тримаю вас за рукав."
-    kaede thoughtful "В следующий раз считаю я. Вслух. И держу вас за рукав."
+    # kaede determined "Наступного разу рахую я. Уголос. І тримаю вас за рукав."
+    kaede determined "В следующий раз считаю я. Вслух. И держу вас за рукав."
 
 # game/story_04_chapter2.rpy:405
 translate russian core_hall_touch_b3781eea:

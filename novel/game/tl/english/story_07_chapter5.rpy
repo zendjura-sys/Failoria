@@ -336,10 +336,10 @@ translate english capital_67458573:
     jonathan scared "One more thing. They don't dig at random. They're digging towards SOMETHING. Straight for the capital."
 
 # game/story_07_chapter5.rpy:233
-translate english capital_a88b152b:
+translate english capital_5a2a732e:
 
-    # toru calm "Села порожні. Цього досить. Ми йдемо."
-    toru calm "The villages are empty. That's enough. We're going."
+    # toru determined "Села порожні. Цього досить. Ми йдемо."
+    toru determined "The villages are empty. That's enough. We're going."
 
 # game/story_07_chapter5.rpy:244
 translate english capital_evening_3ace3e51:
@@ -540,10 +540,10 @@ translate english ants_a1cfdcca:
     toru calm "Right here."
 
 # game/story_07_chapter5.rpy:369
-translate english ants_f4105d05:
+translate english ants_febf5b0d:
 
-    # kaede angry "І я!"
-    kaede angry "Me too!"
+    # kaede determined "І я!"
+    kaede determined "Me too!"
 
 # game/story_07_chapter5.rpy:381
 translate english ants_queen_1803268b:

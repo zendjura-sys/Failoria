@@ -42,10 +42,10 @@ translate russian chapter_four_9b28928e:
     urara smile "Я проиграла графу десять монет. Я говорила, что вы заметите только завтра."
 
 # game/story_06_chapter4.rpy:39
-translate russian chapter_four_9c07687f:
+translate russian chapter_four_6db2402e:
 
-    # me smile "Дякую. Якщо всередині щось вибухає, скажіть зараз."
-    me smile "Спасибо. Если внутри что-то взрывается, скажите сейчас."
+    # me grateful "Дякую. Якщо всередині щось вибухає, скажіть зараз."
+    me grateful "Спасибо. Если внутри что-то взрывается, скажите сейчас."
 
 # game/story_06_chapter4.rpy:41
 translate russian chapter_four_5c1c5109:
@@ -126,10 +126,10 @@ translate russian mushrooms_4f4afdde:
     toru confused "Пахнет бабушкиным комодом."
 
 # game/story_06_chapter4.rpy:94
-translate russian mushrooms_1f342f48:
+translate russian mushrooms_9ed6937f:
 
-    # me proud "Отрута? Після лікарняної їдальні? Не смішіть."
-    me proud "Яд? После больничной столовой? Не смешите."
+    # me skeptical "Отрута? Після лікарняної їдальні? Не смішіть."
+    me skeptical "Яд? После больничной столовой? Не смешите."
 
 # game/story_06_chapter4.rpy:99
 translate russian mushrooms_504bdc1f:

@@ -84,10 +84,10 @@ translate english chapter_one_ae095e35:
     "The dragon shuts its jaws, offended. It clearly isn't used to laughter."
 
 # game/story_03_chapter1.rpy:68
-translate english chapter_one_49cd0d07:
+translate english chapter_one_7a585a86:
 
-    # toru smile "Давно в мене не було нікого збоку. Дякую."
-    toru smile "It's been a while since anyone stood beside me. Thanks."
+    # toru grateful "Давно в мене не було нікого збоку. Дякую."
+    toru grateful "It's been a while since anyone stood beside me. Thanks."
 
 # game/story_03_chapter1.rpy:71
 translate english chapter_one_4483a49c:
@@ -186,10 +186,10 @@ translate english last_blow_8446a933:
     "The dragon touches your palm with its nose, breathes out slowly… and closes its eyes. This time for good."
 
 # game/story_03_chapter1.rpy:139
-translate english last_blow_79992a31:
+translate english last_blow_e766a039:
 
-    # me sad "Він… пробачив нам?"
-    me sad "Did it… forgive us?"
+    # me relieved "Він… пробачив нам?"
+    me relieved "Did it… forgive us?"
 
 # game/story_03_chapter1.rpy:140
 translate english last_blow_51d59144:
@@ -204,10 +204,10 @@ translate english last_blow_070acb4a:
     "Toru bows his head, then gets to work. The dragon's heart is hot and glows like a lantern."
 
 # game/story_03_chapter1.rpy:147
-translate english last_blow_14b3fc53:
+translate english last_blow_81881052:
 
-    # toru confused "Усю? Він десять метрів завдовжки."
-    toru confused "All of it? It's ten metres long."
+    # toru skeptical "Усю? Він десять метрів завдовжки."
+    toru skeptical "All of it? It's ten metres long."
 
 # game/story_03_chapter1.rpy:148
 translate english last_blow_151cb1a6:
@@ -360,10 +360,10 @@ translate english breakfast_47f60ff5:
     kaede joy "Good morning! I'm… I'm hungry. Really hungry!"
 
 # game/story_03_chapter1.rpy:222
-translate english breakfast_2d9b32b5:
+translate english breakfast_250a1b5c:
 
-    # toru joy "Чуєш, [hero]? Вона зголодніла!"
-    toru joy "Hear that, [hero]? She's hungry!"
+    # toru relieved "Чуєш, [hero]? Вона зголодніла!"
+    toru relieved "Hear that, [hero]? She's hungry!"
 
 # game/story_03_chapter1.rpy:224
 translate english breakfast_602dc6cf:
@@ -966,10 +966,10 @@ translate english luntatta_e22d946f:
     mia smile "Done: a party, rank D. By the way, an unexplored dungeon has just opened in the city. The monsters are vicious, but my money's on you."
 
 # game/story_03_chapter1.rpy:522
-translate english luntatta_c450e1dc:
+translate english luntatta_4544f4f1:
 
-    # mia joy "Усі три?! Я зараз розплачуся просто на бланки!"
-    mia joy "All three?! I'm going to cry all over my forms!"
+    # mia grateful "Усі три?! Я зараз розплачуся просто на бланки!"
+    mia grateful "All three?! I'm going to cry all over my forms!"
 
 # game/story_03_chapter1.rpy:526
 translate english luntatta_e7b9e4ba:

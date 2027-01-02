@@ -75,7 +75,7 @@ label date_mia_one:
     play music evening_theme fadein 2.0
     show mirel smile with dissolve
     "Гільдія зачинена на обід. Мія висипає на стіл цілу гору листів. Деякі старші за вас обох.¦Гильдия закрыта на обед. Мия высыпает на стол целую гору писем. Некоторые старше вас обоих.¦The guild is closed for lunch. Mia pours a whole mountain of letters onto the desk. Some are older than both of you."
-    mia thoughtful "Їх ніхто не забрав. За правилами — у піч. А я третій рік кажу начальству, що піч зламана.¦Их никто не забрал. По правилам — в печь. А я третий год говорю начальству, что печь сломана.¦Nobody came for them. The rules say: burn them. For three years I've been telling my boss the stove is broken."
+    mia determined "Їх ніхто не забрав. За правилами — у піч. А я третій рік кажу начальству, що піч зламана.¦Их никто не забрал. По правилам — в печь. А я третий год говорю начальству, что печь сломана.¦Nobody came for them. The rules say: burn them. For three years I've been telling my boss the stove is broken."
     me confused "А вона зламана?¦А она сломана?¦And is it broken?"
     mia shy "Ні. Зате я чесна. Майже.¦Нет. Зато я честная. Почти.¦No. But I am honest. Almost."
     "Ви розкладаєте листи по містах. Один конверт порвався, і з нього видно перші слова: «Якщо ти це читаєш, я нарешті наважився».¦Вы раскладываете письма по городам. Один конверт порвался, и видны первые слова: «Если ты это читаешь, я наконец решился».¦You sort the letters by town. One envelope is torn, and the first words show: “If you are reading this, I finally dared.”"
@@ -177,7 +177,7 @@ label date_flamira_two:
             flamira love "Мені дарували дівчат, овець і погрози. Капелюх — уперше. Хтось думав про мої роги й не злякався.¦Мне дарили девиц, овец и угрозы. Шляпу — впервые. Кто-то думал о моих рогах и не испугался.¦I've been given maidens, sheep and threats. Never a hat. Someone thought about my horns and wasn't afraid."
             $ bond("flamira", 15)
         "«Хочеш, складемо тут багаття? Одне на двох»¦«Хочешь, сложим тут костёр? Один на двоих»¦“Shall we build a fire here? One for the two of us”":
-            flamira smug "Відійди, аматоре.¦Отойди, любитель.¦Step aside, amateur."
+            flamira determined "Відійди, аматоре.¦Отойди, любитель.¦Step aside, amateur."
             play ambience campfire fadein 1.0
             "Багаття виходить заввишки з дзвіницю. Зігрілися ви, скеля й сусідня гора.¦Костёр получается высотой с колокольню. Согрелись вы, скала и соседняя гора.¦The fire is as tall as a bell tower. It warms you, the cliff and the next mountain."
             $ bond("flamira", 11)
@@ -298,7 +298,7 @@ label date_marianna_one:
         "Написати: «Тут Маріанна вперше була вільна»¦Написать: «Здесь Марианна впервые была свободна»¦Write: “Here Marianna was free for the first time”":
             show marianna love
             "Вона читає. Ще раз. Згортає мапу так, щоб цей куток був зверху.¦Она читает. Ещё раз. Складывает карту так, чтобы этот уголок был сверху.¦She reads it. Twice. Then folds the map so that this corner is on top."
-            marianna love "Тато показував мені, куди ходити не можна. А ти — куди можна. Я й не знала, що це різні мапи.¦Папа показывал мне, куда ходить нельзя. А ты — куда можно. Я и не знала, что это разные карты.¦Papa showed me where I must not go. You show me where I can. I never knew those were different maps."
+            marianna grateful "Тато показував мені, куди ходити не можна. А ти — куди можна. Я й не знала, що це різні мапи.¦Папа показывал мне, куда ходить нельзя. А ты — куда можно. Я и не знала, что это разные карты.¦Papa showed me where I must not go. You show me where I can. I never knew those were different maps."
             $ bond("marianna", 15)
         "Намалювати вас двох і дуже злу корову¦Нарисовать вас двоих и очень злую корову¦Draw the two of you and a very angry cow":
             marianna laugh "Чому в корови моя зачіска?!¦Почему у коровы моя причёска?!¦Why does the cow have my hair?!"
