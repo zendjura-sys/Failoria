@@ -137,8 +137,8 @@ local function action(id)
    storeSettings(options)
    syncDisabledDlc(true)
    modNotice=options.disabledDlc[key]
-    and tr('Доповнення вимкнено.','Дополнение выключено.','Add-on turned off.')
-    or tr('Доповнення ввімкнено.','Дополнение включено.','Add-on turned on.')
+    and tr('DLC вимкнено.','DLC выключено.','DLC turned off.')
+    or tr('DLC ввімкнено.','DLC включено.','DLC turned on.')
   end
  elseif id=='advance' or id:match('^branch%d+$') then
   local target=id=='advance' and node.next or node.choices[n].target
@@ -307,7 +307,7 @@ local function opening(touch,press,x,y,entry,key)
  elseif stage=='poster' then view='poster'
  elseif stage=='mods' then
   face,view='mods','greeting'
-  local title=line(tr('Перевірка доповнень','Проверка дополнений','Checking add-ons'),351,44)
+  local title=line(tr('Перевірка модів і DLC','Проверка модов и DLC','Checking mods and DLC'),351,44)
   paint=function() title();if dlActive then drawProgressBar(240,520,800,34) end end
  elseif stage=='auth' and waiting then face,view,paint='gate','gate',gate.card
  elseif stage=='auth' and gate.hello then face,view,paint='passed','gate',nil

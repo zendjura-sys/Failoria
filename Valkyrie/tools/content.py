@@ -27,7 +27,7 @@ PART = 1_000_000  # Web servers often refuse a body over 1 MiB.
 OWN = {'updates.json', 'updates-ca.pem', 'portal.json', 'content.json', 'stamp.txt'}
 KINDS = {'.lua', '.veg', '.json', '.txt', '.ttf', '.otf', '.png', '.jpg', '.webp', '.ogg', '.svg'}
 BOOT = ('game.veg', 'game.lua', 'scene.json', 'portal.json', 'images/cover.jpg',
-        'gui/icon/spark.svg', 'gui/icon/wifi.svg',
+        *(f'gui/icon/load_{part}.svg' for part in ('shade', 'corner', 'track', 'flow', 'flare', 'small', 'wide', 'cross', 'down', 'file', 'speed', 'time')),
         'gui/title/failoria.png', 'gui/title/gcdev.png', 'gui/title/valkyrie.png')
 
 

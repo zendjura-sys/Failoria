@@ -1216,8 +1216,8 @@ end
 local function addons()
  window(70,36,1140,648)
  local tabbed=#library>0 or #dlcItems>0 or phase~='' or dlActive
- txt(tr('Моди та доповнення','Моды и дополнения','Mods and add-ons'),110,56,440,54,30,navy,'boldLeft')
- if tabbed then segment({{'modsTab:mods',tr('Моди','Моды','Mods')..(#library>0 and ' '..#library or '')},{'modsTab:dlc',tr('Доповнення','Дополнения','Add-ons')..(#dlcItems>0 and ' '..#dlcItems or '')}},600,54,470,58,'modsTab:'..modsTab) end
+ txt(tr('Моди й DLC','Моды и DLC','Mods and DLC'),110,56,440,54,30,navy,'boldLeft')
+ if tabbed then segment({{'modsTab:mods',tr('Моди','Моды','Mods')..(#library>0 and ' '..#library or '')},{'modsTab:dlc','DLC'..(#dlcItems>0 and ' '..#dlcItems or '')}},600,54,470,58,'modsTab:'..modsTab) end
  cross(1130,56)
  local y=132
  if dlActive then drawProgressBar(110,y,1060,34);y=y+46 end
@@ -1225,7 +1225,7 @@ local function addons()
  local isDlc=list==dlcItems and modsTab=='dlc' and tabbed
  if #list==0 then
   A.draw{'image','images/bg pier.jpg',110,y,620,349,fade(white,veil),22,radius=20}
-  txt(isDlc and tr('Доповнень ще немає. Вони з’являться тут, щойно ти їх отримаєш на сайті.','Дополнений пока нет. Они появятся здесь, как только ты получишь их на сайте.','No add-ons yet. They appear here as soon as you get them on the website.')
+  txt(isDlc and tr('DLC — це окремі історії поза основним сюжетом. Щойно отримаєш таку на сайті, вона з’явиться тут.','DLC — это отдельные истории вне основного сюжета. Как только получишь такую на сайте, она появится здесь.','DLC are separate stories outside the main plot. Once you get one on the site, it appears here.')
    or tr('Модів ще немає. Установи приклад або вибери щось у каталозі.','Модов пока нет. Установи пример или выбери что-нибудь в каталоге.','No mods yet. Install the sample or pick something in the catalog.'),764,y+10,406,330,25,navy,'textLeft')
  else
   page=math.max(1,math.min(page,math.ceil(#list/3)))

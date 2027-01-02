@@ -86,7 +86,8 @@ Valkyrie/docs/screens/failoria-comparison.jpg та failoria-scenes.jpg
 
 ### Значки інтерфейсу Failoria G50.17
 
-Valkyrie/failoria/icons/*.svg намальовано кодом для цього проєкту, без чужих наборів.
+Valkyrie/failoria/icons/*.svg намальовано кодом для цього проєкту, без чужих наборів. Частини load_*.svg — за макетом
+власника проєкту (архів Failoria_Claude.zip).
 Картинки SVG відкриває NanoSVG (zlib), текст ліцензії — у Valkyrie/LICENSES.md.
 Значки речей і навичок Valkyrie/failoria/art (аркуші sheets/items-1…items-4, skills, skills-2, skills-3) і тло
 novel/game/images/bg ballroom.jpg створено генератором зображень Figma AI за описами проєкту в обліковому записі власника.
