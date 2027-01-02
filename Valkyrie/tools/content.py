@@ -26,9 +26,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PART = 1_000_000  # Web servers often refuse a body over 1 MiB.
 OWN = {'updates.json', 'updates-ca.pem', 'portal.json', 'content.json', 'stamp.txt'}
 KINDS = {'.lua', '.veg', '.json', '.txt', '.ttf', '.otf', '.png', '.jpg', '.webp', '.ogg', '.svg'}
-BOOT = ('game.veg', 'game.lua', 'scene.json', 'portal.json', 'images/cover.jpg', 'gui/shade.png',
-        'gui/title/failoria.png', 'gui/title/gcdev.png', 'gui/title/valkyrie.png', 'gui/sys/panel.png',
-        'gui/sys/plate_idle.png')
+BOOT = ('game.veg', 'game.lua', 'scene.json', 'portal.json', 'images/cover.jpg',
+        'gui/title/failoria.png', 'gui/title/gcdev.png', 'gui/title/valkyrie.png')
 
 
 def engine_api():

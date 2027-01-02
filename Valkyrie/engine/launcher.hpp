@@ -39,9 +39,15 @@ inline void validateMedia(const Files &candidate, Progress &progress) {
         validate(name);
 }
 
+// Where the buttons of the window are drawn and where a finger finds them: the main one and the other.
+inline std::pair<SDL_FRect, SDL_FRect> updateButtons(bool choice) {
+    if (choice) return {{76, 480, 262, 56}, {350, 480, 174, 56}};
+    return {{}, {175, 480, 250, 56}};
+}
+
 inline void paintUpdate(SDL_Renderer *r, Canvas &canvas, Font &font, const Progress &progress,
                         int lang, bool thin, bool failed = false, float light = 1, bool quiet = false) {
-    const SDL_Color white{255, 255, 255, 255}, gold{255, 222, 157, 255};
+    const SDL_Color white{255, 255, 255, 255};
     size_t total = progress.total, done = progress.received;
     const char *checking[] = {"Перевірка оновлень", "Проверка обновлений", "Checking for updates"};
     const char *loading[] = {"Завантаження ресурсів", "Загрузка ресурсов", "Downloading assets"};
@@ -86,26 +92,36 @@ inline void paintUpdate(SDL_Renderer *r, Canvas &canvas, Font &font, const Progr
         label = failed ? (total ? broke : problem)[lang] : stale ? renew[lang] : "Failoria  " + progress.version;
         detail = failed ? (total ? hint : lost)[lang] : stale ? why[lang] : mb(total) + " MB · " + (prompt == Prompt::install ? wifi : safe)[lang];
     }
+    // The same frosted glass as everywhere in the game: see `looks` and `button` in failoria/screens.lua.
+    const SDL_Color navy{27, 33, 64, 255}, soft{67, 75, 116, 255}, blue{63, 98, 216, 255};
     const bool choice = failed || asking;
-    const float back = choice ? 345.f : 170.f;
-    const float width = choice ? 174.f : 250.f;
+    const auto [go, back] = updateButtons(choice);
     const char *cancel = (!choice && total > 0) ? abortBtn[lang]
                          : (thin && !progress.installed) ? exit[lang] : asking ? later[lang] : skip[lang];
-    std::vector<Layer> layers = {
-        {"image", "images/cover.jpg", {0, 0, 1280, 720}, white, 20},
-        {"image", "gui/shade.png", {0, 0, 1280, 720}, white, 20},
-        {"image", "gui/title/failoria.png", {54, 36, 482, 161}, white, 20},
-        {"frame", "gui/sys/panel.png", {46, 302, 505, 275}, white, 20},
-        {"title", label, {72, 327, 453, 61}, gold, label.size() > 30 ? 27 : 36},
-        {"box", "", {96, 404, 405, 7}, {77, 66, 93, 255}, 20},
-        {"box", "", {96, 404, 405 * fraction, 7}, gold, 20},
-        {"text", detail, {80, 423, 437, 39}, white, detail.size() > 40 ? 20 : 23},
-        {"plate", "gui/sys/plate_idle.png", {back, 478, width, 60}, white, 20},
-        {"text", cancel, {back, 478, width, 60}, white, 23}};
-    if (choice) {
-        layers.push_back({"plate", "gui/sys/plate_idle.png", {78, 478, 258, 60}, white, 20});
-        layers.push_back({"text", action, {78, 478, 258, 60}, gold, 24});
-    }
+    std::vector<Layer> layers;
+    auto pane = [&](const char *type, SDL_FRect box, int radius, SDL_Color from, SDL_Color to, SDL_Color edge, float shadow) {
+        Layer l{type, "", box, from, radius};
+        l.to = to;
+        l.edge = edge;
+        l.shadow = shadow;
+        layers.push_back(std::move(l));
+    };
+    auto button = [&](SDL_FRect box, const char *words, bool main) {
+        const SDL_Color face = main ? blue : SDL_Color{255, 255, 255, 240};
+        pane("round", box, 24, face, face, {255, 255, 255, Uint8(main ? 112 : 255)}, main ? 10 : 6);
+        layers.push_back({main ? "bold" : "text", words, {box.x + 10, box.y, box.w - 20, box.h}, main ? white : navy, 23});
+    };
+    layers.push_back({"image", "images/cover.jpg", {0, 0, 1280, 720}, white, 20}); // Hides the marks of the splash.
+    layers.push_back({"image", "gui/title/failoria.png", {58, 66, 482, 161}, white, 20});
+    pane("glass", {46, 290, 508, 270}, 26, {255, 255, 255, 240}, {246, 247, 255, 208}, {255, 255, 255, 224}, 18);
+    layers.push_back({"title", label, {76, 312, 448, 56}, navy, label.size() > 44 ? 25 : 32});
+    const SDL_FRect rail{82, 388, 436, 20};
+    pane("round", rail, 10, {25, 30, 70, 60}, {25, 30, 70, 60}, {255, 255, 255, 192}, 0);
+    if (fraction > 0)
+        pane("round", {rail.x + 2, rail.y + 2, std::max(16.f, (rail.w - 4) * fraction), 16}, 8, blue, {99, 132, 240, 255}, {0, 0, 0, 0}, 0);
+    layers.push_back({"text", detail, {70, 420, 460, 42}, soft, detail.size() > 60 ? 19 : 22});
+    if (choice) button(go, action, true);
+    button(back, cancel, false);
     // The splash picture with one line of text; the panel rises over it when there is something to decide or download.
     std::vector<Layer> picture = {{"image", "images/cover.jpg", {0, 0, 1280, 720}, white, 20},
                                   {"box", "", {0, 0, 1280, 720}, {0, 0, 0, 143}, 20},
@@ -116,7 +132,9 @@ inline void paintUpdate(SDL_Renderer *r, Canvas &canvas, Font &font, const Progr
         layers = {{"menuText", label, {121, 573, 1040, 160}, {16, 11, 34, 204}, 42},
                   {"menuText", label, {120, 570, 1040, 160}, {255, 251, 246, 255}, 42}};
     for (auto &layer : layers) {
-        layer.color.a = Uint8(layer.color.a * light);
+        for (auto c : {&layer.color, &layer.to, &layer.edge}) c->a = Uint8(c->a * light);
+        layer.shadow *= light;
+        layer.fade = light;
         picture.push_back(layer);
     }
     layers = std::move(picture);
@@ -183,11 +201,10 @@ inline bool launchUpdates(SDL_Renderer *r, const Files &files, const Json &confi
                         quit = true;
                     if (ev.type == SDL_EVENT_MOUSE_BUTTON_DOWN && ev.button.button == SDL_BUTTON_LEFT) {
                         SDL_ConvertEventToRenderCoordinates(r, &ev);
-                        if (ev.button.y >= 478 && ev.button.y <= 538) {
-                            accept = ev.button.x >= 78 && ev.button.x <= 336;
-                            cancel = choice ? ev.button.x >= 345 && ev.button.x <= 519
-                                            : ev.button.x >= 170 && ev.button.x <= 420;
-                        }
+                        const auto [go, back] = updateButtons(choice);
+                        const SDL_FPoint finger{ev.button.x, ev.button.y};
+                        accept = choice && SDL_PointInRectFloat(&finger, &go);
+                        cancel = SDL_PointInRectFloat(&finger, &back);
                     }
                     if (ev.type == SDL_EVENT_KEY_DOWN && !ev.key.repeat) {
                         accept = ev.key.key == SDLK_RETURN || ev.key.key == SDLK_SPACE;
