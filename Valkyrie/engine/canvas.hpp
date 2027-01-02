@@ -484,6 +484,7 @@ class Canvas {
         if (config.contains("titleFont"))
             title = std::make_unique<Font>(r, files.read(config.at("titleFont"), 8 << 20));
     }
+    int boldWidth(const string &words, int size, Font &usual) { return (bold ? *bold : usual).width(words, size); }
     // Art is drawn for 1080 lines. A screen with fewer lines gets smaller pictures at once.
     void setLines(int lines) {
         const float next = std::clamp(lines / 1080.f, .5f, 1.f);

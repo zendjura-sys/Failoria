@@ -7,6 +7,7 @@
     "url": {"type": "string", "pattern": "^https://[^\\s?#@]+[^/\\s?#@]$"},
     "publicKey": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
     "page": {"type": "string", "pattern": "^https://", "description": "Where a newer application is offered"},
+    "app": {"type": "string", "maxLength": 32, "description": "Version of the application, shown while it loads"},
     "required": {"type": "boolean", "description": "The application is empty: the game comes with the first update"},
     "silentBytes": {"type": "integer", "minimum": 0, "description": "A larger download asks first, 5 MiB by default"},
     "reserveBytes": {"type": "integer", "minimum": 0, "description": "Space left free on the device"}

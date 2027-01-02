@@ -128,6 +128,7 @@ if args.demo == "failoria":
         "<resources>\n"
         '    <style name="AppTheme" parent="android:Theme.NoTitleBar.Fullscreen">\n'
         '        <item name="android:windowBackground">@android:color/black</item>\n'
+        '        <item name="android:windowFullscreen">true</item>\n'
         "    </style>\n"
         "</resources>\n",
         encoding="utf8",
@@ -139,6 +140,7 @@ if args.demo == "failoria":
         "<resources>\n"
         '    <style name="AppTheme" parent="android:Theme.NoTitleBar.Fullscreen">\n'
         '        <item name="android:windowBackground">@android:color/black</item>\n'
+        '        <item name="android:windowFullscreen">true</item>\n'
         '        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>\n'
         "    </style>\n"
         "</resources>\n",
@@ -148,6 +150,9 @@ activity = manifest.find("application/activity")
 activity.set(ns + "name", "studio.gcdev.valkyrie.GameActivity")
 shutil.copytree(root / "android/java", main / "java", dirs_exist_ok=True)
 activity.set(ns + "screenOrientation", "sensorLandscape")
+# No split screen, where a game would stand upright. Android also keeps the orientation that a game asks for.
+activity.set(ns + "resizeableActivity", "false")
+manifest.find("application").set(ns + "appCategory", "game")
 activity.set(ns + "windowSoftInputMode", "adjustPan")
 if args.demo == "failoria":
     # The page of the site has a button back to the game: failoria://open. It only brings the game to the front.

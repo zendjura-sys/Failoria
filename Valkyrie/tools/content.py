@@ -27,6 +27,7 @@ PART = 1_000_000  # Web servers often refuse a body over 1 MiB.
 OWN = {'updates.json', 'updates-ca.pem', 'portal.json', 'content.json', 'stamp.txt'}
 KINDS = {'.lua', '.veg', '.json', '.txt', '.ttf', '.otf', '.png', '.jpg', '.webp', '.ogg', '.svg'}
 BOOT = ('game.veg', 'game.lua', 'scene.json', 'portal.json', 'images/cover.jpg',
+        'gui/icon/spark.svg', 'gui/icon/wifi.svg',
         'gui/title/failoria.png', 'gui/title/gcdev.png', 'gui/title/valkyrie.png')
 
 
@@ -149,9 +150,9 @@ def send(output, url):
     print('Published', done.get('version'), done.get('revision'))
 
 
-def settings(project, key, url, page):
+def settings(project, key, url, page, app=''):
     outside(key, project)
-    (project / 'updates.json').write_text(json.dumps(dict(url=directory_url(url), publicKey=public_key(key), page=page)))
+    (project / 'updates.json').write_text(json.dumps(dict(url=directory_url(url), publicKey=public_key(key), page=page, app=app)))
 
 
 def thin(project, client):
@@ -181,6 +182,7 @@ if __name__ == '__main__':
     c = command('settings', 'project', 'key')
     c.add_argument('url')
     c.add_argument('--page', default='https://failoria.sbs/app')
+    c.add_argument('--app', default='', help='Version of the application, shown while it loads')
     command('thin', 'project', 'client')
     args = vars(parser.parse_args())
     globals()[args.pop('command')](**args)
